@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lớp 5A · Danh sách học sinh · Sprout (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sprout.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<script src="mock.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua điều hướng</a>
+<div class="app">
+  <nav class="sidebar" aria-label="Điều hướng chính">
+    <a class="sb-brand" href="index.html" aria-label="Sprout — về Trang chủ"><span class="logo"><img src="../../design/brand/sprout-logo.png" alt="Sprout" width="232" height="123"></span><span class="sb-mark logo-mark" aria-hidden="true"><img src="../../design/brand/sprout-logo.png" alt="" width="232" height="123"></span><span class="sb-slogan" lang="en">Grow every lesson</span></a>
+    <ul class="nav">
+      <li><a class="nav-item" href="index.html"><i data-lucide="house"></i><span class="nav-text"><span class="nav-vi">Trang chủ</span><span class="nav-en" lang="en">Home</span></span></a></li>
+      <li><a class="nav-item" href="lop-hoc.html" aria-current="page"><i data-lucide="school"></i><span class="nav-text"><span class="nav-vi">Lớp học</span><span class="nav-en" lang="en">Classes</span></span></a></li>
+      <li><a class="nav-item" href="giao-an.html"><i data-lucide="notebook-pen"></i><span class="nav-text"><span class="nav-vi">Giáo án</span><span class="nav-en" lang="en">Lesson plans</span></span></a></li>
+      <li><a class="nav-item" href="so-diem.html"><i data-lucide="clipboard-list"></i><span class="nav-text"><span class="nav-vi">Sổ điểm</span><span class="nav-en" lang="en">Gradebook</span></span></a></li>
+      <li><a class="nav-item" href="hoc-lieu.html"><i data-lucide="library"></i><span class="nav-text"><span class="nav-vi">Thư viện</span><span class="nav-en" lang="en">Library</span></span></a></li>
+      <li><a class="nav-item" href="lich-day.html"><i data-lucide="calendar-days"></i><span class="nav-text"><span class="nav-vi">Lịch dạy</span><span class="nav-en" lang="en">Schedule</span></span></a></li>
+      <li><a class="nav-item" href="bai-tap.html"><i data-lucide="clipboard-check"></i><span class="nav-text"><span class="nav-vi">Bài tập</span><span class="nav-en" lang="en">Homework</span></span></a></li>
+      <li><a class="nav-item" href="phu-huynh.html"><i data-lucide="users"></i><span class="nav-text"><span class="nav-vi">Phụ huynh</span><span class="nav-en" lang="en">Parents</span></span></a></li>
+      <li><a class="nav-item" href="bao-cao.html"><i data-lucide="chart-column"></i><span class="nav-text"><span class="nav-vi">Báo cáo</span><span class="nav-en" lang="en">Reports</span></span></a></li>
+    </ul>
+    <div class="sb-spacer"></div>
+    <div class="sb-tip"><p class="sb-tip-title"><i data-lucide="lightbulb" class="ic-16"></i> Mẹo hôm nay · Tip</p><p>Chi tiết từng em (phụ huynh, ghi chú, kết quả) nằm trong Hồ sơ — bấm tên để mở.</p></div>
+    <div class="sb-teacher"><button class="sb-teacher-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar av-3" aria-hidden="true">LA</span><span class="sb-teacher-text"><span class="sb-teacher-name">Cô Lan Anh</span><span class="sb-teacher-role">GV chủ nhiệm 5A</span></span></button><a class="btn-icon" href="cai-dat.html" aria-label="Cài đặt" title="Cài đặt"><i data-lucide="settings"></i></a></div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <form class="search" role="search" action="tim-kiem.html"><i data-lucide="search" class="ic-18" style="color:var(--color-ink-500)"></i><label class="sr-only" for="q">Tìm học sinh, giáo án, học liệu</label><input id="q" name="q" type="search" placeholder="Tìm học sinh, giáo án, học liệu… · Search" autocomplete="off"><span class="kbd hide-lg">Ctrl K</span></form>
+      <div class="grow"></div>
+      <button class="pill-btn" type="button" aria-haspopup="listbox"><i data-lucide="calendar-range" class="ic-16"></i><span class="hide-lg">Học kỳ 1 · 2026–2027</span><span class="only-lg">HK1</span> ▾</button>
+      <button class="pill-btn mask-toggle" type="button" role="switch" aria-checked="false" data-mask-toggle title="Ẩn mức, điểm, nhận xét, SĐT phụ huynh khi chiếu màn hình"><i data-lucide="eye-off" class="ic-18"></i><span class="hide-lg">Che kết quả</span><span class="switch-track" aria-hidden="true"></span></button>
+      <button class="pill-btn" type="button" aria-label="Thông báo: 1 nhắc việc"><i data-lucide="bell" class="ic-18"></i><span class="hide-lg">1 thông báo</span></button>
+    </header>
+    <header class="topbar-mobile">
+      <a class="btn-icon" href="lop-hoc.html" aria-label="Về Lớp học"><i data-lucide="chevron-left"></i></a>
+      <p class="title">Lớp 5A</p>
+      <button class="btn-icon" type="button" role="switch" aria-checked="false" data-mask-toggle aria-label="Che kết quả khi chiếu"><i data-lucide="eye-off"></i></button>
+      <a class="btn-icon" href="danh-sach-hs-modal.html" aria-label="Thêm học sinh"><i data-lucide="user-plus"></i></a>
+    </header>
+
+    <main id="noi-dung" class="content" tabindex="-1">
+      <div class="alert alert-mask mask-banner mb-16" role="status"><i data-lucide="eye-off" class="ic-18"></i><span class="grow">Đang che kết quả: cờ “Cần quan tâm” và ghi chú hiện “•••”.</span><button class="btn btn-ghost" type="button" data-mask-toggle style="color:var(--color-violet-700)">Tắt che</button></div>
+      <nav class="crumbs" aria-label="Đường dẫn"><a href="lop-hoc.html">Lớp học</a><i data-lucide="chevron-right" class="ic-14"></i><span aria-current="page">5A</span></nav>
+      <div class="page-head">
+        <div>
+          <h1 class="h1">Lớp 5A · Danh sách học sinh</h1>
+          <p class="page-sub"><span lang="en">Students</span> · 35/35 đang học · Phòng 201 · GV chủ nhiệm Cô Lan Anh</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-outline" href="danh-sach-hs-modal.html"><i data-lucide="user-plus" class="ic-18"></i> Thêm học sinh</a>
+          <details class="menu-wrap"><summary class="btn btn-outline">Thêm ▾</summary><div class="menu" style="width:230px"><a href="nhap-danh-sach.html"><i data-lucide="file-up"></i> Nhập từ file</a><a href="nhap-danh-sach.html"><i data-lucide="file-down"></i> Xuất danh sách</a><a href="so-chu-nhiem.html"><i data-lucide="book-open-check"></i> Sổ chủ nhiệm</a></div></details>
+          <a class="btn btn-primary btn-lg" href="diem-danh.html"><i data-lucide="user-check" class="ic-18"></i> Điểm danh hôm nay</a>
+        </div>
+      </div>
+
+      <section class="card" aria-label="Danh sách học sinh lớp 5A">
+        <div class="roster-tools">
+          <div class="filters" role="group" aria-label="Lọc học sinh">
+            <button class="filter-chip" type="button" aria-pressed="true" data-f="all">Tất cả <span class="count">35</span></button>
+            <button class="filter-chip" type="button" aria-pressed="false" data-f="flag"><i data-lucide="flag" class="ic-16"></i> Cần quan tâm <span class="count">3</span></button>
+            <details class="menu-wrap"><summary class="filter-chip">Tổ ▾</summary><div class="menu" style="left:0;right:auto;width:190px"><button type="button" data-f="t1">Tổ 1 · 9 em</button><button type="button" data-f="t2">Tổ 2 · 9 em</button><button type="button" data-f="t3">Tổ 3 · 9 em</button><button type="button" data-f="t4">Tổ 4 · 8 em</button></div></details>
+            <button class="filter-chip" type="button" aria-pressed="false" data-f="out"><i data-lucide="log-out" class="ic-16"></i> Đã chuyển đi <span class="count">1</span></button>
+          </div>
+          <div class="grow"></div>
+          <label class="mini"><span class="sr-only">Tìm tên trong lớp</span><i data-lucide="search" class="ic-16"></i><input class="input" id="lop-q" type="search" placeholder="Tìm tên trong lớp…"></label>
+        </div>
+
+        <div class="tbl-wrap scroll" style="max-height:none">
+          <table class="tbl roster stack-sm">
+            <caption class="sr-only">Học sinh lớp 5A, xếp theo số thứ tự</caption>
+            <thead><tr><th class="stt" scope="col">STT</th><th scope="col">Họ tên</th><th scope="col" class="sm-hide">Điểm danh tuần 13 <span class="caption muted">(T2–T6)</span></th><th class="act" scope="col"><span class="sr-only">Thao tác</span></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+
+        <div id="none" class="empty" hidden>
+          <i data-lucide="search-x" class="ic-24" style="width:36px!important;height:36px!important;color:var(--color-ink-500)"></i>
+          <h2 class="h3">Không thấy học sinh nào khớp</h2>
+          <p>Thử gõ tên gọi (ví dụ “Khang”), hoặc chọn “Tất cả”.</p>
+          <button class="btn btn-outline" type="button" data-f="all">Xem tất cả</button>
+        </div>
+        <div id="none-flag" class="empty" hidden><h2 class="h3">Không có em nào cần quan tâm. Tuyệt vời!</h2></div>
+
+        <div class="legend caption soft-ink mt-12" style="display:flex;flex-wrap:wrap;gap:6px 16px" aria-label="Chú thích điểm danh"><span><span class="wd wd-C">✓</span> Có mặt</span><span><span class="wd wd-P">P</span> Vắng có phép</span><span><span class="wd wd-K">K</span> Vắng không phép</span><span><span class="wd wd-M">M</span> Đi muộn</span><span><span class="wd wd-future">–</span> Chưa tới</span></div>
+      </section>
+
+      <div class="mock-note">
+        <h2>Ghi chú thiết kế (không thuộc giao diện)</h2>
+        <ul>
+          <li>Dựng lại: chỉ <b>4 cột</b> (STT, Họ tên, Điểm danh tuần, Thao tác). Tag, SĐT, kết quả, nhận xét, lý do vắng chuyển sang Hồ sơ (bấm tên hoặc “Hồ sơ”). Cờ “Cần quan tâm” là dấu nhỏ cạnh tên, che được khi chiếu.</li>
+          <li>Nút chính duy nhất: “Điểm danh hôm nay”. Sắp theo STT, không có sắp theo điểm.</li>
+          <li>Điện thoại: mỗi em một thẻ (tên + Hồ sơ + trạng thái hôm nay), bỏ cột tuần.</li>
+          <li>Dữ liệu: 35 em đúng thứ tự seed; Tổ 1 = 01–09… Đặng Phương Nhi chuyển đến 05/10; Phùng Gia Khang đã chuyển đi 02/10 (chỉ hiện ở bộ lọc “Đã chuyển đi”).</li>
+          <li>Hàng được vẽ bằng JS nhỏ trong trang (để mockup gọn); bản thật sinh từ dữ liệu.</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+</div>
+<nav class="tabbar" aria-label="Điều hướng chính"><a href="index.html"><i data-lucide="house"></i>Trang chủ</a><a href="lop-hoc.html" aria-current="page"><i data-lucide="school"></i>Lớp học</a><a class="tab-fab" href="diem-danh.html" aria-label="Điểm danh lớp 5A"><span><i data-lucide="user-check" class="ic-24"></i></span></a><a href="so-diem.html"><i data-lucide="clipboard-list"></i>Sổ điểm</a><button type="button"><i data-lucide="ellipsis"></i>Thêm</button></nav>
+<div class="mock-bar no-print" aria-label="Xem trạng thái (mockup)"><b>Xem:</b><button type="button" data-f="all">Tất cả</button><button type="button" data-f="flag">Cần quan tâm</button><button type="button" data-f="out">Đã chuyển đi</button><button type="button" data-mask-toggle>Bật/tắt che</button></div>
+
+<script>
+(function () {
+  var N = ["Nguyễn Minh Khang","Trần Bảo Ngọc","Lê Gia Hân","Phạm Đức Anh","Hoàng Thảo My","Vũ Quang Huy","Đặng Khánh Linh","Bùi Gia Bảo","Đỗ Ngọc Diệp","Ngô Minh Đức","Dương Thu Trang","Lý Hoàng Nam","Nguyễn Phương Anh","Trần Đăng Khoa","Phan Ngọc Hà","Võ Thành Đạt","Huỳnh Bảo Châu","Hồ Minh Trí","Mai Anh Thư","Đinh Gia Huy","Trịnh Khánh Vy","Lâm Tuấn Kiệt","Cao Ngọc Ánh","Tô Hữu Phước","Hà Minh Châu","Lương Gia Phúc","Nguyễn Hà Vi","Trần Minh Quân","Lê Thanh Tâm","Phạm Nhật Minh","Vũ Tường Vy","Đoàn Anh Tú","Bùi Thanh Hương","Hoàng Gia Khánh","Đặng Phương Nhi"];
+  var WK = { 3: "CCP", 4: "PKK", 17: "CPC", 22: "CCM" }, FLAG = { 4: 1, 12: 1, 25: 1 };
+  var CLS = { C: "wd-C", P: "wd-P", K: "wd-K", M: "wd-M" }, TXT = { C: "✓", P: "P", K: "K", M: "M" };
+  var TODAY = { C: "Hôm nay: có mặt", P: "Hôm nay: vắng có phép", K: "Hôm nay: vắng không phép", M: "Hôm nay: đi muộn" };
+  function norm(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").toLowerCase(); }
+  function row(name, i, out) {
+    var n = i + 1, st = WK[n] || "CCC", to = n <= 9 ? 1 : n <= 18 ? 2 : n <= 27 ? 3 : 4, init = name.split(" ").pop().charAt(0), av = (n * 5) % 6 + 1;
+    var week = "";
+    for (var k = 0; k < 3; k++) week += '<span class="wd ' + CLS[st[k]] + (k === 2 ? " wd-today" : "") + '">' + TXT[st[k]] + "</span>";
+    week += '<span class="wd wd-future">–</span><span class="wd wd-future">–</span>';
+    var sub = "Tổ " + to + (n === 35 ? ' · <span class="status status-in" style="padding:2px 8px">Chuyển đến 05/10</span>' : "");
+    if (out) { sub = '<span class="status status-out" style="padding:2px 8px">Đã chuyển đi 02/10/2026</span>'; week = '<span class="caption muted">Không điểm danh từ ngày chuyển</span>'; st = "CCC"; }
+    var flag = FLAG[n] ? ' <span class="flag sensitive"><i data-lucide="flag" class="ic-14"></i> Cần quan tâm</span>' : "";
+    var up = n > 28 ? " menu-up" : "";
+    var menu = '<details class="menu-wrap' + up + '"><summary class="btn-icon" aria-label="Thêm thao tác: ' + name + '"><i data-lucide="ellipsis"></i></summary><div class="menu"><a href="ho-so-hs.html"><i data-lucide="user-round"></i> Mở hồ sơ</a><a href="danh-sach-hs-modal.html"><i data-lucide="pencil"></i> Sửa thông tin</a><button type="button"><i data-lucide="flag"></i> ' + (FLAG[n] ? "Bỏ cờ cần quan tâm" : "Gắn cờ cần quan tâm") + '</button><a href="danh-sach-hs-modal.html"><i data-lucide="log-out"></i> Chuyển đi…</a><hr><a class="danger" href="danh-sach-hs-modal.html"><i data-lucide="trash-2"></i> Xoá (chỉ khi nhập nhầm)</a></div></details>';
+    return '<tr data-n="' + norm(name) + '" data-t="' + to + '" data-flag="' + (FLAG[n] ? 1 : 0) + '" data-out="' + (out ? 1 : 0) + '">' +
+      '<td class="stt">' + (out ? "—" : (n < 10 ? "0" : "") + n) + '</td>' +
+      '<td><a class="person" href="ho-so-hs.html"><span class="avatar av-32 av-' + av + '" aria-hidden="true">' + init + '</span><span><span class="person-name">' + name + '</span><span class="person-sub">' + sub + flag + (out ? "" : '<span class="only-sm"> · ' + TODAY[st[2]] + "</span>") + '</span></span></a></td>' +
+      '<td class="sm-hide"><span class="week" role="img" aria-label="' + TODAY[st[2]] + '">' + week + '</span></td>' +
+      '<td class="act"><span class="row-act"><a class="btn btn-soft" href="ho-so-hs.html" style="padding:0 14px">Hồ sơ</a>' + menu + '</span></td></tr>';
+  }
+  var h = N.map(function (s, i) { return row(s, i, false); }).join("") + row("Phùng Gia Khang", 35, true);
+  document.getElementById("rows").innerHTML = h;
+  var cur = "all", q = "";
+  function apply() {
+    var shown = 0;
+    document.querySelectorAll("#rows tr").forEach(function (tr) {
+      var ok = cur === "out" ? tr.dataset.out === "1" : tr.dataset.out === "0";
+      if (cur === "flag") ok = ok && tr.dataset.flag === "1";
+      if (/^t\d$/.test(cur)) ok = ok && "t" + tr.dataset.t === cur;
+      if (q) ok = ok && tr.dataset.n.indexOf(norm(q)) > -1;
+      tr.classList.toggle("hide-row", !ok); if (ok) shown++;
+    });
+    document.getElementById("none").hidden = !(shown === 0 && cur !== "flag");
+    document.getElementById("none-flag").hidden = !(shown === 0 && cur === "flag");
+    document.querySelectorAll(".filter-chip[data-f]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.f === cur)); });
+  }
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-f]"); if (b) { cur = b.dataset.f; apply(); var d = b.closest("details"); if (d) d.open = false; } });
+  document.getElementById("lop-q").addEventListener("input", function (e) { q = e.target.value; apply(); });
+  apply();
+})();
+</script>
+</body>
+</html>

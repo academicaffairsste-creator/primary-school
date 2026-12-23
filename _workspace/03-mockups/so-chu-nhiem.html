@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ chủ nhiệm · Lớp 5A · Sprout (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sprout.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<script src="mock.js" defer></script>
+<style>
+  .book { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-gap-section); align-items: start; }
+  .book .opts { position: sticky; top: 12px; }
+  .sec-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .sec-list li { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--color-line-100); }
+  .sec-list li:last-child { border-bottom: 0; }
+  .sec-list .switch { flex: 1; justify-content: space-between; flex-direction: row-reverse; font-weight: 600; font-size: 14px; }
+  .sec-list .switch > span:last-child { text-align: left; }
+  .opts .select { min-height: 44px; font-size: 14px; }
+  .note-item { display: grid; grid-template-columns: 100px 1fr 44px; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--color-line-100); align-items: start; }
+  .note-item time { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .paper .scale-note { font-size: 11px; color: var(--color-ink-600); }
+  @media print { .book { display: block; } }
+  @media (max-width: 1440px) { .book { grid-template-columns: 1fr; } .book .opts { position: static; } .opts .stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; } }
+  @media (max-width: 1023px) { .book { grid-template-columns: 1fr; } .book .opts { position: static; } }
+  @media (max-width: 767px) { .note-item { grid-template-columns: 1fr 44px; } .note-item time { grid-column: 1 / -1; } }
+</style>
+</head>
+<body class="print-page">
+<a class="skip-link" href="#noi-dung">Bỏ qua điều hướng</a>
+<div class="app">
+  <nav class="sidebar" aria-label="Điều hướng chính">
+    <a class="sb-brand" href="index.html" aria-label="Sprout — về Trang chủ">
+      <span class="logo"><img src="../../design/brand/sprout-logo.png" alt="Sprout" width="232" height="123"></span>
+      <span class="sb-mark logo-mark" aria-hidden="true"><img src="../../design/brand/sprout-logo.png" alt="" width="232" height="123"></span>
+      <span class="sb-slogan" lang="en">Grow every lesson</span>
+    </a>
+    <ul class="nav">
+      <li><a class="nav-item" href="index.html"><i data-lucide="house"></i><span class="nav-text"><span class="nav-vi">Trang chủ</span><span class="nav-en" lang="en">Home</span></span></a></li>
+      <li><a class="nav-item" href="lop-hoc.html" aria-current="page"><i data-lucide="school"></i><span class="nav-text"><span class="nav-vi">Lớp học</span><span class="nav-en" lang="en">Classes</span></span></a></li>
+      <li><a class="nav-item" href="giao-an.html"><i data-lucide="notebook-pen"></i><span class="nav-text"><span class="nav-vi">Giáo án</span><span class="nav-en" lang="en">Lesson plans</span></span></a></li>
+      <li><a class="nav-item" href="so-diem.html"><i data-lucide="clipboard-list"></i><span class="nav-text"><span class="nav-vi">Sổ điểm</span><span class="nav-en" lang="en">Gradebook</span></span></a></li>
+      <li><a class="nav-item" href="hoc-lieu.html"><i data-lucide="library"></i><span class="nav-text"><span class="nav-vi">Thư viện</span><span class="nav-en" lang="en">Library</span></span></a></li>
+      <li><a class="nav-item" href="lich-day.html"><i data-lucide="calendar-days"></i><span class="nav-text"><span class="nav-vi">Lịch dạy</span><span class="nav-en" lang="en">Schedule</span></span></a></li>
+      <li><a class="nav-item" href="bai-tap.html"><i data-lucide="clipboard-check"></i><span class="nav-text"><span class="nav-vi">Bài tập</span><span class="nav-en" lang="en">Homework</span></span></a></li>
+      <li><a class="nav-item" href="phu-huynh.html"><i data-lucide="users"></i><span class="nav-text"><span class="nav-vi">Phụ huynh</span><span class="nav-en" lang="en">Parents</span></span></a></li>
+      <li><a class="nav-item" href="bao-cao.html"><i data-lucide="chart-column"></i><span class="nav-text"><span class="nav-vi">Báo cáo</span><span class="nav-en" lang="en">Reports</span></span></a></li>
+    </ul>
+    <div class="sb-spacer"></div>
+    <div class="sb-tip">
+      <p class="sb-tip-title"><i data-lucide="lightbulb" class="ic-16"></i> Mẹo hôm nay · Tip</p>
+      <p>Sổ chủ nhiệm lấy sẵn danh sách, điểm danh, chuyển trường — chỉ cần ghi thêm công tác chủ nhiệm.</p>
+    </div>
+    <div class="sb-teacher">
+      <button class="sb-teacher-btn" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="avatar av-3" aria-hidden="true">LA</span>
+        <span class="sb-teacher-text"><span class="sb-teacher-name">Cô Lan Anh</span><span class="sb-teacher-role">GV chủ nhiệm 5A</span></span>
+      </button>
+      <a class="btn-icon" href="cai-dat.html" aria-label="Cài đặt" title="Cài đặt"><i data-lucide="settings"></i></a>
+    </div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <form class="search" role="search" action="tim-kiem.html">
+        <i data-lucide="search" class="ic-18" style="color:var(--color-ink-500)"></i>
+        <label class="sr-only" for="q">Tìm học sinh, giáo án, học liệu</label>
+        <input id="q" name="q" type="search" placeholder="Tìm học sinh, giáo án, học liệu… · Search" autocomplete="off">
+        <span class="kbd hide-lg">Ctrl K</span>
+      </form>
+      <div class="grow"></div>
+      <button class="pill-btn" type="button" aria-haspopup="listbox"><i data-lucide="calendar-range" class="ic-16"></i><span class="hide-lg">Học kỳ 1 · 2026–2027</span><span class="only-lg">HK1</span> ▾</button>
+      <button class="pill-btn mask-toggle" type="button" role="switch" aria-checked="false" data-mask-toggle title="Ẩn mức, điểm, nhận xét, SĐT phụ huynh khi chiếu màn hình">
+        <i data-lucide="eye-off" class="ic-18"></i><span class="hide-lg">Che kết quả</span><span class="switch-track" aria-hidden="true"></span>
+      </button>
+      <button class="pill-btn" type="button" aria-label="Thông báo: 1 nhắc việc"><i data-lucide="bell" class="ic-18"></i><span class="hide-lg">1 thông báo</span></button>
+    </header>
+    <header class="topbar-mobile">
+      <a class="btn-icon" href="danh-sach-hs.html" aria-label="Về Lớp 5A"><i data-lucide="chevron-left"></i></a>
+      <p class="title">Sổ chủ nhiệm</p>
+      <button class="btn-icon" type="button" role="switch" aria-checked="false" data-mask-toggle aria-label="Che kết quả khi chiếu"><i data-lucide="eye-off"></i></button>
+      <button class="btn-icon" type="button" onclick="window.print()" aria-label="In"><i data-lucide="printer"></i></button>
+    </header>
+
+    <main id="noi-dung" class="content" tabindex="-1">
+      <div class="alert alert-mask mask-banner mb-16" role="status"><i data-lucide="eye-off" class="ic-18"></i><span class="grow">Đang che kết quả: SĐT phụ huynh, ghi chép về học sinh, số liệu kết quả hiện “•••” (cả khi in).</span><button class="btn btn-ghost" type="button" data-mask-toggle style="color:var(--color-violet-700)">Tắt che</button></div>
+      <nav class="crumbs" aria-label="Đường dẫn"><a href="lop-hoc.html">Lớp học</a><i data-lucide="chevron-right" class="ic-14"></i><a href="danh-sach-hs.html">5A</a><i data-lucide="chevron-right" class="ic-14"></i><span aria-current="page">Sổ chủ nhiệm</span></nav>
+      <div class="page-head">
+        <div>
+          <h1 class="h1">Sổ chủ nhiệm · Lớp 5A</h1>
+          <p class="page-sub"><span lang="en">Homeroom record</span> · Hồ sơ bắt buộc của GV chủ nhiệm (khoản 2 Điều 21, TT15/2026) · Mẫu đề xuất, bật/tắt từng mục</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary" type="button" onclick="window.print()"><i data-lucide="printer" class="ic-18"></i> In / Lưu PDF</button>
+        </div>
+      </div>
+
+      <div class="tabs-line mb-16" role="tablist" aria-label="Sổ chủ nhiệm">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p-preview" id="t-preview"><i data-lucide="file-text" class="ic-18"></i> Xem trước &amp; in</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-notes" id="t-notes"><i data-lucide="notebook-text" class="ic-18"></i> Ghi chép công tác chủ nhiệm</button>
+      </div>
+
+      <!-- ===== Xem trước & in ===== -->
+      <section id="p-preview" role="tabpanel" aria-labelledby="t-preview" class="print-keep">
+        <div class="book">
+          <aside class="card opts no-print" aria-label="Tuỳ chọn bản in">
+            <div class="stack gap-16">
+              <label class="field"><span class="label">Khoảng thời gian</span><select class="select"><option>Học kỳ 1 (07/09/2026 – nay)</option><option>Cả năm học</option><option>Học kỳ 2</option><option>Từ ngày… đến ngày…</option></select></label>
+              <div>
+                <p class="label mb-8">Các mục (theo thứ tự in)</p>
+                <ul class="sec-list">
+                  <li><button class="switch" type="button" role="switch" aria-checked="true"><span class="switch-ui" aria-hidden="true"></span><span>Trang bìa</span></button></li>
+                  <li><button class="switch" type="button" role="switch" aria-checked="true"><span class="switch-ui" aria-hidden="true"></span><span>1. Thông tin lớp, GVCN</span></button></li>
+                  <li><button class="switch" type="button" role="switch" aria-checked="true"><span class="switch-ui" aria-hidden="true"></span><span>2. Danh sách HS, phụ huynh</span></button></li>
+                  <li><button class="switch" type="button" role="switch" aria-checked="true"><span class="switch-ui" aria-hidden="true"></span><span>3. Biến động sĩ số</span></button></li>
+                  <li><button class="switch" type="button" role="switch" aria-checked="true"><span class="switch-ui" aria-hidden="true"></span><span>4. Điểm danh theo tháng</span></button></li>
+                  <li><button class="switch" type="button" role="switch" aria-checked="true"><span class="switch-ui" aria-hidden="true"></span><span>5. Ghi chép công tác CN</span></button></li>
+                  <li><button class="switch" type="button" role="switch" aria-checked="false"><span class="switch-ui" aria-hidden="true"></span><span>6. Nhận xét theo ngày <span class="person-sub">Mặc định tắt</span></span></button></li>
+                  <li><button class="switch" type="button" role="switch" aria-checked="true"><span class="switch-ui" aria-hidden="true"></span><span>7. Tổng hợp kết quả <span class="person-sub">Chỉ số lượng theo mức</span></span></button></li>
+                </ul>
+              </div>
+              <label class="field"><span class="label">SĐT phụ huynh trong bản in</span><select class="select"><option>Đầy đủ</option><option>Che 3 số giữa</option><option>Không in</option></select></label>
+              <p class="caption soft-ink">Khoảng 12 trang A4 · mặc định các mục đổi trong <a class="link" href="cai-dat.html#hoso">Cài đặt</a>.</p>
+              <button class="btn btn-primary btn-block" type="button" onclick="window.print()"><i data-lucide="printer" class="ic-18"></i> In / Lưu PDF</button>
+            </div>
+          </aside>
+
+          <div class="paper-stack">
+            <!-- Trang 1: bìa -->
+            <article class="paper" aria-label="Trang 1: bìa">
+              <div class="doc-head"><div class="c">PHÒNG GD&amp;ĐT [Tên phòng]<br><b>TRƯỜNG TIỂU HỌC [Tên trường]</b></div><div></div></div>
+              <div class="cover">
+                <p class="t">SỔ CHỦ NHIỆM</p>
+                <p class="h2">Lớp 5A</p>
+                <p class="body">Năm học 2026–2027 · Học kỳ 1</p>
+                <p class="body mt-24">Giáo viên chủ nhiệm: <b>Trần Lan Anh</b></p>
+              </div>
+              <div class="doc-foot"><span>Sổ chủ nhiệm · 5A · 2026–2027</span><span>Trang 1/12 · In ngày 02/12/2026</span></div>
+            </article>
+
+            <!-- Trang 2 -->
+            <article class="paper" aria-label="Trang 2: thông tin lớp và danh sách học sinh">
+              <h2 class="mt-0">1. THÔNG TIN LỚP</h2>
+              <table class="doc-tbl"><tbody>
+                <tr><th style="width:38%">Lớp · Phòng học</th><td>5A · Phòng 201</td></tr>
+                <tr><th>Giáo viên chủ nhiệm</th><td>Trần Lan Anh</td></tr>
+                <tr><th>Sĩ số đầu năm (07/09/2026)</th><td>35 học sinh</td></tr>
+                <tr><th>Sĩ số hiện tại (02/12/2026)</th><td>35 học sinh (1 chuyển đi, 1 chuyển đến)</td></tr>
+                <tr><th>Sĩ số tối đa đã cài</th><td>35 (khoản 3 Điều 16, TT15/2026)</td></tr>
+              </tbody></table>
+              <h2>2. DANH SÁCH HỌC SINH</h2>
+              <table class="doc-tbl">
+                <thead><tr><th class="num">STT</th><th>Họ và tên</th><th class="num">Ngày sinh</th><th>GT</th><th>Phụ huynh</th><th>Điện thoại</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">1</td><td>Nguyễn Minh Khang</td><td class="num">01/01/2015</td><td>Nam</td><td>Phạm Thu Hà (Mẹ)</td><td><span class="sensitive"><span>0123 100 137</span></span></td></tr>
+                  <tr><td class="num">2</td><td>Trần Bảo Ngọc</td><td class="num">…</td><td>Nữ</td><td>Lê Thị Hương (Mẹ)</td><td><span class="sensitive"><span>0123 …</span></span></td></tr>
+                  <tr><td class="num">3</td><td>Lê Gia Hân</td><td class="num">…</td><td>Nữ</td><td>Lê Quốc Bảo (Bố)</td><td><span class="sensitive"><span>0123 …</span></span></td></tr>
+                  <tr><td class="num">4</td><td>Phạm Đức Anh</td><td class="num">…</td><td>Nam</td><td>Đỗ Mai Phương (Mẹ)</td><td><span class="sensitive"><span>0123 …</span></span></td></tr>
+                  <tr><td class="num">5</td><td>Hoàng Thảo My</td><td class="num">…</td><td>Nữ</td><td>Hoàng Văn Tùng (Bố)</td><td><span class="sensitive"><span>0123 …</span></span></td></tr>
+                  <tr><td class="num">6</td><td>Vũ Quang Huy</td><td class="num">…</td><td>Nam</td><td>Nguyễn Thị Lan (Mẹ)</td><td><span class="sensitive"><span>0123 …</span></span></td></tr>
+                  <tr><td class="num">7</td><td>Đặng Khánh Linh</td><td class="num">…</td><td>Nữ</td><td>Trần Thị Thanh (Mẹ)</td><td><span class="sensitive"><span>0123 …</span></span></td></tr>
+                  <tr><td class="num">8</td><td>Bùi Gia Bảo</td><td class="num">…</td><td>Nam</td><td>Bùi Văn Hải (Bố)</td><td><span class="sensitive"><span>0123 …</span></span></td></tr>
+                  <tr><td class="num" colspan="6" style="text-align:left">… (35 học sinh đang học, tiếp trang 3–4)</td></tr>
+                  <tr><td class="num">—</td><td>Phùng Gia Khang</td><td class="num">…</td><td>Nam</td><td colspan="2"><i>Đã chuyển đi ngày 02/10/2026</i></td></tr>
+                </tbody>
+              </table>
+              <p class="scale-note">Mockup rút gọn ngày sinh “…” cho các em chưa có trong bộ dữ liệu mẫu.</p>
+              <div class="doc-foot"><span>Sổ chủ nhiệm · 5A · 2026–2027</span><span>Trang 2/12</span></div>
+            </article>
+
+            <!-- Trang 5 -->
+            <article class="paper" aria-label="Trang 5: biến động sĩ số, điểm danh, ghi chép">
+              <h2 class="mt-0">3. BIẾN ĐỘNG SĨ SỐ</h2>
+              <table class="doc-tbl">
+                <thead><tr><th>Ngày</th><th>Học sinh</th><th>Biến động</th><th>Trường đi / đến</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">02/10/2026</td><td>Phùng Gia Khang</td><td>Chuyển đi</td><td>Trường Tiểu học Ánh Dương</td></tr>
+                  <tr><td class="num">05/10/2026</td><td>Đặng Phương Nhi</td><td>Chuyển đến</td><td>Trường Tiểu học Sao Mai</td></tr>
+                </tbody>
+              </table>
+              <h2>4. ĐIỂM DANH THEO THÁNG <span style="font-weight:400">(số buổi vắng: có phép / không phép)</span></h2>
+              <table class="doc-tbl">
+                <thead><tr><th class="num">STT</th><th>Họ và tên</th><th class="num">T9</th><th class="num">T10</th><th class="num">T11</th><th class="num">T12*</th><th class="num">Cộng</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">1</td><td>Nguyễn Minh Khang</td><td class="num">0/0</td><td class="num">1/0</td><td class="num">0/0</td><td class="num">0/0</td><td class="num">1/0</td></tr>
+                  <tr><td class="num">2</td><td>Trần Bảo Ngọc</td><td class="num">0/0</td><td class="num">0/0</td><td class="num">0/0</td><td class="num">0/0</td><td class="num">0/0</td></tr>
+                  <tr><td class="num">3</td><td>Lê Gia Hân</td><td class="num">0/0</td><td class="num">0/0</td><td class="num">0/0</td><td class="num">1/0</td><td class="num">1/0</td></tr>
+                  <tr><td class="num">4</td><td>Phạm Đức Anh</td><td class="num">0/0</td><td class="num">0/0</td><td class="num">0/0</td><td class="num">0/2</td><td class="num">0/2</td></tr>
+                  <tr><td class="num" colspan="7" style="text-align:left">…</td></tr>
+                  <tr><td class="num">17</td><td>Huỳnh Bảo Châu</td><td class="num">0/0</td><td class="num">0/0</td><td class="num">0/0</td><td class="num">1/0</td><td class="num">1/0</td></tr>
+                  <tr><td class="num" colspan="7" style="text-align:left">…</td></tr>
+                </tbody>
+              </table>
+              <p class="scale-note">* Tháng 12 tính đến 02/12/2026. Phạm Đức Anh 30/11 vắng có phép thuộc tháng 11 → T11 thực tế 1/0 (mockup làm tròn để minh hoạ). Đi muộn không tính vắng.</p>
+              <h2>5. GHI CHÉP CÔNG TÁC CHỦ NHIỆM</h2>
+              <table class="doc-tbl">
+                <thead><tr><th style="width:84px">Ngày</th><th style="width:110px">Loại</th><th>Nội dung</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">26/09/2026</td><td>Họp phụ huynh</td><td>Họp phụ huynh đầu năm; bầu Ban đại diện cha mẹ học sinh lớp.</td></tr>
+                  <tr><td class="num">05/10/2026</td><td>Khác</td><td>Tiếp nhận em Đặng Phương Nhi chuyển đến; phân vào Tổ 4.</td></tr>
+                  <tr><td class="num">06/11/2026</td><td>Sự việc</td><td><span class="sensitive"><span>Trao đổi riêng với phụ huynh em Phạm Đức Anh về việc hay quên bài.</span></span></td></tr>
+                  <tr><td class="num">20/11/2026</td><td>Khác</td><td>Lớp làm thiệp tri ân thầy cô ngày Nhà giáo Việt Nam.</td></tr>
+                </tbody>
+              </table>
+              <div class="doc-foot"><span>Sổ chủ nhiệm · 5A · 2026–2027</span><span>Trang 5/12</span></div>
+            </article>
+
+            <!-- Trang 12 -->
+            <article class="paper is-mini" aria-label="Trang 12: tổng hợp kết quả">
+              <h2 class="mt-0">7. TỔNG HỢP KẾT QUẢ ĐÁNH GIÁ · GIỮA HỌC KỲ 1</h2>
+              <p class="scale-note">Chỉ số lượng học sinh theo mức của cả lớp; không tên, không điểm trung bình, không xếp hạng.</p>
+              <table class="doc-tbl">
+                <thead><tr><th>Môn học</th><th class="num">Hoàn thành tốt</th><th class="num">Hoàn thành</th><th class="num">Chưa hoàn thành</th><th class="num">Miễn</th><th class="num">Chưa đánh giá</th></tr></thead>
+                <tbody>
+                  <tr><td>Toán</td><td class="num"><span class="sensitive"><span>13</span></span></td><td class="num"><span class="sensitive"><span>20</span></span></td><td class="num"><span class="sensitive"><span>1</span></span></td><td class="num">0</td><td class="num">1</td></tr>
+                  <tr><td>Tiếng Việt</td><td class="num"><span class="sensitive"><span>11</span></span></td><td class="num"><span class="sensitive"><span>22</span></span></td><td class="num"><span class="sensitive"><span>1</span></span></td><td class="num">0</td><td class="num">1</td></tr>
+                  <tr><td>Tiếng Anh (Ngoại ngữ 1)</td><td class="num"><span class="sensitive"><span>12</span></span></td><td class="num"><span class="sensitive"><span>21</span></span></td><td class="num"><span class="sensitive"><span>0</span></span></td><td class="num">1</td><td class="num">1</td></tr>
+                  <tr><td colspan="6">Các môn khác: chưa có dữ liệu trong Sổ theo dõi.</td></tr>
+                </tbody>
+              </table>
+              <div class="doc-sign"><div>Ngày 02 tháng 12 năm 2026<br><b>Giáo viên chủ nhiệm</b><div class="sp"></div>Trần Lan Anh</div></div>
+              <div class="doc-foot"><span>Sổ chủ nhiệm · 5A · 2026–2027</span><span>Trang 12/12</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Ghi chép công tác chủ nhiệm ===== -->
+      <section id="p-notes" role="tabpanel" aria-labelledby="t-notes" hidden class="print-keep">
+        <div class="with-rail rail-below">
+          <section class="card">
+            <div class="card-title"><h2>Ghi chép công tác chủ nhiệm</h2><div class="filters"><button class="filter-chip" type="button" aria-pressed="true">Tất cả</button><button class="filter-chip" type="button" aria-pressed="false">Họp phụ huynh</button><button class="filter-chip" type="button" aria-pressed="false">Sự việc</button><button class="filter-chip" type="button" aria-pressed="false">Khác</button></div></div>
+            <div id="n-list" data-variant-group="notes">
+              <div class="note-item"><time datetime="2026-11-20">20/11/2026</time><div><span class="chip tone-muted">Khác</span><p class="mt-4">Lớp làm thiệp tri ân thầy cô ngày Nhà giáo Việt Nam.</p></div><button class="btn-icon" type="button" aria-label="Thao tác ghi chép 20/11"><i data-lucide="ellipsis"></i></button></div>
+              <div class="note-item"><time datetime="2026-11-06">06/11/2026</time><div><span class="chip tone-violet">Sự việc</span> <span class="caption muted">· Phạm Đức Anh</span><p class="mt-4 sensitive"><span>Trao đổi riêng với phụ huynh em Phạm Đức Anh về việc hay quên bài.</span></p></div><button class="btn-icon" type="button" aria-label="Thao tác ghi chép 06/11"><i data-lucide="ellipsis"></i></button></div>
+              <div class="note-item"><time datetime="2026-10-05">05/10/2026</time><div><span class="chip tone-muted">Khác</span><p class="mt-4">Tiếp nhận em Đặng Phương Nhi chuyển đến; phân vào Tổ 4.</p></div><button class="btn-icon" type="button" aria-label="Thao tác ghi chép 05/10"><i data-lucide="ellipsis"></i></button></div>
+              <div class="note-item"><time datetime="2026-09-26">26/09/2026</time><div><span class="chip tone-teal">Họp phụ huynh</span><p class="mt-4">Họp phụ huynh đầu năm; bầu Ban đại diện cha mẹ học sinh lớp.</p></div><button class="btn-icon" type="button" aria-label="Thao tác ghi chép 26/09"><i data-lucide="ellipsis"></i></button></div>
+            </div>
+            <div id="n-empty" data-variant-group="notes" hidden>
+              <div class="empty"><div class="ph" style="width:240px;height:180px"><i data-lucide="image"></i>P13 · Trạng thái trống<small>240×180</small></div><h3 class="h3">Chưa có ghi chép nào.</h3><p>Ghi lại họp phụ huynh hoặc sự việc khi cần; mục này in vào Sổ chủ nhiệm.</p></div>
+            </div>
+          </section>
+          <aside class="card" aria-labelledby="add-note">
+            <div class="card-title"><h2 id="add-note">Thêm ghi chép</h2></div>
+            <div class="stack gap-12">
+              <label class="field"><span class="label">Ngày</span><input class="input" type="date" value="2026-12-02"></label>
+              <fieldset class="fieldset"><legend class="label mb-8">Loại</legend>
+                <div class="seg" role="radiogroup" aria-label="Loại ghi chép" style="flex-wrap:wrap;border-radius:var(--radius-lg)"><button type="button" role="radio" aria-checked="true">Họp PH</button><button type="button" role="radio" aria-checked="false">Sự việc</button><button type="button" role="radio" aria-checked="false">Khác</button></div>
+              </fieldset>
+              <label class="field"><span class="label">Học sinh liên quan <span class="muted">(không bắt buộc)</span></span><select class="select"><option>— Không —</option><option>Nguyễn Minh Khang</option></select></label>
+              <label class="field"><span class="label">Nội dung</span><textarea class="textarea" rows="4" placeholder="Ví dụ: Họp phụ huynh cuối học kỳ 1…"></textarea></label>
+              <button class="btn btn-primary" type="button"><i data-lucide="plus" class="ic-18"></i> Lưu ghi chép</button>
+              <p class="caption muted">Ghi chép có tên học sinh được che khi bật “Che kết quả”.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <div class="mock-note">
+        <h2>Ghi chú thiết kế (không thuộc giao diện)</h2>
+        <ul>
+          <li>Mẫu 7 mục theo US-18 (mẫu đề xuất, câu hỏi mở 7). Mục 6 “Nhận xét theo ngày” mặc định <b>tắt</b>. Mục 7 chỉ là <b>số lượng theo mức</b> của cả lớp.</li>
+          <li>Xem trước hiển thị 4/12 trang (bìa, trang 2, 5, 12). Khi in: chỉ còn các tờ A4, mỗi tờ một trang (CSS đợt 2).</li>
+          <li>HS chuyển đi vẫn có trong bản in, ghi “Đã chuyển đi ngày …” (QĐ 18).</li>
+          <li>Ghi chép không đếm, không nhắc, không chỉ tiêu (US-00). Loại “Sự việc” dùng tím trung tính.</li>
+          <li>SĐT trong bản in mặc định “Đầy đủ” vì sổ là hồ sơ của GV; có lựa chọn che/không in. Trên màn hình vẫn bị che khi bật “Che kết quả”.</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+</div>
+<nav class="tabbar" aria-label="Điều hướng chính">
+  <a href="index.html"><i data-lucide="house"></i>Trang chủ</a>
+  <a href="lop-hoc.html" aria-current="page"><i data-lucide="school"></i>Lớp học</a>
+  <a class="tab-fab" href="diem-danh.html" aria-label="Điểm danh lớp 5A"><span><i data-lucide="user-check" class="ic-24"></i></span></a>
+  <a href="so-diem.html"><i data-lucide="clipboard-list"></i>Sổ điểm</a>
+  <button type="button"><i data-lucide="ellipsis"></i>Thêm</button>
+</nav>
+<div class="mock-bar no-print" aria-label="Xem trạng thái (mockup)">
+  <b>Ghi chép:</b>
+  <button type="button" data-show="n-list" data-group="notes" aria-pressed="true">Có dữ liệu</button>
+  <button type="button" data-show="n-empty" data-group="notes" aria-pressed="false">Rỗng</button>
+  <button type="button" data-mask-toggle>Bật/tắt che</button>
+</div>
+</body>
+</html>

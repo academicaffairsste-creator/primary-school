@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Điểm danh lớp 5A · 02/12/2026 · Sprout (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sprout.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<script src="mock.js" defer></script>
+<style>
+  .date-nav { display: inline-flex; align-items: center; gap: 4px; padding: 3px; border-radius: 999px; background: #fff; border: 1px solid var(--color-line-200); }
+  .date-nav .date { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; font-weight: 700; font-size: 15px; border: 0; background: none; border-radius: 999px; }
+  .date-nav .btn-icon { min-height: 44px; height: 44px; width: 44px; min-width: 44px; }
+  .bar-state[data-saved="true"] .when-unsaved, .bar-state[data-saved="false"] .when-saved { display: none !important; }
+  .all-present { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; padding: 16px 20px; border-radius: var(--radius-2xl); background: var(--color-brand-50); margin-bottom: 16px; }
+  .all-present p { flex: 1; min-width: 220px; font-size: 15px; }
+  .att-skel[hidden] { display: none; }
+  @media (max-width: 767px) { .tabbar { display: none; } .sticky-bar { bottom: 8px; } .bar-count { font-size: 26px; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua điều hướng</a>
+<div class="app">
+  <nav class="sidebar" aria-label="Điều hướng chính">
+    <a class="sb-brand" href="index.html" aria-label="Sprout — về Trang chủ"><span class="logo"><img src="../../design/brand/sprout-logo.png" alt="Sprout" width="232" height="123"></span><span class="sb-mark logo-mark" aria-hidden="true"><img src="../../design/brand/sprout-logo.png" alt="" width="232" height="123"></span><span class="sb-slogan" lang="en">Grow every lesson</span></a>
+    <ul class="nav">
+      <li><a class="nav-item" href="index.html"><i data-lucide="house"></i><span class="nav-text"><span class="nav-vi">Trang chủ</span><span class="nav-en" lang="en">Home</span></span></a></li>
+      <li><a class="nav-item" href="lop-hoc.html" aria-current="page"><i data-lucide="school"></i><span class="nav-text"><span class="nav-vi">Lớp học</span><span class="nav-en" lang="en">Classes</span></span></a></li>
+      <li><a class="nav-item" href="giao-an.html"><i data-lucide="notebook-pen"></i><span class="nav-text"><span class="nav-vi">Giáo án</span><span class="nav-en" lang="en">Lesson plans</span></span></a></li>
+      <li><a class="nav-item" href="so-diem.html"><i data-lucide="clipboard-list"></i><span class="nav-text"><span class="nav-vi">Sổ điểm</span><span class="nav-en" lang="en">Gradebook</span></span></a></li>
+      <li><a class="nav-item" href="hoc-lieu.html"><i data-lucide="library"></i><span class="nav-text"><span class="nav-vi">Thư viện</span><span class="nav-en" lang="en">Library</span></span></a></li>
+      <li><a class="nav-item" href="lich-day.html"><i data-lucide="calendar-days"></i><span class="nav-text"><span class="nav-vi">Lịch dạy</span><span class="nav-en" lang="en">Schedule</span></span></a></li>
+      <li><a class="nav-item" href="bai-tap.html"><i data-lucide="clipboard-check"></i><span class="nav-text"><span class="nav-vi">Bài tập</span><span class="nav-en" lang="en">Homework</span></span></a></li>
+      <li><a class="nav-item" href="phu-huynh.html"><i data-lucide="users"></i><span class="nav-text"><span class="nav-vi">Phụ huynh</span><span class="nav-en" lang="en">Parents</span></span></a></li>
+      <li><a class="nav-item" href="bao-cao.html"><i data-lucide="chart-column"></i><span class="nav-text"><span class="nav-vi">Báo cáo</span><span class="nav-en" lang="en">Reports</span></span></a></li>
+    </ul>
+    <div class="sb-spacer"></div>
+    <div class="sb-tip"><p class="sb-tip-title"><i data-lucide="lightbulb" class="ic-16"></i> Mẹo hôm nay · Tip</p><p>Bấm “Cả lớp có mặt” trước, rồi chỉ đổi những em vắng hoặc đi muộn.</p></div>
+    <div class="sb-teacher"><button class="sb-teacher-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar av-3" aria-hidden="true">LA</span><span class="sb-teacher-text"><span class="sb-teacher-name">Cô Lan Anh</span><span class="sb-teacher-role">GV chủ nhiệm 5A</span></span></button><a class="btn-icon" href="cai-dat.html" aria-label="Cài đặt" title="Cài đặt"><i data-lucide="settings"></i></a></div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <form class="search" role="search" action="tim-kiem.html"><i data-lucide="search" class="ic-18" style="color:var(--color-ink-500)"></i><label class="sr-only" for="q">Tìm học sinh, giáo án, học liệu</label><input id="q" name="q" type="search" placeholder="Tìm học sinh, giáo án, học liệu… · Search" autocomplete="off"><span class="kbd hide-lg">Ctrl K</span></form>
+      <div class="grow"></div>
+      <button class="pill-btn" type="button" aria-haspopup="listbox"><i data-lucide="calendar-range" class="ic-16"></i><span class="hide-lg">Học kỳ 1 · 2026–2027</span><span class="only-lg">HK1</span> ▾</button>
+      <button class="pill-btn mask-toggle" type="button" role="switch" aria-checked="false" data-mask-toggle title="Ẩn mức, điểm, nhận xét, SĐT phụ huynh khi chiếu màn hình"><i data-lucide="eye-off" class="ic-18"></i><span class="hide-lg">Che kết quả</span><span class="switch-track" aria-hidden="true"></span></button>
+      <button class="pill-btn" type="button" aria-label="Thông báo: 1 nhắc việc"><i data-lucide="bell" class="ic-18"></i><span class="hide-lg">1 thông báo</span></button>
+    </header>
+    <header class="topbar-mobile">
+      <a class="btn-icon" href="danh-sach-hs.html" aria-label="Về lớp 5A"><i data-lucide="chevron-left"></i></a>
+      <p class="title">Điểm danh · 5A</p>
+      <button class="btn-icon" type="button" role="switch" aria-checked="false" data-mask-toggle aria-label="Che kết quả khi chiếu"><i data-lucide="eye-off"></i></button>
+    </header>
+
+    <main id="noi-dung" class="content" tabindex="-1" style="padding-bottom:16px">
+      <nav class="crumbs" aria-label="Đường dẫn"><a href="lop-hoc.html">Lớp học</a><i data-lucide="chevron-right" class="ic-14"></i><a href="danh-sach-hs.html">5A</a><i data-lucide="chevron-right" class="ic-14"></i><span aria-current="page">Điểm danh</span></nav>
+      <div class="page-head">
+        <div>
+          <h1 class="h1">Điểm danh · Lớp 5A</h1>
+          <p class="page-sub"><span lang="en">Attendance</span> · Tuần 13 · 35 em đang học</p>
+        </div>
+        <div class="page-actions">
+          <div class="date-nav" role="group" aria-label="Chọn ngày điểm danh">
+            <button class="btn-icon" type="button" aria-label="Ngày trước (01/12)"><i data-lucide="chevron-left" class="ic-18"></i></button>
+            <button class="date" type="button" aria-haspopup="dialog"><i data-lucide="calendar" class="ic-16"></i> Thứ Tư, 02/12/2026</button>
+            <button class="btn-icon" type="button" aria-label="Ngày sau — chưa tới" disabled style="opacity:.4;cursor:not-allowed"><i data-lucide="chevron-right" class="ic-18"></i></button>
+          </div>
+          <span class="chip chip-lg tone-brand">Hôm nay</span>
+        </div>
+      </div>
+
+      <div class="all-present">
+        <p><b>Bước 1:</b> bấm “Cả lớp có mặt”. <b>Bước 2:</b> đổi riêng những em vắng hoặc đi muộn. <b>Bước 3:</b> Lưu.</p>
+        <button class="btn btn-outline" type="button" id="all-c"><i data-lucide="users-round" class="ic-18"></i> Cả lớp có mặt</button>
+      </div>
+
+      <!-- Trạng thái đang tải (bật bằng nút "Xem" bên dưới) -->
+      <div id="loading" class="card att-skel" hidden aria-busy="true">
+        <div class="skeleton" style="height:56px;margin-bottom:10px"></div><div class="skeleton" style="height:56px;margin-bottom:10px"></div><div class="skeleton" style="height:56px;margin-bottom:10px"></div><div class="skeleton" style="height:56px"></div>
+        <p class="caption muted mt-12">Đang tải danh sách lớp 5A…</p>
+      </div>
+
+      <section class="card" id="list-card" aria-label="Học sinh lớp 5A">
+        <div class="att-list" id="list" role="list"></div>
+        <p class="caption muted mt-12">Em chuyển đi (Phùng Gia Khang, 02/10) không có trong danh sách. Muộn vẫn tính là có mặt.</p>
+      </section>
+
+      <div class="sticky-bar bar-state" id="bar" data-saved="true" aria-label="Tóm tắt điểm danh">
+        <div class="row gap-12"><span class="bar-count" id="n-present">33/35</span><span class="body-sm soft-ink">có mặt</span></div>
+        <p class="body-sm soft-ink" aria-live="polite" id="sum">Vắng 2 · Muộn 1</p>
+        <div class="grow"></div>
+        <p class="body-sm when-saved row" style="color:var(--color-success-700)"><i data-lucide="circle-check" class="ic-18"></i> Đã lưu lúc <span id="saved-at">07:32</span></p>
+        <p class="body-sm when-unsaved row" style="color:var(--color-warning-700)"><i data-lucide="circle-dot" class="ic-18"></i> Chưa lưu · đã đổi <b id="n-changed">0</b> em</p>
+        <a class="btn btn-outline when-saved" href="danh-sach-hs.html">Về danh sách lớp</a>
+        <button class="btn btn-outline when-unsaved" type="button" id="cancel">Huỷ thay đổi</button>
+        <button class="btn btn-primary btn-lg when-unsaved" type="button" id="save"><i data-lucide="save" class="ic-18"></i> Lưu điểm danh</button>
+      </div>
+
+      <div class="toast-stack" aria-live="polite"><div class="toast" id="toast" hidden><i data-lucide="circle-check" class="ic-18"></i><span id="toast-t">Đã đặt cả lớp có mặt.</span><button class="btn btn-ghost" type="button" id="undo">Hoàn tác</button></div></div>
+
+      <div class="mock-note">
+        <h2>Ghi chú thiết kế (không thuộc giao diện)</h2>
+        <ul>
+          <li><b>Thử ngay</b>: bấm Có mặt / Vắng / Muộn ở từng em; khi chọn Vắng sẽ hiện thêm Có phép / Không phép (mặc định Có phép) và ô lý do không bắt buộc (bị che khi bật “Che kết quả”). Thanh dưới đếm lại và chuyển “Chưa lưu”.</li>
+          <li>Mỗi em một hàng, 3 nút lớn (cao 48px, chữ 15px), trạng thái luôn có chữ chứ không chỉ màu. Không tô đỏ.</li>
+          <li>“Cả lớp có mặt” là nút đặt lại, có Hoàn tác. Nút chính duy nhất của trang là “Lưu điểm danh”.</li>
+          <li>Hôm nay 33/35: 03 Lê Gia Hân Vắng có phép, 04 Phạm Đức Anh Vắng không phép, 22 Lâm Tuấn Kiệt Muộn (khớp Trang chủ).</li>
+          <li>Điện thoại: tên một dòng, 3 nút chia đều bên dưới.</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="mock-bar no-print" aria-label="Xem trạng thái (mockup)"><b>Xem:</b><button type="button" id="demo-load">Đang tải</button><button type="button" id="demo-unsaved">Vừa đổi 1 em</button><button type="button" data-mask-toggle>Bật/tắt che</button></div>
+
+<script>
+(function () {
+  var N = ["Nguyễn Minh Khang","Trần Bảo Ngọc","Lê Gia Hân","Phạm Đức Anh","Hoàng Thảo My","Vũ Quang Huy","Đặng Khánh Linh","Bùi Gia Bảo","Đỗ Ngọc Diệp","Ngô Minh Đức","Dương Thu Trang","Lý Hoàng Nam","Nguyễn Phương Anh","Trần Đăng Khoa","Phan Ngọc Hà","Võ Thành Đạt","Huỳnh Bảo Châu","Hồ Minh Trí","Mai Anh Thư","Đinh Gia Huy","Trịnh Khánh Vy","Lâm Tuấn Kiệt","Cao Ngọc Ánh","Tô Hữu Phước","Hà Minh Châu","Lương Gia Phúc","Nguyễn Hà Vi","Trần Minh Quân","Lê Thanh Tâm","Phạm Nhật Minh","Vũ Tường Vy","Đoàn Anh Tú","Bùi Thanh Hương","Hoàng Gia Khánh","Đặng Phương Nhi"];
+  var INIT = { 3: ["V", "P", "Ốm"], 4: ["V", "K", ""], 22: ["M", "", ""] };
+  var list = document.getElementById("list"), bar = document.getElementById("bar"), $ = function (id) { return document.getElementById(id); };
+  var html = "";
+  N.forEach(function (name, i) {
+    var n = i + 1, s = INIT[n] || ["C", "", ""], no = (n < 10 ? "0" : "") + n;
+    html += '<div class="att-row" role="listitem" data-st="' + s[0] + '" data-sub="' + (s[1] || "P") + '" data-init="' + s[0] + "|" + (s[1] || "P") + '" data-name="' + name + '">' +
+      '<span class="no">' + no + '</span><span class="nm">' + name + '</span>' +
+      '<span class="att-opts" role="group" aria-label="Điểm danh ' + name + '"><button class="att-btn b-C" type="button" data-set="C" aria-pressed="false">Có mặt</button><button class="att-btn b-V" type="button" data-set="V" aria-pressed="false">Vắng</button><button class="att-btn b-M" type="button" data-set="M" aria-pressed="false">Muộn</button></span>' +
+      '<span class="att-extra"><button class="sub-btn" type="button" data-sub="P" data-set="P" aria-pressed="false">Có phép</button><button class="sub-btn" type="button" data-sub="K" data-set="K" aria-pressed="false">Không phép</button><span class="sensitive"><label class="sr-only" for="ly' + n + '">Lý do vắng ' + name + '</label><input class="input" id="ly' + n + '" placeholder="Lý do (không bắt buộc)" value="' + (s[2] || "") + '"></span></span></div>';
+  });
+  list.innerHTML = html;
+  var rows = Array.prototype.slice.call(list.querySelectorAll(".att-row")), snap = null;
+  function key(r) { return r.dataset.st + "|" + r.dataset.sub; }
+  function update() {
+    var c = { C: 0, V: 0, M: 0 }, ch = 0;
+    rows.forEach(function (r) {
+      c[r.dataset.st]++; if (key(r) !== r.dataset.init && !(r.dataset.st !== "V" && r.dataset.init.charAt(0) === r.dataset.st)) ch++;
+      r.querySelectorAll(".att-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === r.dataset.st)); });
+      r.querySelectorAll(".sub-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.set === r.dataset.sub)); });
+    });
+    $("n-present").textContent = (c.C + c.M) + "/" + rows.length;
+    $("sum").textContent = c.V + c.M === 0 ? "Cả lớp có mặt" : "Vắng " + c.V + " · Muộn " + c.M;
+    $("n-changed").textContent = ch; bar.dataset.saved = String(ch === 0);
+  }
+  function take() { snap = rows.map(function (r) { return [r.dataset.st, r.dataset.sub]; }); }
+  function toast(t) { $("toast-t").textContent = t; $("toast").hidden = false; clearTimeout(toast.h); toast.h = setTimeout(function () { $("toast").hidden = true; }, 6000); }
+  list.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-set]"); if (!b) return;
+    var r = b.closest(".att-row");
+    if (b.classList.contains("sub-btn")) r.dataset.sub = b.dataset.set; else r.dataset.st = b.dataset.set;
+    update();
+  });
+  $("all-c").onclick = function () { take(); rows.forEach(function (r) { r.dataset.st = "C"; }); update(); toast("Đã đặt cả lớp có mặt (35/35). Bấm Lưu để giữ lại."); };
+  $("undo").onclick = function () { if (snap) rows.forEach(function (r, i) { r.dataset.st = snap[i][0]; r.dataset.sub = snap[i][1]; }); $("toast").hidden = true; update(); };
+  $("cancel").onclick = function () { rows.forEach(function (r) { var p = r.dataset.init.split("|"); r.dataset.st = p[0]; r.dataset.sub = p[1]; }); update(); };
+  $("save").onclick = function () { rows.forEach(function (r) { r.dataset.init = key(r); }); var d = new Date(); $("saved-at").textContent = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); update(); toast("Đã lưu điểm danh ngày 02/12/2026."); };
+  $("demo-unsaved").onclick = function () { rows[16].dataset.st = "V"; rows[16].dataset.sub = "P"; update(); };
+  $("demo-load").onclick = function () { var l = $("loading"), c = $("list-card"); l.hidden = !l.hidden; c.hidden = !l.hidden; };
+  update();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài tập · Sprout (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sprout.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<script src="mock.js" defer></script>
+<style>
+  .hw { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 16px; border: 1px solid var(--color-line-200); border-radius: var(--radius-xl); background: #fff; }
+  .hw + .hw { margin-top: 12px; }
+  .hw h3 { font-size: 16px; line-height: 24px; }
+  .hw .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; color: var(--color-ink-700); }
+  .hw .prog { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; }
+  .hw .prog .progress { flex: 1; }
+  .grade-row { display: grid; grid-template-columns: 40px minmax(150px, 1.1fr) auto minmax(180px, 1.4fr) auto; gap: 10px 14px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--color-line-100); }
+  .grade-row .seg button { min-width: 72px; }
+  @media (max-width: 1023px) { .grade-row { grid-template-columns: 36px 1fr; } .grade-row > *:nth-child(n+3) { grid-column: 1 / -1; } }
+  @media (max-width: 767px) { .hw { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua điều hướng</a>
+<div class="app">
+  <nav class="sidebar" aria-label="Điều hướng chính">
+    <a class="sb-brand" href="index.html" aria-label="Sprout — về Trang chủ"><span class="logo"><img src="../../design/brand/sprout-logo.png" alt="Sprout" width="232" height="123"></span><span class="sb-mark logo-mark" aria-hidden="true"><img src="../../design/brand/sprout-logo.png" alt="" width="232" height="123"></span><span class="sb-slogan" lang="en">Grow every lesson</span></a>
+    <ul class="nav">
+      <li><a class="nav-item" href="index.html"><i data-lucide="house"></i><span class="nav-text"><span class="nav-vi">Trang chủ</span><span class="nav-en" lang="en">Home</span></span></a></li>
+      <li><a class="nav-item" href="lop-hoc.html"><i data-lucide="school"></i><span class="nav-text"><span class="nav-vi">Lớp học</span><span class="nav-en" lang="en">Classes</span></span></a></li>
+      <li><a class="nav-item" href="giao-an.html"><i data-lucide="notebook-pen"></i><span class="nav-text"><span class="nav-vi">Giáo án</span><span class="nav-en" lang="en">Lesson plans</span></span></a></li>
+      <li><a class="nav-item" href="so-diem.html"><i data-lucide="clipboard-list"></i><span class="nav-text"><span class="nav-vi">Sổ điểm</span><span class="nav-en" lang="en">Gradebook</span></span></a></li>
+      <li><a class="nav-item" href="hoc-lieu.html"><i data-lucide="library"></i><span class="nav-text"><span class="nav-vi">Thư viện</span><span class="nav-en" lang="en">Library</span></span></a></li>
+      <li><a class="nav-item" href="lich-day.html"><i data-lucide="calendar-days"></i><span class="nav-text"><span class="nav-vi">Lịch dạy</span><span class="nav-en" lang="en">Schedule</span></span></a></li>
+      <li><a class="nav-item" href="bai-tap.html" aria-current="page"><i data-lucide="clipboard-check"></i><span class="nav-text"><span class="nav-vi">Bài tập</span><span class="nav-en" lang="en">Homework</span></span></a></li>
+      <li><a class="nav-item" href="phu-huynh.html"><i data-lucide="users"></i><span class="nav-text"><span class="nav-vi">Phụ huynh</span><span class="nav-en" lang="en">Parents</span></span></a></li>
+      <li><a class="nav-item" href="bao-cao.html"><i data-lucide="chart-column"></i><span class="nav-text"><span class="nav-vi">Báo cáo</span><span class="nav-en" lang="en">Reports</span></span></a></li>
+    </ul>
+    <div class="sb-spacer"></div>
+    <div class="sb-tip"><p class="sb-tip-title"><i data-lucide="lightbulb" class="ic-16"></i> Mẹo hôm nay · Tip</p><p>Chấm bằng một câu nhận xét ngắn, không cần cho điểm số mỗi bài.</p></div>
+    <div class="sb-teacher"><button class="sb-teacher-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar av-3" aria-hidden="true">LA</span><span class="sb-teacher-text"><span class="sb-teacher-name">Cô Lan Anh</span><span class="sb-teacher-role">GV chủ nhiệm 5A</span></span></button><a class="btn-icon" href="cai-dat.html" aria-label="Cài đặt" title="Cài đặt"><i data-lucide="settings"></i></a></div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <form class="search" role="search" action="tim-kiem.html"><i data-lucide="search" class="ic-18" style="color:var(--color-ink-500)"></i><label class="sr-only" for="q">Tìm học sinh, giáo án, học liệu</label><input id="q" name="q" type="search" placeholder="Tìm học sinh, giáo án, học liệu… · Search" autocomplete="off"><span class="kbd hide-lg">Ctrl K</span></form>
+      <div class="grow"></div>
+      <button class="pill-btn" type="button" aria-haspopup="listbox"><i data-lucide="calendar-range" class="ic-16"></i><span class="hide-lg">Học kỳ 1 · 2026–2027</span><span class="only-lg">HK1</span> ▾</button>
+      <button class="pill-btn mask-toggle" type="button" role="switch" aria-checked="false" data-mask-toggle title="Ẩn mức, điểm, nhận xét, SĐT phụ huynh khi chiếu màn hình"><i data-lucide="eye-off" class="ic-18"></i><span class="hide-lg">Che kết quả</span><span class="switch-track" aria-hidden="true"></span></button>
+      <button class="pill-btn" type="button" aria-label="Thông báo: 1 nhắc việc"><i data-lucide="bell" class="ic-18"></i><span class="hide-lg">1 thông báo</span></button>
+    </header>
+    <header class="topbar-mobile">
+      <span class="logo-mark" aria-hidden="true"><img src="../../design/brand/sprout-logo.png" alt="" width="232" height="123"></span>
+      <p class="title">Bài tập</p>
+      <button class="btn-icon" type="button" role="switch" aria-checked="false" data-mask-toggle aria-label="Che kết quả khi chiếu"><i data-lucide="eye-off"></i></button>
+      <button class="btn-icon" type="button" data-show="m-new" data-group="modal" aria-label="Tạo bài tập"><i data-lucide="plus"></i></button>
+    </header>
+
+    <main id="noi-dung" class="content" tabindex="-1">
+      <div class="alert alert-mask mask-banner mb-16" role="status"><i data-lucide="eye-off" class="ic-18"></i><span class="grow">Đang che kết quả: mức và nhận xét chấm bài hiện “•••”.</span><button class="btn btn-ghost" type="button" data-mask-toggle style="color:var(--color-violet-700)">Tắt che</button></div>
+
+      <!-- ============ DANH SÁCH ============ -->
+      <div id="v-list" data-variant-group="screen">
+        <div class="page-head">
+          <div>
+            <h1 class="h1">Bài tập cần chấm</h1>
+            <p class="page-sub"><span lang="en">Homework</span> · Danh sách việc của giáo viên · Học sinh không làm bài trên app</p>
+          </div>
+          <div class="page-actions"><button class="btn btn-primary btn-lg" type="button" data-show="m-new" data-group="modal"><i data-lucide="plus" class="ic-18"></i> Tạo bài tập</button></div>
+        </div>
+
+        <div class="with-rail rail-below">
+          <section aria-label="Danh sách bài tập">
+            <div class="tabs mb-16" role="tablist" aria-label="Trạng thái bài tập">
+              <button class="tab" role="tab" aria-selected="true" aria-controls="p-cho" id="t-cho">Cần chấm <span class="chip tone-sky">3</span></button>
+              <button class="tab" role="tab" aria-selected="false" aria-controls="p-giao" id="t-giao">Đã giao <span class="chip tone-muted">1</span></button>
+              <button class="tab" role="tab" aria-selected="false" aria-controls="p-xong" id="t-xong">Đã chấm <span class="chip tone-muted">1</span></button>
+            </div>
+
+            <div id="p-cho" role="tabpanel" aria-labelledby="t-cho">
+              <article class="hw">
+                <div><h3>Phiếu luyện tập diện tích hình thang</h3><p class="meta"><span class="chip tone-sky">Toán · 5A</span><span>Giao 01/12</span><span>Hạn thu 03/12</span><span>Từ giáo án Bài 26</span></p></div>
+                <button class="btn btn-primary btn-lg" type="button" data-show="v-grade" data-group="screen"><i data-lucide="pencil-line" class="ic-18"></i> Chấm nhanh</button>
+                <div class="prog"><span class="body-sm tabular"><b>20</b>/35 đã chấm</span><div class="progress" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="35" aria-label="Đã chấm 20 trên 35"><span style="width:57%"></span></div></div>
+              </article>
+              <article class="hw">
+                <div><h3>Viết đoạn văn về một câu chuyện em thích</h3><p class="meta"><span class="chip tone-violet">Tiếng Việt · 5A</span><span>Giao 01/12</span><span>Hạn thu 03/12</span><span>Từ giáo án Bài 23</span></p></div>
+                <button class="btn btn-primary btn-lg" type="button" data-show="v-grade" data-group="screen"><i data-lucide="pencil-line" class="ic-18"></i> Chấm nhanh</button>
+                <div class="prog"><span class="body-sm tabular"><b>0</b>/35 đã chấm</span><div class="progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="35" aria-label="Đã chấm 0 trên 35"><span style="width:0%"></span></div></div>
+              </article>
+              <article class="hw">
+                <div><h3>Phiếu ôn: Vật chất và năng lượng</h3><p class="meta"><span class="chip tone-teal">Khoa học · 5B</span><span>Giao 30/11</span><span>Hạn thu 02/12</span></p></div>
+                <button class="btn btn-primary btn-lg" type="button" data-show="v-grade" data-group="screen"><i data-lucide="pencil-line" class="ic-18"></i> Chấm nhanh</button>
+                <div class="prog"><span class="body-sm tabular"><b>10</b>/35 đã chấm</span><div class="progress" role="progressbar" aria-valuenow="10" aria-valuemin="0" aria-valuemax="35" aria-label="Đã chấm 10 trên 35"><span style="width:29%"></span></div></div>
+              </article>
+            </div>
+            <div id="p-giao" role="tabpanel" aria-labelledby="t-giao" hidden>
+              <article class="hw">
+                <div><h3>Phiếu cuối tuần 13: Toán</h3><p class="meta"><span class="chip tone-sky">Toán · 5A</span><span>Giao 02/12</span><span>Hạn thu 07/12</span></p></div>
+                <button class="btn btn-outline" type="button">Đánh dấu đã thu</button>
+                <p class="caption muted" style="grid-column:1/-1">Chưa đến hạn thu. Đến hạn sẽ chuyển sang “Cần chấm” — không có chữ “quá hạn” hay màu đỏ.</p>
+              </article>
+            </div>
+            <div id="p-xong" role="tabpanel" aria-labelledby="t-xong" hidden>
+              <article class="hw">
+                <div><h3>Phiếu diện tích hình tam giác</h3><p class="meta"><span class="chip tone-sky">Toán · 5A</span><span>Giao 24/11</span><span>Chấm xong 27/11</span></p></div>
+                <button class="btn btn-outline" type="button"><i data-lucide="eye" class="ic-16"></i> Xem lại</button>
+                <div class="prog"><span class="body-sm tabular"><b>35</b>/35 đã chấm</span><div class="progress"><span style="width:100%"></span></div></div>
+              </article>
+            </div>
+          </section>
+
+          <aside class="stack gap-18">
+            <section class="card">
+              <div class="card-title"><h2>Cách chấm</h2></div>
+              <ul class="body-sm soft-ink stack gap-8" style="padding-left:18px;margin:0">
+                <li>Chọn mức <b>Tốt · Đạt · Cần luyện thêm</b> hoặc viết nhận xét ngắn. Cả hai đều không bắt buộc.</li>
+                <li>Không cho điểm số thường xuyên (đánh giá thường xuyên bằng nhận xét).</li>
+                <li>Mức chấm bài chỉ giúp cô theo dõi, không xếp hạng và không vào học bạ.</li>
+              </ul>
+            </section>
+            <section class="card">
+              <div class="card-title"><h2>Tạo từ giáo án</h2></div>
+              <p class="body-sm soft-ink">Mở giáo án rồi bấm “Tạo bài tập” để mang sẵn tên bài và phiếu học liệu.</p>
+              <a class="btn btn-outline btn-block mt-12" href="giao-an.html">Về danh sách giáo án</a>
+            </section>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ============ CHẤM NHANH ============ -->
+      <div id="v-grade" data-variant-group="screen" hidden>
+        <nav class="crumbs" aria-label="Đường dẫn"><button class="link" type="button" data-show="v-list" data-group="screen" style="border:0;background:none;padding:0;min-height:44px">Bài tập</button><i data-lucide="chevron-right" class="ic-14"></i><span aria-current="page">Chấm nhanh</span></nav>
+        <div class="page-head">
+          <div><h1 class="h1">Chấm nhanh · Phiếu luyện tập diện tích hình thang</h1><p class="page-sub">Toán · 5A · Hạn thu 03/12 · <span class="tabular">20/35 đã chấm</span> · Tự lưu từng dòng</p></div>
+          <div class="page-actions"><button class="btn btn-outline" type="button">Đặt “Đạt” cho em chưa chấm</button><button class="btn btn-primary btn-lg" type="button" data-show="v-list" data-group="screen"><i data-lucide="check" class="ic-18"></i> Xong</button></div>
+        </div>
+        <section class="card">
+          <p class="body-sm soft-ink mb-12">Bấm một mức, hoặc gõ nhận xét. Để trống nếu cô chưa muốn ghi — không sao cả.</p>
+          <div role="list">
+            <div class="grade-row" role="listitem"><span class="caption muted tabular">01</span><b>Nguyễn Minh Khang</b><span class="sensitive"><span class="seg seg-lv" role="radiogroup" aria-label="Mức của Nguyễn Minh Khang"><button type="button" role="radio" aria-checked="true" class="lv-T">Tốt</button><button type="button" role="radio" aria-checked="false" class="lv-H">Đạt</button><button type="button" role="radio" aria-checked="false" class="lv-C">Luyện thêm</button></span></span><span class="sensitive"><input class="input" value="Trình bày gọn." aria-label="Nhận xét Nguyễn Minh Khang"></span><label class="check" style="padding-top:0"><input type="checkbox"> Chưa nộp</label></div>
+            <div class="grade-row" role="listitem"><span class="caption muted tabular">02</span><b>Trần Bảo Ngọc</b><span class="sensitive"><span class="seg seg-lv" role="radiogroup" aria-label="Mức của Trần Bảo Ngọc"><button type="button" role="radio" aria-checked="true" class="lv-T">Tốt</button><button type="button" role="radio" aria-checked="false" class="lv-H">Đạt</button><button type="button" role="radio" aria-checked="false" class="lv-C">Luyện thêm</button></span></span><span class="sensitive"><input class="input" aria-label="Nhận xét Trần Bảo Ngọc"></span><label class="check" style="padding-top:0"><input type="checkbox"> Chưa nộp</label></div>
+            <div class="grade-row" role="listitem"><span class="caption muted tabular">03</span><b>Lê Gia Hân</b><span class="sensitive"><span class="seg seg-lv" role="radiogroup" aria-label="Mức của Lê Gia Hân"><button type="button" role="radio" aria-checked="false" class="lv-T">Tốt</button><button type="button" role="radio" aria-checked="true" class="lv-H">Đạt</button><button type="button" role="radio" aria-checked="false" class="lv-C">Luyện thêm</button></span></span><span class="sensitive"><input class="input" aria-label="Nhận xét Lê Gia Hân"></span><label class="check" style="padding-top:0"><input type="checkbox"> Chưa nộp</label></div>
+            <div class="grade-row" role="listitem"><span class="caption muted tabular">04</span><b>Phạm Đức Anh</b><span class="sensitive"><span class="seg seg-lv" role="radiogroup" aria-label="Mức của Phạm Đức Anh"><button type="button" role="radio" aria-checked="false" class="lv-T">Tốt</button><button type="button" role="radio" aria-checked="false" class="lv-H">Đạt</button><button type="button" role="radio" aria-checked="false" class="lv-C">Luyện thêm</button></span></span><span class="sensitive"><input class="input" aria-label="Nhận xét Phạm Đức Anh"></span><label class="check" style="padding-top:0"><input type="checkbox" checked> Chưa nộp</label></div>
+            <div class="grade-row" role="listitem"><span class="caption muted tabular">05</span><b>Hoàng Thảo My</b><span class="sensitive"><span class="seg seg-lv" role="radiogroup" aria-label="Mức của Hoàng Thảo My"><button type="button" role="radio" aria-checked="false" class="lv-T">Tốt</button><button type="button" role="radio" aria-checked="false" class="lv-H">Đạt</button><button type="button" role="radio" aria-checked="false" class="lv-C">Luyện thêm</button></span></span><span class="sensitive"><input class="input" aria-label="Nhận xét Hoàng Thảo My"></span><label class="check" style="padding-top:0"><input type="checkbox"> Chưa nộp</label></div>
+            <p class="caption muted" style="padding:12px 0">… 30 em còn lại (cuộn). Em chưa nộp không bị đánh dấu gì ngoài chữ “Chưa nộp”.</p>
+          </div>
+        </section>
+      </div>
+
+      <div id="v-empty" data-variant-group="screen" hidden>
+        <div class="page-head"><div><h1 class="h1">Bài tập cần chấm</h1><p class="page-sub">Danh sách việc của giáo viên</p></div><div class="page-actions"><button class="btn btn-primary btn-lg" type="button" data-show="m-new" data-group="modal"><i data-lucide="plus" class="ic-18"></i> Tạo bài tập</button></div></div>
+        <section class="card"><div class="empty"><div class="ph" style="width:240px;height:180px"><i data-lucide="image"></i>P13 · Trạng thái trống<small>240×180</small></div><h2 class="h3">Không có bài nào cần chấm</h2><p>Cô đã chấm xong hết. Khi giao bài mới, bài sẽ hiện ở đây.</p><button class="btn btn-primary btn-lg" type="button" data-show="m-new" data-group="modal">Tạo bài tập đầu tiên</button></div></section>
+      </div>
+
+      <div class="mock-note">
+        <h2>Ghi chú thiết kế (không thuộc giao diện)</h2>
+        <ul>
+          <li>Một việc chính ở mỗi màn: danh sách → nút “Chấm nhanh” lớn nhất ở mỗi bài; màn chấm → “Xong”.</li>
+          <li>Mức chấm bài: Tốt (xanh lá) / Đạt (xanh trời) / Luyện thêm (xám đậm) — không cam, không đỏ. Không ô điểm số. Nhận xét không bắt buộc, không đếm.</li>
+          <li>Hạn thu tới = chuyển sang “Cần chấm”, không có “quá hạn”. Số “3 bài cần chấm” là nguồn cho thẻ Trang chủ (thay số mẫu tĩnh).</li>
+          <li>Bài tập là việc của GV (US-11): học sinh không đăng nhập hay làm bài trên app.</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="modal-layer" id="m-new" data-variant-group="modal" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="m-new-t">
+    <span class="sheet-handle" aria-hidden="true"></span>
+    <div class="modal-head"><h2 class="h2" id="m-new-t">Tạo bài tập</h2><button class="btn-icon modal-close" type="button" data-show="none" data-group="modal" aria-label="Đóng"><i data-lucide="x"></i></button></div>
+    <div class="form-grid">
+      <label class="field span-2"><span class="label">Tên bài tập</span><input class="input" placeholder="Ví dụ: Phiếu luyện tập diện tích hình thang"></label>
+      <label class="field"><span class="label">Lớp</span><select class="select"><option>5A</option><option>5B</option><option>5C</option></select></label>
+      <label class="field"><span class="label">Hạn thu</span><input class="input" type="date" value="2026-12-07"></label>
+      <label class="field span-2"><span class="label">Từ giáo án <span class="muted">(không bắt buộc)</span></span><select class="select"><option>Toán · Bài 26. Hình thang. Diện tích hình thang</option><option>— Không gắn —</option></select></label>
+      <label class="field span-2"><span class="label">Học liệu đính kèm <span class="muted">(không bắt buộc)</span></span><select class="select"><option>Phiếu luyện tập diện tích hình thang</option><option>— Không đính kèm —</option></select></label>
+    </div>
+    <div class="modal-foot"><button class="btn btn-outline" type="button" data-show="none" data-group="modal">Huỷ</button><button class="btn btn-soft" type="button" data-show="none" data-group="modal">Lưu nháp</button><button class="btn btn-primary" type="button" data-show="none" data-group="modal">Đánh dấu đã giao</button></div>
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="Điều hướng chính"><a href="index.html"><i data-lucide="house"></i>Trang chủ</a><a href="lop-hoc.html"><i data-lucide="school"></i>Lớp học</a><a class="tab-fab" href="diem-danh.html" aria-label="Điểm danh lớp 5A"><span><i data-lucide="user-check" class="ic-24"></i></span></a><a href="so-diem.html"><i data-lucide="clipboard-list"></i>Sổ điểm</a><button type="button"><i data-lucide="ellipsis"></i>Thêm</button></nav>
+<div class="mock-bar no-print" aria-label="Xem trạng thái (mockup)"><b>Xem:</b>
+  <button type="button" data-show="v-list" data-group="screen" aria-pressed="true">Danh sách</button>
+  <button type="button" data-show="v-grade" data-group="screen" aria-pressed="false">Chấm nhanh</button>
+  <button type="button" data-show="v-empty" data-group="screen" aria-pressed="false">Rỗng</button>
+  <button type="button" data-show="m-new" data-group="modal">Tạo bài tập</button></div>
+</body>
+</html>

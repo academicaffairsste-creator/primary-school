@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lớp 5A · Thêm/Sửa học sinh, Chuyển trường (modal) · Sprout (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sprout.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<script src="mock.js" defer></script>
+<style>
+  .modal .fieldset + .fieldset { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--color-line-100); }
+  .who { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius-lg); background: var(--color-surface-alt); }
+  .keep { display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--radius-lg); background: var(--color-brand-150); }
+  .keep ul { margin: 4px 0 0; padding-left: 18px; }
+  .row-input-group { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  @media (max-width: 767px) { .row-input-group { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua điều hướng</a>
+<div class="app" aria-hidden="true">
+  <nav class="sidebar" aria-label="Điều hướng chính">
+    <a class="sb-brand" href="index.html" aria-label="Sprout — về Trang chủ">
+      <span class="logo"><img src="../../design/brand/sprout-logo.png" alt="Sprout" width="232" height="123"></span>
+      <span class="sb-mark logo-mark" aria-hidden="true"><img src="../../design/brand/sprout-logo.png" alt="" width="232" height="123"></span>
+      <span class="sb-slogan" lang="en">Grow every lesson</span>
+    </a>
+    <ul class="nav">
+      <li><a class="nav-item" href="index.html"><i data-lucide="house"></i><span class="nav-text"><span class="nav-vi">Trang chủ</span><span class="nav-en" lang="en">Home</span></span></a></li>
+      <li><a class="nav-item" href="lop-hoc.html" aria-current="page"><i data-lucide="school"></i><span class="nav-text"><span class="nav-vi">Lớp học</span><span class="nav-en" lang="en">Classes</span></span></a></li>
+      <li><a class="nav-item" href="giao-an.html"><i data-lucide="notebook-pen"></i><span class="nav-text"><span class="nav-vi">Giáo án</span><span class="nav-en" lang="en">Lesson plans</span></span></a></li>
+      <li><a class="nav-item" href="so-diem.html"><i data-lucide="clipboard-list"></i><span class="nav-text"><span class="nav-vi">Sổ điểm</span><span class="nav-en" lang="en">Gradebook</span></span></a></li>
+      <li><a class="nav-item" href="hoc-lieu.html"><i data-lucide="library"></i><span class="nav-text"><span class="nav-vi">Thư viện</span><span class="nav-en" lang="en">Library</span></span></a></li>
+      <li><a class="nav-item" href="lich-day.html"><i data-lucide="calendar-days"></i><span class="nav-text"><span class="nav-vi">Lịch dạy</span><span class="nav-en" lang="en">Schedule</span></span></a></li>
+      <li><a class="nav-item" href="bai-tap.html"><i data-lucide="clipboard-check"></i><span class="nav-text"><span class="nav-vi">Bài tập</span><span class="nav-en" lang="en">Homework</span></span></a></li>
+      <li><a class="nav-item" href="phu-huynh.html"><i data-lucide="users"></i><span class="nav-text"><span class="nav-vi">Phụ huynh</span><span class="nav-en" lang="en">Parents</span></span></a></li>
+      <li><a class="nav-item" href="bao-cao.html"><i data-lucide="chart-column"></i><span class="nav-text"><span class="nav-vi">Báo cáo</span><span class="nav-en" lang="en">Reports</span></span></a></li>
+    </ul>
+    <div class="sb-spacer"></div>
+    <div class="sb-tip"><p class="sb-tip-title"><i data-lucide="lightbulb" class="ic-16"></i> Mẹo hôm nay · Tip</p><p>Khi cần trao đổi về một em, liên hệ riêng với phụ huynh thay vì nhắc trong nhóm chung của lớp.</p></div>
+    <div class="sb-teacher"><button class="sb-teacher-btn" type="button"><span class="avatar av-3" aria-hidden="true">LA</span><span class="sb-teacher-text"><span class="sb-teacher-name">Cô Lan Anh</span><span class="sb-teacher-role">GV chủ nhiệm 5A</span></span></button><a class="btn-icon" href="cai-dat.html" aria-label="Cài đặt"><i data-lucide="settings"></i></a></div>
+  </nav>
+  <div class="main">
+    <header class="topbar">
+      <form class="search" role="search" action="tim-kiem.html"><i data-lucide="search" class="ic-18" style="color:var(--color-ink-500)"></i><input type="search" placeholder="Tìm học sinh, giáo án, học liệu… · Search" aria-label="Tìm kiếm"><span class="kbd hide-lg">Ctrl K</span></form>
+      <div class="grow"></div>
+      <button class="pill-btn" type="button"><i data-lucide="calendar-range" class="ic-16"></i><span class="hide-lg">Học kỳ 1 · 2026–2027</span><span class="only-lg">HK1</span> ▾</button>
+      <button class="pill-btn mask-toggle" type="button" role="switch" aria-checked="false" data-mask-toggle><i data-lucide="eye-off" class="ic-18"></i><span class="hide-lg">Che kết quả</span><span class="switch-track" aria-hidden="true"></span></button>
+      <button class="pill-btn" type="button" aria-label="Thông báo: 1 nhắc việc"><i data-lucide="bell" class="ic-18"></i><span class="hide-lg">1 thông báo</span></button>
+    </header>
+    <header class="topbar-mobile"><a class="btn-icon" href="lop-hoc.html" aria-label="Về Lớp học"><i data-lucide="chevron-left"></i></a><p class="title">Lớp 5A</p><a class="btn-icon" href="tim-kiem.html" aria-label="Tìm kiếm"><i data-lucide="search"></i></a></header>
+    <main id="noi-dung" class="content">
+      <nav class="crumbs" aria-label="Đường dẫn"><a href="lop-hoc.html">Lớp học</a><i data-lucide="chevron-right" class="ic-14"></i><span>5A</span></nav>
+      <div class="page-head">
+        <div><h1 class="h1">Lớp 5A · Danh sách học sinh</h1><p class="page-sub">Students · 35/35 đang học · GV chủ nhiệm Cô Lan Anh · Phòng 201</p></div>
+        <div class="page-actions"><a class="btn btn-soft" href="diem-danh.html">Điểm danh</a><a class="btn btn-primary" href="#"><i data-lucide="user-plus" class="ic-18"></i> Thêm học sinh</a></div>
+      </div>
+      <section class="card">
+        <div class="filters mb-12"><span class="filter-chip" aria-current="true">Tất cả <span class="count">35</span></span><span class="filter-chip">Cần quan tâm <span class="count">3</span></span><span class="filter-chip">Tổ ▾</span><span class="filter-chip">Đã chuyển đi <span class="count">1</span></span></div>
+        <table class="tbl">
+          <thead><tr><th class="stt">STT</th><th>Họ tên</th><th>Ghi chú · tag</th><th>Trạng thái học tập</th></tr></thead>
+          <tbody>
+            <tr><td class="stt">05</td><td><span class="person"><span class="avatar av-28 av-3">M</span><span class="person-name">Hoàng Thảo My</span></span></td><td>—</td><td><span class="status status-studying">Đang học</span></td></tr>
+            <tr><td class="stt">06</td><td><span class="person"><span class="avatar av-28 av-5">H</span><span class="person-name">Vũ Quang Huy</span></span></td><td>—</td><td><span class="status status-studying">Đang học</span></td></tr>
+            <tr><td class="stt">07</td><td><span class="person"><span class="avatar av-28 av-2">L</span><span class="person-name">Đặng Khánh Linh</span></span></td><td><span class="chip tag-positive">Tích cực</span></td><td><span class="status status-studying">Đang học</span></td></tr>
+            <tr><td class="stt">08</td><td><span class="person"><span class="avatar av-28 av-3">B</span><span class="person-name">Bùi Gia Bảo</span></span></td><td>—</td><td><span class="status status-studying">Đang học</span></td></tr>
+            <tr><td class="stt">09</td><td><span class="person"><span class="avatar av-28 av-4">D</span><span class="person-name">Đỗ Ngọc Diệp</span></span></td><td>—</td><td><span class="status status-studying">Đang học</span></td></tr>
+            <tr><td class="stt">10</td><td><span class="person"><span class="avatar av-28 av-5">Đ</span><span class="person-name">Ngô Minh Đức</span></span></td><td>—</td><td><span class="status status-studying">Đang học</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ======================================================================
+     1. THÊM HỌC SINH (đang chọn "Chuyển đến")
+     ====================================================================== -->
+<div id="m-add" data-variant-group="modal" class="modal-layer">
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="t-add">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="modal-head">
+      <div class="grow"><h2 id="t-add" class="h2">Thêm học sinh · Lớp 5A</h2><p class="caption muted">Mã HS tự sinh: <b class="tabular">5A-037</b></p></div>
+      <button class="btn-icon modal-close" type="button" aria-label="Đóng" data-show="none" data-group="modal"><i data-lucide="x"></i></button>
+    </div>
+    <fieldset class="fieldset">
+      <legend class="fieldset-title">Thông tin học sinh</legend>
+      <div class="form-grid">
+        <div class="field span-2"><label class="label" for="a-name">Họ và tên <span class="req">*</span></label><input class="input" id="a-name" value="Trương Bảo Long" autofocus></div>
+        <div class="field"><label class="label" for="a-dob">Ngày sinh</label><input class="input" id="a-dob" placeholder="dd/mm/yyyy" value="14/03/2015" inputmode="numeric"></div>
+        <div class="field"><span class="label" id="a-gender">Giới tính</span><div class="seg" role="radiogroup" aria-labelledby="a-gender"><button type="button" role="radio" aria-checked="true">Nam</button><button type="button" role="radio" aria-checked="false">Nữ</button></div></div>
+        <div class="field"><label class="label" for="a-group">Tổ</label><select class="select" id="a-group"><option>Tổ 1</option><option>Tổ 2</option><option>Tổ 3</option><option selected>Tổ 4</option></select></div>
+        <div class="field"><span class="label" id="a-status">Vào lớp</span><div class="seg" role="radiogroup" aria-labelledby="a-status"><button type="button" role="radio" aria-checked="false">Từ đầu năm</button><button type="button" role="radio" aria-checked="true">Chuyển đến</button></div></div>
+        <div class="field"><label class="label" for="a-in-date">Ngày chuyển đến <span class="req">*</span></label><input class="input" id="a-in-date" value="02/12/2026" inputmode="numeric"><p class="hint">Điểm danh của em chỉ tính từ ngày này.</p></div>
+        <div class="field"><label class="label" for="a-in-from">Trường cũ</label><input class="input" id="a-in-from" placeholder="Không bắt buộc" value=""></div>
+      </div>
+    </fieldset>
+    <fieldset class="fieldset">
+      <legend class="fieldset-title">Phụ huynh</legend>
+      <div class="form-grid">
+        <div class="field"><label class="label" for="a-g-name">Họ tên phụ huynh</label><input class="input" id="a-g-name" placeholder="Ví dụ: Nguyễn Thị Lan"></div>
+        <div class="field"><label class="label" for="a-g-rel">Quan hệ</label><select class="select" id="a-g-rel"><option>Mẹ</option><option>Bố</option><option>Ông</option><option>Bà</option><option>Khác</option></select></div>
+        <div class="field"><label class="label" for="a-g-phone">Số điện thoại</label><input class="input" id="a-g-phone" inputmode="tel" placeholder="10 số"></div>
+        <label class="check" style="align-self:end"><input type="checkbox" checked> Số Zalo giống số điện thoại</label>
+      </div>
+    </fieldset>
+    <p class="caption muted mt-16"><i data-lucide="shield-check" class="ic-14"></i> Chỉ nhập thông tin cần thiết. Dữ liệu chỉ nằm trên máy này, không gửi đi đâu.</p>
+    <div class="modal-foot">
+      <button class="btn btn-outline" type="button" data-show="none" data-group="modal">Huỷ</button>
+      <button class="btn btn-primary" type="button" data-show="m-warn" data-group="modal">Thêm học sinh</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================
+     2. CẢNH BÁO SĨ SỐ (US-16) — cảnh báo, không chặn
+     ====================================================================== -->
+<div id="m-warn" data-variant-group="modal" class="modal-layer" hidden>
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="t-warn" aria-describedby="d-warn">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="modal-head">
+      <span class="avatar av-40" style="background:var(--color-warning-50);color:var(--color-warning-700)" aria-hidden="true"><i data-lucide="users"></i></span>
+      <h2 id="t-warn" class="h2">Lớp 5A sẽ có 36/35 học sinh</h2>
+    </div>
+    <p id="d-warn" class="body">Như vậy là vượt sĩ số tối đa đã cài (35). Cô vẫn thêm được em <b>Trương Bảo Long</b>; nên báo nhà trường nếu lớp thực tế đông hơn quy định.</p>
+    <p class="caption muted mt-8">Sĩ số tối đa: khoản 3 Điều 16, TT15/2026 — tỉnh có thể quy định thấp hơn. Sửa trong <a class="link" href="cai-dat.html#si-so">Cài đặt</a>.</p>
+    <div class="modal-foot">
+      <button class="btn btn-outline" type="button" data-show="m-add" data-group="modal">Huỷ</button>
+      <button class="btn btn-primary" type="button" data-show="t-added" data-group="modal">Vẫn thêm</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================
+     3. SỬA HỌC SINH
+     ====================================================================== -->
+<div id="m-edit" data-variant-group="modal" class="modal-layer" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="t-edit">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="modal-head">
+      <div class="grow"><h2 id="t-edit" class="h2">Sửa thông tin · Nguyễn Minh Khang</h2><p class="caption muted">Mã HS <b class="tabular">5A-001</b> · Đang học từ 07/09/2026</p></div>
+      <button class="btn-icon modal-close" type="button" aria-label="Đóng" data-show="none" data-group="modal"><i data-lucide="x"></i></button>
+    </div>
+    <fieldset class="fieldset">
+      <legend class="fieldset-title">Thông tin học sinh</legend>
+      <div class="form-grid">
+        <div class="field span-2"><label class="label" for="e-name">Họ và tên <span class="req">*</span></label><input class="input" id="e-name" value="Nguyễn Minh Khang"></div>
+        <div class="field"><label class="label" for="e-dob">Ngày sinh</label><input class="input" id="e-dob" value="01/01/2015"></div>
+        <div class="field"><span class="label" id="e-gender">Giới tính</span><div class="seg" role="radiogroup" aria-labelledby="e-gender"><button type="button" role="radio" aria-checked="true">Nam</button><button type="button" role="radio" aria-checked="false">Nữ</button></div></div>
+        <div class="field"><label class="label" for="e-group">Tổ</label><select class="select" id="e-group"><option selected>Tổ 1</option><option>Tổ 2</option><option>Tổ 3</option><option>Tổ 4</option></select></div>
+        <div class="field"><label class="label" for="e-order">STT trong lớp</label><input class="input tabular" id="e-order" value="01" inputmode="numeric"></div>
+        <div class="field span-2"><span class="label">Tag</span>
+          <div class="row row-wrap gap-4">
+            <span class="chip chip-lg tag-positive">Chăm chỉ <button class="tag-remove" type="button" aria-label="Bỏ tag Chăm chỉ"><i data-lucide="x" class="ic-14"></i></button></span>
+            <span class="chip chip-lg tag-support">Cần luyện đọc <button class="tag-remove" type="button" aria-label="Bỏ tag Cần luyện đọc"><i data-lucide="x" class="ic-14"></i></button></span>
+            <button class="btn btn-dashed" type="button" style="padding:0 14px;border-radius:999px"><i data-lucide="plus" class="ic-14"></i> Thêm tag</button>
+          </div>
+        </div>
+        <div class="span-2">
+          <label class="check"><input type="checkbox"> <span><b>Gắn cờ “Cần quan tâm”</b><br><span class="caption muted">Chỉ cô thấy; ẩn khi bật “Che kết quả”.</span></span></label>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset class="fieldset">
+      <legend class="fieldset-title">Phụ huynh</legend>
+      <div class="form-grid">
+        <div class="field"><label class="label" for="e-g-name">Họ tên phụ huynh</label><input class="input" id="e-g-name" value="Phạm Thu Hà"></div>
+        <div class="field"><label class="label" for="e-g-rel">Quan hệ</label><select class="select" id="e-g-rel"><option selected>Mẹ</option><option>Bố</option><option>Ông</option><option>Bà</option><option>Khác</option></select></div>
+        <div class="field"><label class="label" for="e-g-phone">Số điện thoại</label><input class="input tabular" id="e-g-phone" value="0123100137" inputmode="tel"></div>
+        <label class="check" style="align-self:end"><input type="checkbox" checked> Số Zalo giống số điện thoại</label>
+      </div>
+    </fieldset>
+    <div class="modal-foot">
+      <button class="btn btn-outline" type="button" data-show="none" data-group="modal">Huỷ</button>
+      <button class="btn btn-primary" type="button">Lưu thay đổi</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================
+     4. CHUYỂN TRƯỜNG (chuyển đi) — giữ hồ sơ, có hoàn tác (QĐ 18, US-17)
+     ====================================================================== -->
+<div id="m-transfer" data-variant-group="modal" class="modal-layer" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="t-transfer" style="width:min(520px,100%)">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="modal-head">
+      <h2 id="t-transfer" class="h2">Chuyển trường</h2>
+      <button class="btn-icon modal-close" type="button" aria-label="Đóng" data-show="none" data-group="modal"><i data-lucide="x"></i></button>
+    </div>
+    <div class="who mb-16"><span class="avatar av-3" aria-hidden="true">B</span><div class="grow"><p class="semibold">Bùi Gia Bảo</p><p class="caption muted">Lớp 5A · Mã HS 5A-008 · Đang học từ 07/09/2026</p></div></div>
+    <div class="stack gap-16">
+      <div class="row-input-group">
+        <div class="field"><label class="label" for="t-date">Ngày chuyển đi <span class="req">*</span></label><input class="input" id="t-date" value="02/12/2026" inputmode="numeric"><p class="hint">Từ ngày này em không còn trong điểm danh.</p></div>
+        <div class="field"><label class="label" for="t-school">Trường chuyển đến</label><input class="input" id="t-school" placeholder="Không bắt buộc" value="Trường Tiểu học Hoa Sen"></div>
+      </div>
+      <div class="field"><label class="label" for="t-note">Ghi chú</label><textarea class="textarea" id="t-note" placeholder="Không bắt buộc. Ví dụ: gia đình chuyển nơi ở."></textarea></div>
+      <div class="keep">
+        <i data-lucide="archive" class="ic-20" style="color:var(--color-brand-700)"></i>
+        <div class="body-sm">
+          <p class="semibold">Hồ sơ của em được giữ lại</p>
+          <ul class="caption soft-ink">
+            <li>Điểm danh, nhận xét, kết quả trước 02/12/2026 giữ nguyên, in lại được.</li>
+            <li>Em ẩn khỏi danh sách đang học; sĩ số 5A còn <b>34/35</b>.</li>
+            <li>Xem lại trong bộ lọc “Đã chuyển đi”. Nhập nhầm thì bấm “Hoàn tác chuyển đi”.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="caption muted">Mốc thủ tục tham khảo: trả hồ sơ cho gia đình trong 3 ngày làm việc (Điều 34 theo bài báo, cần đối chiếu — sửa trong Cài đặt).</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" type="button" data-show="none" data-group="modal">Huỷ</button>
+      <button class="btn btn-primary" type="button" data-show="t-moved" data-group="modal"><i data-lucide="log-out" class="ic-18"></i> Xác nhận chuyển đi</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================
+     5. XOÁ (CHỈ KHI NHẬP NHẦM) — tách khỏi "Chuyển đi" (D9)
+     ====================================================================== -->
+<div id="m-delete" data-variant-group="modal" class="modal-layer" hidden>
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="t-del" aria-describedby="d-del">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="modal-head"><h2 id="t-del" class="h2">Xoá học sinh Bùi Gia Bảo?</h2></div>
+    <p id="d-del" class="body">Chỉ dùng khi <b>nhập nhầm</b>. Điểm danh, nhận xét và kết quả của em này cũng bị xoá khỏi máy. Cô vẫn hoàn tác được trong 10 giây.</p>
+    <div class="alert alert-info mt-12"><i data-lucide="lightbulb" class="ic-18"></i><div class="grow"><p>Em chuyển trường? Dùng <b>Chuyển đi</b> để giữ hồ sơ.</p><button class="btn btn-soft mt-8" type="button" data-show="m-transfer" data-group="modal"><i data-lucide="log-out" class="ic-16"></i> Chuyển đi thay vì xoá</button></div></div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" type="button" autofocus data-show="none" data-group="modal">Huỷ</button>
+      <button class="btn btn-danger" type="button" data-show="t-deleted" data-group="modal"><i data-lucide="trash-2" class="ic-18"></i> Xoá học sinh</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================
+     6. TOAST SAU THAO TÁC
+     ====================================================================== -->
+<div id="t-moved" data-variant-group="modal" class="toast-stack" hidden>
+  <div class="toast toast-success" role="status"><i data-lucide="circle-check" class="ic-20"></i><span class="grow">Đã chuyển đi <b>Bùi Gia Bảo</b> từ 02/12/2026. Lớp 5A còn 34/35 em; hồ sơ vẫn giữ.</span><button class="btn btn-ghost" type="button" data-show="none" data-group="modal">Hoàn tác</button></div>
+</div>
+<div id="t-added" data-variant-group="modal" class="toast-stack" hidden>
+  <div class="toast toast-success" role="status"><i data-lucide="circle-check" class="ic-20"></i><span class="grow">Đã thêm <b>Trương Bảo Long</b> (chuyển đến 02/12/2026). Lớp 5A: 36/35 em.</span><button class="btn btn-ghost" type="button" data-show="none" data-group="modal">Hoàn tác</button></div>
+</div>
+<div id="t-deleted" data-variant-group="modal" class="toast-stack" hidden>
+  <div class="toast toast-warning" role="status"><i data-lucide="trash-2" class="ic-20"></i><span class="grow">Đã xoá <b>Bùi Gia Bảo</b>. Còn 10 giây để hoàn tác.</span><button class="btn btn-ghost" type="button" data-show="none" data-group="modal">Hoàn tác</button></div>
+</div>
+<div id="t-error" data-variant-group="modal" class="toast-stack" hidden>
+  <div class="toast toast-error" role="alert"><i data-lucide="circle-alert" class="ic-20"></i><span class="grow">Chưa lưu được. Thông tin vẫn còn trong ô nhập, cô bấm Lưu lại nhé.</span><button class="btn btn-ghost" type="button">Thử lại</button></div>
+</div>
+
+<div class="mock-bar no-print" aria-label="Xem trạng thái (mockup)">
+  <b>Modal:</b>
+  <button type="button" data-show="m-add" data-group="modal" aria-pressed="true">Thêm HS</button>
+  <button type="button" data-show="m-warn" data-group="modal" aria-pressed="false">Vượt sĩ số</button>
+  <button type="button" data-show="m-edit" data-group="modal" aria-pressed="false">Sửa HS</button>
+  <button type="button" data-show="m-transfer" data-group="modal" aria-pressed="false">Chuyển trường</button>
+  <button type="button" data-show="t-moved" data-group="modal" aria-pressed="false">Toast hoàn tác</button>
+  <button type="button" data-show="m-delete" data-group="modal" aria-pressed="false">Xoá (nhập nhầm)</button>
+  <button type="button" data-show="t-error" data-group="modal" aria-pressed="false">Lỗi lưu</button>
+</div>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soạn giáo án · Bài 26 Hình thang · Sprout (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sprout.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<script src="mock.js" defer></script>
+<style>
+  .sec { scroll-margin-top: 80px; }
+  .sec-h { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .sec-h .h3 { flex: 1; }
+  .src-row { display: grid; grid-template-columns: 1fr 1fr 2fr 1fr; gap: 10px; }
+  .src-row .select, .src-row .input { min-height: 44px; font-size: 14px; }
+  .mins { display: flex; flex-direction: column; gap: 4px; }
+  .mins .num-in { width: 100%; }
+  .act-name { font-weight: 700; min-height: 44px; font-size: 15px; }
+  .mini-res { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: center; }
+  .mini-res .ph { aspect-ratio: 16/9; border-radius: var(--radius-md); padding: 2px; font-size: 12px; }
+  .assign-card { border-radius: var(--radius-xl); padding: 16px; background: linear-gradient(140deg, var(--color-violet-50), #fff); box-shadow: var(--shadow-card); }
+  .assign-card h2 { color: var(--color-violet-700); }
+  .saved { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-ink-600); }
+  @media (max-width: 1023px) { .src-row { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 767px) { .src-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua điều hướng</a>
+<div class="app">
+  <nav class="sidebar" aria-label="Điều hướng chính">
+    <a class="sb-brand" href="index.html" aria-label="Sprout — về Trang chủ">
+      <span class="logo"><img src="../../design/brand/sprout-logo.png" alt="Sprout" width="232" height="123"></span>
+      <span class="sb-mark logo-mark" aria-hidden="true"><img src="../../design/brand/sprout-logo.png" alt="" width="232" height="123"></span>
+      <span class="sb-slogan" lang="en">Grow every lesson</span>
+    </a>
+    <ul class="nav">
+      <li><a class="nav-item" href="index.html"><i data-lucide="house"></i><span class="nav-text"><span class="nav-vi">Trang chủ</span><span class="nav-en" lang="en">Home</span></span></a></li>
+      <li><a class="nav-item" href="lop-hoc.html"><i data-lucide="school"></i><span class="nav-text"><span class="nav-vi">Lớp học</span><span class="nav-en" lang="en">Classes</span></span></a></li>
+      <li><a class="nav-item" href="giao-an.html" aria-current="page"><i data-lucide="notebook-pen"></i><span class="nav-text"><span class="nav-vi">Giáo án</span><span class="nav-en" lang="en">Lesson plans</span></span></a></li>
+      <li><a class="nav-item" href="so-diem.html"><i data-lucide="clipboard-list"></i><span class="nav-text"><span class="nav-vi">Sổ điểm</span><span class="nav-en" lang="en">Gradebook</span></span></a></li>
+      <li><a class="nav-item" href="hoc-lieu.html"><i data-lucide="library"></i><span class="nav-text"><span class="nav-vi">Thư viện</span><span class="nav-en" lang="en">Library</span></span></a></li>
+      <li><a class="nav-item" href="lich-day.html"><i data-lucide="calendar-days"></i><span class="nav-text"><span class="nav-vi">Lịch dạy</span><span class="nav-en" lang="en">Schedule</span></span></a></li>
+      <li><a class="nav-item" href="bai-tap.html"><i data-lucide="clipboard-check"></i><span class="nav-text"><span class="nav-vi">Bài tập</span><span class="nav-en" lang="en">Homework</span></span></a></li>
+      <li><a class="nav-item" href="phu-huynh.html"><i data-lucide="users"></i><span class="nav-text"><span class="nav-vi">Phụ huynh</span><span class="nav-en" lang="en">Parents</span></span></a></li>
+      <li><a class="nav-item" href="bao-cao.html"><i data-lucide="chart-column"></i><span class="nav-text"><span class="nav-vi">Báo cáo</span><span class="nav-en" lang="en">Reports</span></span></a></li>
+    </ul>
+    <div class="sb-spacer"></div>
+    <div class="sb-tip">
+      <p class="sb-tip-title"><i data-lucide="lightbulb" class="ic-16"></i> Mẹo hôm nay · Tip</p>
+      <p>Giáo án tự lưu nháp trên máy; cô có thể đóng trang bất cứ lúc nào.</p>
+    </div>
+    <div class="sb-teacher">
+      <button class="sb-teacher-btn" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="avatar av-3" aria-hidden="true">LA</span>
+        <span class="sb-teacher-text"><span class="sb-teacher-name">Cô Lan Anh</span><span class="sb-teacher-role">GV chủ nhiệm 5A</span></span>
+      </button>
+      <a class="btn-icon" href="cai-dat.html" aria-label="Cài đặt" title="Cài đặt"><i data-lucide="settings"></i></a>
+    </div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <form class="search" role="search" action="tim-kiem.html">
+        <i data-lucide="search" class="ic-18" style="color:var(--color-ink-500)"></i>
+        <label class="sr-only" for="q">Tìm học sinh, giáo án, học liệu</label>
+        <input id="q" name="q" type="search" placeholder="Tìm học sinh, giáo án, học liệu… · Search" autocomplete="off">
+        <span class="kbd hide-lg">Ctrl K</span>
+      </form>
+      <div class="grow"></div>
+      <button class="pill-btn" type="button" aria-haspopup="listbox"><i data-lucide="calendar-range" class="ic-16"></i><span class="hide-lg">Học kỳ 1 · 2026–2027</span><span class="only-lg">HK1</span> ▾</button>
+      <button class="pill-btn mask-toggle" type="button" role="switch" aria-checked="false" data-mask-toggle title="Ẩn mức, điểm, nhận xét, SĐT phụ huynh khi chiếu màn hình">
+        <i data-lucide="eye-off" class="ic-18"></i><span class="hide-lg">Che kết quả</span><span class="switch-track" aria-hidden="true"></span>
+      </button>
+      <button class="pill-btn" type="button" aria-label="Thông báo: 1 nhắc việc"><i data-lucide="bell" class="ic-18"></i><span class="hide-lg">1 thông báo</span></button>
+    </header>
+    <header class="topbar-mobile">
+      <a class="btn-icon" href="giao-an.html" aria-label="Về danh sách giáo án"><i data-lucide="chevron-left"></i></a>
+      <p class="title">Bài 26 · Toán</p>
+      <a class="btn-icon" href="giao-an-in.html" aria-label="In giáo án"><i data-lucide="printer"></i></a>
+      <button class="btn-icon" type="button" aria-label="Lưu nháp"><i data-lucide="save"></i></button>
+    </header>
+
+    <main id="noi-dung" class="content" tabindex="-1">
+      <nav class="crumbs" aria-label="Đường dẫn"><a href="giao-an.html">Giáo án</a><i data-lucide="chevron-right" class="ic-14"></i><span>Tuần 13</span><i data-lucide="chevron-right" class="ic-14"></i><span aria-current="page">Toán · Bài 26</span></nav>
+      <div class="page-head">
+        <div>
+          <p class="caption soft-ink row gap-4"><span class="chip tone-sky">Toán 5</span> Tuần 13 · Lớp 5A · CĐ5 Một số hình phẳng. Chu vi và diện tích</p>
+          <h1 class="h1 mt-4">Bài 26. Hình thang. Diện tích hình thang</h1>
+          <p class="page-sub row gap-4 row-wrap"><span lang="en">Lesson plan</span> · Tiết 1/4 · <span class="chip tone-sky">Nháp</span> <span class="saved"><i data-lucide="cloud-check" class="ic-14"></i> Đã lưu nháp trên máy · 08:42</span></p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-outline" type="button"><i data-lucide="save" class="ic-18"></i> Lưu nháp</button>
+          <a class="btn btn-outline" href="giao-an-in.html"><i data-lucide="printer" class="ic-18"></i> In / Xuất PDF</a>
+          <button class="btn btn-primary" type="button" data-show="t-taught" data-group="toast"><i data-lucide="check-check" class="ic-18"></i> Đánh dấu đã dạy</button>
+        </div>
+      </div>
+
+      <div class="plan-layout">
+        <!-- Trái: cấu trúc bài -->
+        <nav class="plan-outline side-nav" aria-label="Cấu trúc kế hoạch bài dạy">
+          <a href="#bai" aria-current="true"><i data-lucide="book-open" class="ic-16"></i> Bài SGK</a>
+          <a href="#yccd"><i data-lucide="target" class="ic-16"></i> I. Yêu cầu cần đạt</a>
+          <a href="#dodung"><i data-lucide="package" class="ic-16"></i> II. Đồ dùng dạy học</a>
+          <a href="#hoatdong"><i data-lucide="list-ordered" class="ic-16"></i> III. Hoạt động <span class="sn-meta">35′</span></a>
+          <a href="#dieuchinh"><i data-lucide="message-square-text" class="ic-16"></i> IV. Điều chỉnh sau bài dạy</a>
+          <p class="caption muted mt-8" style="padding:0 12px">Theo cấu trúc kế hoạch bài dạy tiểu học thường dùng (CV 2345/BGDĐT-GDTH). Trường có mẫu riêng → đổi trong Cài đặt.</p>
+        </nav>
+
+        <!-- Giữa -->
+        <div class="stack gap-18">
+          <div class="timer" id="tm-ok" data-variant-group="timer" role="status" aria-live="polite">
+            <i data-lucide="timer" class="ic-20" style="color:var(--color-brand-700)"></i>
+            <b class="tabular nowrap">Tổng 35/35 phút</b>
+            <div class="progress" aria-hidden="true"><span style="width:100%"></span></div>
+            <span class="caption muted nowrap hide-sm">Một tiết = 35 phút (Cài đặt)</span>
+          </div>
+          <div class="timer is-over" id="tm-over" data-variant-group="timer" role="status" aria-live="polite" hidden>
+            <i data-lucide="timer" class="ic-20" style="color:var(--color-warning-700)"></i>
+            <b class="tabular nowrap">Tổng 40/35 phút</b>
+            <div class="progress" aria-hidden="true"><span style="width:100%"></span></div>
+            <span class="warn-dot nowrap">Vượt 5 phút so với một tiết 35 phút</span>
+          </div>
+
+          <section class="card sec" id="bai" aria-labelledby="bai-t">
+            <div class="sec-h"><i data-lucide="book-open" class="ic-20" style="color:var(--color-brand-700)"></i><h2 class="h3" id="bai-t">Bài trong SGK</h2><span class="caption muted">Chọn từ dữ liệu SGK lớp 5</span></div>
+            <div class="src-row">
+              <label class="field"><span class="label">Môn</span><select class="select"><option>Toán 5</option><option>Tiếng Việt 5</option><option>Mĩ thuật 5</option><option>Môn khác (nhập tay)</option></select></label>
+              <label class="field"><span class="label">Tuần</span><select class="select"><option>Tuần 12</option><option selected>Tuần 13 · 30/11–04/12</option><option>Tuần 14</option></select></label>
+              <label class="field"><span class="label">Bài</span><select class="select"><option>Bài 25. Hình tam giác. Diện tích hình tam giác</option><option selected>Bài 26. Hình thang. Diện tích hình thang</option><option>Bài 27. Đường tròn. Chu vi và diện tích hình tròn</option></select></label>
+              <label class="field"><span class="label">Tiết của bài</span><select class="select"><option>Tiết 1 / 4</option><option>Tiết 2 / 4</option><option>Tiết 3 / 4</option><option>Tiết 4 / 4</option></select></label>
+            </div>
+            <p class="caption soft-ink mt-8 row gap-4 row-wrap"><i data-lucide="book-marked" class="ic-14"></i> Toán 5 tập một (Kết nối tri thức với cuộc sống) · tr. 98–104. Số tiết của bài do cô đặt — dữ liệu SGK chưa có số tiết.</p>
+          </section>
+
+          <section class="card sec" id="yccd" aria-labelledby="yccd-t">
+            <div class="sec-h"><i data-lucide="target" class="ic-20" style="color:var(--color-brand-700)"></i><h2 class="h3" id="yccd-t">I. Yêu cầu cần đạt <span class="en">· Objectives</span></h2></div>
+            <!-- Biến thể A: dữ liệu SGK trống (Toán, Tiếng Việt hiện nay) -->
+            <div id="obj-empty" data-variant-group="obj">
+              <div class="alert alert-info"><i data-lucide="info" class="ic-18"></i><div><p>Dữ liệu SGK chưa có yêu cầu cần đạt cho bài này. Cô gõ vào ô dưới (mỗi dòng một ý).</p><p class="caption soft-ink mt-4">Khi dữ liệu được bổ sung, app chỉ <b>gợi ý</b> bên cạnh, không ghi đè nội dung cô đã viết.</p></div></div>
+              <label class="field mt-12"><span class="sr-only">Yêu cầu cần đạt</span><textarea class="textarea" rows="4" placeholder="Ví dụ: Nhận biết được hình thang và các yếu tố: đáy lớn, đáy bé, cạnh bên, chiều cao.&#10;Mỗi dòng một yêu cầu."></textarea></label>
+            </div>
+            <!-- Biến thể B: dữ liệu SGK có sẵn (Mĩ thuật 5) -->
+            <div id="obj-filled" data-variant-group="obj" hidden>
+              <div class="obj-box">
+                <p class="caption soft-ink row gap-4"><i data-lucide="sparkles" class="ic-14"></i> Điền sẵn từ dữ liệu SGK Mĩ thuật 5 · CĐ4 · Quan sát — sửa được</p>
+                <ul class="mt-8" style="padding-left:20px;margin:8px 0 0">
+                  <li>Mô tả một hoạt động ở trường em yêu thích.</li>
+                  <li>Nêu chất liệu của các sản phẩm mẫu.</li>
+                </ul>
+                <button class="btn btn-ghost mt-8" type="button"><i data-lucide="pencil" class="ic-16"></i> Sửa yêu cầu</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card sec" id="dodung" aria-labelledby="dd-t">
+            <div class="sec-h"><i data-lucide="package" class="ic-20" style="color:var(--color-brand-700)"></i><h2 class="h3" id="dd-t">II. Đồ dùng dạy học</h2></div>
+            <div class="form-grid">
+              <label class="field"><span class="label">Giáo viên</span><textarea class="textarea" rows="2">Slide hình ảnh hình thang; bộ hình thang bằng bìa; phiếu bài tập.</textarea></label>
+              <label class="field"><span class="label">Học sinh</span><textarea class="textarea" rows="2">SGK Toán 5 tập một, thước kẻ, ê ke, giấy kẻ ô vuông.</textarea></label>
+            </div>
+          </section>
+
+          <section class="card sec" id="hoatdong" aria-labelledby="hd-t">
+            <div class="sec-h"><i data-lucide="list-ordered" class="ic-20" style="color:var(--color-brand-700)"></i><h2 class="h3" id="hd-t">III. Các hoạt động dạy học chủ yếu</h2><span class="caption muted hide-sm">Kéo <i data-lucide="grip-vertical" class="ic-14"></i> để đổi thứ tự</span></div>
+            <div class="stack gap-12">
+              <article class="act-card">
+                <button class="drag" type="button" aria-label="Kéo để đổi thứ tự: Khởi động"><i data-lucide="grip-vertical"></i></button>
+                <label class="mins"><span class="label">Phút</span><input class="num-in" type="number" min="0" max="35" value="4" inputmode="numeric"></label>
+                <div class="stack gap-4">
+                  <label><span class="label">1. Khởi động</span><input class="input act-name" value="Trò chơi “Ai nhanh – Ai đúng”: gọi tên hình"></label>
+                  <textarea class="textarea" rows="2" aria-label="Mô tả hoạt động Khởi động">GV chiếu lần lượt các hình đã học (tam giác, chữ nhật, hình bình hành…), HS giơ thẻ gọi tên. Dẫn vào bài mới.</textarea>
+                </div>
+                <details class="menu-wrap"><summary class="btn-icon" aria-label="Thao tác hoạt động 1"><i data-lucide="ellipsis"></i></summary><div class="menu"><button type="button"><i data-lucide="arrow-up"></i> Lên trên</button><button type="button"><i data-lucide="arrow-down"></i> Xuống dưới</button><button type="button"><i data-lucide="copy"></i> Nhân bản</button><hr><button class="danger" type="button"><i data-lucide="trash-2"></i> Xoá hoạt động</button></div></details>
+              </article>
+              <article class="act-card">
+                <button class="drag" type="button" aria-label="Kéo để đổi thứ tự: Khám phá"><i data-lucide="grip-vertical"></i></button>
+                <label class="mins"><span class="label">Phút</span><input class="num-in" type="number" min="0" max="35" value="13" inputmode="numeric"></label>
+                <div class="stack gap-4">
+                  <label><span class="label">2. Khám phá</span><input class="input act-name" value="Nhận biết hình thang và các yếu tố"></label>
+                  <textarea class="textarea" rows="3" aria-label="Mô tả hoạt động Khám phá">Quan sát hình ảnh thực tế có dạng hình thang. GV giới thiệu đáy lớn, đáy bé, cạnh bên, chiều cao. HS vẽ chiều cao trên giấy kẻ ô vuông, đổi chéo kiểm tra.</textarea>
+                </div>
+                <button class="btn-icon" type="button" aria-label="Thao tác hoạt động 2"><i data-lucide="ellipsis"></i></button>
+              </article>
+              <article class="act-card">
+                <button class="drag" type="button" aria-label="Kéo để đổi thứ tự: Luyện tập"><i data-lucide="grip-vertical"></i></button>
+                <label class="mins"><span class="label">Phút</span><input class="num-in" type="number" min="0" max="35" value="13" inputmode="numeric"></label>
+                <div class="stack gap-4">
+                  <label><span class="label">3. Luyện tập</span><input class="input act-name" value="Làm bài trong SGK (tr. 98–99)"></label>
+                  <textarea class="textarea" rows="2" aria-label="Mô tả hoạt động Luyện tập">HS làm cá nhân rồi đổi vở với bạn. GV quan sát, hỗ trợ em cần thêm thời gian.</textarea>
+                </div>
+                <button class="btn-icon" type="button" aria-label="Thao tác hoạt động 3"><i data-lucide="ellipsis"></i></button>
+              </article>
+              <article class="act-card">
+                <button class="drag" type="button" aria-label="Kéo để đổi thứ tự: Vận dụng"><i data-lucide="grip-vertical"></i></button>
+                <label class="mins"><span class="label">Phút</span><input class="num-in" type="number" min="0" max="35" value="5" inputmode="numeric"></label>
+                <div class="stack gap-4">
+                  <label><span class="label">4. Vận dụng</span><input class="input act-name" value="Tìm hình thang quanh em"></label>
+                  <textarea class="textarea" rows="2" aria-label="Mô tả hoạt động Vận dụng">Nhóm đôi tìm đồ vật trong lớp có mặt dạng hình thang, chia sẻ trước lớp.</textarea>
+                </div>
+                <button class="btn-icon" type="button" aria-label="Thao tác hoạt động 4"><i data-lucide="ellipsis"></i></button>
+              </article>
+              <button class="btn btn-dashed btn-block" type="button" style="min-height:52px"><i data-lucide="plus" class="ic-18"></i> Thêm hoạt động</button>
+            </div>
+          </section>
+
+          <section class="card sec" id="dieuchinh" aria-labelledby="dc-t">
+            <div class="sec-h"><i data-lucide="message-square-text" class="ic-20" style="color:var(--color-brand-700)"></i><h2 class="h3" id="dc-t">IV. Điều chỉnh sau bài dạy</h2><span class="caption muted">Không bắt buộc</span></div>
+            <label class="field"><span class="sr-only">Điều chỉnh sau bài dạy</span><textarea class="textarea" rows="3" placeholder="Ghi sau khi dạy, nếu cần."></textarea></label>
+          </section>
+        </div>
+
+        <!-- Phải -->
+        <aside class="stack gap-18" aria-label="Học liệu và lịch dạy">
+          <section class="card">
+            <div class="card-title"><h2>Học liệu gợi ý</h2><a class="btn btn-ghost" href="hoc-lieu.html" style="padding:0 10px">Thư viện</a></div>
+            <div class="stack gap-12">
+              <a class="mini-res" href="hoc-lieu.html" style="color:inherit;text-decoration:none"><span class="ph"><span>P8 · Slide</span></span><span><b class="body-sm">Hình thang – nhận biết và tính diện tích</b><span class="person-sub">Slide · link Google Drive</span></span></a>
+              <a class="mini-res" href="hoc-lieu.html" style="color:inherit;text-decoration:none"><span class="ph"><span>P9 · Phiếu</span></span><span><b class="body-sm">Phiếu luyện tập diện tích hình thang</b><span class="person-sub">Phiếu bài tập · PDF trên máy</span></span></a>
+              <a class="mini-res" href="hoc-lieu.html" style="color:inherit;text-decoration:none"><span class="ph"><span>P10 · Trò chơi</span></span><span><b class="body-sm">Ai nhanh – Ai đúng: nhận dạng hình</b><span class="person-sub">Trò chơi · link</span></span></a>
+            </div>
+            <button class="btn btn-outline btn-block mt-12" type="button"><i data-lucide="paperclip" class="ic-16"></i> Gắn học liệu</button>
+          </section>
+          <section class="card">
+            <div class="card-title"><h2>Gắn vào lịch dạy</h2></div>
+            <ul class="stack gap-4" style="list-style:none;margin:0;padding:0">
+              <li class="row body-sm"><i data-lucide="check" class="ic-16" style="color:var(--color-success-700)"></i> T2 30/11 · Tiết 2 · 5A <span class="caption muted ml-auto">Tiết 1</span></li>
+              <li class="row body-sm"><i data-lucide="check" class="ic-16" style="color:var(--color-success-700)"></i> T3 01/12 · Tiết 1 · 5A <span class="caption muted ml-auto">Tiết 2</span></li>
+              <li class="row body-sm"><i data-lucide="check" class="ic-16" style="color:var(--color-success-700)"></i> T4 02/12 · Tiết 2 · 5A <span class="caption muted ml-auto">Tiết 3</span></li>
+              <li class="row body-sm"><i data-lucide="check" class="ic-16" style="color:var(--color-success-700)"></i> T5 03/12 · Tiết 1 · 5A <span class="caption muted ml-auto">Tiết 4</span></li>
+            </ul>
+            <a class="btn btn-ghost btn-block mt-8" href="lich-day.html"><i data-lucide="calendar-days" class="ic-16"></i> Mở lịch tuần 13</a>
+          </section>
+          <section class="assign-card">
+            <h2 class="h3">Giao bài tập từ giáo án</h2>
+            <p class="body-sm soft-ink mt-4">Tạo việc “bài cần chấm” kèm phiếu đã gắn. Học sinh không làm bài trên app.</p>
+            <a class="btn btn-primary btn-block mt-12" href="bai-tap.html"><i data-lucide="clipboard-plus" class="ic-18"></i> Tạo bài tập</a>
+          </section>
+        </aside>
+      </div>
+
+      <div class="mock-note">
+        <h2>Ghi chú thiết kế (không thuộc giao diện)</h2>
+        <ul>
+          <li>Cấu trúc I–IV theo khung kế hoạch bài dạy tiểu học thường dùng (CV 2345). Bố cục 3 cột giữ theo mockup gốc (§8.2): cấu trúc bài · nội dung · học liệu.</li>
+          <li><b>Yêu cầu cần đạt</b>: Toán/Tiếng Việt chưa có <code>objectives</code> → ô trống cho GV nhập (biến thể A, mặc định). Mĩ thuật có sẵn → điền sẵn, sửa được (biến thể B).</li>
+          <li><b>Bộ đếm phút</b> bám đầu cột giữa, đọc “1 tiết = 35 phút” từ cấu hình; vượt thì viền cam + chữ, không chặn lưu.</li>
+          <li>Tự lưu nháp mỗi 10 giây vào IndexedDB; nút “Lưu nháp” để GV yên tâm. “Đánh dấu đã dạy” → tiến độ tăng (US-10).</li>
+          <li>Hoạt động viết sẵn là <b>ví dụ minh hoạ</b> cho mockup, không trích nội dung SGK.</li>
+          <li>&lt; 1280: ẩn cột cấu trúc bài; &lt; 1024: 1 cột, học liệu xuống cuối.</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="toast-stack" aria-live="polite">
+  <div class="toast toast-success" id="t-taught" data-variant-group="toast" hidden><i data-lucide="circle-check" class="ic-20"></i><span class="grow">Đã đánh dấu “Đã dạy” Bài 26. Tiến độ Toán 5A: 26/75.</span><button class="btn btn-ghost" type="button" data-show="none" data-group="toast">Hoàn tác</button></div>
+  <div class="toast toast-error" id="t-err" data-variant-group="toast" hidden><i data-lucide="circle-alert" class="ic-20"></i><span class="grow">Chưa lưu được. Nội dung vẫn còn trên màn hình, cô bấm Lưu lại nhé.</span><button class="btn btn-ghost" type="button" data-show="none" data-group="toast">Lưu lại</button></div>
+</div>
+
+<nav class="tabbar" aria-label="Điều hướng chính">
+  <a href="index.html"><i data-lucide="house"></i>Trang chủ</a>
+  <a href="lop-hoc.html"><i data-lucide="school"></i>Lớp học</a>
+  <a class="tab-fab" href="diem-danh.html" aria-label="Điểm danh lớp 5A"><span><i data-lucide="user-check" class="ic-24"></i></span></a>
+  <a href="so-diem.html"><i data-lucide="clipboard-list"></i>Sổ điểm</a>
+  <button type="button"><i data-lucide="ellipsis"></i>Thêm</button>
+</nav>
+
+<div class="mock-bar no-print" aria-label="Xem trạng thái (mockup)">
+  <b>Xem:</b>
+  <button type="button" data-show="obj-empty" data-group="obj" aria-pressed="true">YCCĐ trống</button>
+  <button type="button" data-show="obj-filled" data-group="obj" aria-pressed="false">YCCĐ có sẵn</button>
+  <button type="button" data-show="tm-ok" data-group="timer" aria-pressed="true">35 phút</button>
+  <button type="button" data-show="tm-over" data-group="timer" aria-pressed="false">Vượt 40 phút</button>
+  <button type="button" data-show="t-err" data-group="toast">Lỗi lưu</button>
+</div>
+</body>
+</html>

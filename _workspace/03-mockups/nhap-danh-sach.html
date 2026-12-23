@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhập / xuất danh sách · Lớp 5A · Sprout (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sprout.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<script src="mock.js" defer></script>
+<style>
+  .map-tbl .select { min-height: 44px; font-size: 14px; }
+  .file-pill { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--radius-lg); background: var(--color-surface-alt); border: 1px solid var(--color-line-200); }
+  .file-pill .lucide { color: var(--color-brand-700); }
+  .summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .summary .stat-card { background: var(--color-surface-alt); }
+  .fix { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .fix .input { min-height: 44px; font-size: 14px; width: 170px; }
+  .codeline { font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: var(--color-surface-muted); border-radius: var(--radius-md); padding: 10px 12px; overflow-x: auto; white-space: nowrap; color: var(--color-ink-900); }
+  .col-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+  @media (max-width: 767px) { .summary, .col-checks { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua điều hướng</a>
+<div class="app">
+  <nav class="sidebar" aria-label="Điều hướng chính">
+    <a class="sb-brand" href="index.html" aria-label="Sprout — về Trang chủ">
+      <span class="logo"><img src="../../design/brand/sprout-logo.png" alt="Sprout" width="232" height="123"></span>
+      <span class="sb-mark logo-mark" aria-hidden="true"><img src="../../design/brand/sprout-logo.png" alt="" width="232" height="123"></span>
+      <span class="sb-slogan" lang="en">Grow every lesson</span>
+    </a>
+    <ul class="nav">
+      <li><a class="nav-item" href="index.html"><i data-lucide="house"></i><span class="nav-text"><span class="nav-vi">Trang chủ</span><span class="nav-en" lang="en">Home</span></span></a></li>
+      <li><a class="nav-item" href="lop-hoc.html" aria-current="page"><i data-lucide="school"></i><span class="nav-text"><span class="nav-vi">Lớp học</span><span class="nav-en" lang="en">Classes</span></span></a></li>
+      <li><a class="nav-item" href="giao-an.html"><i data-lucide="notebook-pen"></i><span class="nav-text"><span class="nav-vi">Giáo án</span><span class="nav-en" lang="en">Lesson plans</span></span></a></li>
+      <li><a class="nav-item" href="so-diem.html"><i data-lucide="clipboard-list"></i><span class="nav-text"><span class="nav-vi">Sổ điểm</span><span class="nav-en" lang="en">Gradebook</span></span></a></li>
+      <li><a class="nav-item" href="hoc-lieu.html"><i data-lucide="library"></i><span class="nav-text"><span class="nav-vi">Thư viện</span><span class="nav-en" lang="en">Library</span></span></a></li>
+      <li><a class="nav-item" href="lich-day.html"><i data-lucide="calendar-days"></i><span class="nav-text"><span class="nav-vi">Lịch dạy</span><span class="nav-en" lang="en">Schedule</span></span></a></li>
+      <li><a class="nav-item" href="bai-tap.html"><i data-lucide="clipboard-check"></i><span class="nav-text"><span class="nav-vi">Bài tập</span><span class="nav-en" lang="en">Homework</span></span></a></li>
+      <li><a class="nav-item" href="phu-huynh.html"><i data-lucide="users"></i><span class="nav-text"><span class="nav-vi">Phụ huynh</span><span class="nav-en" lang="en">Parents</span></span></a></li>
+      <li><a class="nav-item" href="bao-cao.html"><i data-lucide="chart-column"></i><span class="nav-text"><span class="nav-vi">Báo cáo</span><span class="nav-en" lang="en">Reports</span></span></a></li>
+    </ul>
+    <div class="sb-spacer"></div>
+    <div class="sb-tip">
+      <p class="sb-tip-title"><i data-lucide="lightbulb" class="ic-16"></i> Mẹo hôm nay · Tip</p>
+      <p>Chỉ nhập những cột thật cần. App không cần mã định danh hay CCCD của học sinh.</p>
+    </div>
+    <div class="sb-teacher">
+      <button class="sb-teacher-btn" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="avatar av-3" aria-hidden="true">LA</span>
+        <span class="sb-teacher-text"><span class="sb-teacher-name">Cô Lan Anh</span><span class="sb-teacher-role">GV chủ nhiệm 5A</span></span>
+      </button>
+      <a class="btn-icon" href="cai-dat.html" aria-label="Cài đặt" title="Cài đặt"><i data-lucide="settings"></i></a>
+    </div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <form class="search" role="search" action="tim-kiem.html">
+        <i data-lucide="search" class="ic-18" style="color:var(--color-ink-500)"></i>
+        <label class="sr-only" for="q">Tìm học sinh, giáo án, học liệu</label>
+        <input id="q" name="q" type="search" placeholder="Tìm học sinh, giáo án, học liệu… · Search" autocomplete="off">
+        <span class="kbd hide-lg">Ctrl K</span>
+      </form>
+      <div class="grow"></div>
+      <button class="pill-btn" type="button" aria-haspopup="listbox"><i data-lucide="calendar-range" class="ic-16"></i><span class="hide-lg">Học kỳ 1 · 2026–2027</span><span class="only-lg">HK1</span> ▾</button>
+      <button class="pill-btn mask-toggle" type="button" role="switch" aria-checked="false" data-mask-toggle title="Ẩn mức, điểm, nhận xét, SĐT phụ huynh khi chiếu màn hình">
+        <i data-lucide="eye-off" class="ic-18"></i><span class="hide-lg">Che kết quả</span><span class="switch-track" aria-hidden="true"></span>
+      </button>
+      <button class="pill-btn" type="button" aria-label="Thông báo: 1 nhắc việc"><i data-lucide="bell" class="ic-18"></i><span class="hide-lg">1 thông báo</span></button>
+    </header>
+    <header class="topbar-mobile">
+      <a class="btn-icon" href="danh-sach-hs.html" aria-label="Về Lớp 5A"><i data-lucide="chevron-left"></i></a>
+      <p class="title">Nhập / xuất danh sách</p>
+      <button class="btn-icon" type="button" role="switch" aria-checked="false" data-mask-toggle aria-label="Che kết quả khi chiếu"><i data-lucide="eye-off"></i></button>
+    </header>
+
+    <main id="noi-dung" class="content" tabindex="-1">
+      <div class="alert alert-mask mask-banner mb-16" role="status"><i data-lucide="eye-off" class="ic-18"></i><span class="grow">Đang che kết quả để chiếu màn hình: số điện thoại phụ huynh trong bản xem trước hiện “•••”.</span><button class="btn btn-ghost" type="button" data-mask-toggle style="color:var(--color-violet-700)">Tắt che</button></div>
+
+      <nav class="crumbs" aria-label="Đường dẫn"><a href="lop-hoc.html">Lớp học</a><i data-lucide="chevron-right" class="ic-14"></i><a href="danh-sach-hs.html">5A</a><i data-lucide="chevron-right" class="ic-14"></i><span aria-current="page">Nhập / xuất danh sách</span></nav>
+      <div class="page-head">
+        <div>
+          <h1 class="h1">Nhập / xuất danh sách · Lớp 5A</h1>
+          <p class="page-sub"><span lang="en">Import / export students</span> · 35/35 đang học · File đọc ngay trên máy, không tải lên đâu</p>
+        </div>
+      </div>
+
+      <div class="tabs-line mb-16" role="tablist" aria-label="Nhập hoặc xuất">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p-import" id="tab-import"><i data-lucide="file-up" class="ic-18"></i> Nhập từ file</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-export" id="tab-export"><i data-lucide="file-down" class="ic-18"></i> Xuất danh sách</button>
+      </div>
+
+      <!-- ================= NHẬP ================= -->
+      <section id="p-import" role="tabpanel" aria-labelledby="tab-import">
+
+        <!-- Bước 1: chọn file -->
+        <div id="s1" data-variant-group="step">
+          <ol class="stepper" aria-label="Các bước nhập">
+            <li class="step" aria-current="step"><span class="step-no">1</span>Chọn file</li>
+            <li class="step"><span class="step-no">2</span>Ghép cột</li>
+            <li class="step"><span class="step-no">3</span>Xem trước &amp; sửa</li>
+            <li class="step"><span class="step-no">4</span>Nhập</li>
+          </ol>
+          <div class="two-col">
+            <section class="card">
+              <label class="dropzone" for="file-in">
+                <i data-lucide="file-spreadsheet"></i>
+                <span class="h3">Kéo file vào đây hoặc bấm để chọn</span>
+                <span class="body-sm soft-ink">Excel (.xlsx, .xls) hoặc CSV · tối đa 2 MB · dòng đầu là tên cột</span>
+                <span class="btn btn-primary mt-8"><i data-lucide="folder-open" class="ic-18"></i> Chọn file</span>
+                <input id="file-in" type="file" accept=".xlsx,.xls,.csv" class="sr-only">
+              </label>
+              <!-- Lỗi file -->
+              <div id="f-err" data-variant-group="ferr" hidden class="alert alert-error mt-12"><i data-lucide="circle-alert" class="ic-18"></i><div><p class="alert-title">Không đọc được file “ds lop 5a.docx”.</p><p>App chỉ đọc Excel (.xlsx, .xls) hoặc CSV. Cô mở file bằng Excel rồi “Lưu thành” .xlsx nhé.</p></div></div>
+              <div id="f-reading" data-variant-group="ferr" hidden class="file-pill mt-12" role="status"><span class="spinner" style="color:var(--color-brand-700)"></span><span class="grow body-sm">Đang đọc “DS_5A_2026-2027.xlsx”…</span></div>
+            </section>
+            <section class="card">
+              <div class="card-title"><h2>Nhập vào đâu</h2></div>
+              <div class="stack gap-12">
+                <label class="field"><span class="label">Lớp</span><select class="select"><option>5A · 35/35 đang học</option><option>5B</option><option>5C</option></select></label>
+                <fieldset class="fieldset"><legend class="label mb-8">Với học sinh đã có trong lớp (khớp họ tên + ngày sinh)</legend>
+                  <label class="check"><input type="radio" name="merge" checked><span>Chỉ điền vào ô đang trống <span class="person-sub">An toàn — không ghi đè dữ liệu cô đã sửa</span></span></label>
+                  <label class="check"><input type="radio" name="merge"><span>Ghi đè bằng dữ liệu trong file</span></label>
+                </fieldset>
+                <p class="caption soft-ink row gap-4"><i data-lucide="shield-check" class="ic-14"></i> Không xoá học sinh nào: em có trong lớp mà không có trong file vẫn giữ nguyên.</p>
+                <a class="btn btn-outline" href="#" style="width:fit-content"><i data-lucide="download" class="ic-16"></i> Tải file mẫu (CSV)</a>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Bước 2: ghép cột -->
+        <div id="s2" data-variant-group="step" hidden>
+          <ol class="stepper" aria-label="Các bước nhập">
+            <li class="step is-done"><span class="step-no"><i data-lucide="check" class="ic-16"></i></span>Chọn file</li>
+            <li class="step" aria-current="step"><span class="step-no">2</span>Ghép cột</li>
+            <li class="step"><span class="step-no">3</span>Xem trước &amp; sửa</li>
+            <li class="step"><span class="step-no">4</span>Nhập</li>
+          </ol>
+          <section class="card">
+            <div class="file-pill mb-16"><i data-lucide="file-spreadsheet" class="ic-20"></i><span class="grow"><b>DS_5A_2026-2027.xlsx</b><span class="person-sub">Trang tính “Lop5A” · 35 dòng dữ liệu · 8 cột</span></span><button class="btn btn-ghost" type="button" data-show="s1" data-group="step">Đổi file</button></div>
+            <p class="body-sm mb-12">App đã đoán sẵn. Cô kiểm tra cột bên phải; cột không cần thì chọn <b>“Không nhập”</b>.</p>
+            <div class="tbl-wrap">
+              <table class="tbl map-tbl stack-sm">
+                <caption class="sr-only">Ghép cột trong file với trường dữ liệu của Sprout</caption>
+                <thead><tr><th scope="col">Cột trong file</th><th scope="col">Ví dụ (dòng 1)</th><th scope="col">Nhập vào</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Họ và tên</b></td><td>Nguyễn Minh Khang</td><td><select class="select" aria-label="Họ và tên nhập vào"><option>Họ tên đầy đủ (tự tách họ, đệm, tên)</option></select></td></tr>
+                  <tr><td><b>Ngày sinh</b></td><td>01/01/2015</td><td><select class="select" aria-label="Ngày sinh nhập vào"><option>Ngày sinh (ngày/tháng/năm)</option></select></td></tr>
+                  <tr><td><b>GT</b></td><td>Nam</td><td><select class="select" aria-label="GT nhập vào"><option>Giới tính (Nam / Nữ)</option></select></td></tr>
+                  <tr><td><b>Tổ</b></td><td>1</td><td><select class="select" aria-label="Tổ nhập vào"><option>Tổ</option></select></td></tr>
+                  <tr><td><b>Họ tên cha/mẹ</b></td><td>Phạm Thu Hà</td><td><select class="select" aria-label="Họ tên cha mẹ nhập vào"><option>Phụ huynh – họ tên</option></select></td></tr>
+                  <tr><td><b>SĐT</b></td><td><span class="sensitive"><span>0123 ••• 137</span></span></td><td><select class="select" aria-label="SĐT nhập vào"><option>Phụ huynh – số điện thoại</option></select></td></tr>
+                  <tr><td><b>Mã định danh</b></td><td>•••••••••••• <span class="person-sub">ẩn trong xem trước</span></td><td><select class="select" aria-label="Mã định danh nhập vào"><option>Không nhập (app không cần)</option></select></td></tr>
+                  <tr><td><b>Dân tộc</b></td><td>Kinh</td><td><select class="select" aria-label="Dân tộc nhập vào"><option>Không nhập</option><option>Ghi chú</option></select></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="caption soft-ink mt-12 row gap-4"><i data-lucide="shield-check" class="ic-14"></i> Mặc định <b>không nhập</b> cột mã định danh/CCCD, địa chỉ, dân tộc — chỉ giữ dữ liệu cần cho việc của lớp.</p>
+            <div class="modal-foot"><button class="btn btn-outline" type="button" data-show="s1" data-group="step">Quay lại</button><button class="btn btn-primary" type="button" data-show="s3" data-group="step">Xem trước <i data-lucide="arrow-right" class="ic-16"></i></button></div>
+          </section>
+        </div>
+
+        <!-- Bước 3: xem trước -->
+        <div id="s3" data-variant-group="step" hidden>
+          <ol class="stepper" aria-label="Các bước nhập">
+            <li class="step is-done"><span class="step-no"><i data-lucide="check" class="ic-16"></i></span>Chọn file</li>
+            <li class="step is-done"><span class="step-no"><i data-lucide="check" class="ic-16"></i></span>Ghép cột</li>
+            <li class="step" aria-current="step"><span class="step-no">3</span>Xem trước &amp; sửa</li>
+            <li class="step"><span class="step-no">4</span>Nhập</li>
+          </ol>
+          <div class="summary mb-16">
+            <div class="stat-card"><p class="caption">Dòng trong file</p><p class="stat">35</p></div>
+            <div class="stat-card"><p class="caption">Khớp HS đã có</p><p class="stat">32</p></div>
+            <div class="stat-card"><p class="caption">Học sinh mới</p><p class="stat">1</p></div>
+            <div class="stat-card" style="background:var(--color-warning-50)"><p class="caption">Cần cô xem lại</p><p class="stat">2</p></div>
+          </div>
+          <div class="alert alert-warning mb-12"><i data-lucide="users" class="ic-18"></i><div><p class="alert-title">Sau khi nhập, lớp 5A sẽ có 36/35 học sinh, vượt sĩ số tối đa đã cài.</p><p>Vẫn nhập được — app chỉ nhắc để cô báo nhà trường. (Sĩ số tối đa: Cài đặt · khoản 3 Điều 16, TT15/2026.)</p></div></div>
+          <section class="card">
+            <div class="row row-wrap gap-12 mb-12">
+              <div class="filters" role="group" aria-label="Lọc dòng">
+                <button class="filter-chip" type="button" aria-pressed="false">Tất cả <span class="count">35</span></button>
+                <button class="filter-chip" type="button" aria-pressed="true">Cần xem lại <span class="count">2</span></button>
+                <button class="filter-chip" type="button" aria-pressed="false">Mới <span class="count">1</span></button>
+                <button class="filter-chip" type="button" aria-pressed="false">Khớp <span class="count">32</span></button>
+              </div>
+            </div>
+            <div class="tbl-wrap">
+              <table class="tbl stack-sm">
+                <caption class="sr-only">Xem trước các dòng sẽ nhập</caption>
+                <thead><tr><th class="stt" scope="col">Dòng</th><th scope="col">Họ tên</th><th scope="col">Ngày sinh</th><th scope="col">Phụ huynh · SĐT</th><th scope="col">Kết quả kiểm tra</th></tr></thead>
+                <tbody>
+                  <tr class="is-error-row"><td class="stt">12</td><td><b>Lý Hoàng Nam</b></td><td>31/02/2015</td><td>Lý Thị Mai · <span class="sensitive"><span>0123 ••• 112</span></span></td><td class="sm-full"><span class="row-state rs-error"><i data-lucide="pencil" class="ic-14"></i> Ngày sinh không có thật</span><div class="fix mt-4"><label><span class="sr-only">Sửa ngày sinh dòng 12</span><input class="input" value="" placeholder="dd/mm/yyyy"></label><button class="btn btn-ghost" type="button">Bỏ qua dòng</button></div></td></tr>
+                  <tr class="is-error-row"><td class="stt">30</td><td><i class="muted">(trống)</i></td><td>14/08/2015</td><td>Phạm Thị Duyên · <span class="sensitive"><span>0123 ••• 130</span></span></td><td class="sm-full"><span class="row-state rs-error"><i data-lucide="pencil" class="ic-14"></i> Thiếu họ tên</span><div class="fix mt-4"><label><span class="sr-only">Nhập họ tên dòng 30</span><input class="input" placeholder="Họ tên học sinh"></label><button class="btn btn-ghost" type="button">Bỏ qua dòng</button></div></td></tr>
+                  <tr><td class="stt">35</td><td><b>Trương Bảo Long</b></td><td>09/03/2015</td><td>Trương Thị Nga · <span class="sensitive"><span>0123 ••• 236</span></span></td><td><span class="row-state rs-new"><i data-lucide="user-plus" class="ic-14"></i> Mới · vào lớp từ đầu năm</span></td></tr>
+                  <tr><td class="stt">1</td><td>Nguyễn Minh Khang</td><td>01/01/2015</td><td>Phạm Thu Hà · <span class="sensitive"><span>0123 ••• 137</span></span></td><td><span class="row-state rs-match"><i data-lucide="check" class="ic-14"></i> Khớp · không đổi</span></td></tr>
+                  <tr><td class="stt">2</td><td>Trần Bảo Ngọc</td><td>—</td><td>Lê Thị Hương · <span class="sensitive"><span>0123 ••• 102</span></span></td><td><span class="row-state rs-match"><i data-lucide="check" class="ic-14"></i> Khớp · điền SĐT còn trống</span></td></tr>
+                  <tr><td colspan="5" class="caption muted" style="height:44px">… 30 dòng khớp khác (bấm “Khớp” để xem)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="caption soft-ink mt-12 row gap-4"><i data-lucide="info" class="ic-14"></i> 1 em đang học không có trong file: <b>Đặng Phương Nhi</b> (chuyển đến 05/10/2026) — giữ nguyên.</p>
+            <div class="modal-foot"><button class="btn btn-outline" type="button" data-show="s2" data-group="step">Quay lại</button><button class="btn btn-primary" type="button" data-show="m-over" data-group="modal">Nhập 33 dòng <span class="caption" style="color:#fff">(bỏ qua 2)</span></button></div>
+          </section>
+        </div>
+
+        <!-- Bước 4: xong -->
+        <div id="s4" data-variant-group="step" hidden>
+          <ol class="stepper" aria-label="Các bước nhập">
+            <li class="step is-done"><span class="step-no"><i data-lucide="check" class="ic-16"></i></span>Chọn file</li>
+            <li class="step is-done"><span class="step-no"><i data-lucide="check" class="ic-16"></i></span>Ghép cột</li>
+            <li class="step is-done"><span class="step-no"><i data-lucide="check" class="ic-16"></i></span>Xem trước &amp; sửa</li>
+            <li class="step is-done" aria-current="step"><span class="step-no"><i data-lucide="check" class="ic-16"></i></span>Nhập</li>
+          </ol>
+          <section class="card">
+            <div class="empty">
+              <i data-lucide="circle-check" class="ic-24" style="width:40px!important;height:40px!important;color:var(--color-success-700)"></i>
+              <h2 class="h3">Đã nhập danh sách lớp 5A</h2>
+              <p>32 em khớp (1 em được điền SĐT còn trống) · 1 em mới (Trương Bảo Long) · 2 dòng bỏ qua — Lý Hoàng Nam, Phạm Nhật Minh giữ nguyên dữ liệu cũ. Lớp 5A hiện có <b>36/35</b> học sinh.</p>
+              <div class="row row-wrap" style="justify-content:center"><button class="btn btn-outline" type="button"><i data-lucide="undo-2" class="ic-16"></i> Hoàn tác lần nhập này</button><a class="btn btn-primary" href="danh-sach-hs.html">Xem danh sách</a></div>
+              <p class="caption muted">Hoàn tác được trong 10 phút hoặc đến khi cô sửa dữ liệu khác.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ================= XUẤT ================= -->
+      <section id="p-export" role="tabpanel" aria-labelledby="tab-export" hidden>
+        <div class="two-col">
+          <section class="card">
+            <div class="card-title"><h2>Xuất danh sách lớp 5A</h2></div>
+            <div class="stack gap-16">
+              <fieldset class="fieldset"><legend class="label mb-8">Định dạng</legend>
+                <div class="seg" role="radiogroup" aria-label="Định dạng"><button type="button" role="radio" aria-checked="true">CSV (UTF-8)</button><button type="button" role="radio" aria-checked="false">Excel .xlsx</button></div>
+                <p class="hint mt-4">CSV mở được bằng Excel, giữ đúng dấu tiếng Việt.</p>
+              </fieldset>
+              <fieldset class="fieldset"><legend class="label">Cột</legend>
+                <div class="col-checks">
+                  <label class="check"><input type="checkbox" checked> STT</label>
+                  <label class="check"><input type="checkbox" checked> Họ tên</label>
+                  <label class="check"><input type="checkbox" checked> Ngày sinh</label>
+                  <label class="check"><input type="checkbox" checked> Giới tính</label>
+                  <label class="check"><input type="checkbox" checked> Tổ</label>
+                  <label class="check"><input type="checkbox" checked> Trạng thái học tập</label>
+                  <label class="check"><input type="checkbox"> Phụ huynh – họ tên</label>
+                  <label class="check"><input type="checkbox"> <span>Phụ huynh – SĐT <span class="person-sub">Chỉ bật khi thật cần</span></span></label>
+                  <label class="check"><input type="checkbox"> Tag / ghi chú</label>
+                </div>
+              </fieldset>
+              <label class="check"><input type="checkbox"> <span>Gồm học sinh đã chuyển đi <span class="person-sub">1 em · Phùng Gia Khang (02/10/2026)</span></span></label>
+              <div><p class="label mb-8">Dòng đầu file</p><p class="codeline">stt,ho_ten,ngay_sinh,gioi_tinh,to,trang_thai</p></div>
+              <button class="btn btn-primary" type="button" style="width:fit-content"><i data-lucide="download" class="ic-18"></i> Tải file (35 dòng)</button>
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-title"><h2>Lưu ý dữ liệu cá nhân</h2></div>
+            <ul class="body-sm stack gap-8" style="padding-left:18px;margin:0">
+              <li>File tạo ngay trên máy, không gửi đi đâu.</li>
+              <li>Cột mức đánh giá, điểm, nhận xét <b>không có</b> ở đây — xuất cho học bạ số nằm trong <a class="link" href="so-diem.html">Sổ theo dõi kết quả</a>.</li>
+              <li>Danh bạ phụ huynh chỉ xuất khi cô bật cột SĐT. Cất file ở nơi an toàn, không gửi vào nhóm chung của lớp.</li>
+            </ul>
+            <a class="btn btn-outline mt-16" href="so-chu-nhiem.html"><i data-lucide="book-open-check" class="ic-18"></i> In Sổ chủ nhiệm</a>
+          </section>
+        </div>
+      </section>
+
+      <div class="mock-note">
+        <h2>Ghi chú thiết kế (không thuộc giao diện)</h2>
+        <ul>
+          <li>4 bước rõ ràng; bước 3 mặc định lọc “Cần xem lại” để GV sửa ngay. Lỗi dữ liệu là việc của GV → <b>cam</b> + icon bút, không đỏ.</li>
+          <li>Khớp HS theo họ tên + ngày sinh; mặc định chỉ điền ô trống, không ghi đè, không xoá (an toàn với dữ liệu đã điểm danh/nhận xét).</li>
+          <li>Cảnh báo sĩ số 36/35 hiện sẵn ở bước 3 và hỏi lại lúc bấm Nhập (US-16): không chặn.</li>
+          <li>Tối thiểu hoá dữ liệu: cột mã định danh/CCCD, dân tộc mặc định “Không nhập”; xuất mặc định không có SĐT.</li>
+          <li>File minh hoạ có Trương Bảo Long (cùng tên minh hoạ ở modal đợt 1) và một lỗi ngày sinh 31/02 ở dòng của Lý Hoàng Nam (lỗi gõ trong file, không phải lỗi của em).</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Modal cảnh báo sĩ số -->
+<div class="modal-layer" id="m-over" data-variant-group="modal" hidden>
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="m-over-t" aria-describedby="m-over-d">
+    <span class="sheet-handle" aria-hidden="true"></span>
+    <div class="modal-head"><i data-lucide="users" class="ic-24" style="color:var(--color-warning-700)"></i><h2 class="h2" id="m-over-t">Vượt sĩ số tối đa</h2></div>
+    <p id="m-over-d" class="body">Lớp 5A sẽ có <b>36/35</b> học sinh, vượt sĩ số tối đa đã cài.</p>
+    <p class="body-sm soft-ink mt-8">Cô vẫn nhập được. Nên báo nhà trường nếu lớp thực tế đông hơn quy định.</p>
+    <div class="modal-foot"><button class="btn btn-outline" type="button" data-show="none" data-group="modal">Huỷ</button><button class="btn btn-primary" type="button" data-show="s4" data-group="step" onclick="document.getElementById('m-over').hidden=true">Vẫn nhập</button></div>
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="Điều hướng chính">
+  <a href="index.html"><i data-lucide="house"></i>Trang chủ</a>
+  <a href="lop-hoc.html" aria-current="page"><i data-lucide="school"></i>Lớp học</a>
+  <a class="tab-fab" href="diem-danh.html" aria-label="Điểm danh lớp 5A"><span><i data-lucide="user-check" class="ic-24"></i></span></a>
+  <a href="so-diem.html"><i data-lucide="clipboard-list"></i>Sổ điểm</a>
+  <button type="button"><i data-lucide="ellipsis"></i>Thêm</button>
+</nav>
+
+<div class="mock-bar no-print" aria-label="Xem trạng thái (mockup)">
+  <b>Bước:</b>
+  <button type="button" data-show="s1" data-group="step" aria-pressed="true">1</button>
+  <button type="button" data-show="s2" data-group="step" aria-pressed="false">2</button>
+  <button type="button" data-show="s3" data-group="step" aria-pressed="false">3</button>
+  <button type="button" data-show="s4" data-group="step" aria-pressed="false">4</button>
+  <b>Bước 1:</b>
+  <button type="button" data-show="f-reading" data-group="ferr">Đang đọc</button>
+  <button type="button" data-show="f-err" data-group="ferr">File lỗi</button>
+</div>
+</body>
+</html>

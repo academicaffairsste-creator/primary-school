@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thành phần giao diện · Sprout (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sprout.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<script src="mock.js" defer></script>
+<style>
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 24px 80px; }
+  .sec { margin-top: 28px; }
+  .sec > h2 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  .demo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; }
+  .swatch { display: grid; grid-template-columns: 44px 1fr; gap: 8px; align-items: center; font-size: 12px; }
+  .swatch i { width: 44px; height: 32px; border-radius: 8px; display: block; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+  code { font-size: 12px; }
+</style>
+</head>
+<body>
+<main class="wrap" id="noi-dung">
+  <p class="caption muted"><a class="link" href="index.html">← Mục lục mockup</a></p>
+  <h1 class="h1 mt-8">Thành phần giao diện Sprout</h1>
+  <p class="page-sub">Bảng tra nhanh cho đợt 2: class trong <code>sprout.css</code> và mọi trạng thái. Bật <button class="btn btn-soft" type="button" data-mask-toggle role="switch" aria-checked="false" style="vertical-align:middle">Che kết quả</button> để xem dữ liệu nhạy cảm bị che.</p>
+
+  <section class="sec"><h2>Màu chữ/nền đã dùng (tỉ lệ tương phản WCAG)</h2>
+    <div class="grid2">
+      <div class="stack">
+        <div class="swatch"><i style="background:#1f7d47"></i><span><b>brand-600</b> nền nút · chữ trắng 5.14:1</span></div>
+        <div class="swatch"><i style="background:#186a3b"></i><span><b>brand-700</b> chữ xanh nhỏ · 6.64:1 trên trắng, 5.19:1 trên brand-200</span></div>
+        <div class="swatch"><i style="background:#17703a"></i><span><b>success-700</b> ✓ trên trắng 6.15:1 · trên success-50 5.52:1</span></div>
+        <div class="swatch"><i style="background:#0752c4"></i><span><b>sky-700</b> trên sky-200 5.72:1 (Có phép, mức H)</span></div>
+      </div>
+      <div class="stack">
+        <div class="swatch"><i style="background:#a85a05"></i><span><b>warning-700</b> trên warning-50 4.54:1 (Không phép, cờ GV)</span></div>
+        <div class="swatch"><i style="background:#4b2fb8"></i><span><b>violet-700</b> trên violet-50 7.29:1 (Muộn, tag hỗ trợ, che)</span></div>
+        <div class="swatch"><i style="background:#44546f"></i><span><b>ink-600</b> trên surface-muted 6.93:1 (Đã chuyển đi)</span></div>
+        <div class="swatch"><i style="background:#5b6b84"></i><span><b>ink-500</b> chữ mờ · 5.41 trắng · 4.98 nền app · <b>4.44 trên sky-200 (KHÔNG dùng)</b></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec"><h2>Nút <code>.btn</code></h2>
+    <div class="demo">
+      <button class="btn btn-primary" type="button"><i data-lucide="plus" class="ic-18"></i> Primary</button>
+      <button class="btn btn-soft" type="button">Soft</button>
+      <button class="btn btn-outline" type="button">Outline</button>
+      <button class="btn btn-ghost" type="button">Ghost</button>
+      <button class="btn btn-danger" type="button">Danger</button>
+      <button class="btn btn-danger-outline" type="button">Danger outline</button>
+      <button class="btn btn-dashed" type="button"><i data-lucide="plus" class="ic-16"></i> Thêm hoạt động</button>
+      <button class="btn btn-primary btn-lg" type="button">Lớn 48px</button>
+      <button class="btn btn-primary" type="button" disabled title="Sắp có ở bản sau">Disabled</button>
+      <button class="btn btn-primary" type="button" aria-busy="true"><span class="spinner"></span> Đang lưu…</button>
+      <button class="btn-icon bordered" type="button" aria-label="Thêm"><i data-lucide="ellipsis"></i></button>
+    </div>
+  </section>
+
+  <section class="sec"><h2>Chip, tag, trạng thái, cờ, mức</h2>
+    <div class="demo">
+      <span class="chip tone-success">success</span><span class="chip tone-sky">sky</span><span class="chip tone-warning">warning</span><span class="chip tone-violet">violet</span><span class="chip tone-teal">teal</span><span class="chip tone-pink">pink</span><span class="chip tone-brand">brand</span><span class="chip tone-muted">Sắp có</span><span class="chip tone-violet">Mẫu</span>
+    </div>
+    <div class="demo mt-12">
+      <span class="chip chip-lg tag-positive sensitive">Chăm chỉ</span><span class="chip chip-lg tag-support sensitive">Cần luyện đọc</span><span class="chip chip-lg tag-neutral sensitive">Lớp trưởng</span>
+      <span class="flag sensitive"><i data-lucide="flag" class="ic-14"></i> Cần quan tâm</span>
+      <span class="status status-studying">Đang học</span><span class="status status-in">Chuyển đến 05/10/2026</span><span class="status status-out">Đã chuyển đi 02/10/2026</span>
+    </div>
+    <div class="demo mt-12">
+      <span class="level positive sensitive">T</span><span class="level standard sensitive">H</span><span class="level support sensitive">C</span><span class="level none">—</span>
+      <span class="caption muted">Mức đọc <code>tone</code> từ cấu hình đánh giá (positive/standard/support/none). “C” trung tính, không cam/đỏ.</span>
+    </div>
+    <div class="demo mt-12">
+      <span class="week"><span class="wd wd-C">✓</span><span class="wd wd-P">P</span><span class="wd wd-K">K</span><span class="wd wd-M">M</span><span class="wd wd-future">–</span><span class="wd wd-C wd-today">✓</span></span>
+      <span class="caption muted">Ô điểm danh tuần: có mặt · có phép · không phép · muộn · chưa tới · hôm nay</span>
+    </div>
+  </section>
+
+  <section class="sec"><h2>Chip lọc, tab, segmented, công tắc</h2>
+    <div class="demo">
+      <button class="filter-chip" type="button" aria-pressed="true">Tất cả <span class="count">35</span></button>
+      <button class="filter-chip" type="button" aria-pressed="false"><i data-lucide="flag" class="ic-16"></i> Cần quan tâm <span class="count">3</span></button>
+    </div>
+    <div class="demo mt-12">
+      <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" aria-controls="tp1" type="button">Môn học</button><button class="tab" role="tab" aria-selected="false" aria-controls="tp2" type="button">Phẩm chất</button><button class="tab" role="tab" aria-selected="false" aria-controls="tp3" type="button">NL chung</button></div>
+      <span id="tp1" role="tabpanel" class="caption muted">Panel 1</span><span id="tp2" role="tabpanel" class="caption muted" hidden>Panel 2</span><span id="tp3" role="tabpanel" class="caption muted" hidden>Panel 3</span>
+    </div>
+    <div class="demo mt-12">
+      <div class="tabs-line" role="tablist" style="width:100%"><button class="tab" role="tab" aria-selected="true" type="button">Theo kỳ</button><button class="tab" role="tab" aria-selected="false" type="button">Cả năm</button></div>
+    </div>
+    <div class="demo mt-12">
+      <div class="seg" role="radiogroup" aria-label="Mức"><button type="button" role="radio" aria-checked="true">T</button><button type="button" role="radio" aria-checked="false">H</button><button type="button" role="radio" aria-checked="false">C</button></div>
+      <button class="switch" type="button" role="switch" aria-checked="true"><span class="switch-ui" aria-hidden="true"></span>Công tắc bật</button>
+      <button class="switch" type="button" role="switch" aria-checked="false"><span class="switch-ui" aria-hidden="true"></span>Công tắc tắt</button>
+      <button class="pill-btn mask-toggle" type="button" role="switch" aria-checked="false" data-mask-toggle><i data-lucide="eye-off" class="ic-18"></i>Che kết quả<span class="switch-track" aria-hidden="true"></span></button>
+    </div>
+  </section>
+
+  <section class="sec"><h2>Form</h2>
+    <div class="card" style="max-width:640px">
+      <div class="form-grid">
+        <div class="field"><label class="label" for="f1">Họ và tên <span class="req">*</span></label><input class="input" id="f1" placeholder="Ví dụ: Nguyễn An"></div>
+        <div class="field"><label class="label" for="f2">Tổ</label><select class="select" id="f2"><option>Tổ 1</option></select></div>
+        <div class="field has-error"><label class="label" for="f3">Điểm KTĐK</label><input class="input" id="f3" value="8,5" style="width:80px;text-align:center" aria-invalid="true" aria-describedby="f3e"><p class="error-text" id="f3e"><i data-lucide="circle-alert" class="ic-14"></i> Điểm bài kiểm tra là số nguyên từ 0 đến 10.</p></div>
+        <div class="field"><label class="label" for="f4">Sĩ số tối đa</label><input class="input" id="f4" value="35" inputmode="numeric"><p class="hint">Khoản 3 Điều 16, TT15/2026 — tỉnh có thể quy định thấp hơn.</p></div>
+        <div class="field span-2"><label class="label" for="f5">Nhận xét</label><textarea class="textarea" id="f5" placeholder="Không bắt buộc"></textarea></div>
+        <label class="check span-2"><input type="checkbox" checked> Số Zalo giống số điện thoại</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec"><h2>Thông báo trong trang, toast</h2>
+    <div class="grid2">
+      <div class="stack">
+        <div class="alert alert-info"><i data-lucide="info" class="ic-18"></i><span>Dữ liệu chỉ nằm trên máy này. Hãy sao lưu thường xuyên.</span></div>
+        <div class="alert alert-sample"><i data-lucide="info" class="ic-18"></i><span>Bạn đang xem dữ liệu mẫu (lớp 5A hư cấu, 35 học sinh).</span></div>
+        <div class="alert alert-warning"><i data-lucide="triangle-alert" class="ic-18"></i><span>Lớp 5B: 36/35 — vượt sĩ số tối đa đã cài. (Cảnh báo chỉ cho việc của GV.)</span></div>
+        <div class="alert alert-error" role="alert"><i data-lucide="circle-alert" class="ic-18"></i><span>Không đọc được dữ liệu trên máy này. Cô thử tải lại trang.</span></div>
+        <div class="alert alert-success"><i data-lucide="circle-check" class="ic-18"></i><span>Đã khôi phục dữ liệu từ file sao lưu 01/12/2026.</span></div>
+        <div class="alert alert-mask"><i data-lucide="eye-off" class="ic-18"></i><span>Đang che kết quả để chiếu màn hình.</span></div>
+      </div>
+      <div class="stack">
+        <div class="toast toast-success" role="status"><i data-lucide="circle-check" class="ic-20"></i><span class="grow">Đã lưu điểm danh 02/12 · 33/35 có mặt.</span><button class="btn btn-ghost" type="button">Hoàn tác</button></div>
+        <div class="toast toast-info" role="status"><i data-lucide="info" class="ic-20"></i><span class="grow">Đã tạo file sao lưu. Nên cất vào Google Drive hoặc USB.</span></div>
+        <div class="toast toast-warning" role="status"><i data-lucide="trash-2" class="ic-20"></i><span class="grow">Đã xoá nhận xét ngày 14/11.</span><button class="btn btn-ghost" type="button">Hoàn tác</button></div>
+        <div class="toast toast-error" role="alert"><i data-lucide="circle-alert" class="ic-20"></i><span class="grow">Chưa lưu được. Dữ liệu vẫn còn trên màn hình.</span><button class="btn btn-ghost" type="button">Thử lại</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec"><h2>Rỗng · đang tải · placeholder hình</h2>
+    <div class="grid2">
+      <div class="card"><div class="empty"><div class="ph" style="width:240px;height:180px"><i data-lucide="image"></i>P13 · Trạng thái trống<small>240×180</small></div><p class="h3">Chưa có học liệu</p><p>Dán link Google Drive để dùng lại sau.</p><button class="btn btn-primary" type="button"><i data-lucide="plus" class="ic-18"></i> Thêm học liệu</button></div></div>
+      <div class="stack gap-16">
+        <div class="card"><div class="empty-inline"><i data-lucide="circle-check" class="ic-20"></i>Không có em nào cần quan tâm. Tuyệt vời!</div></div>
+        <div class="card stack gap-12" role="status"><span class="skeleton" style="height:16px;width:50%"></span><span class="skeleton" style="height:12px"></span><span class="skeleton" style="height:12px;width:80%"></span><span class="skeleton block" style="height:60px"></span><span class="sr-only">Đang tải…</span></div>
+        <div class="demo"><div class="ph" style="width:160px;height:90px">P8 · Slide<small>320×180</small></div><div class="ph" style="width:96px;height:96px">P12 · Mẹo<small>120×120</small></div><div class="ph ph-round" style="width:96px;height:96px">P7 · GV<small>96×96</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec"><h2>Avatar, tiến độ, ô điểm danh</h2>
+    <div class="demo"><span class="avatar av-28 av-1">A</span><span class="avatar av-32 av-2">B</span><span class="avatar av-3">LA</span><span class="avatar av-40 av-4">K</span><span class="avatar av-96 av-5">N</span>
+      <div style="width:220px"><div class="progress" role="progressbar" aria-valuenow="34" aria-valuemax="100" aria-label="Tiến độ"><span style="width:34%"></span></div><p class="caption muted mt-4">59/173 bài · 34%</p></div>
+    </div>
+    <div class="att-grid mt-16" style="grid-template-columns:repeat(4,minmax(0,160px))">
+      <div class="att" data-state="C"><span class="att-top"><span class="att-no">01</span><span class="att-mark">✓</span></span><span class="att-name">Minh Khang</span><span class="att-family">Nguyễn</span></div>
+      <div class="att" data-state="P"><span class="att-top"><span class="att-no">03</span><span class="att-mark">P · Có phép</span></span><span class="att-name">Gia Hân</span><span class="att-family">Lê</span></div>
+      <div class="att" data-state="K"><span class="att-top"><span class="att-no">04</span><span class="att-mark">K · Không phép</span></span><span class="att-name">Đức Anh</span><span class="att-family">Phạm</span></div>
+      <div class="att" data-state="M"><span class="att-top"><span class="att-no">22</span><span class="att-mark">M · Muộn</span></span><span class="att-name">Tuấn Kiệt</span><span class="att-family">Lâm</span></div>
+    </div>
+  </section>
+
+  <section class="sec"><h2>Bảng <code>.tbl</code> + menu dòng</h2>
+    <div class="card">
+      <div class="tbl-wrap" style="overflow:visible">
+        <table class="tbl stack-sm">
+          <thead><tr><th class="stt">STT</th><th>Họ tên</th><th>Ghi chú</th><th>Trạng thái</th><th class="act"><span class="sr-only">Thao tác</span></th></tr></thead>
+          <tbody>
+            <tr><td class="stt">01</td><td><a class="person" href="ho-so-hs.html"><span class="avatar av-28 av-4" aria-hidden="true">K</span><span><span class="person-name">Nguyễn Minh Khang</span><span class="person-sub">Tổ 1</span></span></a></td><td><span class="chip tag-positive sensitive">Chăm chỉ</span></td><td><span class="status status-studying">Đang học</span></td>
+              <td class="act"><details class="menu-wrap"><summary class="btn-icon" aria-label="Thao tác"><i data-lucide="ellipsis"></i></summary><div class="menu"><a href="ho-so-hs.html"><i data-lucide="user-round"></i> Mở hồ sơ</a><a href="#"><i data-lucide="log-out"></i> Chuyển đi…</a><hr><a class="danger" href="#"><i data-lucide="trash-2"></i> Xoá (chỉ khi nhập nhầm)</a></div></details></td></tr>
+            <tr><td class="stt">02</td><td><a class="person" href="ho-so-hs.html"><span class="avatar av-28 av-2" aria-hidden="true">N</span><span><span class="person-name">Trần Bảo Ngọc</span><span class="person-sub">Tổ 1</span></span></a></td><td>—</td><td><span class="status status-studying">Đang học</span></td><td class="act"><button class="btn-icon" type="button" aria-label="Thao tác"><i data-lucide="ellipsis"></i></button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec"><h2>Modal (xem trong trang)</h2>
+    <p class="body-sm">Mở thử: <button class="btn btn-outline" type="button" data-show="demo-modal" data-group="m">Mở modal</button> · Modal thật: <a class="link" href="danh-sach-hs-modal.html">danh-sach-hs-modal.html</a>, <a class="link" href="lop-hoc.html">lop-hoc.html</a> (Thêm lớp).</p>
+  </section>
+</main>
+
+<div id="demo-modal" data-variant-group="m" class="modal-layer" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dm-t">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="modal-head"><h2 id="dm-t" class="h2">Tiêu đề modal</h2><button class="btn-icon modal-close" type="button" aria-label="Đóng" data-show="none" data-group="m"><i data-lucide="x"></i></button></div>
+    <p class="body">Rộng tối đa 480 (form) hoặc 640 (<code>.modal-wide</code>). &lt; 768px thành bottom sheet.</p>
+    <div class="modal-foot"><button class="btn btn-outline" type="button" data-show="none" data-group="m">Huỷ</button><button class="btn btn-primary" type="button" data-show="none" data-group="m">Đồng ý</button></div>
+  </div>
+</div>
+</body>
+</html>

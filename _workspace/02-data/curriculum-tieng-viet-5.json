@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "subject": "Tiếng Việt",
+  "subjectSlug": "tieng-viet",
+  "grade": 5,
+  "series": "Kết nối tri thức với cuộc sống",
+  "seriesVerified": true,
+  "seriesNote": "Logo và chữ 'Kết nối tri thức với cuộc sống' trên các trang mục lục của cả hai tập. Chưa xem trang tên sách nên chưa ghi tác giả.",
+  "status": "complete",
+  "statusNote": "Chủ điểm, tuần, số bài, các phần trong bài và trang lấy từ Mục lục SGK. Chưa đọc thân bài nên objectives để trống, số tiết chưa có.",
+  "periodsPerYear": 245,
+  "periodsPerYearSource": "Chương trình GDPT 2018 (7 tiết/tuần), không lấy từ SGK",
+  "weekSource": "sgk",
+  "weekNote": "Mục lục SGK ghi rõ tuần cho từng bài (2 bài/tuần), nên weekEstimate ở môn này lấy đúng theo SGK, không phải ước lượng.",
+  "lessonNumberingNote": "Số bài đánh lại từ 1 ở tập hai (SGK tập hai: Bài 1–30). 'number' giữ đúng số in trong SGK; 'id' có tiền tố tập để không trùng.",
+  "books": [
+    {
+      "id": "tv5-t1",
+      "title": "Tiếng Việt 5 tập một",
+      "file": "documents/05-sgk-tieng-viet-5-tap-mot.pdf",
+      "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+      "pdfPageCount": 170,
+      "pdfPageOffset": 1,
+      "tocPages": [4, 5, 6]
+    },
+    {
+      "id": "tv5-t2",
+      "title": "Tiếng Việt 5 tập hai",
+      "file": "documents/05-sgk-tieng-viet-5-tap-hai.pdf",
+      "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+      "pdfPageCount": 162,
+      "pdfPageOffset": 1,
+      "tocPages": [3, 4, 5, 6]
+    }
+  ],
+  "topics": [
+    {
+      "id": "tv5-cd1", "number": 1, "type": "theme", "title": "Thế giới tuổi thơ", "semester": 1, "semesterEstimated": false,
+      "source": { "book": "Tiếng Việt 5 tập một", "page": 7, "pageEnd": 44 }, "objectives": [],
+      "lessons": [
+        { "id": "tv5-t1-b1", "number": 1, "title": "Thanh âm của gió", "periods": null, "weekEstimate": 1, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 8, "pageEnd": 12 },
+          "parts": [ { "type": "Đọc", "title": "Thanh âm của gió", "page": 8 }, { "type": "Luyện từ và câu", "title": "Luyện tập về danh từ, động từ, tính từ", "page": 10 }, { "type": "Viết", "title": "Tìm hiểu cách viết bài văn kể chuyện sáng tạo", "page": 11 } ] },
+        { "id": "tv5-t1-b2", "number": 2, "title": "Cánh đồng hoa", "periods": null, "weekEstimate": 1, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 13, "pageEnd": 17 },
+          "parts": [ { "type": "Đọc", "title": "Cánh đồng hoa", "page": 13 }, { "type": "Viết", "title": "Tìm hiểu cách viết bài văn kể chuyện sáng tạo (tiếp theo)", "page": 15 }, { "type": "Đọc mở rộng", "title": null, "page": 17 } ] },
+        { "id": "tv5-t1-b3", "number": 3, "title": "Tuổi Ngựa", "periods": null, "weekEstimate": 2, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 18, "pageEnd": 22 },
+          "parts": [ { "type": "Đọc", "title": "Tuổi Ngựa", "page": 18 }, { "type": "Luyện từ và câu", "title": "Đại từ", "page": 20 }, { "type": "Viết", "title": "Lập dàn ý cho bài văn kể chuyện sáng tạo", "page": 21 } ] },
+        { "id": "tv5-t1-b4", "number": 4, "title": "Bến sông tuổi thơ", "periods": null, "weekEstimate": 2, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 23, "pageEnd": 27 },
+          "parts": [ { "type": "Đọc", "title": "Bến sông tuổi thơ", "page": 23 }, { "type": "Viết", "title": "Viết bài văn kể chuyện sáng tạo", "page": 25 }, { "type": "Nói và nghe", "title": "Những câu chuyện thú vị", "page": 26 } ] },
+        { "id": "tv5-t1-b5", "number": 5, "title": "Tiếng hạt nảy mầm", "periods": null, "weekEstimate": 3, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 28, "pageEnd": 30 },
+          "parts": [ { "type": "Đọc", "title": "Tiếng hạt nảy mầm", "page": 28 }, { "type": "Luyện từ và câu", "title": "Luyện tập về đại từ", "page": 29 }, { "type": "Viết", "title": "Đánh giá, chỉnh sửa bài văn kể chuyện sáng tạo", "page": 30 } ] },
+        { "id": "tv5-t1-b6", "number": 6, "title": "Ngôi sao sân cỏ", "periods": null, "weekEstimate": 3, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 31, "pageEnd": 35 },
+          "parts": [ { "type": "Đọc", "title": "Ngôi sao sân cỏ", "page": 31 }, { "type": "Viết", "title": "Tìm hiểu cách viết báo cáo công việc", "page": 33 }, { "type": "Đọc mở rộng", "title": null, "page": 35 } ] },
+        { "id": "tv5-t1-b7", "number": 7, "title": "Bộ sưu tập độc đáo", "periods": null, "weekEstimate": 4, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 36, "pageEnd": 40 },
+          "parts": [ { "type": "Đọc", "title": "Bộ sưu tập độc đáo", "page": 36 }, { "type": "Luyện từ và câu", "title": "Luyện tập về đại từ (tiếp theo)", "page": 38 }, { "type": "Viết", "title": "Viết báo cáo công việc", "page": 39 } ] },
+        { "id": "tv5-t1-b8", "number": 8, "title": "Hành tinh kì lạ", "periods": null, "weekEstimate": 4, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 41, "pageEnd": 44 },
+          "parts": [ { "type": "Đọc", "title": "Hành tinh kì lạ", "page": 41 }, { "type": "Viết", "title": "Đánh giá, chỉnh sửa báo cáo công việc", "page": 43 }, { "type": "Nói và nghe", "title": "Những điểm vui chơi lí thú", "page": 44 } ] }
+      ]
+    },
+    {
+      "id": "tv5-cd2", "number": 2, "type": "theme", "title": "Thiên nhiên kì thú", "semester": 1, "semesterEstimated": false,
+      "source": { "book": "Tiếng Việt 5 tập một", "page": 45, "pageEnd": 79 }, "objectives": [],
+      "lessons": [
+        { "id": "tv5-t1-b9", "number": 9, "title": "Trước cổng trời", "periods": null, "weekEstimate": 5, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 46, "pageEnd": 50 },
+          "parts": [ { "type": "Đọc", "title": "Trước cổng trời", "page": 46 }, { "type": "Luyện từ và câu", "title": "Từ đồng nghĩa", "page": 47 }, { "type": "Viết", "title": "Tìm hiểu cách viết bài văn tả phong cảnh", "page": 49 } ] },
+        { "id": "tv5-t1-b10", "number": 10, "title": "Kì diệu rừng xanh", "periods": null, "weekEstimate": 5, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 51, "pageEnd": 55 },
+          "parts": [ { "type": "Đọc", "title": "Kì diệu rừng xanh", "page": 51 }, { "type": "Viết", "title": "Tìm hiểu cách viết bài văn tả phong cảnh (tiếp theo)", "page": 53 }, { "type": "Đọc mở rộng", "title": null, "page": 54 } ] },
+        { "id": "tv5-t1-b11", "number": 11, "title": "Hang Sơn Đoòng – những điều kì thú", "periods": null, "weekEstimate": 6, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 56, "pageEnd": 59 },
+          "parts": [ { "type": "Đọc", "title": "Hang Sơn Đoòng – những điều kì thú", "page": 56 }, { "type": "Luyện từ và câu", "title": "Luyện tập về từ đồng nghĩa", "page": 58 }, { "type": "Viết", "title": "Viết mở bài và kết bài cho bài văn tả phong cảnh", "page": 59 } ] },
+        { "id": "tv5-t1-b12", "number": 12, "title": "Những hòn đảo trên vịnh Hạ Long", "periods": null, "weekEstimate": 6, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 60, "pageEnd": 63 },
+          "parts": [ { "type": "Đọc", "title": "Những hòn đảo trên vịnh Hạ Long", "page": 60 }, { "type": "Viết", "title": "Quan sát phong cảnh", "page": 61 }, { "type": "Nói và nghe", "title": "Bảo tồn động vật hoang dã", "page": 63 } ] },
+        { "id": "tv5-t1-b13", "number": 13, "title": "Mầm non", "periods": null, "weekEstimate": 7, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 64, "pageEnd": 67 },
+          "parts": [ { "type": "Đọc", "title": "Mầm non", "page": 64 }, { "type": "Luyện từ và câu", "title": "Từ đa nghĩa", "page": 65 }, { "type": "Viết", "title": "Lập dàn ý cho bài văn tả phong cảnh", "page": 67 } ] },
+        { "id": "tv5-t1-b14", "number": 14, "title": "Những ngọn núi nóng rẫy", "periods": null, "weekEstimate": 7, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 68, "pageEnd": 71 },
+          "parts": [ { "type": "Đọc", "title": "Những ngọn núi nóng rẫy", "page": 68 }, { "type": "Viết", "title": "Viết đoạn văn tả phong cảnh", "page": 70 }, { "type": "Đọc mở rộng", "title": null, "page": 71 } ] },
+        { "id": "tv5-t1-b15", "number": 15, "title": "Bài ca về mặt trời", "periods": null, "weekEstimate": 8, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 72, "pageEnd": 75 },
+          "parts": [ { "type": "Đọc", "title": "Bài ca về mặt trời", "page": 72 }, { "type": "Luyện từ và câu", "title": "Luyện tập về từ đa nghĩa", "page": 74 }, { "type": "Viết", "title": "Viết bài văn tả phong cảnh", "page": 75 } ] },
+        { "id": "tv5-t1-b16", "number": 16, "title": "Xin chào, Xa-ha-ra", "periods": null, "weekEstimate": 8, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 76, "pageEnd": 79 },
+          "parts": [ { "type": "Đọc", "title": "Xin chào, Xa-ha-ra", "page": 76 }, { "type": "Viết", "title": "Đánh giá, chỉnh sửa bài văn tả phong cảnh", "page": 78 }, { "type": "Nói và nghe", "title": "Cảnh đẹp thiên nhiên", "page": 79 } ] }
+      ]
+    },
+    {
+      "id": "tv5-ontap-gk1", "number": null, "type": "review", "title": "Ôn tập và Đánh giá giữa học kì I", "semester": 1, "semesterEstimated": false,
+      "source": { "book": "Tiếng Việt 5 tập một", "page": 80, "pageEnd": 87 }, "objectives": [],
+      "lessons": [
+        { "id": "tv5-t1-ontap-gk1", "number": null, "title": "Ôn tập và Đánh giá giữa học kì I", "periods": null, "weekEstimate": 9, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 80, "pageEnd": 87 }, "parts": [] }
+      ]
+    },
+    {
+      "id": "tv5-cd3", "number": 3, "type": "theme", "title": "Trên con đường học tập", "semester": 1, "semesterEstimated": false,
+      "source": { "book": "Tiếng Việt 5 tập một", "page": 88, "pageEnd": 120 }, "objectives": [],
+      "lessons": [
+        { "id": "tv5-t1-b17", "number": 17, "title": "Thư gửi các học sinh", "periods": null, "weekEstimate": 10, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 89, "pageEnd": 93 },
+          "parts": [ { "type": "Đọc", "title": "Thư gửi các học sinh", "page": 89 }, { "type": "Luyện từ và câu", "title": "Sử dụng từ điển", "page": 90 }, { "type": "Viết", "title": "Tìm hiểu cách viết đoạn văn giới thiệu nhân vật trong một cuốn sách", "page": 91 } ] },
+        { "id": "tv5-t1-b18", "number": 18, "title": "Tấm gương tự học", "periods": null, "weekEstimate": 10, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 94, "pageEnd": 97 },
+          "parts": [ { "type": "Đọc", "title": "Tấm gương tự học", "page": 94 }, { "type": "Viết", "title": "Tìm ý cho đoạn văn giới thiệu nhân vật trong một cuốn sách", "page": 96 }, { "type": "Đọc mở rộng", "title": null, "page": 97 } ] },
+        { "id": "tv5-t1-b19", "number": 19, "title": "Trải nghiệm để sáng tạo", "periods": null, "weekEstimate": 11, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 98, "pageEnd": 101 },
+          "parts": [ { "type": "Đọc", "title": "Trải nghiệm để sáng tạo", "page": 98 }, { "type": "Luyện từ và câu", "title": "Luyện tập sử dụng từ điển", "page": 100 }, { "type": "Viết", "title": "Viết đoạn văn giới thiệu nhân vật trong một cuốn sách", "page": 101 } ] },
+        { "id": "tv5-t1-b20", "number": 20, "title": "Khổ luyện thành tài", "periods": null, "weekEstimate": 11, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 102, "pageEnd": 104 },
+          "parts": [ { "type": "Đọc", "title": "Khổ luyện thành tài", "page": 102 }, { "type": "Viết", "title": "Đánh giá, chỉnh sửa đoạn văn giới thiệu nhân vật trong một cuốn sách", "page": 104 }, { "type": "Nói và nghe", "title": "Cuốn sách tôi yêu", "page": 104 } ] },
+        { "id": "tv5-t1-b21", "number": 21, "title": "Thế giới trong trang sách", "periods": null, "weekEstimate": 12, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 105, "pageEnd": 109 },
+          "parts": [ { "type": "Đọc", "title": "Thế giới trong trang sách", "page": 105 }, { "type": "Luyện từ và câu", "title": "Dấu gạch ngang", "page": 106 }, { "type": "Viết", "title": "Tìm hiểu cách viết đoạn văn thể hiện tình cảm, cảm xúc về một câu chuyện", "page": 108 } ] },
+        { "id": "tv5-t1-b22", "number": 22, "title": "Từ những câu chuyện ấu thơ", "periods": null, "weekEstimate": 12, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 110, "pageEnd": 113 },
+          "parts": [ { "type": "Đọc", "title": "Từ những câu chuyện ấu thơ", "page": 110 }, { "type": "Viết", "title": "Tìm ý cho đoạn văn thể hiện tình cảm, cảm xúc về một câu chuyện", "page": 112 }, { "type": "Đọc mở rộng", "title": null, "page": 113 } ] },
+        { "id": "tv5-t1-b23", "number": 23, "title": "Giới thiệu sách Dế Mèn phiêu lưu kí", "periods": null, "weekEstimate": 13, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 114, "pageEnd": 116 },
+          "parts": [ { "type": "Đọc", "title": "Giới thiệu sách Dế Mèn phiêu lưu kí", "page": 114 }, { "type": "Luyện từ và câu", "title": "Luyện tập về dấu gạch ngang", "page": 115 }, { "type": "Viết", "title": "Viết đoạn văn thể hiện tình cảm, cảm xúc về một câu chuyện", "page": 116 } ] },
+        { "id": "tv5-t1-b24", "number": 24, "title": "Tinh thần học tập của nhà Phi-lít", "periods": null, "weekEstimate": 13, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 117, "pageEnd": 120 },
+          "parts": [ { "type": "Đọc", "title": "Tinh thần học tập của nhà Phi-lít", "page": 117 }, { "type": "Viết", "title": "Đánh giá, chỉnh sửa đoạn văn thể hiện tình cảm, cảm xúc về một câu chuyện", "page": 119 }, { "type": "Nói và nghe", "title": "Lợi ích của tự học", "page": 120 } ] }
+      ]
+    },
+    {
+      "id": "tv5-cd4", "number": 4, "type": "theme", "title": "Nghệ thuật muôn màu", "semester": 1, "semesterEstimated": false,
+      "source": { "book": "Tiếng Việt 5 tập một", "page": 121, "pageEnd": 157 }, "objectives": [],
+      "lessons": [
+        { "id": "tv5-t1-b25", "number": 25, "title": "Tiếng đàn ba-la-lai-ca trên sông Đà", "periods": null, "weekEstimate": 14, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 122, "pageEnd": 126 },
+          "parts": [ { "type": "Đọc", "title": "Tiếng đàn ba-la-lai-ca trên sông Đà", "page": 122 }, { "type": "Luyện từ và câu", "title": "Biện pháp điệp từ, điệp ngữ", "page": 123 }, { "type": "Viết", "title": "Tìm hiểu cách viết đoạn văn thể hiện tình cảm, cảm xúc về một bài thơ", "page": 125 } ] },
+        { "id": "tv5-t1-b26", "number": 26, "title": "Trí tưởng tượng phong phú", "periods": null, "weekEstimate": 14, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 127, "pageEnd": 131 },
+          "parts": [ { "type": "Đọc", "title": "Trí tưởng tượng phong phú", "page": 127 }, { "type": "Viết", "title": "Tìm ý cho đoạn văn thể hiện tình cảm, cảm xúc về một bài thơ", "page": 129 }, { "type": "Đọc mở rộng", "title": null, "page": 131 } ] },
+        { "id": "tv5-t1-b27", "number": 27, "title": "Tranh làng Hồ", "periods": null, "weekEstimate": 15, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 132, "pageEnd": 135 },
+          "parts": [ { "type": "Đọc", "title": "Tranh làng Hồ", "page": 132 }, { "type": "Luyện từ và câu", "title": "Luyện tập về điệp từ, điệp ngữ", "page": 134 }, { "type": "Viết", "title": "Viết đoạn văn thể hiện tình cảm, cảm xúc về một bài thơ", "page": 135 } ] },
+        { "id": "tv5-t1-b28", "number": 28, "title": "Tập hát quan họ", "periods": null, "weekEstimate": 15, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 136, "pageEnd": 139 },
+          "parts": [ { "type": "Đọc", "title": "Tập hát quan họ", "page": 136 }, { "type": "Viết", "title": "Đánh giá, chỉnh sửa đoạn văn thể hiện tình cảm, cảm xúc về một bài thơ", "page": 138 }, { "type": "Nói và nghe", "title": "Chương trình nghệ thuật em yêu thích", "page": 139 } ] },
+        { "id": "tv5-t1-b29", "number": 29, "title": "Phim hoạt hình Chú ốc sên bay", "periods": null, "weekEstimate": 16, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 140, "pageEnd": 144 },
+          "parts": [ { "type": "Đọc", "title": "Phim hoạt hình Chú ốc sên bay", "page": 140 }, { "type": "Luyện từ và câu", "title": "Kết từ", "page": 141 }, { "type": "Viết", "title": "Tìm hiểu cách viết đoạn văn giới thiệu nhân vật trong một bộ phim hoạt hình", "page": 143 } ] },
+        { "id": "tv5-t1-b30", "number": 30, "title": "Nghệ thuật múa ba lê", "periods": null, "weekEstimate": 16, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 145, "pageEnd": 148 },
+          "parts": [ { "type": "Đọc", "title": "Nghệ thuật múa ba lê", "page": 145 }, { "type": "Viết", "title": "Tìm ý cho đoạn văn giới thiệu nhân vật trong một bộ phim hoạt hình", "page": 147 }, { "type": "Đọc mở rộng", "title": null, "page": 148 } ] },
+        { "id": "tv5-t1-b31", "number": 31, "title": "Một ngôi chùa độc đáo", "periods": null, "weekEstimate": 17, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 149, "pageEnd": 152 },
+          "parts": [ { "type": "Đọc", "title": "Một ngôi chùa độc đáo", "page": 149 }, { "type": "Luyện từ và câu", "title": "Luyện tập về kết từ", "page": 151 }, { "type": "Viết", "title": "Viết đoạn văn giới thiệu nhân vật trong một bộ phim hoạt hình", "page": 152 } ] },
+        { "id": "tv5-t1-b32", "number": 32, "title": "Sự tích chú Tễu", "periods": null, "weekEstimate": 17, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 153, "pageEnd": 157 },
+          "parts": [ { "type": "Đọc", "title": "Sự tích chú Tễu", "page": 153 }, { "type": "Viết", "title": "Đánh giá, chỉnh sửa đoạn văn giới thiệu nhân vật trong một bộ phim hoạt hình", "page": 156 }, { "type": "Nói và nghe", "title": "Bộ phim yêu thích", "page": 156 } ] }
+      ]
+    },
+    {
+      "id": "tv5-ontap-ck1", "number": null, "type": "review", "title": "Ôn tập và Đánh giá cuối học kì I", "semester": 1, "semesterEstimated": false,
+      "source": { "book": "Tiếng Việt 5 tập một", "page": 158, "pageEnd": 164 }, "objectives": [],
+      "lessons": [
+        { "id": "tv5-t1-ontap-ck1", "number": null, "title": "Ôn tập và Đánh giá cuối học kì I", "periods": null, "weekEstimate": 18, "objectives": [], "source": { "book": "Tiếng Việt 5 tập một", "page": 158, "pageEnd": 164 }, "parts": [] }
+      ]
+    },
+    {
+      "id": "tv5-cd5", "number": 5, "type": "theme", "title": "Vẻ đẹp cuộc sống", "semester": 2, "semesterEstimated": false,
+      "source": { "book": "Tiếng Việt 5 tập hai", "page": 7, "pageEnd": 41 }, "objectives": [],
+      "lessons": [
+        { "id": "tv5-t2-b1", "number": 1, "title": "Tiếng hát của người đá", "periods": null, "weekEstimate": 19, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 8, "pageEnd": 12 },
+          "parts": [ { "type": "Đọc", "title": "Tiếng hát của người đá", "page": 8 }, { "type": "Luyện từ và câu", "title": "Câu đơn và câu ghép", "page": 10 }, { "type": "Viết", "title": "Tìm hiểu cách viết bài văn tả người", "page": 11 } ] },
+        { "id": "tv5-t2-b2", "number": 2, "title": "Khúc hát ru những em bé lớn trên lưng mẹ", "periods": null, "weekEstimate": 19, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 13, "pageEnd": 16 },
+          "parts": [ { "type": "Đọc", "title": "Khúc hát ru những em bé lớn trên lưng mẹ", "page": 13 }, { "type": "Viết", "title": "Viết mở bài và kết bài cho bài văn tả người", "page": 15 }, { "type": "Đọc mở rộng", "title": null, "page": 16 } ] },
+        { "id": "tv5-t2-b3", "number": 3, "title": "Hạt gạo làng ta", "periods": null, "weekEstimate": 20, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 17, "pageEnd": 21 },
+          "parts": [ { "type": "Đọc", "title": "Hạt gạo làng ta", "page": 17 }, { "type": "Luyện từ và câu", "title": "Cách nối các vế câu ghép", "page": 19 }, { "type": "Viết", "title": "Quan sát để viết bài văn tả người", "page": 20 } ] },
+        { "id": "tv5-t2-b4", "number": 4, "title": "Hộp quà màu thiên thanh", "periods": null, "weekEstimate": 20, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 22, "pageEnd": 25 },
+          "parts": [ { "type": "Đọc", "title": "Hộp quà màu thiên thanh", "page": 22 }, { "type": "Viết", "title": "Lập dàn ý cho bài văn tả người", "page": 24 }, { "type": "Nói và nghe", "title": "Nét đẹp học đường", "page": 25 } ] },
+        { "id": "tv5-t2-b5", "number": 5, "title": "Giỏ hoa tháng Năm", "periods": null, "weekEstimate": 21, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 26, "pageEnd": 29 },
+          "parts": [ { "type": "Đọc", "title": "Giỏ hoa tháng Năm", "page": 26 }, { "type": "Luyện từ và câu", "title": "Cách nối các vế câu ghép (Tiếp theo)", "page": 27 }, { "type": "Viết", "title": "Viết đoạn văn tả người", "page": 28 } ] },
+        { "id": "tv5-t2-b6", "number": 6, "title": "Thư của bố", "periods": null, "weekEstimate": 21, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 30, "pageEnd": 33 },
+          "parts": [ { "type": "Đọc", "title": "Thư của bố", "page": 30 }, { "type": "Viết", "title": "Viết bài văn tả người (Bài viết số 1)", "page": 32 }, { "type": "Đọc mở rộng", "title": null, "page": 33 } ] },
+        { "id": "tv5-t2-b7", "number": 7, "title": "Đoàn thuyền đánh cá", "periods": null, "weekEstimate": 22, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 34, "pageEnd": 37 },
+          "parts": [ { "type": "Đọc", "title": "Đoàn thuyền đánh cá", "page": 34 }, { "type": "Luyện từ và câu", "title": "Luyện tập về câu ghép", "page": 36 }, { "type": "Viết", "title": "Đánh giá, chỉnh sửa bài văn tả người", "page": 37 } ] },
+        { "id": "tv5-t2-b8", "number": 8, "title": "Khu rừng của Mát", "periods": null, "weekEstimate": 22, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 38, "pageEnd": 41 },
+          "parts": [ { "type": "Đọc", "title": "Khu rừng của Mát", "page": 38 }, { "type": "Viết", "title": "Viết bài văn tả người (Bài viết số 2)", "page": 40 }, { "type": "Nói và nghe", "title": "Những ý kiến khác biệt", "page": 41 } ] }
+      ]
+    },
+    {
+      "id": "tv5-cd6", "number": 6, "type": "theme", "title": "Hương sắc trăm miền", "semester": 2, "semesterEstimated": false,
+      "source": { "book": "Tiếng Việt 5 tập hai", "page": 42, "pageEnd": 76 }, "objectives": [],
+      "lessons": [
+        { "id": "tv5-t2-b9", "number": 9, "title": "Hội thổi cơm thi ở Đồng Vân", "periods": null, "weekEstimate": 23, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 43, "pageEnd": 47 },
+          "parts": [ { "type": "Đọc", "title": "Hội thổi cơm thi ở Đồng Vân", "page": 43 }, { "type": "Luyện từ và câu", "title": "Liên kết câu bằng cách lặp từ ngữ", "page": 45 }, { "type": "Viết", "title": "Tìm hiểu cách viết đoạn văn thể hiện tình cảm, cảm xúc về một sự việc", "page": 46 } ] },
+        { "id": "tv5-t2-b10", "number": 10, "title": "Những búp chè trên cây cổ thụ", "periods": null, "weekEstimate": 23, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 48, "pageEnd": 52 },
+          "parts": [ { "type": "Đọc", "title": "Những búp chè trên cây cổ thụ", "page": 48 }, { "type": "Viết", "title": "Tìm ý cho đoạn văn thể hiện tình cảm, cảm xúc về một sự việc", "page": 51 }, { "type": "Đọc mở rộng", "title": null, "page": 52 } ] },
+        { "id": "tv5-t2-b11", "number": 11, "title": "Hương cốm mùa thu", "periods": null, "weekEstimate": 24, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 53, "pageEnd": 56 },
+          "parts": [ { "type": "Đọc", "title": "Hương cốm mùa thu", "page": 53 }, { "type": "Luyện từ và câu", "title": "Liên kết câu bằng từ ngữ nối", "page": 54 }, { "type": "Viết", "title": "Viết đoạn văn thể hiện tình cảm, cảm xúc về một sự việc", "page": 56 } ] },
+        { "id": "tv5-t2-b12", "number": 12, "title": "Vũ điệu trên nền thổ cẩm", "periods": null, "weekEstimate": 24, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 57, "pageEnd": 60 },
+          "parts": [ { "type": "Đọc", "title": "Vũ điệu trên nền thổ cẩm", "page": 57 }, { "type": "Viết", "title": "Đánh giá, chỉnh sửa đoạn văn thể hiện tình cảm, cảm xúc về một sự việc", "page": 59 }, { "type": "Nói và nghe", "title": "Địa điểm tham quan, du lịch", "page": 60 } ] },
+        { "id": "tv5-t2-b13", "number": 13, "title": "Đàn t'rưng – tiếng ca đại ngàn", "periods": null, "weekEstimate": 25, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 61, "pageEnd": 65 },
+          "parts": [ { "type": "Đọc", "title": "Đàn t'rưng – tiếng ca đại ngàn", "page": 61 }, { "type": "Luyện từ và câu", "title": "Liên kết câu bằng từ ngữ thay thế", "page": 62 }, { "type": "Viết", "title": "Tìm hiểu cách viết chương trình hoạt động", "page": 64 } ] },
+        { "id": "tv5-t2-b14", "number": 14, "title": "Đường quê Đồng Tháp Mười", "periods": null, "weekEstimate": 25, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 66, "pageEnd": 69 },
+          "parts": [ { "type": "Đọc", "title": "Đường quê Đồng Tháp Mười", "page": 66 }, { "type": "Viết", "title": "Viết chương trình hoạt động (Bài viết số 1)", "page": 68 }, { "type": "Đọc mở rộng", "title": null, "page": 69 } ] },
+        { "id": "tv5-t2-b15", "number": 15, "title": "Xuồng ba lá quê tôi", "periods": null, "weekEstimate": 26, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 70, "pageEnd": 72 },
+          "parts": [ { "type": "Đọc", "title": "Xuồng ba lá quê tôi", "page": 70 }, { "type": "Luyện từ và câu", "title": "Luyện tập về liên kết câu trong đoạn văn", "page": 71 }, { "type": "Viết", "title": "Đánh giá, chỉnh sửa chương trình hoạt động", "page": 72 } ] },
+        { "id": "tv5-t2-b16", "number": 16, "title": "Về thăm Đất Mũi", "periods": null, "weekEstimate": 26, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 73, "pageEnd": 76 },
+          "parts": [ { "type": "Đọc", "title": "Về thăm Đất Mũi", "page": 73 }, { "type": "Viết", "title": "Viết chương trình hoạt động (Bài viết số 2)", "page": 75 }, { "type": "Nói và nghe", "title": "Sản vật địa phương", "page": 75 } ] }
+      ]
+    },
+    {
+      "id": "tv5-ontap-gk2", "number": null, "type": "review", "title": "Ôn tập và Đánh giá giữa học kì II", "semester": 2, "semesterEstimated": false,
+      "source": { "book": "Tiếng Việt 5 tập hai", "page": 77, "pageEnd": 86 }, "objectives": [],
+      "lessons": [
+        { "id": "tv5-t2-ontap-gk2", "number": null, "title": "Ôn tập và Đánh giá giữa học kì II", "periods": null, "weekEstimate": 27, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 77, "pageEnd": 86 }, "parts": [] }
+      ]
+    },
+    {
+      "id": "tv5-cd7", "number": 7, "type": "theme", "title": "Tiếp bước cha ông", "semester": 2, "semesterEstimated": false,
+      "source": { "book": "Tiếng Việt 5 tập hai", "page": 87, "pageEnd": 120 }, "objectives": [],
+      "lessons": [
+        { "id": "tv5-t2-b17", "number": 17, "title": "Nghìn năm văn hiến", "periods": null, "weekEstimate": 28, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 88, "pageEnd": 92 },
+          "parts": [ { "type": "Đọc", "title": "Nghìn năm văn hiến", "page": 88 }, { "type": "Luyện từ và câu", "title": "Luyện tập về đại từ và kết từ", "page": 90 }, { "type": "Viết", "title": "Tìm hiểu cách viết đoạn văn nêu ý kiến tán thành một sự việc, hiện tượng", "page": 91 } ] },
+        { "id": "tv5-t2-b18", "number": 18, "title": "Người thầy của muôn đời", "periods": null, "weekEstimate": 28, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 93, "pageEnd": 96 },
+          "parts": [ { "type": "Đọc", "title": "Người thầy của muôn đời", "page": 93 }, { "type": "Viết", "title": "Tìm ý cho đoạn văn nêu ý kiến tán thành một sự việc, hiện tượng", "page": 95 }, { "type": "Đọc mở rộng", "title": null, "page": 96 } ] },
+        { "id": "tv5-t2-b19", "number": 19, "title": "Danh y Tuệ Tĩnh", "periods": null, "weekEstimate": 29, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 97, "pageEnd": 100 },
+          "parts": [ { "type": "Đọc", "title": "Danh y Tuệ Tĩnh", "page": 97 }, { "type": "Luyện từ và câu", "title": "Luyện tập về từ đồng nghĩa và từ đa nghĩa", "page": 99 }, { "type": "Viết", "title": "Viết đoạn văn nêu ý kiến tán thành một sự việc, hiện tượng (Bài viết số 1)", "page": 100 } ] },
+        { "id": "tv5-t2-b20", "number": 20, "title": "Cụ Đồ Chiểu", "periods": null, "weekEstimate": 29, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 101, "pageEnd": 105 },
+          "parts": [ { "type": "Đọc", "title": "Cụ Đồ Chiểu", "page": 101 }, { "type": "Viết", "title": "Đánh giá, chỉnh sửa đoạn văn nêu ý kiến tán thành một sự việc, hiện tượng", "page": 103 }, { "type": "Nói và nghe", "title": "Đền ơn đáp nghĩa", "page": 104 } ] },
+        { "id": "tv5-t2-b21", "number": 21, "title": "Anh hùng Lao động Trần Đại Nghĩa", "periods": null, "weekEstimate": 30, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 106, "pageEnd": 108 },
+          "parts": [ { "type": "Đọc", "title": "Anh hùng Lao động Trần Đại Nghĩa", "page": 106 }, { "type": "Luyện từ và câu", "title": "Luyện tập về câu ghép", "page": 107 }, { "type": "Viết", "title": "Viết đoạn văn nêu ý kiến tán thành một sự việc, hiện tượng (Bài viết số 2)", "page": 108 } ] },
+        { "id": "tv5-t2-b22", "number": 22, "title": "Bộ đội về làng", "periods": null, "weekEstimate": 30, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 109, "pageEnd": 112 },
+          "parts": [ { "type": "Đọc", "title": "Bộ đội về làng", "page": 109 }, { "type": "Viết", "title": "Luyện viết đoạn văn thể hiện tình cảm, cảm xúc về một sự việc", "page": 111 }, { "type": "Đọc mở rộng", "title": null, "page": 111 } ] },
+        { "id": "tv5-t2-b23", "number": 23, "title": "Về ngôi nhà đang xây", "periods": null, "weekEstimate": 31, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 113, "pageEnd": 116 },
+          "parts": [ { "type": "Đọc", "title": "Về ngôi nhà đang xây", "page": 113 }, { "type": "Luyện từ và câu", "title": "Viết hoa danh từ chung để thể hiện sự tôn trọng đặc biệt", "page": 114 }, { "type": "Viết", "title": "Luyện tập lập dàn ý cho bài văn tả phong cảnh", "page": 116 } ] },
+        { "id": "tv5-t2-b24", "number": 24, "title": "Việt Nam quê hương ta", "periods": null, "weekEstimate": 31, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 117, "pageEnd": 120 },
+          "parts": [ { "type": "Đọc", "title": "Việt Nam quê hương ta", "page": 117 }, { "type": "Viết", "title": "Luyện viết bài văn tả phong cảnh", "page": 118 }, { "type": "Nói và nghe", "title": "Di tích lịch sử", "page": 119 } ] }
+      ]
+    },
+    {
+      "id": "tv5-cd8", "number": 8, "type": "theme", "title": "Thế giới của chúng ta", "semester": 2, "semesterEstimated": false,
+      "source": { "book": "Tiếng Việt 5 tập hai", "page": 121, "pageEnd": 147 }, "objectives": [],
+      "lessons": [
+        { "id": "tv5-t2-b25", "number": 25, "title": "Bài ca trái đất", "periods": null, "weekEstimate": 32, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 122, "pageEnd": 125 },
+          "parts": [ { "type": "Đọc", "title": "Bài ca trái đất", "page": 122 }, { "type": "Luyện từ và câu", "title": "Cách viết tên người và tên địa lí nước ngoài", "page": 123 }, { "type": "Viết", "title": "Luyện tập lập dàn ý cho bài văn tả người", "page": 125 } ] },
+        { "id": "tv5-t2-b26", "number": 26, "title": "Những con hạc giấy", "periods": null, "weekEstimate": 32, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 126, "pageEnd": 129 },
+          "parts": [ { "type": "Đọc", "title": "Những con hạc giấy", "page": 126 }, { "type": "Viết", "title": "Luyện viết bài văn tả người", "page": 128 }, { "type": "Đọc mở rộng", "title": null, "page": 129 } ] },
+        { "id": "tv5-t2-b27", "number": 27, "title": "Một người hùng thầm lặng", "periods": null, "weekEstimate": 33, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 130, "pageEnd": 134 },
+          "parts": [ { "type": "Đọc", "title": "Một người hùng thầm lặng", "page": 130 }, { "type": "Luyện từ và câu", "title": "Luyện tập về dấu gạch ngang", "page": 132 }, { "type": "Viết", "title": "Tìm hiểu cách viết đoạn văn nêu ý kiến phản đối một sự việc, hiện tượng", "page": 133 } ] },
+        { "id": "tv5-t2-b28", "number": 28, "title": "Giờ Trái Đất", "periods": null, "weekEstimate": 33, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 135, "pageEnd": 139 },
+          "parts": [ { "type": "Đọc", "title": "Giờ Trái Đất", "page": 135 }, { "type": "Viết", "title": "Tìm ý cho đoạn văn nêu ý kiến phản đối một sự việc, hiện tượng", "page": 137 }, { "type": "Nói và nghe", "title": "Trải nghiệm ngày hè", "page": 138 } ] },
+        { "id": "tv5-t2-b29", "number": 29, "title": "Điện thoại di động", "periods": null, "weekEstimate": 34, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 140, "pageEnd": 143 },
+          "parts": [ { "type": "Đọc", "title": "Điện thoại di động", "page": 140 }, { "type": "Luyện từ và câu", "title": "Luyện tập về liên kết câu trong đoạn văn", "page": 142 }, { "type": "Viết", "title": "Viết đoạn văn nêu ý kiến phản đối một sự việc, hiện tượng", "page": 143 } ] },
+        { "id": "tv5-t2-b30", "number": 30, "title": "Thành phố thông minh Mát-xđa", "periods": null, "weekEstimate": 34, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 144, "pageEnd": 147 },
+          "parts": [ { "type": "Đọc", "title": "Thành phố thông minh Mát-xđa", "page": 144 }, { "type": "Viết", "title": "Đánh giá, chỉnh sửa đoạn văn nêu ý kiến phản đối một sự việc, hiện tượng", "page": 146 }, { "type": "Đọc mở rộng", "title": null, "page": 147 } ] }
+      ]
+    },
+    {
+      "id": "tv5-ontap-cn", "number": null, "type": "review", "title": "Ôn tập và Đánh giá cuối năm học", "semester": 2, "semesterEstimated": false,
+      "source": { "book": "Tiếng Việt 5 tập hai", "page": 148, "pageEnd": 157 }, "objectives": [],
+      "lessons": [
+        { "id": "tv5-t2-ontap-cn", "number": null, "title": "Ôn tập và Đánh giá cuối năm học", "periods": null, "weekEstimate": 35, "objectives": [], "source": { "book": "Tiếng Việt 5 tập hai", "page": 148, "pageEnd": 157 }, "parts": [] }
+      ]
+    }
+  ],
+  "appendix": [
+    { "title": "Một số thuật ngữ dùng trong sách", "source": { "book": "Tiếng Việt 5 tập một", "page": 165 } },
+    { "title": "Bảng tra cứu tên riêng nước ngoài", "source": { "book": "Tiếng Việt 5 tập một", "page": 166 } },
+    { "title": "Một số thuật ngữ dùng trong sách", "source": { "book": "Tiếng Việt 5 tập hai", "page": 158 } },
+    { "title": "Bảng tra cứu tên riêng nước ngoài", "source": { "book": "Tiếng Việt 5 tập hai", "page": 159 } }
+  ]
+}

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tìm “khang” · Sprout (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sprout.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<script src="mock.js" defer></script>
+<style>
+  mark { background: var(--color-leaf-200); color: var(--color-ink-900); border-radius: 4px; padding: 0 2px; font-weight: 700; } /* ink-900 trên #b9e48c ≈ 11.9:1 */
+  .results { display: flex; flex-direction: column; gap: 4px; }
+  .result { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 12px; border-radius: var(--radius-lg); color: inherit; text-decoration: none; }
+  .result:hover, .result:focus-visible { background: var(--color-brand-100); }
+  .result .r-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-md); flex-shrink: 0; }
+  .result .r-title { font-weight: 600; font-size: 15px; }
+  .result .r-sub { font-size: 12px; line-height: 16px; color: var(--color-ink-500); }
+  .result .r-snippet { margin-top: 2px; font-size: 13px; line-height: 18px; color: var(--color-ink-700); }
+  .group-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .group-head .h3 { flex: 1; }
+  .dropdown-demo { width: 420px; max-width: 100%; border-radius: var(--radius-lg); background: #fff; box-shadow: var(--shadow-raised); padding: 8px; }
+  .dropdown-demo .dd-group { padding: 6px 10px 2px; font-size: 12px; font-weight: 600; color: var(--color-ink-500); }
+  .dropdown-demo .result { min-height: 48px; padding: 6px 10px; }
+  .dropdown-demo .result[aria-selected="true"] { background: var(--color-brand-100); }
+  .states { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua điều hướng</a>
+<div class="app">
+  <nav class="sidebar" aria-label="Điều hướng chính">
+    <a class="sb-brand" href="index.html" aria-label="Sprout — về Trang chủ">
+      <span class="logo"><img src="../../design/brand/sprout-logo.png" alt="Sprout" width="232" height="123"></span>
+      <span class="sb-mark logo-mark" aria-hidden="true"><img src="../../design/brand/sprout-logo.png" alt="" width="232" height="123"></span>
+      <span class="sb-slogan" lang="en">Grow every lesson</span>
+    </a>
+    <ul class="nav">
+      <li><a class="nav-item" href="index.html"><i data-lucide="house"></i><span class="nav-text"><span class="nav-vi">Trang chủ</span><span class="nav-en" lang="en">Home</span></span></a></li>
+      <li><a class="nav-item" href="lop-hoc.html"><i data-lucide="school"></i><span class="nav-text"><span class="nav-vi">Lớp học</span><span class="nav-en" lang="en">Classes</span></span></a></li>
+      <li><a class="nav-item" href="giao-an.html"><i data-lucide="notebook-pen"></i><span class="nav-text"><span class="nav-vi">Giáo án</span><span class="nav-en" lang="en">Lesson plans</span></span></a></li>
+      <li><a class="nav-item" href="so-diem.html"><i data-lucide="clipboard-list"></i><span class="nav-text"><span class="nav-vi">Sổ điểm</span><span class="nav-en" lang="en">Gradebook</span></span></a></li>
+      <li><a class="nav-item" href="hoc-lieu.html"><i data-lucide="library"></i><span class="nav-text"><span class="nav-vi">Thư viện</span><span class="nav-en" lang="en">Library</span></span></a></li>
+      <li><a class="nav-item" href="lich-day.html"><i data-lucide="calendar-days"></i><span class="nav-text"><span class="nav-vi">Lịch dạy</span><span class="nav-en" lang="en">Schedule</span></span></a></li>
+      <li><a class="nav-item" href="bai-tap.html"><i data-lucide="clipboard-check"></i><span class="nav-text"><span class="nav-vi">Bài tập</span><span class="nav-en" lang="en">Homework</span></span></a></li>
+      <li><a class="nav-item" href="phu-huynh.html"><i data-lucide="users"></i><span class="nav-text"><span class="nav-vi">Phụ huynh</span><span class="nav-en" lang="en">Parents</span></span></a></li>
+      <li><a class="nav-item" href="bao-cao.html"><i data-lucide="chart-column"></i><span class="nav-text"><span class="nav-vi">Báo cáo</span><span class="nav-en" lang="en">Reports</span></span></a></li>
+    </ul>
+    <div class="sb-spacer"></div>
+    <div class="sb-tip"><p class="sb-tip-title"><i data-lucide="lightbulb" class="ic-16"></i> Mẹo hôm nay · Tip</p><p>Khi cần trao đổi về một em, liên hệ riêng với phụ huynh thay vì nhắc trong nhóm chung của lớp.</p></div>
+    <div class="sb-teacher"><button class="sb-teacher-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar av-3" aria-hidden="true">LA</span><span class="sb-teacher-text"><span class="sb-teacher-name">Cô Lan Anh</span><span class="sb-teacher-role">GV chủ nhiệm 5A</span></span></button><a class="btn-icon" href="cai-dat.html" aria-label="Cài đặt" title="Cài đặt"><i data-lucide="settings"></i></a></div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <form class="search" role="search" action="tim-kiem.html"><i data-lucide="search" class="ic-18" style="color:var(--color-ink-500)"></i><label class="sr-only" for="q">Tìm học sinh, giáo án, học liệu</label><input id="q" name="q" type="search" value="khang" placeholder="Tìm học sinh, giáo án, học liệu… · Search" autocomplete="off"><button class="btn-icon" type="button" aria-label="Xoá ô tìm"><i data-lucide="x" class="ic-16"></i></button></form>
+      <div class="grow"></div>
+      <button class="pill-btn" type="button" aria-haspopup="listbox"><i data-lucide="calendar-range" class="ic-16"></i><span class="hide-lg">Học kỳ 1 · 2026–2027</span><span class="only-lg">HK1</span> ▾</button>
+      <button class="pill-btn mask-toggle" type="button" role="switch" aria-checked="false" data-mask-toggle title="Ẩn mức, điểm, nhận xét, SĐT phụ huynh khi chiếu màn hình"><i data-lucide="eye-off" class="ic-18"></i><span class="hide-lg">Che kết quả</span><span class="switch-track" aria-hidden="true"></span></button>
+      <button class="pill-btn" type="button" aria-label="Thông báo: 1 nhắc việc"><i data-lucide="bell" class="ic-18"></i><span class="hide-lg">1 thông báo</span></button>
+    </header>
+    <header class="topbar-mobile">
+      <form class="search" role="search" style="width:100%;min-width:0"><i data-lucide="search" class="ic-18" style="color:var(--color-ink-500)"></i><input type="search" value="khang" aria-label="Tìm kiếm"><a class="btn-icon" href="lop-hoc.html" aria-label="Đóng tìm kiếm"><i data-lucide="x" class="ic-18"></i></a></form>
+    </header>
+
+    <main id="noi-dung" class="content" tabindex="-1">
+      <div class="page-head">
+        <div>
+          <h1 class="h1">Kết quả cho “khang”</h1>
+          <p class="page-sub"><span lang="en">Search</span> · 3 kết quả · tìm được cả khi gõ không dấu</p>
+        </div>
+      </div>
+
+      <div class="filters mb-16" role="group" aria-label="Lọc theo nhóm">
+        <a class="filter-chip" aria-current="true" href="#nhom-hs">Tất cả <span class="count">3</span></a>
+        <a class="filter-chip" href="#nhom-hs"><i data-lucide="users" class="ic-16"></i> Học sinh <span class="count">2</span></a>
+        <a class="filter-chip" href="#nhom-ga"><i data-lucide="notebook-pen" class="ic-16"></i> Giáo án <span class="count">1</span></a>
+        <a class="filter-chip" href="#nhom-hl"><i data-lucide="library" class="ic-16"></i> Học liệu <span class="count">0</span></a>
+      </div>
+
+      <div class="stack gap-18" style="max-width:880px">
+        <!-- Học sinh -->
+        <section class="card" id="nhom-hs" aria-labelledby="g-hs">
+          <div class="group-head"><i data-lucide="users" class="ic-20" style="color:var(--color-brand-700)"></i><h2 id="g-hs" class="h3">Học sinh <span class="en">· 2</span></h2></div>
+          <div class="results">
+            <a class="result" href="ho-so-hs.html">
+              <span class="avatar av-40 av-4" aria-hidden="true">K</span>
+              <span class="grow"><span class="r-title">Nguyễn Minh <mark>Khang</mark></span><span class="r-sub">Lớp 5A · STT 01 · Mã HS 5A-001 · Tổ 1</span></span>
+              <span class="status status-studying">Đang học</span>
+              <i data-lucide="chevron-right" class="ic-18" style="color:var(--color-ink-500)"></i>
+            </a>
+            <a class="result" href="ho-so-hs.html">
+              <span class="avatar av-40 av-1" aria-hidden="true">K</span>
+              <span class="grow"><span class="r-title">Phùng Gia <mark>Khang</mark></span><span class="r-sub">Lớp 5A · Mã HS 5A-036 · Hồ sơ chỉ xem</span></span>
+              <span class="status status-out">Đã chuyển đi 02/10/2026</span>
+              <i data-lucide="chevron-right" class="ic-18" style="color:var(--color-ink-500)"></i>
+            </a>
+          </div>
+          <p class="caption muted mt-8" style="padding:0 12px">Tên gần giống: <a class="link" href="ho-so-hs.html">Hoàng Gia Khánh</a> · <a class="link" href="ho-so-hs.html">Đặng Khánh Linh</a></p>
+        </section>
+
+        <!-- Giáo án -->
+        <section class="card" id="nhom-ga" aria-labelledby="g-ga">
+          <div class="group-head"><i data-lucide="notebook-pen" class="ic-20" style="color:var(--color-brand-700)"></i><h2 id="g-ga" class="h3">Giáo án <span class="en">· 1</span></h2></div>
+          <div class="results">
+            <a class="result" href="giao-an-soan.html">
+              <span class="r-icon" style="background:var(--color-sky-200);color:var(--color-sky-700)"><i data-lucide="calculator" class="ic-20"></i></span>
+              <span class="grow">
+                <span class="r-title">Toán 5 · Bài 26: Hình thang. Diện tích hình thang</span>
+                <span class="r-sub">Tuần 13 · Lớp 5A · sửa lần cuối 01/12/2026</span>
+                <span class="r-snippet">Khớp trong “Vận dụng”: …mời <mark>Khang</mark> và Ngọc lên bảng trình bày cách tính diện tích mảnh vườn hình thang…</span>
+              </span>
+              <span class="chip tone-muted">Nháp</span>
+              <i data-lucide="chevron-right" class="ic-18" style="color:var(--color-ink-500)"></i>
+            </a>
+          </div>
+        </section>
+
+        <!-- Học liệu: rỗng -->
+        <section class="card" id="nhom-hl" aria-labelledby="g-hl">
+          <div class="group-head"><i data-lucide="library" class="ic-20" style="color:var(--color-brand-700)"></i><h2 id="g-hl" class="h3">Học liệu <span class="en">· 0</span></h2></div>
+          <div class="row row-wrap gap-12" style="padding:8px 12px">
+            <p class="body-sm soft-ink grow">Không có học liệu nào khớp “khang”.</p>
+            <a class="btn btn-soft" href="hoc-lieu.html"><i data-lucide="plus" class="ic-16"></i> Thêm học liệu</a>
+          </div>
+        </section>
+      </div>
+
+      <div class="mock-note">
+        <h2>Ghi chú thiết kế (không thuộc giao diện)</h2>
+        <ul>
+          <li><b>Không dấu</b>: so khớp sau khi bỏ dấu và chữ hoa (“khang” khớp “Khang”, “Kháng”, “Khẳng”…). Phần khớp tô nền lá non <code>leaf-200</code>, chữ đậm.</li>
+          <li><b>Học sinh trước</b>, rồi Giáo án (M3), Học liệu (M7). Nhóm rỗng vẫn hiện tiêu đề + 1 câu + nút thêm, để GV biết đã tìm cả ở đó.</li>
+          <li>HS đã chuyển đi vẫn tìm thấy, có nhãn “Đã chuyển đi” (US-02). “Tên gần giống” chỉ gợi ý khi ít kết quả.</li>
+          <li>Không hiện mức/điểm/nhận xét trong kết quả để an toàn khi chiếu màn hình. Đoạn trích giáo án là nội dung GV tự viết, không phải nội dung SGK.</li>
+          <li>Tên bài lấy đúng từ dữ liệu SGK Toán 5 (bài 26, tuần ước lượng 13 trong <code>02-data/curriculum-toan-5.json</code>).</li>
+        </ul>
+      </div>
+
+      <h2 class="h3 mt-24 mb-12">Trạng thái khác của tìm kiếm</h2>
+      <div class="states">
+        <div>
+          <p class="caption semibold muted mb-8">Dropdown nhanh khi đang gõ (≥ 2 ký tự, tối đa 8 dòng)</p>
+          <div class="dropdown-demo" role="listbox" aria-label="Gợi ý tìm kiếm">
+            <p class="dd-group">Học sinh</p>
+            <a class="result" role="option" aria-selected="true" href="ho-so-hs.html"><span class="avatar av-32 av-4" aria-hidden="true">K</span><span class="grow"><span class="r-title" style="font-size:14px">Nguyễn Minh <mark>Khang</mark></span><span class="r-sub">5A · Đang học</span></span></a>
+            <a class="result" role="option" aria-selected="false" href="ho-so-hs.html"><span class="avatar av-32 av-1" aria-hidden="true">K</span><span class="grow"><span class="r-title" style="font-size:14px">Phùng Gia <mark>Khang</mark></span><span class="r-sub">5A · Đã chuyển đi</span></span></a>
+            <p class="dd-group">Giáo án</p>
+            <a class="result" role="option" aria-selected="false" href="giao-an-soan.html"><span class="grow"><span class="r-title" style="font-size:14px">Toán 5 · Bài 26: Hình thang…</span><span class="r-sub">Tuần 13 · Nháp</span></span></a>
+            <hr class="divider" style="margin:6px 0">
+            <a class="result" href="tim-kiem.html" style="min-height:44px;color:var(--color-brand-700);font-weight:600"><i data-lucide="corner-down-left" class="ic-16"></i> Xem tất cả kết quả (Enter)</a>
+          </div>
+        </div>
+        <div class="stack gap-16">
+          <div class="card">
+            <p class="caption semibold muted mb-8">Không có kết quả</p>
+            <div class="empty" style="padding:16px 8px">
+              <i data-lucide="search-x" class="ic-24" style="color:var(--color-ink-500)"></i>
+              <p class="h3" style="color:var(--color-ink-900)">Không thấy kết quả cho “nguyen al”</p>
+              <p>Thử gõ tên gọi, ví dụ “an”, hoặc bớt một chữ.</p>
+            </div>
+          </div>
+          <div class="card">
+            <p class="caption semibold muted mb-8">Gõ 1 ký tự</p>
+            <p class="body-sm soft-ink">Gõ ít nhất 2 ký tự để tìm.</p>
+          </div>
+          <div class="card" role="status" aria-live="polite">
+            <p class="caption semibold muted mb-8">Đang tìm (chỉ hiện nếu &gt; 300ms)</p>
+            <div class="stack gap-12"><span class="row gap-12"><span class="skeleton" style="width:40px;height:40px;border-radius:999px"></span><span class="grow stack gap-4"><span class="skeleton" style="height:14px;width:60%"></span><span class="skeleton" style="height:12px;width:40%"></span></span></span><span class="row gap-12"><span class="skeleton" style="width:40px;height:40px;border-radius:999px"></span><span class="grow stack gap-4"><span class="skeleton" style="height:14px;width:50%"></span><span class="skeleton" style="height:12px;width:30%"></span></span></span></div>
+            <span class="sr-only">Đang tìm…</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="Điều hướng chính">
+  <a href="index.html"><i data-lucide="house"></i>Trang chủ</a>
+  <a href="lop-hoc.html"><i data-lucide="school"></i>Lớp học</a>
+  <a class="tab-fab" href="diem-danh.html" aria-label="Điểm danh lớp 5A"><span><i data-lucide="user-check" class="ic-24"></i></span></a>
+  <a href="so-diem.html"><i data-lucide="clipboard-list"></i>Sổ điểm</a>
+  <button type="button"><i data-lucide="ellipsis"></i>Thêm</button>
+</nav>
+</body>
+</html>

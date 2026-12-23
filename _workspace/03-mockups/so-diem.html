@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ theo dõi kết quả · Lớp 5A · Sprout (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sprout.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<script src="mock.js" defer></script>
+<style>
+  .ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 14px; }
+  .ctrl .select { width: auto; min-width: 190px; min-height: 44px; border-radius: 999px; }
+  .tbl .note-in { min-width: 220px; min-height: 44px; font-size: 15px; }
+  .tbl td.sc { width: 150px; }
+  .tbl td.sc .error-text { margin-top: 4px; }
+  .quality-tbl td, .quality-tbl th { text-align: center; }
+  .quality-tbl td:nth-child(2), .quality-tbl th:nth-child(2) { text-align: left; }
+  .stu-card { border: 1px solid var(--color-line-200); border-radius: var(--radius-xl); padding: 16px; background: #fff; }
+  .legend-note { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua điều hướng</a>
+<div class="app">
+  <nav class="sidebar" aria-label="Điều hướng chính">
+    <a class="sb-brand" href="index.html" aria-label="Sprout — về Trang chủ">
+      <span class="logo"><img src="../../design/brand/sprout-logo.png" alt="Sprout" width="232" height="123"></span>
+      <span class="sb-mark logo-mark" aria-hidden="true"><img src="../../design/brand/sprout-logo.png" alt="" width="232" height="123"></span>
+      <span class="sb-slogan" lang="en">Grow every lesson</span>
+    </a>
+    <ul class="nav">
+      <li><a class="nav-item" href="index.html"><i data-lucide="house"></i><span class="nav-text"><span class="nav-vi">Trang chủ</span><span class="nav-en" lang="en">Home</span></span></a></li>
+      <li><a class="nav-item" href="lop-hoc.html"><i data-lucide="school"></i><span class="nav-text"><span class="nav-vi">Lớp học</span><span class="nav-en" lang="en">Classes</span></span></a></li>
+      <li><a class="nav-item" href="giao-an.html"><i data-lucide="notebook-pen"></i><span class="nav-text"><span class="nav-vi">Giáo án</span><span class="nav-en" lang="en">Lesson plans</span></span></a></li>
+      <li><a class="nav-item" href="so-diem.html" aria-current="page"><i data-lucide="clipboard-list"></i><span class="nav-text"><span class="nav-vi">Sổ điểm</span><span class="nav-en" lang="en">Gradebook</span></span></a></li>
+      <li><a class="nav-item" href="hoc-lieu.html"><i data-lucide="library"></i><span class="nav-text"><span class="nav-vi">Thư viện</span><span class="nav-en" lang="en">Library</span></span></a></li>
+      <li><a class="nav-item" href="lich-day.html"><i data-lucide="calendar-days"></i><span class="nav-text"><span class="nav-vi">Lịch dạy</span><span class="nav-en" lang="en">Schedule</span></span></a></li>
+      <li><a class="nav-item" href="bai-tap.html"><i data-lucide="clipboard-check"></i><span class="nav-text"><span class="nav-vi">Bài tập</span><span class="nav-en" lang="en">Homework</span></span></a></li>
+      <li><a class="nav-item" href="phu-huynh.html"><i data-lucide="users"></i><span class="nav-text"><span class="nav-vi">Phụ huynh</span><span class="nav-en" lang="en">Parents</span></span></a></li>
+      <li><a class="nav-item" href="bao-cao.html"><i data-lucide="chart-column"></i><span class="nav-text"><span class="nav-vi">Báo cáo</span><span class="nav-en" lang="en">Reports</span></span></a></li>
+    </ul>
+    <div class="sb-spacer"></div>
+    <div class="sb-tip"><p class="sb-tip-title"><i data-lucide="lightbulb" class="ic-16"></i> Mẹo hôm nay · Tip</p><p>Nhận xét không bắt buộc. Cô chỉ ghi khi thấy cần.</p></div>
+    <div class="sb-teacher">
+      <button class="sb-teacher-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar av-3" aria-hidden="true">LA</span><span class="sb-teacher-text"><span class="sb-teacher-name">Cô Lan Anh</span><span class="sb-teacher-role">GV chủ nhiệm 5A</span></span></button>
+      <a class="btn-icon" href="cai-dat.html" aria-label="Cài đặt" title="Cài đặt"><i data-lucide="settings"></i></a>
+    </div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <form class="search" role="search" action="tim-kiem.html"><i data-lucide="search" class="ic-18" style="color:var(--color-ink-500)"></i><label class="sr-only" for="q">Tìm học sinh, giáo án, học liệu</label><input id="q" name="q" type="search" placeholder="Tìm học sinh, giáo án, học liệu… · Search" autocomplete="off"><span class="kbd hide-lg">Ctrl K</span></form>
+      <div class="grow"></div>
+      <button class="pill-btn" type="button" aria-haspopup="listbox"><i data-lucide="calendar-range" class="ic-16"></i><span class="hide-lg">Học kỳ 1 · 2026–2027</span><span class="only-lg">HK1</span> ▾</button>
+      <button class="pill-btn mask-toggle" type="button" role="switch" aria-checked="false" data-mask-toggle title="Ẩn mức, điểm, nhận xét, SĐT phụ huynh khi chiếu màn hình"><i data-lucide="eye-off" class="ic-18"></i><span class="hide-lg">Che kết quả</span><span class="switch-track" aria-hidden="true"></span></button>
+      <button class="pill-btn" type="button" aria-label="Thông báo: 1 nhắc việc"><i data-lucide="bell" class="ic-18"></i><span class="hide-lg">1 thông báo</span></button>
+    </header>
+    <header class="topbar-mobile">
+      <span class="logo-mark" aria-hidden="true"><img src="../../design/brand/sprout-logo.png" alt="" width="232" height="123"></span>
+      <p class="title">Sổ theo dõi kết quả</p>
+      <button class="btn-icon" type="button" role="switch" aria-checked="false" data-mask-toggle aria-label="Che kết quả khi chiếu"><i data-lucide="eye-off"></i></button>
+      <a class="btn-icon" href="tim-kiem.html" aria-label="Tìm kiếm"><i data-lucide="search"></i></a>
+    </header>
+
+    <main id="noi-dung" class="content" tabindex="-1">
+      <div class="alert alert-mask mask-banner mb-16" role="status"><i data-lucide="eye-off" class="ic-18"></i><span class="grow">Đang che kết quả để chiếu màn hình: mức, điểm, nhận xét hiện “•••”. Không nhập được khi đang che.</span><button class="btn btn-ghost" type="button" data-mask-toggle style="color:var(--color-violet-700)">Tắt che</button></div>
+
+      <div class="page-head">
+        <div>
+          <h1 class="h1">Sổ theo dõi kết quả · Lớp 5A</h1>
+          <p class="page-sub"><span lang="en">Assessment record</span> · Học kỳ 1, 2026–2027 · Theo TT27/2020 (sửa đổi bởi TT89/2026) · <span class="chip tone-violet">Bản tạm, cần đối chiếu văn bản gốc</span></p>
+        </div>
+        <div class="page-actions">
+          <details class="menu-wrap"><summary class="btn btn-outline"><i data-lucide="file-down" class="ic-18"></i> Xuất cho học bạ số ▾</summary>
+            <div class="menu" style="width:280px"><button type="button"><i data-lucide="file-spreadsheet"></i> Xuất CSV cả lớp</button><button type="button"><i data-lucide="file-spreadsheet"></i> Xuất CSV môn đang chọn</button><p class="menu-hint">File gồm mức, điểm, “Miễn”, nhận xét, ô hoàn thành chương trình. Ký số làm trong hệ thống học bạ số, không làm trong Sprout.</p></div></details>
+        </div>
+      </div>
+
+      <div class="tabs mb-16" role="tablist" aria-label="Nhóm đánh giá">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p-mon" id="t-mon"><i data-lucide="book-open" class="ic-18"></i> Môn học</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-pc" id="t-pc"><i data-lucide="heart-handshake" class="ic-18"></i> Phẩm chất</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-nlc" id="t-nlc"><i data-lucide="users-round" class="ic-18"></i> Năng lực chung</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-nld" id="t-nld"><i data-lucide="sparkles" class="ic-18"></i> Năng lực đặc thù</button>
+      </div>
+
+      <!-- ================= MÔN HỌC ================= -->
+      <section id="p-mon" role="tabpanel" aria-labelledby="t-mon">
+        <div class="ctrl">
+          <label class="row"><span class="body-sm semibold">Môn</span><select class="select" aria-label="Chọn môn"><option>Toán</option><option>Tiếng Việt</option><option>Ngoại ngữ 1 (Tiếng Anh)</option><option>Lịch sử và Địa lí</option><option>Khoa học</option><option>Tin học và Công nghệ</option><option>Đạo đức</option><option>Giáo dục thể chất</option><option>Âm nhạc</option><option>Mĩ thuật</option><option>Hoạt động trải nghiệm</option></select></label>
+          <div class="filters" role="group" aria-label="Kỳ đánh giá">
+            <button class="filter-chip" type="button" aria-pressed="true" data-show="ky-gk1" data-group="ky">Giữa HK1</button>
+            <button class="filter-chip" type="button" aria-pressed="false" data-show="ky-ck1" data-group="ky">Cuối HK1</button>
+            <button class="filter-chip" type="button" aria-pressed="false" data-show="ky-gk2" data-group="ky">Giữa HK2</button>
+            <button class="filter-chip" type="button" aria-pressed="false" data-show="ky-cn" data-group="ky">Cuối năm</button>
+          </div>
+        </div>
+
+        <!-- Giữa HK1: có dữ liệu -->
+        <div id="ky-gk1" data-variant-group="ky">
+          <p class="body-sm soft-ink row gap-4 mb-12"><i data-lucide="file-pen" class="ic-16"></i> Toán · Giữa HK1 có bài kiểm tra định kỳ, điểm thang 10, số nguyên. Nhận xét không bắt buộc.</p>
+          <div class="with-rail rail-below">
+            <section class="card">
+              <div class="row row-between row-wrap mb-12"><p class="caption muted row gap-4"><i data-lucide="cloud-check" class="ic-14"></i> Tự lưu từng ô trên máy · 08:15</p><p class="caption muted">Sắp theo STT (không sắp theo điểm)</p></div>
+              <div class="tbl-wrap scroll hide-sm">
+                <table class="tbl nowrap-name">
+                  <caption class="sr-only">Kết quả Toán giữa học kỳ 1, 35 học sinh, hiển thị 10 em đầu</caption>
+                  <thead><tr><th class="stt" scope="col">STT</th><th scope="col">Họ tên</th><th class="col-lv" scope="col">Mức đạt</th><th scope="col">Điểm KTĐK (0–10)</th><th scope="col">Nhận xét nhanh <span class="muted">(không bắt buộc)</span></th><th class="act" scope="col"><span class="sr-only">Thao tác</span></th></tr></thead>
+                  <tbody>
+                    <tr><td class="stt">01</td><td><a class="person" href="ho-so-hs.html"><span class="person-name">Nguyễn Minh Khang</span></a></td><td><span class="sensitive"><span class="seg seg-lv" role="radiogroup" aria-label="Mức của Nguyễn Minh Khang"><button type="button" role="radio" aria-checked="true" class="lv-T" title="Hoàn thành tốt">T</button><button type="button" role="radio" aria-checked="false" class="lv-H" title="Hoàn thành">H</button><button type="button" role="radio" aria-checked="false" class="lv-C" title="Chưa hoàn thành">C</button></span></span></td><td class="sc"><span class="sensitive"><input class="num-in" type="number" min="0" max="10" step="1" value="9" aria-label="Điểm Nguyễn Minh Khang"></span></td><td><span class="sensitive"><input class="input note-in" value="Giải toán có lời văn nhanh." aria-label="Nhận xét Nguyễn Minh Khang"></span></td><td class="act"><button class="btn-icon" type="button" aria-label="Thao tác: Nguyễn Minh Khang"><i data-lucide="ellipsis"></i></button></td></tr>
+                    <tr><td class="stt">02</td><td><a class="person" href="ho-so-hs.html"><span class="person-name">Trần Bảo Ngọc</span></a></td><td><span class="sensitive"><span class="seg seg-lv" role="radiogroup" aria-label="Mức của Trần Bảo Ngọc"><button type="button" role="radio" aria-checked="true" class="lv-T">T</button><button type="button" role="radio" aria-checked="false" class="lv-H">H</button><button type="button" role="radio" aria-checked="false" class="lv-C">C</button></span></span></td><td class="sc"><span class="sensitive"><input class="num-in" type="number" value="10" aria-label="Điểm Trần Bảo Ngọc"></span></td><td><span class="sensitive"><input class="input note-in" value="Trình bày đẹp." aria-label="Nhận xét Trần Bảo Ngọc"></span></td><td class="act"><button class="btn-icon" type="button" aria-label="Thao tác: Trần Bảo Ngọc"><i data-lucide="ellipsis"></i></button></td></tr>
+                    <tr><td class="stt">03</td><td><a class="person" href="ho-so-hs.html"><span class="person-name">Lê Gia Hân</span></a></td><td><span class="sensitive"><span class="seg seg-lv" role="radiogroup" aria-label="Mức của Lê Gia Hân"><button type="button" role="radio" aria-checked="false" class="lv-T">T</button><button type="button" role="radio" aria-checked="true" class="lv-H">H</button><button type="button" role="radio" aria-checked="false" class="lv-C">C</button></span></span></td><td class="sc"><span class="sensitive"><input class="num-in" type="number" value="7" aria-label="Điểm Lê Gia Hân"></span></td><td><span class="sensitive"><input class="input note-in" aria-label="Nhận xét Lê Gia Hân"></span></td><td class="act"><button class="btn-icon" type="button" aria-label="Thao tác: Lê Gia Hân"><i data-lucide="ellipsis"></i></button></td></tr>
+                    <tr><td class="stt">04</td><td><a class="person" href="ho-so-hs.html"><span class="person-name">Phạm Đức Anh</span></a></td><td><span class="sensitive"><span class="seg seg-lv" role="radiogroup" aria-label="Mức của Phạm Đức Anh"><button type="button" role="radio" aria-checked="false" class="lv-T">T</button><button type="button" role="radio" aria-checked="false" class="lv-H">H</button><button type="button" role="radio" aria-checked="true" class="lv-C">C</button></span></span></td><td class="sc"><span class="sensitive"><input class="num-in" type="number" value="4" aria-label="Điểm Phạm Đức Anh"></span></td><td><span class="sensitive"><input class="input note-in" value="Cần ôn thêm phân số." aria-label="Nhận xét Phạm Đức Anh"></span></td><td class="act"><button class="btn-icon" type="button" aria-label="Thao tác: Phạm Đức Anh"><i data-lucide="ellipsis"></i></button></td></tr>
+                    <tr><td class="stt">05</td><td class="cell-missing"><a class="person" href="ho-so-hs.html"><span class="person-name">Hoàng Thảo My</span></a></td><td class="cell-missing"><span class="sensitive"><span class="seg seg-lv" role="radiogroup" aria-label="Mức của Hoàng Thảo My, chưa chọn"><button type="button" role="radio" aria-checked="false" class="lv-T">T</button><button type="button" role="radio" aria-checked="false" class="lv-H">H</button><button type="button" role="radio" aria-checked="false" class="lv-C">C</button></span></span></td><td class="sc"><span class="sensitive"><input class="num-in is-error" value="8,5" aria-invalid="true" aria-describedby="e5" aria-label="Điểm Hoàng Thảo My"></span><p class="error-text" id="e5"><i data-lucide="circle-alert" class="ic-14"></i> Điểm là số nguyên từ 0 đến 10.</p></td><td><span class="sensitive"><input class="input note-in" aria-label="Nhận xét Hoàng Thảo My"></span></td><td class="act"><button class="btn-icon" type="button" aria-label="Thao tác: Hoàng Thảo My"><i data-lucide="ellipsis"></i></button></td></tr>
+                    <tr><td class="stt">06</td><td><a class="person" href="ho-so-hs.html"><span class="person-name">Vũ Quang Huy</span></a></td><td><span class="sensitive"><span class="seg seg-lv" role="radiogroup" aria-label="Mức của Vũ Quang Huy"><button type="button" role="radio" aria-checked="false" class="lv-T">T</button><button type="button" role="radio" aria-checked="true" class="lv-H">H</button><button type="button" role="radio" aria-checked="false" class="lv-C">C</button></span></span></td><td class="sc"><span class="sensitive"><input class="num-in" type="number" value="8" aria-label="Điểm Vũ Quang Huy"></span></td><td><span class="sensitive"><input class="input note-in" aria-label="Nhận xét Vũ Quang Huy"></span></td><td class="act"><button class="btn-icon" type="button" aria-label="Thao tác: Vũ Quang Huy"><i data-lucide="ellipsis"></i></button></td></tr>
+                    <tr><td class="stt">07</td><td><a class="person" href="ho-so-hs.html"><span class="person-name">Đặng Khánh Linh</span></a></td><td><span class="sensitive"><span class="seg seg-lv" role="radiogroup" aria-label="Mức của Đặng Khánh Linh"><button type="button" role="radio" aria-checked="true" class="lv-T">T</button><button type="button" role="radio" aria-checked="false" class="lv-H">H</button><button type="button" role="radio" aria-checked="false" class="lv-C">C</button></span></span></td><td class="sc"><span class="sensitive"><input class="num-in" type="number" value="9" aria-label="Điểm Đặng Khánh Linh"></span></td><td><span class="sensitive"><input class="input note-in" aria-label="Nhận xét Đặng Khánh Linh"></span></td><td class="act"><button class="btn-icon" type="button" aria-label="Thao tác: Đặng Khánh Linh"><i data-lucide="ellipsis"></i></button></td></tr>
+                    <tr><td class="stt">08</td><td><a class="person" href="ho-so-hs.html"><span class="person-name">Bùi Gia Bảo</span></a></td><td><span class="sensitive"><span class="seg seg-lv" role="radiogroup" aria-label="Mức của Bùi Gia Bảo"><button type="button" role="radio" aria-checked="false" class="lv-T">T</button><button type="button" role="radio" aria-checked="true" class="lv-H">H</button><button type="button" role="radio" aria-checked="false" class="lv-C">C</button></span></span></td><td class="sc"><span class="sensitive"><input class="num-in" type="number" value="7" aria-label="Điểm Bùi Gia Bảo"></span></td><td><span class="sensitive"><input class="input note-in" aria-label="Nhận xét Bùi Gia Bảo"></span></td><td class="act"><button class="btn-icon" type="button" aria-label="Thao tác: Bùi Gia Bảo"><i data-lucide="ellipsis"></i></button></td></tr>
+                    <tr><td class="stt">09</td><td><a class="person" href="ho-so-hs.html"><span class="person-name">Đỗ Ngọc Diệp</span></a></td><td><span class="sensitive"><span class="seg seg-lv" role="radiogroup" aria-label="Mức của Đỗ Ngọc Diệp"><button type="button" role="radio" aria-checked="false" class="lv-T">T</button><button type="button" role="radio" aria-checked="true" class="lv-H">H</button><button type="button" role="radio" aria-checked="false" class="lv-C">C</button></span></span></td><td class="sc"><span class="sensitive"><input class="num-in" type="number" value="6" aria-label="Điểm Đỗ Ngọc Diệp"></span></td><td><span class="sensitive"><input class="input note-in" aria-label="Nhận xét Đỗ Ngọc Diệp"></span></td><td class="act"><button class="btn-icon" type="button" aria-label="Thao tác: Đỗ Ngọc Diệp"><i data-lucide="ellipsis"></i></button></td></tr>
+                    <tr><td class="stt">10</td><td><a class="person" href="ho-so-hs.html"><span class="person-name">Ngô Minh Đức</span></a></td><td><span class="sensitive"><span class="seg seg-lv" role="radiogroup" aria-label="Mức của Ngô Minh Đức"><button type="button" role="radio" aria-checked="true" class="lv-T">T</button><button type="button" role="radio" aria-checked="false" class="lv-H">H</button><button type="button" role="radio" aria-checked="false" class="lv-C">C</button></span></span></td><td class="sc"><span class="sensitive"><input class="num-in" type="number" value="9" aria-label="Điểm Ngô Minh Đức"></span></td><td><span class="sensitive"><input class="input note-in" aria-label="Nhận xét Ngô Minh Đức"></span></td><td class="act"><button class="btn-icon" type="button" aria-label="Thao tác: Ngô Minh Đức"><i data-lucide="ellipsis"></i></button></td></tr>
+                    <tr><td colspan="6" class="caption muted" style="height:44px">… 25 em còn lại, cuộn để xem (mockup chỉ vẽ 10 dòng)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="caption muted mt-8 hide-sm">Gợi ý phím: <b>T</b>, <b>H</b>, <b>C</b> đặt mức · <b>Tab</b> sang ô kế · <b>Enter</b> xuống dòng.</p>
+
+              <!-- Điện thoại: nhập từng em -->
+              <article class="stu-card only-sm" aria-label="Nhập theo từng em">
+                <p class="caption muted">Em 5/35 · Tổ 1</p>
+                <h2 class="h2 mt-4">Hoàng Thảo My</h2>
+                <p class="label mt-12">Mức đạt Toán · Giữa HK1</p>
+                <span class="sensitive"><span class="seg seg-lv" role="radiogroup" aria-label="Mức" style="width:100%"><button type="button" role="radio" aria-checked="false" class="lv-T grow">T · Tốt</button><button type="button" role="radio" aria-checked="false" class="lv-H grow">H</button><button type="button" role="radio" aria-checked="false" class="lv-C grow">C</button></span></span>
+                <label class="field mt-12"><span class="label">Điểm kiểm tra (0–10)</span><span class="sensitive"><input class="num-in is-error" value="8,5" style="width:100%"></span></label>
+                <p class="error-text mt-4"><i data-lucide="circle-alert" class="ic-14"></i> Điểm là số nguyên từ 0 đến 10.</p>
+                <label class="field mt-12"><span class="label">Nhận xét nhanh <span class="muted">(không bắt buộc)</span></span><span class="sensitive"><textarea class="textarea" rows="2"></textarea></span></label>
+                <div class="row mt-16"><button class="btn btn-outline grow" type="button"><i data-lucide="chevron-left" class="ic-16"></i> Em trước</button><button class="btn btn-primary grow" type="button">Em sau <i data-lucide="chevron-right" class="ic-16"></i></button></div>
+              </article>
+            </section>
+
+            <aside class="stack gap-18">
+              <section class="card">
+                <div class="card-title"><h2>Thống kê · Toán · Giữa HK1</h2></div>
+                <p class="caption muted mb-8">Chỉ số lượng của cả lớp, không kèm tên.</p>
+                <div class="count-bar" role="img" aria-label="Tốt 13, Hoàn thành 20, Chưa hoàn thành 1, Chưa đánh giá 1"><span class="cb-T" style="width:37%"></span><span class="cb-H" style="width:57%"></span><span class="cb-C" style="width:3%"></span><span class="cb-none" style="width:3%"></span></div>
+                <div class="count-legend mt-12 sensitive"><span><i class="sw cb-T"></i>Hoàn thành tốt <b class="tabular">13</b></span><span><i class="sw cb-H"></i>Hoàn thành <b class="tabular">20</b></span><span><i class="sw cb-C"></i>Chưa hoàn thành <b class="tabular">1</b></span><span><i class="sw cb-none" style="border-radius:4px;width:12px;height:12px"></i>Chưa đánh giá <b class="tabular">1</b></span></div>
+                <p class="caption muted mt-8">Miễn: 0 em trong môn này.</p>
+              </section>
+              <section class="card">
+                <div class="card-title"><h2>Việc cần bổ sung</h2></div>
+                <div class="alert alert-warning"><i data-lucide="clipboard-pen" class="ic-18"></i><div><p>1 học sinh chưa có mức đạt môn Toán · Giữa HK1.</p><p class="mt-4">1 ô điểm cần sửa thành số nguyên.</p></div></div>
+                <button class="btn btn-outline btn-block mt-12" type="button"><i data-lucide="filter" class="ic-16"></i> Chỉ hiện em cần bổ sung</button>
+              </section>
+              <section class="card">
+                <div class="card-title"><h2>Miễn môn</h2></div>
+                <p class="body-sm soft-ink">Em học theo kế hoạch giáo dục cá nhân: bấm “…” ở dòng em đó → <b>Đặt “Miễn” môn này</b>. Ô hiện chữ “Miễn”, không nhập mức/điểm, không tính vào thống kê và việc cần bổ sung.</p>
+                <div class="mt-12 row"><span class="mien"><i data-lucide="minus-circle" class="ic-14"></i> Miễn</span><span class="caption muted">Ví dụ: Hoàng Gia Khánh · Tiếng Anh</span></div>
+                <button class="btn btn-ghost mt-8" type="button">Bỏ “Miễn” (có xác nhận)</button>
+              </section>
+              <section class="card">
+                <div class="card-title"><h2>Kết quả cả năm của em</h2></div>
+                <p class="body-sm soft-ink">Muốn xem một em qua cả 4 kỳ: mở <a class="link" href="ho-so-hs.html">Hồ sơ học sinh</a>.</p>
+              </section>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Cuối HK1: rỗng + đề Sở -->
+        <div id="ky-ck1" data-variant-group="ky" hidden>
+          <div class="alert alert-info mb-12"><i data-lucide="landmark" class="ic-18"></i><div><p class="row row-wrap gap-8"><b>Toán · Cuối HK1</b> <span class="de-so"><i data-lucide="landmark" class="ic-14"></i> Đề chung của Sở</span></p><p class="mt-4">Kỳ này dùng đề chung của Sở GD&amp;ĐT (lớp 5, theo TT89/2026). Điểm vẫn nhập tay như bình thường. Danh sách môn dùng đề Sở đặt trong <a class="link" href="cai-dat.html#de-chung">Cài đặt</a>.</p></div></div>
+          <section class="card"><div class="empty"><div class="ph" style="width:240px;height:180px"><i data-lucide="image"></i>P13 · Trạng thái trống<small>240×180</small></div><h2 class="h3">Chưa có kết quả Toán · Cuối HK1</h2><p>Kỳ này chưa đến (dự kiến tháng 1/2027). Cô vẫn nhập trước được.</p><button class="btn btn-primary btn-lg" type="button"><i data-lucide="pencil-line" class="ic-18"></i> Bắt đầu nhập kết quả</button></div></section>
+        </div>
+        <div id="ky-gk2" data-variant-group="ky" hidden>
+          <section class="card"><div class="empty"><h2 class="h3">Chưa đến kỳ Giữa HK2</h2><p>Kỳ này bắt đầu từ học kỳ 2. Cô vẫn xem được nhưng chưa có dữ liệu.</p></div></section>
+        </div>
+
+        <!-- Cuối năm: HTCT -->
+        <div id="ky-cn" data-variant-group="ky" hidden>
+          <div class="alert alert-info mb-12"><i data-lucide="graduation-cap" class="ic-18"></i><div><p class="alert-title">Cuối năm · Hoàn thành chương trình tiểu học</p><p>Ô “Hoàn thành chương trình tiểu học” do cô quyết định cho từng em; app không tự tính. Đề chung của Sở áp dụng cho kỳ này.</p></div></div>
+          <section class="card">
+            <div class="tbl-wrap">
+              <table class="tbl stack-sm">
+                <caption class="sr-only">Hoàn thành chương trình tiểu học, cuối năm (mẫu 4 em)</caption>
+                <thead><tr><th class="stt" scope="col">STT</th><th scope="col">Họ tên</th><th scope="col">Toán <span class="de-so">Đề Sở</span></th><th scope="col">Hoàn thành chương trình tiểu học</th><th scope="col">Ghi chú</th></tr></thead>
+                <tbody>
+                  <tr><td class="stt">01</td><td>Nguyễn Minh Khang</td><td><span class="sensitive"><span class="level positive">T</span> 9</span></td><td><span class="seg" role="radiogroup" aria-label="HTCT Nguyễn Minh Khang"><button type="button" role="radio" aria-checked="false">Có</button><button type="button" role="radio" aria-checked="false">Chưa</button></span> <span class="caption muted">Chưa chọn</span></td><td><input class="input note-in" aria-label="Ghi chú"></td></tr>
+                  <tr><td class="stt">02</td><td>Trần Bảo Ngọc</td><td><span class="sensitive"><span class="level positive">T</span> 10</span></td><td><span class="seg" role="radiogroup" aria-label="HTCT Trần Bảo Ngọc"><button type="button" role="radio" aria-checked="false">Có</button><button type="button" role="radio" aria-checked="false">Chưa</button></span> <span class="caption muted">Chưa chọn</span></td><td><input class="input note-in" aria-label="Ghi chú"></td></tr>
+                  <tr><td class="stt">…</td><td colspan="4" class="muted">Còn 33 em. Cuối năm học mới nhập (mockup dữ liệu giả định).</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ================= PHẨM CHẤT ================= -->
+      <section id="p-pc" role="tabpanel" aria-labelledby="t-pc" hidden>
+        <p class="body-sm soft-ink mb-12">Mỗi ô bấm để đổi: trống → <b>T</b> Tốt → <b>Đ</b> Đạt → <b>C</b> Cần cố gắng → trống. Giữa HK1.</p>
+        <section class="card">
+          <div class="row row-between row-wrap mb-12"><details class="menu-wrap"><summary class="btn btn-outline">Đặt cả cột… ▾</summary><div class="menu" style="left:0;right:auto;width:270px"><button type="button">Đặt T cho em chưa có mức</button><button type="button">Đặt Đ cho em chưa có mức</button><p class="menu-hint">Không ghi đè ô đã có; sẽ hỏi xác nhận.</p></div></details></div>
+          <div class="tbl-wrap"><table class="tbl quality-tbl">
+            <caption class="sr-only">Phẩm chất chủ yếu, 4 em đầu</caption>
+            <thead><tr><th class="stt" scope="col">STT</th><th scope="col">Họ tên</th><th scope="col">Yêu nước</th><th scope="col">Nhân ái</th><th scope="col">Chăm chỉ</th><th scope="col">Trung thực</th><th scope="col">Trách nhiệm</th></tr></thead>
+            <tbody>
+              <tr><td class="stt">01</td><td>Nguyễn Minh Khang</td><td><span class="sensitive"><button class="cycle" type="button" data-v="T" aria-label="Yêu nước: Tốt">T</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="T" aria-label="Nhân ái: Tốt">T</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="T" aria-label="Chăm chỉ: Tốt">T</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="T" aria-label="Trung thực: Tốt">T</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="Đ" aria-label="Trách nhiệm: Đạt">Đ</button></span></td></tr>
+              <tr><td class="stt">02</td><td>Trần Bảo Ngọc</td><td><span class="sensitive"><button class="cycle" type="button" data-v="T" aria-label="Tốt">T</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="T" aria-label="Tốt">T</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="T" aria-label="Tốt">T</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="Đ" aria-label="Đạt">Đ</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="T" aria-label="Tốt">T</button></span></td></tr>
+              <tr><td class="stt">03</td><td>Lê Gia Hân</td><td><span class="sensitive"><button class="cycle" type="button" data-v="Đ" aria-label="Đạt">Đ</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="Đ" aria-label="Đạt">Đ</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="Đ" aria-label="Đạt">Đ</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="Đ" aria-label="Đạt">Đ</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="Đ" aria-label="Đạt">Đ</button></span></td></tr>
+              <tr><td class="stt">04</td><td>Phạm Đức Anh</td><td><span class="sensitive"><button class="cycle" type="button" data-v="Đ" aria-label="Đạt">Đ</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="Đ" aria-label="Đạt">Đ</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="C" aria-label="Cần cố gắng">C</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="Đ" aria-label="Đạt">Đ</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="" aria-label="Trách nhiệm: chưa chọn">–</button></span></td></tr>
+              <tr><td class="stt">…</td><td colspan="6" class="muted" style="text-align:left">… 31 em còn lại</td></tr>
+            </tbody>
+          </table></div>
+          <p class="caption muted mt-8">“C – Cần cố gắng” dùng màu xám trung tính, không đỏ/cam (QĐ 16).</p>
+        </section>
+      </section>
+      <section id="p-nlc" role="tabpanel" aria-labelledby="t-nlc" hidden>
+        <section class="card"><div class="tbl-wrap"><table class="tbl quality-tbl">
+          <caption class="sr-only">Năng lực chung, 3 em đầu</caption>
+          <thead><tr><th class="stt" scope="col">STT</th><th scope="col">Họ tên</th><th scope="col">Tự chủ và tự học</th><th scope="col">Giao tiếp và hợp tác</th><th scope="col">Giải quyết vấn đề và sáng tạo</th></tr></thead>
+          <tbody>
+            <tr><td class="stt">01</td><td>Nguyễn Minh Khang</td><td><span class="sensitive"><button class="cycle" type="button" data-v="T" aria-label="Tốt">T</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="T" aria-label="Tốt">T</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="Đ" aria-label="Đạt">Đ</button></span></td></tr>
+            <tr><td class="stt">02</td><td>Trần Bảo Ngọc</td><td><span class="sensitive"><button class="cycle" type="button" data-v="T" aria-label="Tốt">T</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="Đ" aria-label="Đạt">Đ</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="Đ" aria-label="Đạt">Đ</button></span></td></tr>
+            <tr><td class="stt">…</td><td colspan="4" class="muted" style="text-align:left">… 33 em còn lại</td></tr>
+          </tbody></table></div></section>
+      </section>
+      <section id="p-nld" role="tabpanel" aria-labelledby="t-nld" hidden>
+        <section class="card"><div class="tbl-wrap"><table class="tbl quality-tbl">
+          <caption class="sr-only">Năng lực đặc thù, 2 em đầu</caption>
+          <thead><tr><th class="stt" scope="col">STT</th><th scope="col">Họ tên</th><th scope="col">Ngôn ngữ</th><th scope="col">Tính toán</th><th scope="col">Khoa học</th><th scope="col">Công nghệ</th><th scope="col">Tin học</th><th scope="col">Thẩm mĩ</th><th scope="col">Thể chất</th></tr></thead>
+          <tbody>
+            <tr><td class="stt">01</td><td>Nguyễn Minh Khang</td><td><span class="sensitive"><button class="cycle" type="button" data-v="Đ" aria-label="Đạt">Đ</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="T" aria-label="Tốt">T</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="T" aria-label="Tốt">T</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="Đ" aria-label="Đạt">Đ</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="Đ" aria-label="Đạt">Đ</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="Đ" aria-label="Đạt">Đ</button></span></td><td><span class="sensitive"><button class="cycle" type="button" data-v="T" aria-label="Tốt">T</button></span></td></tr>
+            <tr><td class="stt">…</td><td colspan="8" class="muted" style="text-align:left">… 34 em còn lại · cuộn ngang trên máy nhỏ</td></tr>
+          </tbody></table></div></section>
+      </section>
+
+      <div class="mock-note">
+        <h2>Ghi chú thiết kế (không thuộc giao diện)</h2>
+        <ul>
+          <li>Một việc chính: chọn Môn + Kỳ rồi nhập. Cột điểm chỉ có khi môn/kỳ có KTĐK (Toán giữa kỳ có; Khoa học giữa kỳ sẽ ghi “không có bài kiểm tra giữa kỳ”).</li>
+          <li>KHÔNG xếp hạng, không sắp theo điểm, không tô đỏ. Mức C = xám đậm (nền ink-700, chữ trắng 9.3:1). Thiếu dữ liệu = vạch cam bên trái ô (việc của GV).</li>
+          <li>Thống kê chỉ số lượng 13 / 20 / 1 / 1 chưa đánh giá = 35. Khớp trang Sổ chủ nhiệm.</li>
+          <li>Đề chung của Sở: nhãn xanh ngọc “Đề Sở” + câu giải thích; Miễn: nhãn xám; HTCT: chọn Có/Chưa, mặc định trống.</li>
+          <li>Che kết quả: mức, điểm, nhận xét, thống kê đều “•••”; nhãn cột vẫn hiện.</li>
+          <li>Điện thoại: nhập từng em (thẻ lớn, ‹ Em trước / Em sau ›); bảng ẩn.</li>
+          <li>Cấu hình môn/kỳ/mức đọc từ <code>tt27-tt89-lop5.json</code> (không cứng trong giao diện).</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+</div>
+<nav class="tabbar" aria-label="Điều hướng chính">
+  <a href="index.html"><i data-lucide="house"></i>Trang chủ</a><a href="lop-hoc.html"><i data-lucide="school"></i>Lớp học</a>
+  <a class="tab-fab" href="diem-danh.html" aria-label="Điểm danh lớp 5A"><span><i data-lucide="user-check" class="ic-24"></i></span></a>
+  <a href="so-diem.html" aria-current="page"><i data-lucide="clipboard-list"></i>Sổ điểm</a><button type="button"><i data-lucide="ellipsis"></i>Thêm</button>
+</nav>
+<div class="mock-bar no-print" aria-label="Xem trạng thái (mockup)"><b>Xem:</b><button type="button" data-mask-toggle>Bật/tắt che kết quả</button></div>
+</body>
+</html>

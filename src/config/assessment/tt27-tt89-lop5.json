@@ -1,0 +1,58 @@
+{
+  "id": "tt27-tt89-lop5",
+  "version": 1,
+  "meta": {
+    "label": "Theo TT27/2020 (sửa đổi bởi TT89/2026)",
+    "shortLabel": "Theo TT27 (sửa đổi bởi TT89/2026)",
+    "grade": 5,
+    "provisional": true,
+    "sourceNote": "Tạm theo spec mục 9.2 — cần đối chiếu nguyên văn Thông tư 27/2020/TT-BGDĐT và Thông tư 89/2026/TT-BGDĐT trước M3."
+  },
+  "periods": [
+    { "id": "gk1", "label": "Giữa HK1", "short": "GK1", "semester": 1 },
+    { "id": "ck1", "label": "Cuối HK1", "short": "CK1", "semester": 1 },
+    { "id": "gk2", "label": "Giữa HK2", "short": "GK2", "semester": 2 },
+    { "id": "cn", "label": "Cuối năm", "short": "CN", "semester": 2 }
+  ],
+  "subjectLevels": [
+    { "code": "T", "label": "Hoàn thành tốt", "tone": "positive" },
+    { "code": "H", "label": "Hoàn thành", "tone": "standard" },
+    { "code": "C", "label": "Chưa hoàn thành", "tone": "support" }
+  ],
+  "qualityLevels": [
+    { "code": "T", "label": "Tốt", "tone": "positive" },
+    { "code": "Đ", "label": "Đạt", "tone": "standard" },
+    { "code": "C", "label": "Cần cố gắng", "tone": "support" }
+  ],
+  "score": { "min": 0, "max": 10, "step": 1, "integerOnly": true },
+  "subjects": [
+    { "id": "tieng-viet", "name": "Tiếng Việt", "tests": ["gk1", "ck1", "gk2", "cn"] },
+    { "id": "toan", "name": "Toán", "tests": ["gk1", "ck1", "gk2", "cn"] },
+    { "id": "ngoai-ngu-1", "name": "Ngoại ngữ 1", "tests": ["ck1", "cn"] },
+    { "id": "ls-dl", "name": "Lịch sử và Địa lí", "tests": ["ck1", "cn"] },
+    { "id": "khoa-hoc", "name": "Khoa học", "tests": ["ck1", "cn"] },
+    { "id": "tin-cn", "name": "Tin học và Công nghệ", "tests": ["ck1", "cn"] },
+    { "id": "dao-duc", "name": "Đạo đức", "tests": [] },
+    { "id": "gdtc", "name": "Giáo dục thể chất", "tests": [] },
+    { "id": "am-nhac", "name": "Âm nhạc", "tests": [] },
+    { "id": "mi-thuat", "name": "Mĩ thuật", "tests": [] },
+    { "id": "hdtn", "name": "Hoạt động trải nghiệm", "tests": [] }
+  ],
+  "qualities": {
+    "label": "Phẩm chất chủ yếu",
+    "items": ["Yêu nước", "Nhân ái", "Chăm chỉ", "Trung thực", "Trách nhiệm"]
+  },
+  "competencyGroups": [
+    {
+      "id": "nl-chung",
+      "label": "Năng lực chung",
+      "items": ["Tự chủ và tự học", "Giao tiếp và hợp tác", "Giải quyết vấn đề và sáng tạo"]
+    },
+    {
+      "id": "nl-dac-thu",
+      "label": "Năng lực đặc thù",
+      "items": ["Ngôn ngữ", "Tính toán", "Khoa học", "Công nghệ", "Tin học", "Thẩm mĩ", "Thể chất"]
+    }
+  ],
+  "warnings": [{ "type": "missingTestScore" }, { "type": "missingLevel" }]
+}

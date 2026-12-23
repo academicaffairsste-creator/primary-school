@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In giáo án · Bài 26 Hình thang · Sprout (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sprout.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<script src="mock.js" defer></script>
+<style>
+  .print-bar .select { min-height: 44px; width: auto; font-size: 14px; border-radius: 999px; }
+  .paper ul { margin: 2px 0 0; padding-left: 20px; }
+  .doc-tbl td:first-child { width: 58px; }
+</style>
+</head>
+<body class="print-page">
+<a class="skip-link" href="#noi-dung">Bỏ qua điều hướng</a>
+<div class="app">
+  <nav class="sidebar" aria-label="Điều hướng chính">
+    <a class="sb-brand" href="index.html" aria-label="Sprout — về Trang chủ">
+      <span class="logo"><img src="../../design/brand/sprout-logo.png" alt="Sprout" width="232" height="123"></span>
+      <span class="sb-mark logo-mark" aria-hidden="true"><img src="../../design/brand/sprout-logo.png" alt="" width="232" height="123"></span>
+      <span class="sb-slogan" lang="en">Grow every lesson</span>
+    </a>
+    <ul class="nav">
+      <li><a class="nav-item" href="index.html"><i data-lucide="house"></i><span class="nav-text"><span class="nav-vi">Trang chủ</span><span class="nav-en" lang="en">Home</span></span></a></li>
+      <li><a class="nav-item" href="lop-hoc.html"><i data-lucide="school"></i><span class="nav-text"><span class="nav-vi">Lớp học</span><span class="nav-en" lang="en">Classes</span></span></a></li>
+      <li><a class="nav-item" href="giao-an.html" aria-current="page"><i data-lucide="notebook-pen"></i><span class="nav-text"><span class="nav-vi">Giáo án</span><span class="nav-en" lang="en">Lesson plans</span></span></a></li>
+      <li><a class="nav-item" href="so-diem.html"><i data-lucide="clipboard-list"></i><span class="nav-text"><span class="nav-vi">Sổ điểm</span><span class="nav-en" lang="en">Gradebook</span></span></a></li>
+      <li><a class="nav-item" href="hoc-lieu.html"><i data-lucide="library"></i><span class="nav-text"><span class="nav-vi">Thư viện</span><span class="nav-en" lang="en">Library</span></span></a></li>
+      <li><a class="nav-item" href="lich-day.html"><i data-lucide="calendar-days"></i><span class="nav-text"><span class="nav-vi">Lịch dạy</span><span class="nav-en" lang="en">Schedule</span></span></a></li>
+      <li><a class="nav-item" href="bai-tap.html"><i data-lucide="clipboard-check"></i><span class="nav-text"><span class="nav-vi">Bài tập</span><span class="nav-en" lang="en">Homework</span></span></a></li>
+      <li><a class="nav-item" href="phu-huynh.html"><i data-lucide="users"></i><span class="nav-text"><span class="nav-vi">Phụ huynh</span><span class="nav-en" lang="en">Parents</span></span></a></li>
+      <li><a class="nav-item" href="bao-cao.html"><i data-lucide="chart-column"></i><span class="nav-text"><span class="nav-vi">Báo cáo</span><span class="nav-en" lang="en">Reports</span></span></a></li>
+    </ul>
+    <div class="sb-spacer"></div>
+    <div class="sb-teacher">
+      <button class="sb-teacher-btn" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="avatar av-3" aria-hidden="true">LA</span>
+        <span class="sb-teacher-text"><span class="sb-teacher-name">Cô Lan Anh</span><span class="sb-teacher-role">GV chủ nhiệm 5A</span></span>
+      </button>
+      <a class="btn-icon" href="cai-dat.html" aria-label="Cài đặt" title="Cài đặt"><i data-lucide="settings"></i></a>
+    </div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <form class="search" role="search" action="tim-kiem.html">
+        <i data-lucide="search" class="ic-18" style="color:var(--color-ink-500)"></i>
+        <label class="sr-only" for="q">Tìm học sinh, giáo án, học liệu</label>
+        <input id="q" name="q" type="search" placeholder="Tìm học sinh, giáo án, học liệu… · Search" autocomplete="off">
+      </form>
+      <div class="grow"></div>
+      <button class="pill-btn mask-toggle" type="button" role="switch" aria-checked="false" data-mask-toggle title="Ẩn mức, điểm, nhận xét, SĐT phụ huynh khi chiếu màn hình">
+        <i data-lucide="eye-off" class="ic-18"></i><span class="hide-lg">Che kết quả</span><span class="switch-track" aria-hidden="true"></span>
+      </button>
+    </header>
+    <header class="topbar-mobile">
+      <a class="btn-icon" href="giao-an-soan.html" aria-label="Quay lại soạn"><i data-lucide="chevron-left"></i></a>
+      <p class="title">In giáo án</p>
+      <button class="btn-icon" type="button" onclick="window.print()" aria-label="In"><i data-lucide="printer"></i></button>
+    </header>
+
+    <main id="noi-dung" class="content" tabindex="-1">
+      <nav class="crumbs" aria-label="Đường dẫn"><a href="giao-an.html">Giáo án</a><i data-lucide="chevron-right" class="ic-14"></i><a href="giao-an-soan.html">Toán · Bài 26</a><i data-lucide="chevron-right" class="ic-14"></i><span aria-current="page">In</span></nav>
+      <div class="page-head">
+        <div>
+          <h1 class="h1">In kế hoạch bài dạy</h1>
+          <p class="page-sub"><span lang="en">Print lesson plan</span> · Khổ A4 dọc · In hoặc Lưu PDF bằng trình duyệt, không gửi dữ liệu đi đâu</p>
+        </div>
+      </div>
+
+      <div class="print-bar no-print" role="group" aria-label="Tuỳ chọn in">
+        <label class="row"><span class="body-sm semibold">In</span><select class="select"><option>Giáo án này (Bài 26 · tiết 1)</option><option>Cả 4 tiết của Bài 26</option><option>Cả tuần 13 · 5 giáo án</option></select></label>
+        <button class="switch" type="button" role="switch" aria-checked="true"><span class="switch-ui" aria-hidden="true"></span><span class="body-sm">Dòng kẻ “Điều chỉnh sau bài dạy”</span></button>
+        <button class="switch" type="button" role="switch" aria-checked="true"><span class="switch-ui" aria-hidden="true"></span><span class="body-sm">Chỗ ký</span></button>
+        <div class="grow"></div>
+        <button class="btn btn-ghost" type="button" aria-disabled="true">Xuất Word <span class="chip tone-muted">Sắp có</span></button>
+        <button class="btn btn-primary" type="button" onclick="window.print()"><i data-lucide="printer" class="ic-18"></i> In / Lưu PDF</button>
+      </div>
+
+      <div class="paper-stack">
+        <article class="paper" aria-label="Bản xem trước trang 1">
+          <div class="doc-head">
+            <div class="c">PHÒNG GD&amp;ĐT [Tên phòng]<br><b>TRƯỜNG TIỂU HỌC [Tên trường]</b></div>
+            <div class="c">Tuần 13<br>Ngày dạy: Thứ Hai, 30/11/2026</div>
+          </div>
+          <h1>Kế hoạch bài dạy</h1>
+          <p class="doc-sub">Môn: <b>Toán</b> · Lớp: <b>5A</b> · Tiết 1/4</p>
+          <p class="doc-sub"><b>Bài 26. Hình thang. Diện tích hình thang</b> (SGK Toán 5 tập một, tr. 98–104)</p>
+
+          <h2>I. YÊU CẦU CẦN ĐẠT</h2>
+          <ul>
+            <li>Nhận biết được hình thang và các yếu tố: đáy lớn, đáy bé, cạnh bên, chiều cao.</li>
+            <li>Vẽ được chiều cao của hình thang trên giấy kẻ ô vuông.</li>
+            <li>Phát triển năng lực tư duy và lập luận toán học, giao tiếp toán học.</li>
+          </ul>
+          <p class="caption" style="color:var(--color-ink-600)">(Nội dung do giáo viên nhập — ví dụ minh hoạ.)</p>
+
+          <h2>II. ĐỒ DÙNG DẠY HỌC</h2>
+          <p><b>Giáo viên:</b> Slide hình ảnh hình thang; bộ hình thang bằng bìa; phiếu bài tập.</p>
+          <p><b>Học sinh:</b> SGK Toán 5 tập một, thước kẻ, ê ke, giấy kẻ ô vuông.</p>
+
+          <h2>III. CÁC HOẠT ĐỘNG DẠY HỌC CHỦ YẾU</h2>
+          <table class="doc-tbl">
+            <thead><tr><th class="num">Thời gian</th><th>Hoạt động</th><th>Cách tiến hành</th></tr></thead>
+            <tbody>
+              <tr><td class="num">4′</td><td><b>1. Khởi động</b><br>Trò chơi “Ai nhanh – Ai đúng”</td><td>GV chiếu lần lượt các hình đã học, HS giơ thẻ gọi tên. Dẫn vào bài mới.</td></tr>
+              <tr><td class="num">13′</td><td><b>2. Khám phá</b><br>Nhận biết hình thang và các yếu tố</td><td>Quan sát hình ảnh thực tế có dạng hình thang. GV giới thiệu đáy lớn, đáy bé, cạnh bên, chiều cao. HS vẽ chiều cao trên giấy kẻ ô vuông, đổi chéo kiểm tra.</td></tr>
+              <tr><td class="num">13′</td><td><b>3. Luyện tập</b><br>Làm bài trong SGK (tr. 98–99)</td><td>HS làm cá nhân rồi đổi vở với bạn. GV quan sát, hỗ trợ em cần thêm thời gian.</td></tr>
+              <tr><td class="num">5′</td><td><b>4. Vận dụng</b><br>Tìm hình thang quanh em</td><td>Nhóm đôi tìm đồ vật trong lớp có mặt dạng hình thang, chia sẻ trước lớp.</td></tr>
+              <tr><td class="num"><b>35′</b></td><td colspan="2"><b>Tổng thời lượng</b></td></tr>
+            </tbody>
+          </table>
+
+          <h2>IV. ĐIỀU CHỈNH SAU BÀI DẠY</h2>
+          <div class="doc-lines" aria-label="Dòng kẻ để ghi tay"></div>
+
+          <div class="doc-sign"><div>Ngày soạn: 28/11/2026<br><b>Người soạn</b><div class="sp"></div>Trần Lan Anh</div></div>
+          <div class="doc-foot"><span>Kế hoạch bài dạy · Toán 5A · Tuần 13</span><span>Trang 1/1 · In ngày 02/12/2026</span></div>
+        </article>
+      </div>
+
+      <div class="mock-note">
+        <h2>Ghi chú thiết kế (không thuộc giao diện)</h2>
+        <ul>
+          <li>Bấm “In / Lưu PDF” mở hộp in của trình duyệt (thử được). Khi in: ẩn sidebar, topbar, thanh tuỳ chọn, ghi chú; chỉ còn tờ A4 (<code>body.print-page</code> trong CSS đợt 2).</li>
+          <li>Đầu trang lấy Tên phòng/Tên trường từ Cài đặt; hiện để trong ngoặc vuông vì chưa nhập. In nhiều giáo án → mỗi giáo án bắt đầu trang mới.</li>
+          <li>Bản in không có dữ liệu học sinh. Mẫu I–IV theo khung thường dùng; nếu trường có mẫu riêng thì thay bằng cấu hình mục (giống Sổ chủ nhiệm).</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+</div>
+<nav class="tabbar" aria-label="Điều hướng chính">
+  <a href="index.html"><i data-lucide="house"></i>Trang chủ</a>
+  <a href="lop-hoc.html"><i data-lucide="school"></i>Lớp học</a>
+  <a class="tab-fab" href="diem-danh.html" aria-label="Điểm danh lớp 5A"><span><i data-lucide="user-check" class="ic-24"></i></span></a>
+  <a href="so-diem.html"><i data-lucide="clipboard-list"></i>Sổ điểm</a>
+  <button type="button"><i data-lucide="ellipsis"></i>Thêm</button>
+</nav>
+</body>
+</html>

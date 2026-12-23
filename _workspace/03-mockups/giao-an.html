@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giáo án · Sprout (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sprout.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<script src="mock.js" defer></script>
+<style>
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-bottom: 12px; }
+  .toolbar .select { min-height: 44px; width: auto; font-size: 14px; border-radius: 999px; }
+  .week-nav { display: inline-flex; align-items: center; gap: 4px; padding: 0 4px; border-radius: 999px; background: #fff; border: 1px solid var(--color-line-200); }
+  .week-nav b { padding: 0 6px; white-space: nowrap; }
+  .sub-dot { display: inline-block; width: 10px; height: 10px; border-radius: 999px; margin-right: 6px; vertical-align: middle; }
+  .d-toan { background: var(--color-sky-700); } .d-tv { background: var(--color-violet-700); } .d-mt { background: var(--color-pink-700); } .d-kh { background: var(--color-teal-700); }
+  .lesson-title { font-weight: 600; }
+  .suggest { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .suggest .card { padding: 14px; box-shadow: none; border: 1px solid var(--color-line-200); display: flex; flex-direction: column; gap: 6px; }
+  .group-row td { background: var(--color-surface-muted) !important; height: 36px; font-weight: 700; font-size: 12px; color: var(--color-ink-700); }
+  .pick-list { display: flex; flex-direction: column; gap: 8px; }
+  .pick { display: flex; align-items: flex-start; gap: 12px; min-height: 56px; padding: 10px 14px; border: 1px solid var(--color-line-200); border-radius: var(--radius-lg); cursor: pointer; }
+  .pick:has(input:checked) { border: 2px solid var(--color-brand-600); background: var(--color-brand-50); }
+  .pick input { margin-top: 3px; width: 20px; height: 20px; accent-color: var(--color-brand-600); }
+  .subj-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 1023px) { .suggest { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 767px) { .suggest, .subj-grid { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua điều hướng</a>
+<div class="app">
+  <nav class="sidebar" aria-label="Điều hướng chính">
+    <a class="sb-brand" href="index.html" aria-label="Sprout — về Trang chủ">
+      <span class="logo"><img src="../../design/brand/sprout-logo.png" alt="Sprout" width="232" height="123"></span>
+      <span class="sb-mark logo-mark" aria-hidden="true"><img src="../../design/brand/sprout-logo.png" alt="" width="232" height="123"></span>
+      <span class="sb-slogan" lang="en">Grow every lesson</span>
+    </a>
+    <ul class="nav">
+      <li><a class="nav-item" href="index.html"><i data-lucide="house"></i><span class="nav-text"><span class="nav-vi">Trang chủ</span><span class="nav-en" lang="en">Home</span></span></a></li>
+      <li><a class="nav-item" href="lop-hoc.html"><i data-lucide="school"></i><span class="nav-text"><span class="nav-vi">Lớp học</span><span class="nav-en" lang="en">Classes</span></span></a></li>
+      <li><a class="nav-item" href="giao-an.html" aria-current="page"><i data-lucide="notebook-pen"></i><span class="nav-text"><span class="nav-vi">Giáo án</span><span class="nav-en" lang="en">Lesson plans</span></span></a></li>
+      <li><a class="nav-item" href="so-diem.html"><i data-lucide="clipboard-list"></i><span class="nav-text"><span class="nav-vi">Sổ điểm</span><span class="nav-en" lang="en">Gradebook</span></span></a></li>
+      <li><a class="nav-item" href="hoc-lieu.html"><i data-lucide="library"></i><span class="nav-text"><span class="nav-vi">Thư viện</span><span class="nav-en" lang="en">Library</span></span></a></li>
+      <li><a class="nav-item" href="lich-day.html"><i data-lucide="calendar-days"></i><span class="nav-text"><span class="nav-vi">Lịch dạy</span><span class="nav-en" lang="en">Schedule</span></span></a></li>
+      <li><a class="nav-item" href="bai-tap.html"><i data-lucide="clipboard-check"></i><span class="nav-text"><span class="nav-vi">Bài tập</span><span class="nav-en" lang="en">Homework</span></span></a></li>
+      <li><a class="nav-item" href="phu-huynh.html"><i data-lucide="users"></i><span class="nav-text"><span class="nav-vi">Phụ huynh</span><span class="nav-en" lang="en">Parents</span></span></a></li>
+      <li><a class="nav-item" href="bao-cao.html"><i data-lucide="chart-column"></i><span class="nav-text"><span class="nav-vi">Báo cáo</span><span class="nav-en" lang="en">Reports</span></span></a></li>
+    </ul>
+    <div class="sb-spacer"></div>
+    <div class="sb-tip">
+      <p class="sb-tip-title"><i data-lucide="lightbulb" class="ic-16"></i> Mẹo hôm nay · Tip</p>
+      <p>Soạn trước giáo án tuần sau từ danh sách gợi ý theo SGK — tên bài đã điền sẵn.</p>
+    </div>
+    <div class="sb-teacher">
+      <button class="sb-teacher-btn" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="avatar av-3" aria-hidden="true">LA</span>
+        <span class="sb-teacher-text"><span class="sb-teacher-name">Cô Lan Anh</span><span class="sb-teacher-role">GV chủ nhiệm 5A</span></span>
+      </button>
+      <a class="btn-icon" href="cai-dat.html" aria-label="Cài đặt" title="Cài đặt"><i data-lucide="settings"></i></a>
+    </div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <form class="search" role="search" action="tim-kiem.html">
+        <i data-lucide="search" class="ic-18" style="color:var(--color-ink-500)"></i>
+        <label class="sr-only" for="q">Tìm học sinh, giáo án, học liệu</label>
+        <input id="q" name="q" type="search" placeholder="Tìm học sinh, giáo án, học liệu… · Search" autocomplete="off">
+        <span class="kbd hide-lg">Ctrl K</span>
+      </form>
+      <div class="grow"></div>
+      <button class="pill-btn" type="button" aria-haspopup="listbox"><i data-lucide="calendar-range" class="ic-16"></i><span class="hide-lg">Học kỳ 1 · 2026–2027</span><span class="only-lg">HK1</span> ▾</button>
+      <button class="pill-btn mask-toggle" type="button" role="switch" aria-checked="false" data-mask-toggle title="Ẩn mức, điểm, nhận xét, SĐT phụ huynh khi chiếu màn hình">
+        <i data-lucide="eye-off" class="ic-18"></i><span class="hide-lg">Che kết quả</span><span class="switch-track" aria-hidden="true"></span>
+      </button>
+      <button class="pill-btn" type="button" aria-label="Thông báo: 1 nhắc việc"><i data-lucide="bell" class="ic-18"></i><span class="hide-lg">1 thông báo</span></button>
+    </header>
+    <header class="topbar-mobile">
+      <span class="logo-mark" aria-hidden="true"><img src="../../design/brand/sprout-logo.png" alt="" width="232" height="123"></span>
+      <p class="title">Giáo án</p>
+      <button class="btn-icon" type="button" role="switch" aria-checked="false" data-mask-toggle aria-label="Che kết quả khi chiếu"><i data-lucide="eye-off"></i></button>
+      <a class="btn-icon" href="tim-kiem.html" aria-label="Tìm kiếm"><i data-lucide="search"></i></a>
+      <button class="btn-icon" type="button" data-show="m-pick" data-group="modal" aria-label="Soạn giáo án"><i data-lucide="plus"></i></button>
+    </header>
+
+    <main id="noi-dung" class="content" tabindex="-1">
+      <div class="alert alert-mask mask-banner mb-16" role="status"><i data-lucide="eye-off" class="ic-18"></i><span class="grow">Đang che kết quả để chiếu màn hình. Trang giáo án không có dữ liệu cá nhân của học sinh nên hiển thị bình thường.</span><button class="btn btn-ghost" type="button" data-mask-toggle style="color:var(--color-violet-700)">Tắt che</button></div>
+
+      <div class="page-head">
+        <div>
+          <h1 class="h1">Giáo án · Kế hoạch bài dạy</h1>
+          <p class="page-sub"><span lang="en">Lesson plans</span> · Hồ sơ bắt buộc của giáo viên (khoản 2 Điều 21, TT15/2026) · Lớp 5A</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-outline hide-sm" href="giao-an-in.html"><i data-lucide="printer" class="ic-18"></i> In giáo án tuần 13</a>
+          <button class="btn btn-primary" type="button" data-show="m-pick" data-group="modal"><i data-lucide="plus" class="ic-18"></i> Soạn giáo án</button>
+        </div>
+      </div>
+
+      <div class="with-rail rail-below">
+        <div class="stack gap-18">
+          <!-- Gợi ý từ SGK -->
+          <section class="card" aria-labelledby="goi-y">
+            <div class="card-title"><h2 id="goi-y">Gợi ý soạn trước · Tuần 14 <span class="en">· 07/12 – 11/12/2026</span></h2><span class="caption muted">Theo mục lục SGK, tuần là ước lượng</span></div>
+            <div class="suggest">
+              <article class="card"><span class="caption"><span class="sub-dot d-toan"></span>Toán 5 · Bài 27</span><p class="lesson-title">Đường tròn. Chu vi và diện tích hình tròn</p><p class="caption muted">Tập một · tr. 105–112</p><a class="btn btn-soft mt-8" href="giao-an-soan.html"><i data-lucide="pencil-line" class="ic-16"></i> Soạn</a></article>
+              <article class="card"><span class="caption"><span class="sub-dot d-tv"></span>Tiếng Việt 5 · Bài 25</span><p class="lesson-title">Tiếng đàn ba-la-lai-ca trên sông Đà</p><p class="caption muted">Tập một · tr. 122–126</p><a class="btn btn-soft mt-8" href="giao-an-soan.html"><i data-lucide="pencil-line" class="ic-16"></i> Soạn</a></article>
+              <article class="card"><span class="caption"><span class="sub-dot d-tv"></span>Tiếng Việt 5 · Bài 26</span><p class="lesson-title">Trí tưởng tượng phong phú</p><p class="caption muted">Tập một · tr. 127–131</p><a class="btn btn-soft mt-8" href="giao-an-soan.html"><i data-lucide="pencil-line" class="ic-16"></i> Soạn</a></article>
+              <article class="card"><span class="caption"><span class="sub-dot d-mt"></span>Mĩ thuật 5 · CĐ4 · Thể hiện</span><p class="lesson-title">Tạo sản phẩm 2D và 3D về hoạt động ở trường</p><p class="caption muted">tr. 26–28 · có sẵn yêu cầu cần đạt</p><a class="btn btn-soft mt-8" href="giao-an-soan.html"><i data-lucide="pencil-line" class="ic-16"></i> Soạn</a></article>
+            </div>
+          </section>
+
+          <!-- Danh sách -->
+          <section class="card" aria-label="Danh sách giáo án">
+            <div class="toolbar">
+              <div class="filters" role="group" aria-label="Lọc theo môn">
+                <button class="filter-chip" type="button" aria-pressed="true">Tất cả môn</button>
+                <button class="filter-chip" type="button" aria-pressed="false"><span class="sub-dot d-toan"></span>Toán</button>
+                <button class="filter-chip" type="button" aria-pressed="false"><span class="sub-dot d-tv"></span>Tiếng Việt</button>
+                <button class="filter-chip" type="button" aria-pressed="false"><span class="sub-dot d-mt"></span>Mĩ thuật</button>
+                <button class="filter-chip" type="button" aria-pressed="false"><span class="sub-dot d-kh"></span>Khoa học (5B, 5C)</button>
+              </div>
+              <div class="grow"></div>
+              <span class="week-nav"><button class="btn-icon" type="button" aria-label="Tuần trước"><i data-lucide="chevron-left"></i></button><b>Tuần 12–13</b><button class="btn-icon" type="button" aria-label="Tuần sau"><i data-lucide="chevron-right"></i></button></span>
+              <label class="row"><span class="sr-only">Trạng thái</span><select class="select"><option>Mọi trạng thái</option><option>Nháp</option><option>Đã dạy</option></select></label>
+            </div>
+
+            <div id="v-list" data-variant-group="state">
+              <div class="tbl-wrap">
+                <table class="tbl stack-sm">
+                  <caption class="sr-only">Giáo án tuần 12 và 13, xếp theo tuần rồi theo môn</caption>
+                  <thead><tr><th scope="col">Môn</th><th scope="col">Bài (theo SGK)</th><th scope="col">Lớp · tiết đã gắn</th><th scope="col">Cập nhật</th><th scope="col">Trạng thái</th><th class="act" scope="col"><span class="sr-only">Thao tác</span></th></tr></thead>
+                  <tbody>
+                    <tr class="group-row"><td colspan="6">TUẦN 13 · 30/11 – 04/12/2026 · tuần này</td></tr>
+                    <tr><td class="nowrap"><span class="sub-dot d-toan"></span>Toán</td><td class="sm-full"><a class="link" href="giao-an-soan.html">Bài 26. Hình thang. Diện tích hình thang</a><span class="person-sub">Toán 5 tập một · tr. 98–104 · CĐ5 Một số hình phẳng. Chu vi và diện tích</span></td><td>5A · 4 tiết <span class="person-sub">T2 t2 · T3 t1 · T4 t2 · T5 t1</span></td><td class="sm-hide">01/12 21:10</td><td><span class="chip tone-sky">Nháp</span></td><td class="act"><details class="menu-wrap"><summary class="btn-icon" aria-label="Thao tác: Bài 26"><i data-lucide="ellipsis"></i></summary><div class="menu"><a href="giao-an-soan.html"><i data-lucide="pencil"></i> Mở và sửa</a><a href="giao-an-in.html"><i data-lucide="printer"></i> In / Lưu PDF</a><button type="button"><i data-lucide="check-check"></i> Đánh dấu đã dạy</button><a href="lich-day.html"><i data-lucide="calendar-plus"></i> Gắn vào tiết…</a><button type="button"><i data-lucide="copy"></i> Nhân bản cho 5B/5C</button><hr><button class="danger" type="button"><i data-lucide="trash-2"></i> Xoá giáo án</button></div></details></td></tr>
+                    <tr><td class="nowrap"><span class="sub-dot d-tv"></span>Tiếng Việt</td><td class="sm-full"><a class="link" href="giao-an-soan.html">Bài 23. Giới thiệu sách Dế Mèn phiêu lưu kí</a><span class="person-sub">Tiếng Việt 5 tập một · tr. 114–116 · Đọc · Luyện từ và câu · Viết</span></td><td>5A · 3 tiết <span class="person-sub">T2 t3 · T2 t5 · T3 t2</span></td><td class="sm-hide">29/11 20:45</td><td><span class="chip tone-sky">Nháp</span></td><td class="act"><button class="btn-icon" type="button" aria-label="Thao tác: Bài 23"><i data-lucide="ellipsis"></i></button></td></tr>
+                    <tr><td class="nowrap"><span class="sub-dot d-tv"></span>Tiếng Việt</td><td class="sm-full"><a class="link" href="giao-an-soan.html">Bài 24. Tinh thần học tập của nhà Phi-lít</a><span class="person-sub">Tiếng Việt 5 tập một · tr. 117–120 · Đọc · Viết · Nói và nghe</span></td><td>5A · 3 tiết <span class="person-sub">T4 t1 · T5 t2 · T5 t3</span></td><td class="sm-hide">01/12 21:30</td><td><span class="chip tone-sky">Nháp</span></td><td class="act"><button class="btn-icon" type="button" aria-label="Thao tác: Bài 24"><i data-lucide="ellipsis"></i></button></td></tr>
+                    <tr><td class="nowrap"><span class="sub-dot d-mt"></span>Mĩ thuật</td><td class="sm-full"><a class="link" href="giao-an-soan.html">Tìm hiểu hoạt động ở trường qua hình ảnh và sản phẩm mĩ thuật</a><span class="person-sub">Mĩ thuật 5 · CĐ4 Những hoạt động yêu thích ở trường em · Quan sát · tr. 24–25</span><span class="caption soft-ink row gap-4 mt-4"><i data-lucide="info" class="ic-14"></i> Tiết đã qua (T3 01/12). <button class="link" type="button" style="border:0;background:none;padding:0 4px;min-height:44px">Đánh dấu đã dạy</button></span></td><td>5A · 1 tiết <span class="person-sub">T3 t5</span></td><td class="sm-hide">27/11 19:05</td><td><span class="chip tone-sky">Nháp</span></td><td class="act"><button class="btn-icon" type="button" aria-label="Thao tác: Mĩ thuật CĐ4"><i data-lucide="ellipsis"></i></button></td></tr>
+                    <tr><td class="nowrap"><span class="sub-dot d-kh"></span>Khoa học</td><td class="sm-full"><a class="link" href="giao-an-soan.html">[Tên bài GV tự nhập]</a> <span class="chip tone-muted">Nhập tay</span><span class="person-sub">Chưa có dữ liệu SGK Khoa học 5 trong app</span></td><td>5B · 5C · 4 tiết <span class="person-sub">T2 t4 · T3 t3 · T4 t3 · T5 t4</span></td><td class="sm-hide">28/11 16:20</td><td><span class="chip tone-sky">Nháp</span></td><td class="act"><button class="btn-icon" type="button" aria-label="Thao tác: Khoa học"><i data-lucide="ellipsis"></i></button></td></tr>
+                    <tr class="group-row"><td colspan="6">TUẦN 12 · 23/11 – 27/11/2026</td></tr>
+                    <tr><td class="nowrap"><span class="sub-dot d-toan"></span>Toán</td><td class="sm-full"><a class="link" href="giao-an-soan.html">Bài 25. Hình tam giác. Diện tích hình tam giác</a><span class="person-sub">Toán 5 tập một · tr. 91–97</span></td><td>5A · 4 tiết</td><td class="sm-hide">27/11 10:15</td><td><span class="chip tone-success"><i data-lucide="check" class="ic-14"></i> Đã dạy</span></td><td class="act"><button class="btn-icon" type="button" aria-label="Thao tác: Bài 25"><i data-lucide="ellipsis"></i></button></td></tr>
+                    <tr><td class="nowrap"><span class="sub-dot d-toan"></span>Toán</td><td class="sm-full"><a class="link" href="giao-an-soan.html">Bài 24. Luyện tập chung</a><span class="person-sub">Toán 5 tập một · tr. 88–90</span></td><td>5A · 2 tiết</td><td class="sm-hide">24/11 09:40</td><td><span class="chip tone-success"><i data-lucide="check" class="ic-14"></i> Đã dạy</span></td><td class="act"><button class="btn-icon" type="button" aria-label="Thao tác: Bài 24 Toán"><i data-lucide="ellipsis"></i></button></td></tr>
+                    <tr><td class="nowrap"><span class="sub-dot d-tv"></span>Tiếng Việt</td><td class="sm-full"><a class="link" href="giao-an-soan.html">Bài 21. Thế giới trong trang sách</a><span class="person-sub">Tiếng Việt 5 tập một · tr. 105–109</span></td><td>5A · 4 tiết</td><td class="sm-hide">25/11 15:00</td><td><span class="chip tone-success"><i data-lucide="check" class="ic-14"></i> Đã dạy</span></td><td class="act"><button class="btn-icon" type="button" aria-label="Thao tác: Bài 21"><i data-lucide="ellipsis"></i></button></td></tr>
+                    <tr><td class="nowrap"><span class="sub-dot d-tv"></span>Tiếng Việt</td><td class="sm-full"><a class="link" href="giao-an-soan.html">Bài 22. Từ những câu chuyện ấu thơ</a><span class="person-sub">Tiếng Việt 5 tập một · tr. 110–113</span></td><td>5A · 3 tiết</td><td class="sm-hide">27/11 15:20</td><td><span class="chip tone-success"><i data-lucide="check" class="ic-14"></i> Đã dạy</span></td><td class="act"><button class="btn-icon" type="button" aria-label="Thao tác: Bài 22"><i data-lucide="ellipsis"></i></button></td></tr>
+                    <tr><td class="nowrap"><span class="sub-dot d-mt"></span>Mĩ thuật</td><td class="sm-full"><a class="link" href="giao-an-soan.html">Sản phẩm thủ công mĩ nghệ và thiết kế đồ gia dụng (tham khảo: ống đựng thìa, đũa)</a><span class="person-sub">Mĩ thuật 5 · CĐ3 Gia đình · Vận dụng · tr. 22–23</span></td><td>5A · 1 tiết</td><td class="sm-hide">24/11 14:30</td><td><span class="chip tone-success"><i data-lucide="check" class="ic-14"></i> Đã dạy</span></td><td class="act"><button class="btn-icon" type="button" aria-label="Thao tác: Mĩ thuật CĐ3"><i data-lucide="ellipsis"></i></button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Trạng thái: đang tải -->
+            <div id="v-loading" data-variant-group="state" hidden aria-busy="true">
+              <div class="stack gap-12" style="padding:8px 4px">
+                <span class="skeleton" style="height:18px;width:40%"></span>
+                <span class="skeleton block" style="height:52px"></span><span class="skeleton block" style="height:52px"></span><span class="skeleton block" style="height:52px"></span>
+                <p class="caption muted row"><span class="spinner"></span> Đang đọc giáo án trên máy…</p>
+              </div>
+            </div>
+            <!-- Trạng thái: rỗng -->
+            <div id="v-empty" data-variant-group="state" hidden>
+              <div class="empty">
+                <div class="ph" style="width:240px;height:180px"><i data-lucide="image"></i>P13 · Trạng thái trống<small>240×180</small></div>
+                <h2 class="h3">Tuần 13 chưa có giáo án nào</h2>
+                <p>Chọn bài từ SGK, tên bài và trang sách sẽ được điền sẵn.</p>
+                <button class="btn btn-primary" type="button" data-show="m-pick" data-group="modal"><i data-lucide="plus" class="ic-18"></i> Soạn giáo án</button>
+              </div>
+            </div>
+            <!-- Trạng thái: lỗi -->
+            <div id="v-error" data-variant-group="state" hidden>
+              <div class="alert alert-error"><i data-lucide="circle-alert" class="ic-18"></i><div class="grow"><p class="alert-title">Không đọc được dữ liệu trên máy này.</p><p>Cô thử tải lại trang, hoặc khôi phục từ file sao lưu.</p><div class="row mt-8"><button class="btn btn-outline" type="button"><i data-lucide="rotate-cw" class="ic-16"></i> Thử lại</button><a class="btn btn-ghost" href="cai-dat.html">Khôi phục</a></div></div></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Cột phải -->
+        <aside class="stack gap-18" aria-label="Tiến độ và hồ sơ">
+          <section class="card">
+            <div class="card-title"><h2>Tiến độ chương trình · 5A</h2></div>
+            <p class="row"><span class="stat">34%</span><span class="caption muted">59/173 bài đã dạy</span></p>
+            <div class="progress mt-8" role="progressbar" aria-valuenow="34" aria-valuemin="0" aria-valuemax="100" aria-label="Tiến độ chung 34%"><span style="width:34%"></span></div>
+            <div class="stack mt-16">
+              <div><p class="row row-between body-sm"><span><span class="sub-dot d-toan"></span>Toán 5</span><b class="tabular">25/75</b></p><div class="progress mt-4"><span style="width:33%"></span></div></div>
+              <div><p class="row row-between body-sm"><span><span class="sub-dot d-tv"></span>Tiếng Việt 5</span><b class="tabular">22/66</b></p><div class="progress mt-4"><span style="width:33%"></span></div></div>
+              <div><p class="row row-between body-sm"><span><span class="sub-dot d-mt"></span>Mĩ thuật 5</span><b class="tabular">12/32</b></p><div class="progress mt-4"><span style="width:38%"></span></div></div>
+            </div>
+            <p class="caption muted mt-12">Tính bằng số bài đã đánh dấu “Đã dạy”. Một bài có thể dạy trong nhiều tiết; đánh dấu khi dạy xong tiết cuối.</p>
+          </section>
+          <section class="card">
+            <div class="card-title"><h2>Hồ sơ để nộp</h2></div>
+            <p class="body-sm">Kế hoạch bài dạy là hồ sơ bắt buộc. In theo tuần hoặc theo môn, mỗi bài bắt đầu ở trang mới.</p>
+            <a class="btn btn-outline btn-block mt-12" href="giao-an-in.html"><i data-lucide="printer" class="ic-18"></i> In / Lưu PDF tuần 13</a>
+            <button class="btn btn-ghost btn-block mt-4" type="button" aria-disabled="true">Xuất Word <span class="chip tone-muted">Sắp có</span></button>
+          </section>
+        </aside>
+      </div>
+
+      <div class="mock-note">
+        <h2>Ghi chú thiết kế (không thuộc giao diện)</h2>
+        <ul>
+          <li>Tên bài, trang SGK, chủ đề lấy thật từ <code>02-data/curriculum-*.json</code>; “Tuần” là <code>weekEstimate</code> (ước lượng chia đều trang), có ghi chú cho GV.</li>
+          <li>Tiến độ giữ đúng số đợt 1 (59/173). Bài 23/24/26 đang dạy dở trong tuần nên vẫn “Nháp”; Mĩ thuật CĐ4 tiết đã qua có nhắc nhẹ “Đánh dấu đã dạy” — nhắc việc của GV, không phải cảnh báo.</li>
+          <li>Khoa học (5B, 5C): chưa có dữ liệu SGK → GV nhập tên bài thủ công (US-10).</li>
+          <li>Trạng thái chỉ có 2: <b>Nháp</b> (sky) và <b>Đã dạy</b> (success). Không có “quá hạn”, không đỏ.</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ===== MODAL: Soạn giáo án mới — Môn → Tuần → Bài ===== -->
+<div class="modal-layer" id="m-pick" data-variant-group="modal" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="m-pick-t">
+    <span class="sheet-handle" aria-hidden="true"></span>
+    <div class="modal-head"><h2 class="h2" id="m-pick-t">Soạn giáo án mới</h2><button class="btn-icon modal-close" type="button" data-show="none" data-group="modal" aria-label="Đóng"><i data-lucide="x"></i></button></div>
+    <fieldset class="fieldset">
+      <legend class="fieldset-title">1. Môn · Lớp</legend>
+      <div class="subj-grid" role="radiogroup" aria-label="Môn">
+        <label class="pick"><input type="radio" name="mon" checked><span><b>Toán 5</b><span class="person-sub">75 bài</span></span></label>
+        <label class="pick"><input type="radio" name="mon"><span><b>Tiếng Việt 5</b><span class="person-sub">66 bài</span></span></label>
+        <label class="pick"><input type="radio" name="mon"><span><b>Mĩ thuật 5</b><span class="person-sub">32 bài</span></span></label>
+        <label class="pick"><input type="radio" name="mon"><span><b>Môn khác</b><span class="person-sub">Nhập tên bài</span></span></label>
+      </div>
+      <label class="field mt-12" style="max-width:220px"><span class="label">Lớp</span><select class="select"><option>5A (chủ nhiệm)</option><option>5B</option><option>5C</option></select></label>
+    </fieldset>
+    <fieldset class="fieldset mt-16">
+      <legend class="fieldset-title">2. Tuần</legend>
+      <span class="week-nav"><button class="btn-icon" type="button" aria-label="Tuần trước"><i data-lucide="chevron-left"></i></button><b>Tuần 14 · 07/12 – 11/12/2026</b><button class="btn-icon" type="button" aria-label="Tuần sau"><i data-lucide="chevron-right"></i></button></span>
+      <p class="hint mt-4">Tuần ước lượng theo SGK; bài của trường có thể lệch 1–2 tuần — chọn tuần bên cạnh nếu không thấy bài.</p>
+    </fieldset>
+    <fieldset class="fieldset mt-16">
+      <legend class="fieldset-title">3. Bài</legend>
+      <div class="pick-list">
+        <label class="pick"><input type="radio" name="bai" checked><span class="grow"><b>Bài 27. Đường tròn. Chu vi và diện tích hình tròn</b><span class="person-sub">Toán 5 tập một · tr. 105–112 · CĐ5 Một số hình phẳng. Chu vi và diện tích</span></span><span class="chip tone-muted">Chưa soạn</span></label>
+        <label class="pick"><input type="radio" name="bai" disabled><span class="grow"><b>Bài 26. Hình thang. Diện tích hình thang</b><span class="person-sub">Tuần 13 · đã có giáo án</span></span><a class="btn btn-ghost" href="giao-an-soan.html">Mở</a></label>
+      </div>
+      <p class="caption soft-ink mt-8 row"><i data-lucide="info" class="ic-14"></i> Yêu cầu cần đạt của Toán chưa có trong dữ liệu SGK — ô sẽ để trống để cô tự nhập.</p>
+    </fieldset>
+    <div class="modal-foot"><button class="btn btn-outline" type="button" data-show="none" data-group="modal">Huỷ</button><a class="btn btn-primary" href="giao-an-soan.html">Tạo giáo án</a></div>
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="Điều hướng chính">
+  <a href="index.html"><i data-lucide="house"></i>Trang chủ</a>
+  <a href="lop-hoc.html"><i data-lucide="school"></i>Lớp học</a>
+  <a class="tab-fab" href="diem-danh.html" aria-label="Điểm danh lớp 5A"><span><i data-lucide="user-check" class="ic-24"></i></span></a>
+  <a href="so-diem.html"><i data-lucide="clipboard-list"></i>Sổ điểm</a>
+  <button type="button"><i data-lucide="ellipsis"></i>Thêm</button>
+</nav>
+
+<div class="mock-bar no-print" aria-label="Xem trạng thái (mockup)">
+  <b>Xem:</b>
+  <button type="button" data-show="v-list" data-group="state" aria-pressed="true">Có dữ liệu</button>
+  <button type="button" data-show="v-loading" data-group="state" aria-pressed="false">Đang tải</button>
+  <button type="button" data-show="v-empty" data-group="state" aria-pressed="false">Rỗng</button>
+  <button type="button" data-show="v-error" data-group="state" aria-pressed="false">Lỗi</button>
+  <button type="button" data-show="m-pick" data-group="modal">Modal chọn bài</button>
+</div>
+</body>
+</html>

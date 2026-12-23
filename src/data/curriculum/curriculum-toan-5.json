@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "subject": "Toán",
+  "subjectSlug": "toan",
+  "grade": 5,
+  "series": "Kết nối tri thức với cuộc sống",
+  "seriesVerified": true,
+  "seriesNote": "Xác nhận từ trang tên sách tập một (Hà Huy Khoái – Tổng Chủ biên, Lê Anh Vinh – Chủ biên) và logo Kết nối tri thức trên các trang của cả hai tập.",
+  "status": "complete",
+  "statusNote": "Tên chủ đề, tên bài, trang bắt đầu lấy từ Mục lục SGK. Chưa đọc thân bài nên objectives để trống và số tiết chưa có.",
+  "periodsPerYear": 175,
+  "periodsPerYearSource": "Chương trình GDPT 2018 (5 tiết/tuần), không lấy từ SGK",
+  "weekEstimateMethod": "Ước lượng: chia đều số trang nội dung cho số tuần. Tập một (tr. 6–138) cho tuần 1–18, tập hai (tr. 4–134) cho tuần 19–35. Tuần = tuần bắt đầu của bài.",
+  "books": [
+    {
+      "id": "toan5-t1",
+      "title": "Toán 5 tập một",
+      "file": "documents/05-sgk-toan-5-tap-mot.pdf",
+      "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+      "authors": "Hà Huy Khoái (Tổng Chủ biên), Lê Anh Vinh (Chủ biên), Nguyễn Áng, Vũ Văn Dương, Nguyễn Minh Hải, Hoàng Quế Hường, Bùi Bá Mạnh",
+      "edition": "Tái bản lần thứ hai, bản quyền 2024",
+      "pdfPageCount": 142,
+      "pdfPageOffset": 1,
+      "tocPages": [4, 5]
+    },
+    {
+      "id": "toan5-t2",
+      "title": "Toán 5 tập hai",
+      "file": "documents/05-sgk-toan-5-tap-hai.pdf",
+      "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+      "pdfPageCount": 138,
+      "pdfPageOffset": 1,
+      "tocPages": [2, 3]
+    }
+  ],
+  "topics": [
+    {
+      "id": "toan5-cd1", "number": 1, "title": "Ôn tập và bổ sung", "semester": 1, "semesterEstimated": false,
+      "source": { "book": "Toán 5 tập một", "page": 6, "pageEnd": 31 }, "objectives": [],
+      "lessons": [
+        { "id": "toan5-b1", "number": 1, "title": "Ôn tập số tự nhiên", "periods": null, "weekEstimate": 1, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 6, "pageEnd": 8 } },
+        { "id": "toan5-b2", "number": 2, "title": "Ôn tập các phép tính với số tự nhiên", "periods": null, "weekEstimate": 1, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 9, "pageEnd": 10 } },
+        { "id": "toan5-b3", "number": 3, "title": "Ôn tập phân số", "periods": null, "weekEstimate": 1, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 11, "pageEnd": 13 } },
+        { "id": "toan5-b4", "number": 4, "title": "Phân số thập phân", "periods": null, "weekEstimate": 2, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 14, "pageEnd": 15 } },
+        { "id": "toan5-b5", "number": 5, "title": "Ôn tập các phép tính với phân số", "periods": null, "weekEstimate": 2, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 16, "pageEnd": 19 } },
+        { "id": "toan5-b6", "number": 6, "title": "Cộng, trừ hai phân số khác mẫu số", "periods": null, "weekEstimate": 2, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 20, "pageEnd": 22 } },
+        { "id": "toan5-b7", "number": 7, "title": "Hỗn số", "periods": null, "weekEstimate": 3, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 23, "pageEnd": 25 } },
+        { "id": "toan5-b8", "number": 8, "title": "Ôn tập hình học và đo lường", "periods": null, "weekEstimate": 3, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 26, "pageEnd": 28 } },
+        { "id": "toan5-b9", "number": 9, "title": "Luyện tập chung", "periods": null, "weekEstimate": 4, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 29, "pageEnd": 31 } }
+      ]
+    },
+    {
+      "id": "toan5-cd2", "number": 2, "title": "Số thập phân", "semester": 1, "semesterEstimated": false,
+      "source": { "book": "Toán 5 tập một", "page": 32, "pageEnd": 52 }, "objectives": [],
+      "lessons": [
+        { "id": "toan5-b10", "number": 10, "title": "Khái niệm số thập phân", "periods": null, "weekEstimate": 4, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 32, "pageEnd": 37 } },
+        { "id": "toan5-b11", "number": 11, "title": "So sánh các số thập phân", "periods": null, "weekEstimate": 5, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 38, "pageEnd": 41 } },
+        { "id": "toan5-b12", "number": 12, "title": "Viết số đo đại lượng dưới dạng số thập phân", "periods": null, "weekEstimate": 5, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 42, "pageEnd": 46 } },
+        { "id": "toan5-b13", "number": 13, "title": "Làm tròn số thập phân", "periods": null, "weekEstimate": 6, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 47, "pageEnd": 50 } },
+        { "id": "toan5-b14", "number": 14, "title": "Luyện tập chung", "periods": null, "weekEstimate": 7, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 51, "pageEnd": 52 } }
+      ]
+    },
+    {
+      "id": "toan5-cd3", "number": 3, "title": "Một số đơn vị đo diện tích", "semester": 1, "semesterEstimated": false,
+      "source": { "book": "Toán 5 tập một", "page": 53, "pageEnd": 64 }, "objectives": [],
+      "lessons": [
+        { "id": "toan5-b15", "number": 15, "title": "Ki-lô-mét vuông. Héc-ta", "periods": null, "weekEstimate": 7, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 53, "pageEnd": 55 } },
+        { "id": "toan5-b16", "number": 16, "title": "Các đơn vị đo diện tích", "periods": null, "weekEstimate": 7, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 56, "pageEnd": 59 } },
+        { "id": "toan5-b17", "number": 17, "title": "Thực hành và trải nghiệm với một số đơn vị đo đại lượng", "periods": null, "weekEstimate": 8, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 60, "pageEnd": 61 } },
+        { "id": "toan5-b18", "number": 18, "title": "Luyện tập chung", "periods": null, "weekEstimate": 8, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 62, "pageEnd": 64 } }
+      ]
+    },
+    {
+      "id": "toan5-cd4", "number": 4, "title": "Các phép tính với số thập phân", "semester": 1, "semesterEstimated": false,
+      "source": { "book": "Toán 5 tập một", "page": 65, "pageEnd": 90 }, "objectives": [],
+      "lessons": [
+        { "id": "toan5-b19", "number": 19, "title": "Phép cộng số thập phân", "periods": null, "weekEstimate": 8, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 65, "pageEnd": 67 } },
+        { "id": "toan5-b20", "number": 20, "title": "Phép trừ số thập phân", "periods": null, "weekEstimate": 9, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 68, "pageEnd": 70 } },
+        { "id": "toan5-b21", "number": 21, "title": "Phép nhân số thập phân", "periods": null, "weekEstimate": 9, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 71, "pageEnd": 75 } },
+        { "id": "toan5-b22", "number": 22, "title": "Phép chia số thập phân", "periods": null, "weekEstimate": 10, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 76, "pageEnd": 82 } },
+        { "id": "toan5-b23", "number": 23, "title": "Nhân, chia số thập phân với 10; 100; 1 000;... hoặc với 0,1; 0,01; 0,001;...", "periods": null, "weekEstimate": 11, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 83, "pageEnd": 87 } },
+        { "id": "toan5-b24", "number": 24, "title": "Luyện tập chung", "periods": null, "weekEstimate": 12, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 88, "pageEnd": 90 } }
+      ]
+    },
+    {
+      "id": "toan5-cd5", "number": 5, "title": "Một số hình phẳng. Chu vi và diện tích", "semester": 1, "semesterEstimated": false,
+      "source": { "book": "Toán 5 tập một", "page": 91, "pageEnd": 119 }, "objectives": [],
+      "lessons": [
+        { "id": "toan5-b25", "number": 25, "title": "Hình tam giác. Diện tích hình tam giác", "periods": null, "weekEstimate": 12, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 91, "pageEnd": 97 } },
+        { "id": "toan5-b26", "number": 26, "title": "Hình thang. Diện tích hình thang", "periods": null, "weekEstimate": 13, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 98, "pageEnd": 104 } },
+        { "id": "toan5-b27", "number": 27, "title": "Đường tròn. Chu vi và diện tích hình tròn", "periods": null, "weekEstimate": 14, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 105, "pageEnd": 112 } },
+        { "id": "toan5-b28", "number": 28, "title": "Thực hành và trải nghiệm đo, vẽ, lắp ghép, tạo hình", "periods": null, "weekEstimate": 15, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 113, "pageEnd": 115 } },
+        { "id": "toan5-b29", "number": 29, "title": "Luyện tập chung", "periods": null, "weekEstimate": 15, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 116, "pageEnd": 119 } }
+      ]
+    },
+    {
+      "id": "toan5-cd6", "number": 6, "title": "Ôn tập học kì 1", "semester": 1, "semesterEstimated": false,
+      "source": { "book": "Toán 5 tập một", "page": 120, "pageEnd": 138 }, "objectives": [],
+      "lessons": [
+        { "id": "toan5-b30", "number": 30, "title": "Ôn tập số thập phân", "periods": null, "weekEstimate": 16, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 120, "pageEnd": 122 } },
+        { "id": "toan5-b31", "number": 31, "title": "Ôn tập các phép tính với số thập phân", "periods": null, "weekEstimate": 16, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 123, "pageEnd": 126 } },
+        { "id": "toan5-b32", "number": 32, "title": "Ôn tập một số hình phẳng", "periods": null, "weekEstimate": 17, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 127, "pageEnd": 129 } },
+        { "id": "toan5-b33", "number": 33, "title": "Ôn tập diện tích, chu vi một số hình phẳng", "periods": null, "weekEstimate": 17, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 130, "pageEnd": 132 } },
+        { "id": "toan5-b34", "number": 34, "title": "Ôn tập đo lường", "periods": null, "weekEstimate": 18, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 133, "pageEnd": 134 } },
+        { "id": "toan5-b35", "number": 35, "title": "Ôn tập chung", "periods": null, "weekEstimate": 18, "objectives": [], "source": { "book": "Toán 5 tập một", "page": 135, "pageEnd": 138 } }
+      ]
+    },
+    {
+      "id": "toan5-cd7", "number": 7, "title": "Tỉ số và các bài toán liên quan", "semester": 2, "semesterEstimated": false,
+      "source": { "book": "Toán 5 tập hai", "page": 4, "pageEnd": 29 }, "objectives": [],
+      "lessons": [
+        { "id": "toan5-b36", "number": 36, "title": "Tỉ số. Tỉ số phần trăm", "periods": null, "weekEstimate": 19, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 4, "pageEnd": 7 } },
+        { "id": "toan5-b37", "number": 37, "title": "Tỉ lệ bản đồ và ứng dụng", "periods": null, "weekEstimate": 19, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 8, "pageEnd": 11 } },
+        { "id": "toan5-b38", "number": 38, "title": "Tìm hai số khi biết tổng và tỉ số của hai số đó", "periods": null, "weekEstimate": 20, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 12, "pageEnd": 14 } },
+        { "id": "toan5-b39", "number": 39, "title": "Tìm hai số khi biết hiệu và tỉ số của hai số đó", "periods": null, "weekEstimate": 20, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 15, "pageEnd": 17 } },
+        { "id": "toan5-b40", "number": 40, "title": "Tìm tỉ số phần trăm của hai số", "periods": null, "weekEstimate": 20, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 18, "pageEnd": 20 } },
+        { "id": "toan5-b41", "number": 41, "title": "Tìm giá trị phần trăm của một số", "periods": null, "weekEstimate": 21, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 21, "pageEnd": 22 } },
+        { "id": "toan5-b42", "number": 42, "title": "Máy tính cầm tay", "periods": null, "weekEstimate": 21, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 23, "pageEnd": 26 } },
+        { "id": "toan5-b43", "number": 43, "title": "Thực hành và trải nghiệm sử dụng máy tính cầm tay", "periods": null, "weekEstimate": 21, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 27, "pageEnd": 27 } },
+        { "id": "toan5-b44", "number": 44, "title": "Luyện tập chung", "periods": null, "weekEstimate": 22, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 28, "pageEnd": 29 } }
+      ]
+    },
+    {
+      "id": "toan5-cd8", "number": 8, "title": "Thể tích. Đơn vị đo thể tích", "semester": 2, "semesterEstimated": false,
+      "source": { "book": "Toán 5 tập hai", "page": 30, "pageEnd": 39 }, "objectives": [],
+      "lessons": [
+        { "id": "toan5-b45", "number": 45, "title": "Thể tích của một hình", "periods": null, "weekEstimate": 22, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 30, "pageEnd": 32 } },
+        { "id": "toan5-b46", "number": 46, "title": "Xăng-ti-mét khối. Đề-xi-mét khối", "periods": null, "weekEstimate": 22, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 33, "pageEnd": 34 } },
+        { "id": "toan5-b47", "number": 47, "title": "Mét khối", "periods": null, "weekEstimate": 23, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 35, "pageEnd": 37 } },
+        { "id": "toan5-b48", "number": 48, "title": "Luyện tập chung", "periods": null, "weekEstimate": 23, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 38, "pageEnd": 39 } }
+      ]
+    },
+    {
+      "id": "toan5-cd9", "number": 9, "title": "Diện tích và thể tích của một số hình khối", "semester": 2, "semesterEstimated": false,
+      "source": { "book": "Toán 5 tập hai", "page": 40, "pageEnd": 63 }, "objectives": [],
+      "lessons": [
+        { "id": "toan5-b49", "number": 49, "title": "Hình khai triển của hình lập phương, hình hộp chữ nhật và hình trụ", "periods": null, "weekEstimate": 23, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 40, "pageEnd": 43 } },
+        { "id": "toan5-b50", "number": 50, "title": "Diện tích xung quanh và diện tích toàn phần của hình hộp chữ nhật", "periods": null, "weekEstimate": 24, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 44, "pageEnd": 47 } },
+        { "id": "toan5-b51", "number": 51, "title": "Diện tích xung quanh và diện tích toàn phần của hình lập phương", "periods": null, "weekEstimate": 24, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 48, "pageEnd": 50 } },
+        { "id": "toan5-b52", "number": 52, "title": "Thể tích của hình hộp chữ nhật", "periods": null, "weekEstimate": 25, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 51, "pageEnd": 53 } },
+        { "id": "toan5-b53", "number": 53, "title": "Thể tích của hình lập phương", "periods": null, "weekEstimate": 25, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 54, "pageEnd": 57 } },
+        { "id": "toan5-b54", "number": 54, "title": "Thực hành tính toán và ước lượng thể tích một số hình khối", "periods": null, "weekEstimate": 26, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 58, "pageEnd": 59 } },
+        { "id": "toan5-b55", "number": 55, "title": "Luyện tập chung", "periods": null, "weekEstimate": 26, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 60, "pageEnd": 63 } }
+      ]
+    },
+    {
+      "id": "toan5-cd10", "number": 10, "title": "Số đo thời gian, vận tốc. Các bài toán liên quan đến chuyển động đều", "semester": 2, "semesterEstimated": false,
+      "source": { "book": "Toán 5 tập hai", "page": 64, "pageEnd": 86 }, "objectives": [],
+      "lessons": [
+        { "id": "toan5-b56", "number": 56, "title": "Các đơn vị đo thời gian", "periods": null, "weekEstimate": 26, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 64, "pageEnd": 66 } },
+        { "id": "toan5-b57", "number": 57, "title": "Cộng, trừ số đo thời gian", "periods": null, "weekEstimate": 27, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 67, "pageEnd": 70 } },
+        { "id": "toan5-b58", "number": 58, "title": "Nhân, chia số đo thời gian với một số", "periods": null, "weekEstimate": 27, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 71, "pageEnd": 75 } },
+        { "id": "toan5-b59", "number": 59, "title": "Vận tốc của một chuyển động đều", "periods": null, "weekEstimate": 28, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 76, "pageEnd": 77 } },
+        { "id": "toan5-b60", "number": 60, "title": "Quãng đường, thời gian của một chuyển động đều", "periods": null, "weekEstimate": 28, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 78, "pageEnd": 81 } },
+        { "id": "toan5-b61", "number": 61, "title": "Thực hành tính toán và ước lượng về vận tốc, quãng đường, thời gian trong chuyển động đều", "periods": null, "weekEstimate": 29, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 82, "pageEnd": 83 } },
+        { "id": "toan5-b62", "number": 62, "title": "Luyện tập chung", "periods": null, "weekEstimate": 29, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 84, "pageEnd": 86 } }
+      ]
+    },
+    {
+      "id": "toan5-cd11", "number": 11, "title": "Một số yếu tố thống kê và xác suất", "semester": 2, "semesterEstimated": false,
+      "source": { "book": "Toán 5 tập hai", "page": 87, "pageEnd": 102 }, "objectives": [],
+      "lessons": [
+        { "id": "toan5-b63", "number": 63, "title": "Thu thập, phân loại, sắp xếp các số liệu", "periods": null, "weekEstimate": 29, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 87, "pageEnd": 89 } },
+        { "id": "toan5-b64", "number": 64, "title": "Biểu đồ hình quạt tròn", "periods": null, "weekEstimate": 30, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 90, "pageEnd": 93 } },
+        { "id": "toan5-b65", "number": 65, "title": "Tỉ số của số lần lặp lại một sự kiện so với tổng số lần thực hiện", "periods": null, "weekEstimate": 30, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 94, "pageEnd": 95 } },
+        { "id": "toan5-b66", "number": 66, "title": "Thực hành và trải nghiệm thu thập, phân tích, biểu diễn các số liệu thống kê", "periods": null, "weekEstimate": 30, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 96, "pageEnd": 99 } },
+        { "id": "toan5-b67", "number": 67, "title": "Luyện tập chung", "periods": null, "weekEstimate": 31, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 100, "pageEnd": 102 } }
+      ]
+    },
+    {
+      "id": "toan5-cd12", "number": 12, "title": "Ôn tập cuối năm", "semester": 2, "semesterEstimated": false,
+      "source": { "book": "Toán 5 tập hai", "page": 103, "pageEnd": 134 }, "objectives": [],
+      "lessons": [
+        { "id": "toan5-b68", "number": 68, "title": "Ôn tập số tự nhiên, phân số, số thập phân", "periods": null, "weekEstimate": 31, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 103, "pageEnd": 106 } },
+        { "id": "toan5-b69", "number": 69, "title": "Ôn tập các phép tính với số tự nhiên, phân số, số thập phân", "periods": null, "weekEstimate": 32, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 107, "pageEnd": 110 } },
+        { "id": "toan5-b70", "number": 70, "title": "Ôn tập tỉ số, tỉ số phần trăm", "periods": null, "weekEstimate": 32, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 111, "pageEnd": 112 } },
+        { "id": "toan5-b71", "number": 71, "title": "Ôn tập hình học", "periods": null, "weekEstimate": 33, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 113, "pageEnd": 118 } },
+        { "id": "toan5-b72", "number": 72, "title": "Ôn tập đo lường", "periods": null, "weekEstimate": 33, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 119, "pageEnd": 120 } },
+        { "id": "toan5-b73", "number": 73, "title": "Ôn tập toán chuyển động đều", "periods": null, "weekEstimate": 34, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 121, "pageEnd": 122 } },
+        { "id": "toan5-b74", "number": 74, "title": "Ôn tập một số yếu tố thống kê và xác suất", "periods": null, "weekEstimate": 34, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 123, "pageEnd": 127 } },
+        { "id": "toan5-b75", "number": 75, "title": "Ôn tập chung", "periods": null, "weekEstimate": 35, "objectives": [], "source": { "book": "Toán 5 tập hai", "page": 128, "pageEnd": 134 } }
+      ]
+    }
+  ],
+  "appendix": [
+    { "title": "Một số thuật ngữ dùng trong sách", "source": { "book": "Toán 5 tập một", "page": 139 } },
+    { "title": "Một số thuật ngữ dùng trong sách", "source": { "book": "Toán 5 tập hai", "page": 135 } }
+  ]
+}

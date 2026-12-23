@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cài đặt · Sprout (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sprout.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<script src="mock.js" defer></script>
+<style>
+  .set-card { scroll-margin-top: 16px; }
+  .set-card + .set-card { margin-top: var(--sp-gap-section); }
+  .set-card h2 { font-size: 18px; line-height: 26px; font-weight: 700; }
+  .set-card .sub { color: var(--color-ink-600); font-size: 14px; margin-bottom: 14px; }
+  .field-narrow { max-width: 220px; }
+  .sw-list > * { border-bottom: 1px solid var(--color-line-100); }
+  .sw-list > *:last-child { border-bottom: 0; }
+  .sw-list .switch { width: 100%; justify-content: space-between; flex-direction: row-reverse; }
+  .de-tbl td, .de-tbl th { text-align: center; }
+  .de-tbl td:first-child, .de-tbl th:first-child { text-align: left; }
+  .de-tbl .check { justify-content: center; padding-top: 0; align-items: center; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua điều hướng</a>
+<div class="app">
+  <nav class="sidebar" aria-label="Điều hướng chính">
+    <a class="sb-brand" href="index.html" aria-label="Sprout — về Trang chủ"><span class="logo"><img src="../../design/brand/sprout-logo.png" alt="Sprout" width="232" height="123"></span><span class="sb-mark logo-mark" aria-hidden="true"><img src="../../design/brand/sprout-logo.png" alt="" width="232" height="123"></span><span class="sb-slogan" lang="en">Grow every lesson</span></a>
+    <ul class="nav">
+      <li><a class="nav-item" href="index.html"><i data-lucide="house"></i><span class="nav-text"><span class="nav-vi">Trang chủ</span><span class="nav-en" lang="en">Home</span></span></a></li>
+      <li><a class="nav-item" href="lop-hoc.html"><i data-lucide="school"></i><span class="nav-text"><span class="nav-vi">Lớp học</span><span class="nav-en" lang="en">Classes</span></span></a></li>
+      <li><a class="nav-item" href="giao-an.html"><i data-lucide="notebook-pen"></i><span class="nav-text"><span class="nav-vi">Giáo án</span><span class="nav-en" lang="en">Lesson plans</span></span></a></li>
+      <li><a class="nav-item" href="so-diem.html"><i data-lucide="clipboard-list"></i><span class="nav-text"><span class="nav-vi">Sổ điểm</span><span class="nav-en" lang="en">Gradebook</span></span></a></li>
+      <li><a class="nav-item" href="hoc-lieu.html"><i data-lucide="library"></i><span class="nav-text"><span class="nav-vi">Thư viện</span><span class="nav-en" lang="en">Library</span></span></a></li>
+      <li><a class="nav-item" href="lich-day.html"><i data-lucide="calendar-days"></i><span class="nav-text"><span class="nav-vi">Lịch dạy</span><span class="nav-en" lang="en">Schedule</span></span></a></li>
+      <li><a class="nav-item" href="bai-tap.html"><i data-lucide="clipboard-check"></i><span class="nav-text"><span class="nav-vi">Bài tập</span><span class="nav-en" lang="en">Homework</span></span></a></li>
+      <li><a class="nav-item" href="phu-huynh.html"><i data-lucide="users"></i><span class="nav-text"><span class="nav-vi">Phụ huynh</span><span class="nav-en" lang="en">Parents</span></span></a></li>
+      <li><a class="nav-item" href="bao-cao.html"><i data-lucide="chart-column"></i><span class="nav-text"><span class="nav-vi">Báo cáo</span><span class="nav-en" lang="en">Reports</span></span></a></li>
+    </ul>
+    <div class="sb-spacer"></div>
+    <div class="sb-tip"><p class="sb-tip-title"><i data-lucide="lightbulb" class="ic-16"></i> Mẹo hôm nay · Tip</p><p>Sao lưu mỗi tuần một lần. Dữ liệu chỉ nằm trên máy này.</p></div>
+    <div class="sb-teacher"><button class="sb-teacher-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar av-3" aria-hidden="true">LA</span><span class="sb-teacher-text"><span class="sb-teacher-name">Cô Lan Anh</span><span class="sb-teacher-role">GV chủ nhiệm 5A</span></span></button><a class="btn-icon" href="cai-dat.html" aria-label="Cài đặt" title="Cài đặt" aria-current="page"><i data-lucide="settings"></i></a></div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <form class="search" role="search" action="tim-kiem.html"><i data-lucide="search" class="ic-18" style="color:var(--color-ink-500)"></i><label class="sr-only" for="q">Tìm học sinh, giáo án, học liệu</label><input id="q" name="q" type="search" placeholder="Tìm học sinh, giáo án, học liệu… · Search" autocomplete="off"><span class="kbd hide-lg">Ctrl K</span></form>
+      <div class="grow"></div>
+      <button class="pill-btn" type="button" aria-haspopup="listbox"><i data-lucide="calendar-range" class="ic-16"></i><span class="hide-lg">Học kỳ 1 · 2026–2027</span><span class="only-lg">HK1</span> ▾</button>
+      <button class="pill-btn mask-toggle" type="button" role="switch" aria-checked="false" data-mask-toggle title="Ẩn mức, điểm, nhận xét, SĐT phụ huynh khi chiếu màn hình"><i data-lucide="eye-off" class="ic-18"></i><span class="hide-lg">Che kết quả</span><span class="switch-track" aria-hidden="true"></span></button>
+      <button class="pill-btn" type="button" aria-label="Thông báo: 1 nhắc việc"><i data-lucide="bell" class="ic-18"></i><span class="hide-lg">1 thông báo</span></button>
+    </header>
+    <header class="topbar-mobile">
+      <a class="btn-icon" href="index.html" aria-label="Về Trang chủ"><i data-lucide="chevron-left"></i></a>
+      <p class="title">Cài đặt</p>
+      <button class="btn-icon" type="button" role="switch" aria-checked="false" data-mask-toggle aria-label="Che kết quả khi chiếu"><i data-lucide="eye-off"></i></button>
+    </header>
+
+    <main id="noi-dung" class="content" tabindex="-1">
+      <div class="alert alert-mask mask-banner mb-16" role="status"><i data-lucide="eye-off" class="ic-18"></i><span class="grow">Đang che kết quả. Cài đặt không có kết quả học sinh nên hiển thị bình thường.</span><button class="btn btn-ghost" type="button" data-mask-toggle style="color:var(--color-violet-700)">Tắt che</button></div>
+      <div class="page-head"><div><h1 class="h1">Cài đặt</h1><p class="page-sub"><span lang="en">Settings</span> · Dữ liệu, hồ sơ, năm học và quy định của trường</p></div></div>
+
+      <div class="with-left">
+        <nav class="side-nav" aria-label="Các mục cài đặt">
+          <a href="#du-lieu" aria-current="true"><i data-lucide="database" class="ic-18"></i> Dữ liệu</a>
+          <a href="#ho-so"><i data-lucide="user-round" class="ic-18"></i> Hồ sơ giáo viên</a>
+          <a href="#nam-hoc"><i data-lucide="calendar-range" class="ic-18"></i> Năm học</a>
+          <a href="#quy-dinh"><i data-lucide="scale" class="ic-18"></i> Quy định nhà trường</a>
+          <a href="#hoso"><i data-lucide="book-open-check" class="ic-18"></i> Sổ chủ nhiệm</a>
+          <a href="#danh-gia"><i data-lucide="clipboard-list" class="ic-18"></i> Đánh giá</a>
+          <a href="#giao-dien"><i data-lucide="palette" class="ic-18"></i> Giao diện</a>
+          <a href="#gioi-thieu"><i data-lucide="info" class="ic-18"></i> Giới thiệu</a>
+        </nav>
+
+        <div>
+          <!-- DỮ LIỆU -->
+          <section class="card set-card" id="du-lieu" aria-labelledby="h-dl">
+            <h2 id="h-dl">Dữ liệu</h2><p class="sub">Dữ liệu nằm trên máy này, không gửi đi đâu.</p>
+            <div class="alert alert-warning"><i data-lucide="hard-drive-download" class="ic-18"></i><div><p class="alert-title">Dữ liệu chỉ nằm trên máy này. Hãy sao lưu thường xuyên.</p><p>Lần sao lưu gần nhất: 9 ngày trước (23/11/2026). Nên sao lưu mỗi tuần.</p></div></div>
+            <div class="row row-wrap mt-12"><button class="btn btn-primary btn-lg" type="button"><i data-lucide="download" class="ic-18"></i> Sao lưu ngay</button><button class="btn btn-outline btn-lg" type="button" data-show="m-restore" data-group="modal"><i data-lucide="upload" class="ic-18"></i> Khôi phục từ file</button></div>
+            <p class="caption muted mt-8">File sao lưu <code>sprout-saoluu-2026-12-02.json</code> gồm cả cấu hình quy định bên dưới. Dung lượng đang dùng: 1,2 MB.</p>
+            <div class="danger-zone mt-16"><h3 class="h3">Xoá dữ liệu mẫu / Bắt đầu lớp thật</h3><p class="body-sm mt-4">Xoá lớp 5A mẫu và 35 học sinh hư cấu. Hồ sơ giáo viên được giữ lại. Nên sao lưu trước.</p><button class="btn btn-danger-outline mt-12" type="button" data-show="m-clear" data-group="modal"><i data-lucide="trash-2" class="ic-18"></i> Xoá dữ liệu mẫu</button></div>
+          </section>
+
+          <!-- HỒ SƠ GV -->
+          <section class="card set-card" id="ho-so" aria-labelledby="h-gv">
+            <h2 id="h-gv">Hồ sơ giáo viên</h2><p class="sub">Dùng để chào hỏi và in lên giáo án, sổ chủ nhiệm.</p>
+            <div class="form-grid">
+              <fieldset class="fieldset"><legend class="label mb-8">Xưng hô</legend><div class="seg" role="radiogroup" aria-label="Xưng hô"><button type="button" role="radio" aria-checked="true">Cô</button><button type="button" role="radio" aria-checked="false">Thầy</button></div></fieldset>
+              <label class="field"><span class="label">Tên gọi</span><input class="input" value="Lan Anh"></label>
+              <label class="field"><span class="label">Họ và tên đầy đủ (in trên hồ sơ)</span><input class="input" value="Trần Lan Anh"></label>
+              <label class="field"><span class="label">Lớp chủ nhiệm</span><select class="select"><option>5A · Phòng 201</option><option>5B</option><option>5C</option></select></label>
+              <label class="field"><span class="label">Trường (in trên hồ sơ)</span><input class="input" placeholder="Trường Tiểu học …"></label>
+              <label class="field"><span class="label">Phòng GD&amp;ĐT (in trên hồ sơ)</span><input class="input" placeholder="Phòng GD&amp;ĐT …"></label>
+            </div>
+          </section>
+
+          <!-- NĂM HỌC -->
+          <section class="card set-card" id="nam-hoc" aria-labelledby="h-nh">
+            <h2 id="h-nh">Năm học</h2><p class="sub">Đổi ở đây thì Lịch dạy, Giáo án và Điểm danh đổi theo.</p>
+            <div class="form-grid">
+              <label class="field"><span class="label">Năm học</span><select class="select"><option>2026–2027</option></select></label>
+              <label class="field"><span class="label">Học kỳ hiện tại</span><select class="select"><option>Học kỳ 1</option><option>Học kỳ 2</option></select></label>
+              <label class="field"><span class="label">Ngày bắt đầu Tuần 1</span><input class="input" type="date" value="2026-09-07"><span class="hint">Thứ Hai sau khai giảng. Hôm nay (02/12/2026) là Tuần 13.</span></label>
+              <label class="field"><span class="label">Một tiết dạy kéo dài (phút)</span><input class="input" type="number" value="35" min="1" max="60"><span class="hint">Giáo án cảnh báo khi tổng phút vượt mức này.</span></label>
+              <label class="field"><span class="label">Giờ các tiết buổi sáng</span><input class="input" value="07:30 · 08:10 · 09:00 · 09:40"></label>
+              <label class="field"><span class="label">Giờ các tiết buổi chiều</span><input class="input" value="14:00 · 14:40 · 15:20"></label>
+              <label class="field"><span class="label">Gắn “Cần quan tâm” khi vắng từ (buổi/tháng)</span><input class="input field-narrow" type="number" value="3" min="1"><span class="hint">Chỉ là gợi ý cho cô, không hiện cho người khác.</span></label>
+            </div>
+          </section>
+
+          <!-- QUY ĐỊNH -->
+          <section class="card set-card" id="quy-dinh" aria-labelledby="h-qd">
+            <h2 id="h-qd">Quy định nhà trường</h2>
+            <p class="sub">Các con số theo Điều lệ trường tiểu học 2026 (TT15/2026) và TT89/2026. Nguồn là tổng hợp báo chí — <b>cô đối chiếu văn bản gốc</b> hoặc hướng dẫn của Sở/Phòng rồi sửa nếu khác.</p>
+
+            <div class="form-grid">
+              <label class="field"><span class="label">Sĩ số tối đa mỗi lớp</span><input class="input field-narrow" type="number" value="35" min="1" max="35"><span class="hint">Số nguyên 1–35. Vượt mức: app chỉ cảnh báo, không chặn.</span><span class="src-tag">Nguồn: khoản 3 Điều 16, TT15/2026. Tỉnh có thể quy định thấp hơn, không cao hơn.</span></label>
+              <div class="field"><span class="label">Mốc thủ tục chuyển trường (chú thích)</span><p class="body-sm">Trả hồ sơ ≤ <b>3</b> ngày làm việc · Tiếp nhận ≤ <b>5</b> ngày làm việc</p><span class="src-tag">Nguồn: Điều 34 theo bài báo, cần đối chiếu. Hiện chỉ hiển thị dạng chú thích.</span></div>
+            </div>
+
+            <div id="de-chung" class="mt-24" style="scroll-margin-top:16px">
+              <h3 class="h3">Môn dùng đề chung của Sở</h3>
+              <p class="body-sm soft-ink mb-12">Lớp 5 làm bài kiểm tra định kỳ theo đề chung của Sở ở <b>Cuối HK1</b> và <b>Cuối năm</b>. Danh sách môn do Sở chọn — mặc định để trống, cô tích theo thông báo.</p>
+              <div class="tbl-wrap"><table class="tbl de-tbl">
+                <caption class="sr-only">Chọn môn × kỳ dùng đề chung của Sở</caption>
+                <thead><tr><th scope="col">Môn</th><th scope="col">Cuối HK1</th><th scope="col">Cuối năm</th></tr></thead>
+                <tbody>
+                  <tr><td>Toán</td><td><label class="check"><input type="checkbox" checked aria-label="Toán cuối HK1"></label></td><td><label class="check"><input type="checkbox" checked aria-label="Toán cuối năm"></label></td></tr>
+                  <tr><td>Tiếng Việt</td><td><label class="check"><input type="checkbox" checked aria-label="Tiếng Việt cuối HK1"></label></td><td><label class="check"><input type="checkbox" checked aria-label="Tiếng Việt cuối năm"></label></td></tr>
+                  <tr><td>Ngoại ngữ 1</td><td><label class="check"><input type="checkbox" aria-label="Ngoại ngữ cuối HK1"></label></td><td><label class="check"><input type="checkbox" aria-label="Ngoại ngữ cuối năm"></label></td></tr>
+                  <tr><td>Lịch sử và Địa lí</td><td><label class="check"><input type="checkbox" aria-label="LS ĐL cuối HK1"></label></td><td><label class="check"><input type="checkbox" aria-label="LS ĐL cuối năm"></label></td></tr>
+                  <tr><td>Khoa học</td><td><label class="check"><input type="checkbox" aria-label="Khoa học cuối HK1"></label></td><td><label class="check"><input type="checkbox" aria-label="Khoa học cuối năm"></label></td></tr>
+                  <tr><td>Tin học và Công nghệ</td><td><label class="check"><input type="checkbox" aria-label="Tin học cuối HK1"></label></td><td><label class="check"><input type="checkbox" aria-label="Tin học cuối năm"></label></td></tr>
+                </tbody>
+              </table></div>
+              <p class="caption muted mt-8">Ví dụ minh hoạ (Toán, Tiếng Việt đã tích) để xem giao diện; cấu hình mặc định thật là chưa tích môn nào.</p>
+            </div>
+
+            <div id="han-ban-giao" class="mt-24" style="scroll-margin-top:16px">
+              <h3 class="h3">Hạn bàn giao lên lớp 6</h3>
+              <div class="form-grid mt-8">
+                <label class="field"><span class="label">Hạn bàn giao</span><input class="input" type="date" value="2027-07-15"><span class="hint">Để trống nếu chưa có hướng dẫn: app không nhắc.</span></label>
+                <label class="field"><span class="label">Nhắc cô trước hạn (ngày)</span><input class="input field-narrow" type="number" value="30" min="1" max="120"><span class="hint">Nhắc chỉ hiện cho cô trên Trang chủ.</span></label>
+              </div>
+              <div class="alert alert-info mt-12"><i data-lucide="info" class="ic-18"></i><p><b>Do Sở GD&amp;ĐT địa phương quy định.</b> Ví dụ tham khảo: hướng dẫn cuối năm cấp tiểu học năm học 2025–2026 của Bắc Ninh ghi bàn giao lên lớp 6 xong trước 15/7. Ví dụ này không áp dụng nơi khác; ngày 15/07/2027 ở trên chỉ là giá trị minh hoạ.</p></div>
+            </div>
+          </section>
+
+          <!-- SỔ CHỦ NHIỆM -->
+          <section class="card set-card" id="hoso" aria-labelledby="h-sc">
+            <h2 id="h-sc">Mục trong Sổ chủ nhiệm</h2><p class="sub">Bật/tắt mục mặc định khi in. Nếu trường có mẫu riêng, cô gửi mẫu để thay.</p>
+            <div class="sw-list">
+              <div><button class="switch" type="button" role="switch" aria-checked="true"><span class="switch-ui" aria-hidden="true"></span><span>Trang bìa</span></button></div>
+              <div><button class="switch" type="button" role="switch" aria-checked="true"><span class="switch-ui" aria-hidden="true"></span><span>Thông tin lớp, GVCN, sĩ số</span></button></div>
+              <div><button class="switch" type="button" role="switch" aria-checked="true"><span class="switch-ui" aria-hidden="true"></span><span>Danh sách học sinh, phụ huynh</span></button></div>
+              <div><button class="switch" type="button" role="switch" aria-checked="true"><span class="switch-ui" aria-hidden="true"></span><span>Biến động sĩ số (chuyển đi/đến)</span></button></div>
+              <div><button class="switch" type="button" role="switch" aria-checked="true"><span class="switch-ui" aria-hidden="true"></span><span>Điểm danh theo tháng</span></button></div>
+              <div><button class="switch" type="button" role="switch" aria-checked="true"><span class="switch-ui" aria-hidden="true"></span><span>Ghi chép công tác chủ nhiệm</span></button></div>
+              <div><button class="switch" type="button" role="switch" aria-checked="false"><span class="switch-ui" aria-hidden="true"></span><span>Nhận xét theo ngày từng em</span></button></div>
+              <div><button class="switch" type="button" role="switch" aria-checked="true"><span class="switch-ui" aria-hidden="true"></span><span>Tổng hợp kết quả (chỉ số lượng)</span></button></div>
+            </div>
+          </section>
+
+          <!-- ĐÁNH GIÁ -->
+          <section class="card set-card" id="danh-gia" aria-labelledby="h-dg">
+            <h2 id="h-dg">Đánh giá</h2><p class="sub">Bộ quy tắc đang dùng cho Sổ theo dõi kết quả.</p>
+            <div class="alert alert-sample"><i data-lucide="file-check" class="ic-18"></i><div><p><b>Theo TT27/2020 (sửa đổi bởi TT89/2026)</b> · bản tạm · lớp 5</p><p class="mt-4">Kỳ: Giữa HK1, Cuối HK1, Giữa HK2, Cuối năm · Môn: mức T/H/C, điểm 0–10 số nguyên · Phẩm chất và năng lực: Tốt / Đạt / Cần cố gắng. Ngày hiệu lực TT89/2026 chưa xác minh.</p></div></div>
+            <p class="caption muted mt-8">Cấu hình đọc từ <code>tt27-tt89-lop5.json</code>. Khi quy định đổi, thay file này; không sửa trong giao diện.</p>
+          </section>
+
+          <!-- GIAO DIỆN -->
+          <section class="card set-card" id="giao-dien" aria-labelledby="h-gd">
+            <h2 id="h-gd">Giao diện</h2><p class="sub">&nbsp;</p>
+            <div class="form-grid">
+              <fieldset class="fieldset"><legend class="label mb-8">Banner chào ở Trang chủ</legend><div class="seg" role="radiogroup" aria-label="Banner"><button type="button" role="radio" aria-checked="true">Theo giờ</button><button type="button" role="radio" aria-checked="false">Luôn ban ngày</button></div></fieldset>
+              <fieldset class="fieldset"><legend class="label mb-8">Trang đăng nhập</legend><div class="seg" role="radiogroup" aria-label="Đăng nhập"><button type="button" role="radio" aria-checked="true">Tự động</button><button type="button" role="radio" aria-checked="false">Ngày</button><button type="button" role="radio" aria-checked="false">Đêm</button></div></fieldset>
+            </div>
+          </section>
+
+          <!-- GIỚI THIỆU -->
+          <section class="card set-card" id="gioi-thieu" aria-labelledby="h-gt">
+            <h2 id="h-gt">Giới thiệu</h2>
+            <dl class="kv mt-8"><dt>Phiên bản</dt><dd>0.2 (bản demo)</dd><dt>Quyền riêng tư</dt><dd>Không gửi dữ liệu ra ngoài, không theo dõi người dùng</dd><dt>Giấy phép</dt><dd>Be Vietnam Pro, Nunito (SIL OFL 1.1) · Lucide (ISC)</dd></dl>
+          </section>
+        </div>
+      </div>
+
+      <div class="sticky-save mt-16" role="region" aria-label="Lưu cài đặt">
+        <span class="caption muted grow">Cài đặt tự lưu khi cô bấm Lưu; chưa bấm thì chưa đổi.</span>
+        <button class="btn btn-outline" type="button">Huỷ thay đổi</button>
+        <button class="btn btn-primary btn-lg" type="button" data-show="t-saved" data-group="toast">Lưu cài đặt</button>
+      </div>
+
+      <div class="mock-note">
+        <h2>Ghi chú thiết kế (không thuộc giao diện)</h2>
+        <ul>
+          <li>Mỗi nhóm một thẻ có tiêu đề rõ, mục lục dọc bên trái (thành thanh cuộn ngang trên điện thoại). Nút chính “Lưu cài đặt” bám đáy.</li>
+          <li>Mọi con số quy định (sĩ số, mốc chuyển trường, đề chung, hạn bàn giao, mục Sổ chủ nhiệm) có <b>nguồn Điều/khoản</b> và nằm trong file sao lưu (US-14).</li>
+          <li>Ô sĩ số chặn ngoài 1–35 (theo <code>school-rules.ts</code>), khác spec US-16 ghi 1–60 (đã chốt ở vòng sửa M1).</li>
+          <li>Hạn bàn giao 15/07/2027 và hai môn Toán/TV ở “Đề chung” chỉ là giá trị minh hoạ; mặc định thật là trống.</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="modal-layer" id="m-restore" data-variant-group="modal" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="m-restore-t">
+    <span class="sheet-handle" aria-hidden="true"></span>
+    <div class="modal-head"><h2 class="h2" id="m-restore-t">Khôi phục từ file sao lưu</h2><button class="btn-icon modal-close" type="button" data-show="none" data-group="modal" aria-label="Đóng"><i data-lucide="x"></i></button></div>
+    <label class="dropzone" for="rf"><i data-lucide="file-up"></i><span class="h3">Kéo file sao lưu vào đây hoặc bấm để chọn</span><span class="body-sm soft-ink">File dạng .json do Sprout tạo</span><input id="rf" type="file" accept=".json" class="sr-only"></label>
+    <div class="alert alert-info mt-12"><i data-lucide="file-check" class="ic-18"></i><p>Sao lưu ngày 01/12/2026 · 1 lớp · 35 học sinh · 412 bản điểm danh · 58 nhận xét</p></div>
+    <div class="alert alert-warning mt-12"><i data-lucide="triangle-alert" class="ic-18"></i><div><p>Toàn bộ dữ liệu hiện tại trên máy này sẽ được thay bằng dữ liệu trong file.</p><button class="btn btn-outline mt-8" type="button">Sao lưu dữ liệu hiện tại trước</button></div></div>
+    <div class="modal-foot"><button class="btn btn-outline" type="button" data-show="none" data-group="modal">Huỷ</button><button class="btn btn-primary" type="button" data-show="none" data-group="modal">Khôi phục</button></div>
+  </div>
+</div>
+<div class="modal-layer" id="m-clear" data-variant-group="modal" hidden>
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="m-clear-t">
+    <span class="sheet-handle" aria-hidden="true"></span>
+    <div class="modal-head"><h2 class="h2" id="m-clear-t">Xoá dữ liệu mẫu?</h2></div>
+    <p class="body">Lớp 5A mẫu và 35 học sinh hư cấu sẽ bị xoá. Hồ sơ giáo viên được giữ lại.</p>
+    <label class="check mt-8"><input type="checkbox"> Tôi đã sao lưu hoặc không cần dữ liệu mẫu nữa</label>
+    <div class="modal-foot"><button class="btn btn-outline" type="button" data-show="none" data-group="modal" autofocus>Huỷ</button><button class="btn btn-danger" type="button" disabled>Xoá dữ liệu mẫu</button></div>
+  </div>
+</div>
+<div class="toast-stack" aria-live="polite"><div class="toast toast-success" id="t-saved" data-variant-group="toast" hidden><i data-lucide="circle-check" class="ic-20"></i><span class="grow">Đã lưu cài đặt.</span><button class="btn btn-ghost" type="button" data-show="none" data-group="toast">Đóng</button></div></div>
+
+<nav class="tabbar" aria-label="Điều hướng chính"><a href="index.html"><i data-lucide="house"></i>Trang chủ</a><a href="lop-hoc.html"><i data-lucide="school"></i>Lớp học</a><a class="tab-fab" href="diem-danh.html" aria-label="Điểm danh lớp 5A"><span><i data-lucide="user-check" class="ic-24"></i></span></a><a href="so-diem.html"><i data-lucide="clipboard-list"></i>Sổ điểm</a><button type="button"><i data-lucide="ellipsis"></i>Thêm</button></nav>
+<div class="mock-bar no-print" aria-label="Xem trạng thái (mockup)"><b>Xem:</b><button type="button" data-show="m-restore" data-group="modal">Khôi phục</button><button type="button" data-show="m-clear" data-group="modal">Xoá dữ liệu mẫu</button><button type="button" data-show="t-saved" data-group="toast">Toast đã lưu</button></div>
+</body>
+</html>

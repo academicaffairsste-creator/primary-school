@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "subject": "Mĩ thuật",
+  "subjectSlug": "mi-thuat",
+  "grade": 5,
+  "series": "Kết nối tri thức với cuộc sống",
+  "seriesVerified": true,
+  "status": "complete",
+  "periodsPerYear": 35,
+  "periodsPerYearSource": "Chương trình GDPT 2018 (1 tiết/tuần), không ghi trong SGK",
+  "books": [
+    {
+      "id": "mt5",
+      "title": "Mĩ thuật 5",
+      "file": "documents/05-sgk-mi-thuat-5.pdf",
+      "publisher": "Nhà xuất bản Giáo dục Việt Nam",
+      "authors": "Đinh Gia Lê (Tổng Chủ biên); Trần Thị Biển, Đoàn Thị Mỹ Hương (đồng Chủ biên); Phạm Duy Anh, Trần Thị Thu Trang",
+      "edition": "Tái bản lần thứ hai, bản quyền 2024",
+      "pdfPageCount": 66,
+      "pdfPageOffset": 1,
+      "note": "Số trang trong dữ liệu là số in trên trang sách. Trang PDF = số trang in + 1."
+    }
+  ],
+  "lessonStructureNote": "SGK chia theo 8 chủ đề, không đánh số bài. Mỗi chủ đề có 4 hoạt động: Quan sát, Thể hiện, Thảo luận, Vận dụng. Dữ liệu tách mỗi hoạt động thành 1 'lesson' (32 lesson) để giáo viên soạn giáo án và đánh dấu tiến độ. Số tiết và tuần là ƯỚC LƯỢNG.",
+  "topics": [
+    {
+      "id": "mt5-cd1",
+      "number": 1,
+      "title": "Yếu tố tạo hình trong thực hành, sáng tạo theo chủ đề",
+      "semester": 1,
+      "semesterEstimated": true,
+      "source": { "book": "Mĩ thuật 5", "page": 5, "pageEnd": 10 },
+      "objectives": [
+        "Nhận ra một số yếu tố và nguyên lí tạo hình trong tác phẩm, sản phẩm mĩ thuật.",
+        "Dùng yếu tố tạo hình làm điểm nhấn cho sản phẩm của mình.",
+        "Áp dụng ở mức đơn giản các nguyên lí cân bằng, tương phản, lặp lại khi làm đồ thủ công từ vật liệu tái sử dụng."
+      ],
+      "lessons": [
+        {
+          "id": "mt5-cd1-qs", "number": 1, "phase": "Quan sát",
+          "title": "Tìm hiểu yếu tố và nguyên lí tạo hình trong tác phẩm mĩ thuật",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 1,
+          "objectives": ["Kể được các yếu tố tạo hình chính: chấm, nét, hình, khối, màu sắc, đậm nhạt, chất cảm, không gian.", "Chỉ ra nguyên lí tạo hình xuất hiện trong một bức tranh."],
+          "source": { "book": "Mĩ thuật 5", "page": 5, "pageEnd": 6 }
+        },
+        {
+          "id": "mt5-cd1-th", "number": 2, "phase": "Thể hiện",
+          "title": "Dùng yếu tố tạo hình làm trọng tâm: sản phẩm 3D Doanh trại quân đội và chủ đề tự chọn",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 2,
+          "objectives": ["Làm theo các bước tạo sản phẩm 3D từ bìa các-tông.", "Tự chọn chủ đề và dùng yếu tố, nguyên lí tạo hình để thể hiện."],
+          "source": { "book": "Mĩ thuật 5", "page": 7, "pageEnd": 9 }
+        },
+        {
+          "id": "mt5-cd1-tl", "number": 3, "phase": "Thảo luận",
+          "title": "Trưng bày và trao đổi về yếu tố, nguyên lí tạo hình trong sản phẩm",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 3,
+          "objectives": ["Nêu yếu tố tạo hình chủ đạo và nguyên lí tạo hình trong sản phẩm của bạn."],
+          "source": { "book": "Mĩ thuật 5", "page": 10 }
+        },
+        {
+          "id": "mt5-cd1-vd", "number": 4, "phase": "Vận dụng",
+          "title": "Trang trí một đồ vật yêu thích (tham khảo: in hình trang trí áo phông cũ)",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 4,
+          "objectives": ["Dùng nét, mảng để trang trí đồ vật bằng cách tạo khuôn in."],
+          "source": { "book": "Mĩ thuật 5", "page": 10 }
+        }
+      ]
+    },
+    {
+      "id": "mt5-cd2",
+      "number": 2,
+      "title": "Hình tượng anh hùng dân tộc trong mĩ thuật tạo hình Việt Nam",
+      "semester": 1,
+      "semesterEstimated": true,
+      "source": { "book": "Mĩ thuật 5", "page": 11, "pageEnd": 17 },
+      "objectives": [
+        "Chọn hình thức phù hợp để làm sản phẩm về hình tượng anh hùng dân tộc.",
+        "Phân biệt tranh vẽ, tranh in, tượng và phù điêu.",
+        "Phối hợp nhiều vật liệu làm đồ lưu niệm có hình anh hùng dân tộc; biết ơn người có công với đất nước."
+      ],
+      "lessons": [
+        {
+          "id": "mt5-cd2-qs", "number": 5, "phase": "Quan sát",
+          "title": "Tìm hiểu hình tượng anh hùng dân tộc trong tác phẩm mĩ thuật",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 5,
+          "objectives": ["Mô tả đặc điểm nhân vật trong tranh, tượng.", "Phân biệt tượng tròn và phù điêu."],
+          "source": { "book": "Mĩ thuật 5", "page": 11, "pageEnd": 12 }
+        },
+        {
+          "id": "mt5-cd2-th", "number": 6, "phase": "Thể hiện",
+          "title": "Mô phỏng hình tượng anh hùng dân tộc (màu sáp; kết hợp nhiều chất liệu)",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 6,
+          "objectives": ["Làm theo các bước mô phỏng nhân vật lịch sử bằng màu sáp hoặc nhiều chất liệu.", "Tự làm một sản phẩm về anh hùng dân tộc theo hình thức yêu thích."],
+          "source": { "book": "Mĩ thuật 5", "page": 13, "pageEnd": 14 }
+        },
+        {
+          "id": "mt5-cd2-tl", "number": 7, "phase": "Thảo luận",
+          "title": "Trưng bày sản phẩm, giới thiệu về anh hùng dân tộc",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 7,
+          "objectives": ["Nói được hình thức thể hiện và nhân vật trong sản phẩm.", "Viết đoạn văn ngắn giới thiệu nhân vật anh hùng."],
+          "source": { "book": "Mĩ thuật 5", "page": 15 }
+        },
+        {
+          "id": "mt5-cd2-vd", "number": 8, "phase": "Vận dụng",
+          "title": "Thiết kế đồ lưu niệm có hình anh hùng dân tộc (tham khảo: lịch để bàn)",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 8,
+          "objectives": ["Phối hợp bìa cứng, vải, giấy để làm đồ lưu niệm và trang trí bằng hình tượng anh hùng."],
+          "source": { "book": "Mĩ thuật 5", "page": 16, "pageEnd": 17 }
+        }
+      ]
+    },
+    {
+      "id": "mt5-cd3",
+      "number": 3,
+      "title": "Gia đình",
+      "semester": 1,
+      "semesterEstimated": true,
+      "source": { "book": "Mĩ thuật 5", "page": 18, "pageEnd": 23 },
+      "objectives": [
+        "Nhận ra vẻ đẹp trong tác phẩm mĩ thuật về gia đình.",
+        "Dùng yếu tố, nguyên lí tạo hình để sáng tạo sản phẩm về gia đình.",
+        "Làm đồ gia dụng đơn giản dựa trên đặc điểm sản phẩm thủ công mĩ nghệ."
+      ],
+      "lessons": [
+        {
+          "id": "mt5-cd3-qs", "number": 9, "phase": "Quan sát",
+          "title": "Tìm hiểu vẻ đẹp trong tác phẩm và sản phẩm mĩ thuật về Gia đình",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 9,
+          "objectives": ["Kể hoạt động của các thành viên gia đình trong tranh.", "Nêu yếu tố tạo hình được sử dụng."],
+          "source": { "book": "Mĩ thuật 5", "page": 18, "pageEnd": 19 }
+        },
+        {
+          "id": "mt5-cd3-th", "number": 10, "phase": "Thể hiện",
+          "title": "Làm sản phẩm 3D Đi chợ với mẹ và thực hành chủ đề Gia đình",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 10,
+          "objectives": ["Tạo bối cảnh, nặn nhân vật và sắp xếp theo ý tưởng.", "Phác thảo và chọn chất liệu cho sản phẩm của mình."],
+          "source": { "book": "Mĩ thuật 5", "page": 20, "pageEnd": 21 }
+        },
+        {
+          "id": "mt5-cd3-tl", "number": 11, "phase": "Thảo luận",
+          "title": "Trưng bày, đặt tên và chia sẻ về sản phẩm",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 11,
+          "objectives": ["Nêu yếu tố tạo hình ấn tượng nhất và nơi muốn trưng bày sản phẩm."],
+          "source": { "book": "Mĩ thuật 5", "page": 22 }
+        },
+        {
+          "id": "mt5-cd3-vd", "number": 12, "phase": "Vận dụng",
+          "title": "Sản phẩm thủ công mĩ nghệ và thiết kế đồ gia dụng (tham khảo: ống đựng thìa, đũa)",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 12,
+          "objectives": ["Hiểu sản phẩm thủ công mĩ nghệ là gì.", "Làm một đồ gia dụng từ vật liệu sẵn có."],
+          "source": { "book": "Mĩ thuật 5", "page": 22, "pageEnd": 23 }
+        }
+      ]
+    },
+    {
+      "id": "mt5-cd4",
+      "number": 4,
+      "title": "Những hoạt động yêu thích ở trường em",
+      "semester": 1,
+      "semesterEstimated": true,
+      "source": { "book": "Mĩ thuật 5", "page": 24, "pageEnd": 30 },
+      "objectives": [
+        "Sắp xếp yếu tố tạo hình để làm sản phẩm 2D, 3D về hoạt động ở trường.",
+        "Kết hợp vật liệu sẵn có để làm đồ dùng học tập.",
+        "Khai thác hình ảnh đẹp ở trường vào sản phẩm mĩ thuật."
+      ],
+      "lessons": [
+        {
+          "id": "mt5-cd4-qs", "number": 13, "phase": "Quan sát",
+          "title": "Tìm hiểu hoạt động ở trường qua hình ảnh và sản phẩm mĩ thuật",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 13,
+          "objectives": ["Mô tả một hoạt động ở trường em yêu thích.", "Nêu chất liệu của các sản phẩm mẫu."],
+          "source": { "book": "Mĩ thuật 5", "page": 24, "pageEnd": 25 }
+        },
+        {
+          "id": "mt5-cd4-th", "number": 14, "phase": "Thể hiện",
+          "title": "Tạo sản phẩm 2D và 3D về hoạt động ở trường",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 14,
+          "objectives": ["Sắp xếp hình ảnh chính – phụ và phối màu.", "Kết hợp giấy bìa và đất nặn làm sản phẩm 3D."],
+          "source": { "book": "Mĩ thuật 5", "page": 26, "pageEnd": 28 }
+        },
+        {
+          "id": "mt5-cd4-tl", "number": 15, "phase": "Thảo luận",
+          "title": "Trưng bày và trao đổi về hình thức, vật liệu, màu sắc",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 15,
+          "objectives": ["Chia sẻ điều mình thích trong bài thực hành của nhóm."],
+          "source": { "book": "Mĩ thuật 5", "page": 28 }
+        },
+        {
+          "id": "mt5-cd4-vd", "number": 16, "phase": "Vận dụng",
+          "title": "Thiết kế đồ dùng học tập từ vật liệu sẵn có (tham khảo: giá đựng dụng cụ)",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 16,
+          "objectives": ["Phân biệt vật liệu tự nhiên, nhân tạo, tái sử dụng.", "Ghép vật liệu để làm đồ dùng học tập."],
+          "source": { "book": "Mĩ thuật 5", "page": 29, "pageEnd": 30 }
+        }
+      ]
+    },
+    {
+      "id": "mt5-cd5",
+      "number": 5,
+      "title": "Những việc làm bình dị mà cao quý trong cuộc sống",
+      "semester": 2,
+      "semesterEstimated": true,
+      "source": { "book": "Mĩ thuật 5", "page": 31, "pageEnd": 38 },
+      "objectives": [
+        "Dùng yếu tố tạo hình để làm sản phẩm về việc làm tốt trong cuộc sống.",
+        "Chọn cách giới thiệu sản phẩm (thuyết trình, đóng vai...).",
+        "Làm đồ chơi, đồ trang trí thủ công thể hiện yếu tố và nguyên lí tạo hình."
+      ],
+      "lessons": [
+        {
+          "id": "mt5-cd5-qs", "number": 17, "phase": "Quan sát",
+          "title": "Tìm hiểu việc làm tốt trong cuộc sống và trong tác phẩm mĩ thuật",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 19,
+          "objectives": ["Kể việc làm tốt ở trường, lớp, nơi ở.", "Nói về vẻ đẹp nhân vật trong tác phẩm."],
+          "source": { "book": "Mĩ thuật 5", "page": 31, "pageEnd": 33 }
+        },
+        {
+          "id": "mt5-cd5-th", "number": 18, "phase": "Thể hiện",
+          "title": "Làm sản phẩm bằng màu sáp hoặc cắt dán về việc làm bình dị mà cao quý",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 20,
+          "objectives": ["Nhận ra yếu tố, nguyên lí tạo hình trong sản phẩm mẫu.", "Làm theo các bước vẽ màu sáp hoặc cắt dán giấy."],
+          "source": { "book": "Mĩ thuật 5", "page": 34, "pageEnd": 36 }
+        },
+        {
+          "id": "mt5-cd5-tl", "number": 19, "phase": "Thảo luận",
+          "title": "Trưng bày và giới thiệu sản phẩm (viết đoạn văn, đóng vai hướng dẫn viên)",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 21,
+          "objectives": ["Chọn một hình thức để giới thiệu sản phẩm với bạn bè, người thân."],
+          "source": { "book": "Mĩ thuật 5", "page": 37 }
+        },
+        {
+          "id": "mt5-cd5-vd", "number": 20, "phase": "Vận dụng",
+          "title": "Thiết kế sản phẩm trang trí căn phòng (tham khảo: mô hình tình quân dân)",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 22,
+          "objectives": ["Tạo nhân vật đứng bằng giấy bìa để trang trí giá sách, góc học tập."],
+          "source": { "book": "Mĩ thuật 5", "page": 38 }
+        }
+      ]
+    },
+    {
+      "id": "mt5-cd6",
+      "number": 6,
+      "title": "Cảnh sắc quê hương",
+      "semester": 2,
+      "semesterEstimated": true,
+      "source": { "book": "Mĩ thuật 5", "page": 39, "pageEnd": 47 },
+      "objectives": [
+        "Tìm hiểu vẻ đẹp quê hương qua ảnh chụp và tác phẩm, sản phẩm mĩ thuật.",
+        "Xác định đối tượng, mục đích sáng tạo khi làm sản phẩm về cảnh sắc quê hương.",
+        "Tạo đồ dùng cá nhân và chia sẻ kinh nghiệm thực hành."
+      ],
+      "lessons": [
+        {
+          "id": "mt5-cd6-qs", "number": 21, "phase": "Quan sát",
+          "title": "Tìm hiểu cảnh sắc quê hương qua ảnh và tác phẩm mĩ thuật",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 23,
+          "objectives": ["Nhận ra cảnh đẹp ở các vùng miền.", "Nói về màu sắc, hình ảnh trong tranh phong cảnh."],
+          "source": { "book": "Mĩ thuật 5", "page": 39, "pageEnd": 41 }
+        },
+        {
+          "id": "mt5-cd6-th", "number": 22, "phase": "Thể hiện",
+          "title": "Làm sản phẩm Cảnh sắc quê hương (dán lá cây, đắp nổi đất nặn, hình thức tự chọn)",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 24,
+          "objectives": ["Làm theo các bước dán lá cây hoặc đắp nổi đất nặn.", "Thể hiện không gian xa – gần."],
+          "source": { "book": "Mĩ thuật 5", "page": 42, "pageEnd": 44 }
+        },
+        {
+          "id": "mt5-cd6-tl", "number": 23, "phase": "Thảo luận",
+          "title": "Đặt tên sản phẩm và chia sẻ cảm nhận",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 25,
+          "objectives": ["Nêu hình thức, chất liệu và hình ảnh quê hương trong sản phẩm."],
+          "source": { "book": "Mĩ thuật 5", "page": 45 }
+        },
+        {
+          "id": "mt5-cd6-vd", "number": 24, "phase": "Vận dụng",
+          "title": "Tạo đồ dùng cá nhân từ vật liệu sẵn có (tham khảo: túi đựng đồ trang trí cảnh quê hương)",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 26,
+          "objectives": ["Gấp, cắt, dán giấy bìa làm túi đựng đồ và trang trí bằng hình ảnh quê hương."],
+          "source": { "book": "Mĩ thuật 5", "page": 46, "pageEnd": 47 }
+        }
+      ]
+    },
+    {
+      "id": "mt5-cd7",
+      "number": 7,
+      "title": "Việt Nam đất nước, con người",
+      "semester": 2,
+      "semesterEstimated": true,
+      "source": { "book": "Mĩ thuật 5", "page": 48, "pageEnd": 55 },
+      "objectives": [
+        "Hiểu và thể hiện yếu tố chính – phụ trong sản phẩm về đất nước, con người Việt Nam.",
+        "Áp dụng ở mức đơn giản nguyên lí cân bằng, tương phản, lặp lại.",
+        "Làm đồ lưu niệm giới thiệu vẻ đẹp Việt Nam từ vật liệu tái sử dụng."
+      ],
+      "lessons": [
+        {
+          "id": "mt5-cd7-qs", "number": 25, "phase": "Quan sát",
+          "title": "Tìm hiểu tác phẩm mĩ thuật về vẻ đẹp đất nước, con người Việt Nam",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 27,
+          "objectives": ["Nói về cảnh vật và màu sắc ấn tượng trong tác phẩm."],
+          "source": { "book": "Mĩ thuật 5", "page": 48, "pageEnd": 49 }
+        },
+        {
+          "id": "mt5-cd7-th", "number": 26, "phase": "Thể hiện",
+          "title": "Thể hiện niềm tự hào về đất nước bằng trổ giấy, vẽ hoặc hình thức tự chọn",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 28,
+          "objectives": ["Làm theo các bước trổ giấy trên bìa các-tông an toàn.", "Xây dựng bố cục, chọn gam màu chủ đạo khi vẽ."],
+          "source": { "book": "Mĩ thuật 5", "page": 50, "pageEnd": 51 }
+        },
+        {
+          "id": "mt5-cd7-tl", "number": 27, "phase": "Thảo luận",
+          "title": "Trưng bày, trao đổi và góp ý điều chỉnh sản phẩm",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 29,
+          "objectives": ["Nêu cách làm sản phẩm hấp dẫn hơn nếu được điều chỉnh."],
+          "source": { "book": "Mĩ thuật 5", "page": 52 }
+        },
+        {
+          "id": "mt5-cd7-vd", "number": 28, "phase": "Vận dụng",
+          "title": "Sản phẩm về kỉ niệm tham quan cảnh đẹp Việt Nam; đồ lưu niệm quảng bá quê hương",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 30,
+          "objectives": ["Vẽ kỉ niệm tham quan bằng màu nước hoặc màu sáp.", "Làm đồ lưu niệm từ vỏ chai, lõi giấy."],
+          "source": { "book": "Mĩ thuật 5", "page": 53, "pageEnd": 55 }
+        }
+      ]
+    },
+    {
+      "id": "mt5-cd8",
+      "number": 8,
+      "title": "Vì một thế giới hoà bình",
+      "semester": 2,
+      "semesterEstimated": true,
+      "source": { "book": "Mĩ thuật 5", "page": 56, "pageEnd": 62 },
+      "objectives": [
+        "Dùng thiết bị công nghệ để tìm hình ảnh hoặc lưu giữ sản phẩm về chủ đề Hoà bình.",
+        "Mô tả yếu tố tạo hình và chọn hình thức thực hành phù hợp.",
+        "Chia sẻ điều học được khi trưng bày, thảo luận, đánh giá sản phẩm."
+      ],
+      "lessons": [
+        {
+          "id": "mt5-cd8-qs", "number": 29, "phase": "Quan sát",
+          "title": "Tìm hiểu tác phẩm mĩ thuật về chủ đề Hoà bình",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 31,
+          "objectives": ["Nói ý tưởng và hình thức thể hiện của tác phẩm.", "Làm quen cách tìm thông tin tác phẩm trên in-tơ-nét."],
+          "source": { "book": "Mĩ thuật 5", "page": 56, "pageEnd": 57 }
+        },
+        {
+          "id": "mt5-cd8-th", "number": 30, "phase": "Thể hiện",
+          "title": "Trình chiếu thông tin tác phẩm; làm mô hình hoặc vẽ màu sáp về Hoà bình",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 32,
+          "objectives": ["Trình bày thông tin bằng phần mềm trình chiếu.", "Làm sản phẩm về Hoà bình bằng hình thức yêu thích."],
+          "source": { "book": "Mĩ thuật 5", "page": 58, "pageEnd": 60 }
+        },
+        {
+          "id": "mt5-cd8-tl", "number": 31, "phase": "Thảo luận",
+          "title": "Đặt tên, giới thiệu và lưu giữ sản phẩm (chụp ảnh, làm vựng tập)",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 33,
+          "objectives": ["Viết đoạn văn ngắn giới thiệu ý nghĩa sản phẩm.", "Chọn cách lưu giữ sản phẩm."],
+          "source": { "book": "Mĩ thuật 5", "page": 61 }
+        },
+        {
+          "id": "mt5-cd8-vd", "number": 32, "phase": "Vận dụng",
+          "title": "Thiết kế đồ trang trí nội thất theo chủ đề Thế giới",
+          "periods": null, "periodsEstimate": 1, "weekEstimate": 34,
+          "objectives": ["Đắp nổi, nặn hình và vẽ màu tạo đồ trang trí từ vật liệu sẵn có."],
+          "source": { "book": "Mĩ thuật 5", "page": 62 }
+        }
+      ]
+    }
+  ],
+  "appendix": [
+    { "title": "Một số thuật ngữ dùng trong sách", "source": { "book": "Mĩ thuật 5", "page": 63 } },
+    { "title": "Bảng phiên âm tên riêng nước ngoài", "source": { "book": "Mĩ thuật 5", "page": 63 } }
+  ],
+  "reserveWeeksEstimate": [17, 18, 35],
+  "reserveWeeksNote": "Ước lượng: tuần 17–18 và 35 dùng để trưng bày, đánh giá cuối kì hoặc bù chủ đề kéo dài."
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mục lục mockup · Sprout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sprout.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<script src="mock.js" defer></script>
+<style>
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 24px 64px; }
+  .hero { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .page-card { display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: var(--radius-xl); background: #fff; box-shadow: var(--shadow-card); color: inherit; text-decoration: none; min-height: 132px; }
+  a.page-card:hover { box-shadow: var(--shadow-raised); }
+  .page-card .file { font-size: 12px; color: var(--color-ink-500); font-family: ui-monospace, Consolas, monospace; }
+  .page-card.todo { background: rgba(255,255,255,.6); box-shadow: inset 0 0 0 2px var(--color-line-200); }
+  .ms { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<main class="wrap" id="noi-dung">
+  <div class="hero">
+    <span class="logo" style="width:177px;height:48px"><img src="../../design/brand/sprout-logo.png" alt="Sprout" width="232" height="123" style="width:202.5px;left:-14px;top:-32.3px"></span>
+    <div>
+      <h1 class="h1">Mockup HTML tĩnh</h1>
+      <p class="page-sub"><span lang="en">Grow every lesson</span> · Lớp 5A (dữ liệu hư cấu) · Thứ Tư 02/12/2026 · Tuần 13 · Học kỳ 1, 2026–2027</p>
+    </div>
+  </div>
+
+  <div class="alert alert-info mt-16"><i data-lucide="info" class="ic-18"></i><div>
+    <p>Đây là <b>mockup để duyệt giao diện</b>, không phải app. Mở từng file trực tiếp bằng trình duyệt. Thanh đen ở đáy trang (nếu có) dùng để xem các trạng thái; khung tím nét đứt là ghi chú thiết kế. Trang chủ không nằm trong đợt này (đã có trong app M1), nên mục “Trang chủ” ở sidebar dẫn về trang mục lục này.</p>
+    <p class="caption soft-ink mt-4">Cần mạng để tải font (Google Fonts) và icon (Lucide CDN). Mất mạng thì chữ dùng font hệ thống, icon không hiện; bố cục giữ nguyên.</p>
+  </div></div>
+
+  <h2 class="h2 mt-24 mb-12">Đợt 1 · xong</h2>
+  <div class="pages">
+    <a class="page-card" href="lop-hoc.html"><span class="row"><span class="chip tone-brand ms">M2</span><b>Lớp học của tôi</b></span><span class="body-sm soft-ink">Dựng lại gọn: 3 thẻ lớp với 2 con số lớn (sĩ số, có mặt hôm nay), tiến độ, 1–2 nút. Nút chính “Điểm danh lớp 5A”. Trạng thái tải/rỗng/lỗi, modal Thêm lớp.</span><span class="file">lop-hoc.html</span></a>
+    <a class="page-card" href="danh-sach-hs.html"><span class="row"><span class="chip tone-brand ms">M2</span><b>Danh sách học sinh · 5A</b></span><span class="body-sm soft-ink">Dựng lại 4 cột (STT, Họ tên, Điểm danh tuần, Thao tác): 35 em, tìm tên, lọc Tất cả / Cần quan tâm / Tổ / Đã chuyển đi, menu “…” có Chuyển đi thay cho xoá, thẻ trên điện thoại.</span><span class="file">danh-sach-hs.html</span></a>
+    <a class="page-card" href="danh-sach-hs-modal.html"><span class="row"><span class="chip tone-brand ms">M2</span><b>Modal Thêm/Sửa HS · Chuyển trường</b></span><span class="body-sm soft-ink">Thêm (có “Chuyển đến”), cảnh báo 36/35, Sửa, Chuyển đi giữ hồ sơ + toast Hoàn tác, Xoá chỉ khi nhập nhầm, lỗi lưu.</span><span class="file">danh-sach-hs-modal.html</span></a>
+    <a class="page-card" href="ho-so-hs.html"><span class="row"><span class="chip tone-brand ms">M2</span><b>Hồ sơ học sinh</b></span><span class="body-sm soft-ink">Dựng lại thành 5 thẻ (Thông tin chung, Phụ huynh, Điểm danh, Ghi chú, Kết quả), nút chính “Thêm nhận xét”, SĐT che, biến thể đã chuyển đi.</span><span class="file">ho-so-hs.html</span></a>
+    <a class="page-card" href="diem-danh.html"><span class="row"><span class="chip tone-brand ms">M2</span><b>Điểm danh nhanh</b></span><span class="body-sm soft-ink">Dựng lại: nút “Cả lớp có mặt”, mỗi em một hàng với 3 nút Có mặt / Vắng / Muộn (Vắng hỏi thêm Có phép / Không phép), thanh tóm tắt 33/35, Lưu. Bấm thử được.</span><span class="file">diem-danh.html</span></a>
+    <a class="page-card" href="tim-kiem.html"><span class="row"><span class="chip tone-brand ms">M2</span><b>Kết quả tìm kiếm</b></span><span class="body-sm soft-ink">Gõ không dấu “khang” → nhóm Học sinh / Giáo án (M3) / Học liệu (M7, rỗng); dropdown nhanh, không có kết quả, đang tìm.</span><span class="file">tim-kiem.html</span></a>
+    <a class="page-card" href="thanh-phan.html"><span class="row"><span class="chip tone-muted">Dùng chung</span><b>Thành phần giao diện</b></span><span class="body-sm soft-ink">Bảng tra class: nút, chip, trạng thái, form, tab, modal, toast, rỗng/tải/lỗi, placeholder, ô điểm danh, bảng; tỉ lệ tương phản.</span><span class="file">thanh-phan.html</span></a>
+    <a class="page-card" href="_shell.html"><span class="row"><span class="chip tone-muted">Dùng chung</span><b>Khung app rỗng</b></span><span class="body-sm soft-ink">Sidebar 9 mục, topbar (tìm kiếm, học kỳ, che kết quả, thông báo), thanh tab dưới. Đợt 2 copy file này.</span><span class="file">_shell.html</span></a>
+  </div>
+
+  <h2 class="h2 mt-24 mb-12">Đợt 2 · xong</h2>
+  <div class="pages">
+    <a class="page-card" href="giao-an.html"><span class="row"><span class="chip tone-sky ms">M3</span><b>Danh sách giáo án</b></span><span class="body-sm soft-ink">Lọc môn/tuần, trạng thái Nháp / Đã dạy, + Soạn giáo án.</span><span class="file">giao-an.html</span></a>
+    <a class="page-card" href="giao-an-soan.html"><span class="row"><span class="chip tone-sky ms">M3</span><b>Soạn giáo án</b></span><span class="body-sm soft-ink">Chọn Môn → Tuần → Bài từ SGK, yêu cầu cần đạt, hoạt động, tổng phút / 35, lưu nháp, đã dạy.</span><span class="file">giao-an-soan.html</span></a>
+    <a class="page-card" href="giao-an-in.html"><span class="row"><span class="chip tone-sky ms">M3</span><b>In giáo án (A4)</b></span><span class="body-sm soft-ink">Bản in kế hoạch bài dạy — hồ sơ bắt buộc (QĐ 15).</span><span class="file">giao-an-in.html</span></a>
+    <a class="page-card" href="nhap-danh-sach.html"><span class="row"><span class="chip tone-sky ms">M4</span><b>Nhập danh sách từ file</b></span><span class="body-sm soft-ink">Excel/CSV, ghép cột, xem trước, cảnh báo sĩ số.</span><span class="file">nhap-danh-sach.html</span></a>
+    <a class="page-card" href="bao-cao-hs.html"><span class="row"><span class="chip tone-sky ms">M4</span><b>Báo cáo một học sinh (A4)</b></span><span class="body-sm soft-ink">Thông tin, đi học, kết quả, nhận xét của riêng em (US-06).</span><span class="file">bao-cao-hs.html</span></a>
+    <a class="page-card" href="so-chu-nhiem.html"><span class="row"><span class="chip tone-sky ms">M4</span><b>Sổ chủ nhiệm</b></span><span class="body-sm soft-ink">Ghi chép công tác chủ nhiệm, bật/tắt mục, chọn khoảng thời gian, xem trước và In/Lưu PDF (US-18).</span><span class="file">so-chu-nhiem.html</span></a>
+    <a class="page-card" href="bao-cao.html"><span class="row"><span class="chip tone-sky ms">M4</span><b>Báo cáo</b></span><span class="body-sm soft-ink">Lối vào các bản in/xuất: báo cáo HS, Sổ chủ nhiệm, dữ liệu học bạ số.</span><span class="file">bao-cao.html</span></a>
+    <a class="page-card" href="so-diem.html"><span class="row"><span class="chip tone-sky ms">M5</span><b>Sổ theo dõi kết quả</b></span><span class="body-sm soft-ink">T/H/C, điểm KTĐK, PC–NL, Miễn, đề chung của Sở, ô HTCT, thống kê số lượng, che kết quả, xuất CSV.</span><span class="file">so-diem.html</span></a>
+    <a class="page-card" href="lich-day.html"><span class="row"><span class="chip tone-sky ms">M6</span><b>Lịch dạy</b></span><span class="body-sm soft-ink">Tuần 13 (30/11–04/12/2026), 7 tiết/ngày, gắn giáo án vào tiết.</span><span class="file">lich-day.html</span></a>
+    <a class="page-card" href="hoc-lieu.html"><span class="row"><span class="chip tone-sky ms">M7</span><b>Thư viện học liệu</b></span><span class="body-sm soft-ink">Dán link / tải file, lọc loại–môn–tuần, ảnh xem trước P8–P10.</span><span class="file">hoc-lieu.html</span></a>
+    <a class="page-card" href="bai-tap.html"><span class="row"><span class="chip tone-sky ms">M7</span><b>Bài tập cần chấm</b></span><span class="body-sm soft-ink">Danh sách việc của GV: đã giao, đã chấm (HS không làm bài trên app).</span><span class="file">bai-tap.html</span></a>
+    <a class="page-card" href="ban-giao.html"><span class="row"><span class="chip tone-sky ms">M8</span><b>Bàn giao lên lớp 6</b></span><span class="body-sm soft-ink">Danh sách phiếu Chưa soạn / Đang soạn / Đã xong, in cả lớp, hạn bàn giao.</span><span class="file">ban-giao.html</span></a>
+    <a class="page-card" href="ban-giao-phieu.html"><span class="row"><span class="chip tone-sky ms">M8</span><b>Phiếu bàn giao một học sinh</b></span><span class="body-sm soft-ink">Toán, Tiếng Việt, Tiếng Anh điền sẵn, PC–NL nổi trội, HTCT (chỉ đọc).</span><span class="file">ban-giao-phieu.html</span></a>
+    <a class="page-card" href="cai-dat.html"><span class="row"><span class="chip tone-sky ms">M1+</span><b>Cài đặt</b></span><span class="body-sm soft-ink">Dữ liệu, hồ sơ GV, năm học + cấu hình quy định: sĩ số tối đa, mốc chuyển trường, đề chung, hạn bàn giao, mục Sổ chủ nhiệm.</span><span class="file">cai-dat.html</span></a>
+    <a class="page-card" href="phu-huynh.html"><span class="row"><span class="chip tone-muted ms">Chưa lên lịch</span><b>Phụ huynh</b></span><span class="body-sm soft-ink">Trang “Sắp có”: liên hệ PH nằm trong Hồ sơ HS; chưa có tài khoản phụ huynh.</span><span class="file">phu-huynh.html</span></a>
+  </div>
+
+  <h2 class="h2 mt-24 mb-12">Không làm lại</h2>
+  <div class="pages">
+    <div class="page-card todo"><span class="row"><span class="chip tone-muted ms">M1</span><b>Trang chủ</b></span><span class="body-sm soft-ink">Người dùng yêu cầu bỏ qua; đã có trong app.</span><span class="file">src/components/dashboard</span></div>
+    <div class="page-card todo"><span class="row"><span class="chip tone-muted ms">M1</span><b>Đăng nhập (ngày/đêm, liquid glass)</b></span><span class="body-sm soft-ink">Đã code theo QĐ 22; 03-design §7.1/§2.8 sẽ cập nhật theo bản code (D14).</span><span class="file">src/components/login</span></div>
+  </div>
+</main>
+</body>
+</html>

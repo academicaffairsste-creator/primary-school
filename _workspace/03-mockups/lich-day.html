@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lịch dạy · Tuần 13 · Sprout (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sprout.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<script src="mock.js" defer></script>
+<style>
+  .week-nav { display: inline-flex; align-items: center; gap: 4px; padding: 0 4px; border-radius: 999px; background: #fff; border: 1px solid var(--color-line-200); }
+  .week-nav b { padding: 0 8px; white-space: nowrap; font-size: 15px; }
+  .slot { font-size: 13px; line-height: 18px; cursor: pointer; width: 100%; }
+  .slot .s-sub { font-size: 15px; line-height: 20px; }
+  .slot .s-lesson { font-size: 13px; }
+  .legend-subj { display: flex; flex-wrap: wrap; gap: 8px; }
+  .day-tabs .tab { min-width: 64px; justify-content: center; flex-direction: column; gap: 0; padding: 4px 12px; line-height: 18px; }
+  .t-ph { margin-top: 12px; }
+  .today-banner { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua điều hướng</a>
+<div class="app">
+  <nav class="sidebar" aria-label="Điều hướng chính">
+    <a class="sb-brand" href="index.html" aria-label="Sprout — về Trang chủ"><span class="logo"><img src="../../design/brand/sprout-logo.png" alt="Sprout" width="232" height="123"></span><span class="sb-mark logo-mark" aria-hidden="true"><img src="../../design/brand/sprout-logo.png" alt="" width="232" height="123"></span><span class="sb-slogan" lang="en">Grow every lesson</span></a>
+    <ul class="nav">
+      <li><a class="nav-item" href="index.html"><i data-lucide="house"></i><span class="nav-text"><span class="nav-vi">Trang chủ</span><span class="nav-en" lang="en">Home</span></span></a></li>
+      <li><a class="nav-item" href="lop-hoc.html"><i data-lucide="school"></i><span class="nav-text"><span class="nav-vi">Lớp học</span><span class="nav-en" lang="en">Classes</span></span></a></li>
+      <li><a class="nav-item" href="giao-an.html"><i data-lucide="notebook-pen"></i><span class="nav-text"><span class="nav-vi">Giáo án</span><span class="nav-en" lang="en">Lesson plans</span></span></a></li>
+      <li><a class="nav-item" href="so-diem.html"><i data-lucide="clipboard-list"></i><span class="nav-text"><span class="nav-vi">Sổ điểm</span><span class="nav-en" lang="en">Gradebook</span></span></a></li>
+      <li><a class="nav-item" href="hoc-lieu.html"><i data-lucide="library"></i><span class="nav-text"><span class="nav-vi">Thư viện</span><span class="nav-en" lang="en">Library</span></span></a></li>
+      <li><a class="nav-item" href="lich-day.html" aria-current="page"><i data-lucide="calendar-days"></i><span class="nav-text"><span class="nav-vi">Lịch dạy</span><span class="nav-en" lang="en">Schedule</span></span></a></li>
+      <li><a class="nav-item" href="bai-tap.html"><i data-lucide="clipboard-check"></i><span class="nav-text"><span class="nav-vi">Bài tập</span><span class="nav-en" lang="en">Homework</span></span></a></li>
+      <li><a class="nav-item" href="phu-huynh.html"><i data-lucide="users"></i><span class="nav-text"><span class="nav-vi">Phụ huynh</span><span class="nav-en" lang="en">Parents</span></span></a></li>
+      <li><a class="nav-item" href="bao-cao.html"><i data-lucide="chart-column"></i><span class="nav-text"><span class="nav-vi">Báo cáo</span><span class="nav-en" lang="en">Reports</span></span></a></li>
+    </ul>
+    <div class="sb-spacer"></div>
+    <div class="sb-tip"><p class="sb-tip-title"><i data-lucide="lightbulb" class="ic-16"></i> Mẹo hôm nay · Tip</p><p>Bấm vào một tiết để gắn giáo án; bấm ô trống để thêm tiết.</p></div>
+    <div class="sb-teacher"><button class="sb-teacher-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar av-3" aria-hidden="true">LA</span><span class="sb-teacher-text"><span class="sb-teacher-name">Cô Lan Anh</span><span class="sb-teacher-role">GV chủ nhiệm 5A</span></span></button><a class="btn-icon" href="cai-dat.html" aria-label="Cài đặt" title="Cài đặt"><i data-lucide="settings"></i></a></div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <form class="search" role="search" action="tim-kiem.html"><i data-lucide="search" class="ic-18" style="color:var(--color-ink-500)"></i><label class="sr-only" for="q">Tìm học sinh, giáo án, học liệu</label><input id="q" name="q" type="search" placeholder="Tìm học sinh, giáo án, học liệu… · Search" autocomplete="off"><span class="kbd hide-lg">Ctrl K</span></form>
+      <div class="grow"></div>
+      <button class="pill-btn" type="button" aria-haspopup="listbox"><i data-lucide="calendar-range" class="ic-16"></i><span class="hide-lg">Học kỳ 1 · 2026–2027</span><span class="only-lg">HK1</span> ▾</button>
+      <button class="pill-btn mask-toggle" type="button" role="switch" aria-checked="false" data-mask-toggle title="Ẩn mức, điểm, nhận xét, SĐT phụ huynh khi chiếu màn hình"><i data-lucide="eye-off" class="ic-18"></i><span class="hide-lg">Che kết quả</span><span class="switch-track" aria-hidden="true"></span></button>
+      <button class="pill-btn" type="button" aria-label="Thông báo: 1 nhắc việc"><i data-lucide="bell" class="ic-18"></i><span class="hide-lg">1 thông báo</span></button>
+    </header>
+    <header class="topbar-mobile">
+      <span class="logo-mark" aria-hidden="true"><img src="../../design/brand/sprout-logo.png" alt="" width="232" height="123"></span>
+      <p class="title">Lịch dạy</p>
+      <button class="btn-icon" type="button" role="switch" aria-checked="false" data-mask-toggle aria-label="Che kết quả khi chiếu"><i data-lucide="eye-off"></i></button>
+      <a class="btn-icon" href="tim-kiem.html" aria-label="Tìm kiếm"><i data-lucide="search"></i></a>
+      <button class="btn-icon" type="button" data-show="m-slot" data-group="modal" aria-label="Thêm tiết"><i data-lucide="plus"></i></button>
+    </header>
+
+    <main id="noi-dung" class="content" tabindex="-1">
+      <div class="alert alert-mask mask-banner mb-16" role="status"><i data-lucide="eye-off" class="ic-18"></i><span class="grow">Đang che kết quả. Lịch dạy không có kết quả học sinh nên hiển thị bình thường.</span><button class="btn btn-ghost" type="button" data-mask-toggle style="color:var(--color-violet-700)">Tắt che</button></div>
+
+      <div class="page-head">
+        <div>
+          <h1 class="h1">Lịch dạy · Tuần 13</h1>
+          <p class="page-sub"><span lang="en">Schedule</span> · 30/11 – 04/12/2026 · Tuần 1 bắt đầu 07/09/2026 (đổi trong Cài đặt)</p>
+        </div>
+        <div class="page-actions">
+          <span class="week-nav"><button class="btn-icon" type="button" aria-label="Tuần trước"><i data-lucide="chevron-left"></i></button><b>Tuần 13</b><button class="btn-icon" type="button" aria-label="Tuần sau"><i data-lucide="chevron-right"></i></button></span>
+          <button class="btn btn-outline" type="button">Tuần này</button>
+          <button class="btn btn-primary" type="button" data-show="m-slot" data-group="modal"><i data-lucide="plus" class="ic-18"></i> Thêm tiết</button>
+        </div>
+      </div>
+
+      <div id="v-ok" data-variant-group="state">
+        <div class="with-rail rail-below">
+          <section class="card" aria-label="Lịch tuần 13">
+            <!-- ===== Máy tính / máy tính bảng ===== -->
+            <div class="tt-wrap hide-sm">
+              <div class="tt" role="table" aria-label="Lưới lịch dạy tuần 13, 5 ngày × 7 tiết">
+                <div class="tt-h" aria-hidden="true"></div>
+                <div class="tt-h" role="columnheader">Thứ Hai<small>30/11</small></div>
+                <div class="tt-h" role="columnheader">Thứ Ba<small>01/12</small></div>
+                <div class="tt-h is-today" role="columnheader">Thứ Tư · Hôm nay<small>02/12</small></div>
+                <div class="tt-h" role="columnheader">Thứ Năm<small>03/12</small></div>
+                <div class="tt-h" role="columnheader">Thứ Sáu<small>04/12</small></div>
+
+                <div class="tt-break" style="margin-top:2px">BUỔI SÁNG</div>
+                <!-- Tiết 1 -->
+                <div class="tt-time"><b>Tiết 1</b>07:30</div>
+                <button class="slot c-hd is-past" type="button" data-show="m-slot" data-group="modal"><span class="s-sub">Chào cờ</span><span class="s-cls">Cả trường</span><span class="s-state"><i data-lucide="check" class="ic-14"></i> Đã qua</span></button>
+                <button class="slot c-toan is-past" type="button" data-show="m-slot" data-group="modal"><span class="s-sub">Toán</span><span class="s-cls">5A</span><span class="s-lesson">Bài 26. Hình thang…</span><span class="s-state"><i data-lucide="check" class="ic-14"></i> Đã qua</span></button>
+                <button class="slot c-tv is-past" type="button" data-show="m-slot" data-group="modal"><span class="s-sub">Tiếng Việt</span><span class="s-cls">5A</span><span class="s-lesson">Bài 24. Tinh thần học tập của nhà Phi-lít</span><span class="s-state"><i data-lucide="check" class="ic-14"></i> Đã qua</span></button>
+                <button class="slot c-toan" type="button" data-show="m-slot" data-group="modal"><span class="s-sub">Toán</span><span class="s-cls">5A</span><span class="s-lesson">Bài 26. Hình thang…</span></button>
+                <button class="slot is-empty" type="button" data-show="m-slot" data-group="modal" aria-label="Thêm tiết: Thứ Sáu, tiết 1"><i data-lucide="plus" class="ic-16"></i> Thêm tiết</button>
+                <!-- Tiết 2 -->
+                <div class="tt-time"><b>Tiết 2</b>08:10</div>
+                <button class="slot c-toan is-past" type="button" data-show="m-slot" data-group="modal"><span class="s-sub">Toán</span><span class="s-cls">5A</span><span class="s-lesson">Bài 26. Hình thang…</span><span class="s-state"><i data-lucide="check" class="ic-14"></i> Đã qua</span></button>
+                <button class="slot c-tv is-past" type="button" data-show="m-slot" data-group="modal"><span class="s-sub">Tiếng Việt</span><span class="s-cls">5A</span><span class="s-lesson">Bài 23. Giới thiệu sách Dế Mèn phiêu lưu kí</span><span class="s-state"><i data-lucide="check" class="ic-14"></i> Đã qua</span></button>
+                <button class="slot c-toan is-now" type="button" data-show="m-slot" data-group="modal" aria-current="true"><span class="s-sub">Toán</span><span class="s-cls">5A</span><span class="s-lesson">Bài 26. Hình thang. Diện tích hình thang</span><span class="s-state"><i data-lucide="radio" class="ic-14"></i> Đang diễn ra</span></button>
+                <button class="slot c-tv" type="button" data-show="m-slot" data-group="modal"><span class="s-sub">Tiếng Việt</span><span class="s-cls">5A</span><span class="s-lesson">Bài 24. Tinh thần học tập của nhà Phi-lít</span></button>
+                <button class="slot is-empty" type="button" data-show="m-slot" data-group="modal" aria-label="Thêm tiết: Thứ Sáu, tiết 2"><i data-lucide="plus" class="ic-16"></i> Thêm tiết</button>
+                <!-- Tiết 3 -->
+                <div class="tt-time"><b>Tiết 3</b>09:00</div>
+                <button class="slot c-tv is-past" type="button" data-show="m-slot" data-group="modal"><span class="s-sub">Tiếng Việt</span><span class="s-cls">5A</span><span class="s-lesson">Bài 23. Giới thiệu sách Dế Mèn phiêu lưu kí</span><span class="s-state"><i data-lucide="check" class="ic-14"></i> Đã qua</span></button>
+                <button class="slot c-kh is-past" type="button" data-show="m-slot" data-group="modal"><span class="s-sub">Khoa học</span><span class="s-cls">5B</span><span class="s-state"><i data-lucide="paperclip" class="ic-14"></i> Chưa gắn giáo án</span></button>
+                <button class="slot c-kh" type="button" data-show="m-slot" data-group="modal"><span class="s-sub">Khoa học</span><span class="s-cls">5C</span><span class="s-state"><i data-lucide="paperclip" class="ic-14"></i> Chưa gắn giáo án</span></button>
+                <button class="slot c-tv" type="button" data-show="m-slot" data-group="modal"><span class="s-sub">Tiếng Việt</span><span class="s-cls">5A</span><span class="s-lesson">Bài 24. Tinh thần học tập của nhà Phi-lít</span></button>
+                <button class="slot is-empty" type="button" data-show="m-slot" data-group="modal" aria-label="Thêm tiết: Thứ Sáu, tiết 3"><i data-lucide="plus" class="ic-16"></i> Thêm tiết</button>
+                <!-- Tiết 4 -->
+                <div class="tt-time"><b>Tiết 4</b>09:40</div>
+                <button class="slot c-kh is-past" type="button" data-show="m-slot" data-group="modal"><span class="s-sub">Khoa học</span><span class="s-cls">5B</span><span class="s-state"><i data-lucide="paperclip" class="ic-14"></i> Chưa gắn giáo án</span></button>
+                <button class="slot is-empty is-past" type="button" data-show="m-slot" data-group="modal" aria-label="Thêm tiết: Thứ Ba, tiết 4"><i data-lucide="plus" class="ic-16"></i> Thêm tiết</button>
+                <button class="slot is-empty" type="button" data-show="m-slot" data-group="modal" aria-label="Thêm tiết: Thứ Tư, tiết 4"><i data-lucide="plus" class="ic-16"></i> Thêm tiết</button>
+                <button class="slot c-kh" type="button" data-show="m-slot" data-group="modal"><span class="s-sub">Khoa học</span><span class="s-cls">5C</span><span class="s-state"><i data-lucide="paperclip" class="ic-14"></i> Chưa gắn giáo án</span></button>
+                <button class="slot c-hd" type="button" data-show="m-slot" data-group="modal"><span class="s-sub">Sinh hoạt lớp</span><span class="s-cls">5A</span></button>
+
+                <div class="tt-break">BUỔI CHIỀU</div>
+                <!-- Tiết 5 -->
+                <div class="tt-time"><b>Tiết 5</b>14:00</div>
+                <button class="slot c-tv is-past" type="button" data-show="m-slot" data-group="modal"><span class="s-sub">Tiếng Việt</span><span class="s-cls">5A</span><span class="s-lesson">Bài 23. Giới thiệu sách Dế Mèn phiêu lưu kí</span><span class="s-state"><i data-lucide="check" class="ic-14"></i> Đã qua</span></button>
+                <button class="slot c-nt is-past" type="button" data-show="m-slot" data-group="modal"><span class="s-sub">Mĩ thuật</span><span class="s-cls">5A</span><span class="s-lesson">Tìm hiểu hoạt động ở trường qua hình ảnh và sản phẩm mĩ thuật</span><span class="s-state"><i data-lucide="check" class="ic-14"></i> Đã qua</span></button>
+                <button class="slot is-empty" type="button" data-show="m-slot" data-group="modal" aria-label="Thêm tiết: Thứ Tư, tiết 5"><i data-lucide="plus" class="ic-16"></i> Thêm tiết</button>
+                <button class="slot is-empty" type="button" data-show="m-slot" data-group="modal" aria-label="Thêm tiết: Thứ Năm, tiết 5"><i data-lucide="plus" class="ic-16"></i> Thêm tiết</button>
+                <button class="slot c-hop" type="button" data-show="m-slot" data-group="modal"><span class="s-sub">Họp tổ chuyên môn</span><span class="s-cls">Phòng họp</span></button>
+                <!-- Tiết 6, 7 -->
+                <div class="tt-time"><b>Tiết 6</b>14:40</div>
+                <button class="slot is-empty is-past" type="button" data-show="m-slot" data-group="modal" aria-label="Thêm tiết: Thứ Hai, tiết 6"><i data-lucide="plus" class="ic-16"></i> Thêm tiết</button>
+                <button class="slot is-empty is-past" type="button" data-show="m-slot" data-group="modal" aria-label="Thêm tiết: Thứ Ba, tiết 6"><i data-lucide="plus" class="ic-16"></i> Thêm tiết</button>
+                <button class="slot is-empty" type="button" data-show="m-slot" data-group="modal" aria-label="Thêm tiết: Thứ Tư, tiết 6"><i data-lucide="plus" class="ic-16"></i> Thêm tiết</button>
+                <button class="slot is-empty" type="button" data-show="m-slot" data-group="modal" aria-label="Thêm tiết: Thứ Năm, tiết 6"><i data-lucide="plus" class="ic-16"></i> Thêm tiết</button>
+                <button class="slot is-empty" type="button" data-show="m-slot" data-group="modal" aria-label="Thêm tiết: Thứ Sáu, tiết 6"><i data-lucide="plus" class="ic-16"></i> Thêm tiết</button>
+                <div class="tt-time"><b>Tiết 7</b>15:20</div>
+                <button class="slot is-empty is-past" type="button" data-show="m-slot" data-group="modal" aria-label="Thêm tiết: Thứ Hai, tiết 7"><i data-lucide="plus" class="ic-16"></i> Thêm tiết</button>
+                <button class="slot is-empty is-past" type="button" data-show="m-slot" data-group="modal" aria-label="Thêm tiết: Thứ Ba, tiết 7"><i data-lucide="plus" class="ic-16"></i> Thêm tiết</button>
+                <button class="slot is-empty" type="button" data-show="m-slot" data-group="modal" aria-label="Thêm tiết: Thứ Tư, tiết 7"><i data-lucide="plus" class="ic-16"></i> Thêm tiết</button>
+                <button class="slot is-empty" type="button" data-show="m-slot" data-group="modal" aria-label="Thêm tiết: Thứ Năm, tiết 7"><i data-lucide="plus" class="ic-16"></i> Thêm tiết</button>
+                <button class="slot is-empty" type="button" data-show="m-slot" data-group="modal" aria-label="Thêm tiết: Thứ Sáu, tiết 7"><i data-lucide="plus" class="ic-16"></i> Thêm tiết</button>
+              </div>
+            </div>
+
+            <!-- ===== Điện thoại: theo ngày ===== -->
+            <div class="only-sm">
+              <div class="tabs day-tabs mb-12" role="group" aria-label="Chọn ngày">
+                <button class="tab" type="button" aria-selected="false">T2<small>30/11</small></button><button class="tab" type="button" aria-selected="false">T3<small>01/12</small></button><button class="tab" type="button" aria-selected="true">T4<small>02/12</small></button><button class="tab" type="button" aria-selected="false">T5<small>03/12</small></button><button class="tab" type="button" aria-selected="false">T6<small>04/12</small></button>
+              </div>
+              <h2 class="h3 mb-8">Thứ Tư 02/12 · Hôm nay</h2>
+              <div class="day-list">
+                <button class="slot c-tv is-past" type="button"><span class="s-sub">Tiết 1 · 07:30 · Tiếng Việt 5A</span><span class="s-lesson">Bài 24. Tinh thần học tập của nhà Phi-lít</span><span class="s-state"><i data-lucide="check" class="ic-14"></i> Đã qua</span></button>
+                <button class="slot c-toan is-now" type="button"><span class="s-sub">Tiết 2 · 08:10 · Toán 5A</span><span class="s-lesson">Bài 26. Hình thang. Diện tích hình thang</span><span class="s-state"><i data-lucide="radio" class="ic-14"></i> Đang diễn ra</span></button>
+                <button class="slot c-kh" type="button"><span class="s-sub">Tiết 3 · 09:00 · Khoa học 5C</span><span class="s-state"><i data-lucide="paperclip" class="ic-14"></i> Chưa gắn giáo án</span></button>
+                <button class="slot is-empty" type="button" style="min-height:48px"><i data-lucide="plus" class="ic-16"></i> Tiết 4 · 09:40 · Thêm tiết</button>
+                <p class="caption muted">Chiều nay không có tiết dạy. Nghỉ ngơi nhé!</p>
+              </div>
+            </div>
+          </section>
+
+          <aside class="stack gap-18" aria-label="Chú thích và việc cần làm">
+            <section class="card">
+              <div class="card-title"><h2>Việc cần làm tuần này</h2></div>
+              <div class="alert alert-warning"><i data-lucide="paperclip" class="ic-18"></i><div><p>Khoa học (5B, 5C): 4 tiết chưa gắn giáo án.</p><a class="link" href="giao-an.html">Soạn giáo án Khoa học</a></div></div>
+              <p class="body-sm soft-ink mt-12">Đã gắn giáo án: Toán 4/4 tiết · Tiếng Việt 6/6 · Mĩ thuật 1/1.</p>
+            </section>
+            <section class="card">
+              <div class="card-title"><h2>Màu theo môn</h2></div>
+              <div class="legend-subj"><span class="chip chip-lg" style="background:var(--color-sky-200);color:var(--color-sky-700)">Toán</span><span class="chip chip-lg tone-violet">Tiếng Việt</span><span class="chip chip-lg tone-teal">Khoa học · LS&amp;ĐL · Tin học</span><span class="chip chip-lg tone-pink">Mĩ thuật · Âm nhạc · GDTC</span><span class="chip chip-lg tone-warning">Sinh hoạt · HĐTN</span><span class="chip chip-lg tone-danger">Họp, việc khác</span></div>
+              <p class="caption muted mt-8">Màu không phải tín hiệu duy nhất: tên môn luôn ghi bằng chữ.</p>
+            </section>
+            <section class="card">
+              <div class="card-title"><h2>Lịch lặp lại</h2></div>
+              <p class="body-sm soft-ink">Tiết đặt “Lặp hằng tuần” sẽ tự có ở các tuần sau.</p>
+              <button class="btn btn-outline btn-block mt-12" type="button"><i data-lucide="copy" class="ic-18"></i> Chép lịch tuần 13 sang tuần 14</button>
+            </section>
+          </aside>
+        </div>
+      </div>
+
+      <div id="v-loading" data-variant-group="state" hidden aria-busy="true"><section class="card"><div class="stack gap-12"><span class="skeleton block" style="height:52px"></span><span class="skeleton block" style="height:240px"></span><p class="caption muted row"><span class="spinner"></span> Đang đọc lịch dạy trên máy…</p></div></section></div>
+      <div id="v-empty" data-variant-group="state" hidden><section class="card"><div class="empty"><div class="ph" style="width:240px;height:180px"><i data-lucide="image"></i>P13 · Trạng thái trống<small>240×180</small></div><h2 class="h3">Tuần 14 chưa có tiết nào</h2><p>Chép lịch tuần trước sang, hoặc thêm từng tiết.</p><div class="row row-wrap" style="justify-content:center"><button class="btn btn-primary btn-lg" type="button"><i data-lucide="copy" class="ic-18"></i> Chép lịch tuần 13 sang</button><button class="btn btn-outline btn-lg" type="button" data-show="m-slot" data-group="modal">Thêm tiết đầu tiên</button></div></div></section></div>
+      <div id="v-error" data-variant-group="state" hidden><div class="alert alert-error"><i data-lucide="circle-alert" class="ic-18"></i><div class="grow"><p class="alert-title">Không đọc được lịch dạy trên máy này.</p><p>Cô thử tải lại trang, hoặc khôi phục từ file sao lưu.</p><div class="row mt-8"><button class="btn btn-outline" type="button">Thử lại</button><a class="btn btn-ghost" href="cai-dat.html">Khôi phục</a></div></div></div></div>
+
+      <div class="mock-note">
+        <h2>Ghi chú thiết kế (không thuộc giao diện)</h2>
+        <ul>
+          <li>Trạng thái tiết đã qua (lỗi M-03): <b>không dùng opacity</b>. Nền xám nhạt đặc <code>surface-muted</code>, tên môn <code>ink-900</code> (≈15.5:1), lớp/ghi chú <code>ink-700</code> (≈8.4:1) kèm chữ “Đã qua” + dấu ✓; vạch màu môn bên trái giữ nguyên.</li>
+          <li>Tiết đang diễn ra: viền xanh lá 3px + chữ “Đang diễn ra”. Cột hôm nay có viền và chữ “Hôm nay”.</li>
+          <li>Giờ tiết 07:30, 08:10, 09:00, 09:40 · 14:00, 14:40, 15:20 lấy từ Cài đặt. Lưới đủ 7 tiết/ngày × 5 ngày.</li>
+          <li>Dữ liệu khớp trang Giáo án: Toán 4 tiết, TV 6 tiết, Mĩ thuật 1, Khoa học 5B/5C 4 tiết.</li>
+          <li>Điện thoại: xem theo ngày, mặc định hôm nay. Màu “Họp, việc khác” dùng danger-50 (việc của GV, không phải HS).</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="modal-layer" id="m-slot" data-variant-group="modal" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="m-slot-t">
+    <span class="sheet-handle" aria-hidden="true"></span>
+    <div class="modal-head"><h2 class="h2" id="m-slot-t">Tiết 2 · Thứ Tư 02/12 · 08:10</h2><button class="btn-icon modal-close" type="button" data-show="none" data-group="modal" aria-label="Đóng"><i data-lucide="x"></i></button></div>
+    <div class="form-grid">
+      <label class="field"><span class="label">Môn</span><select class="select"><option>Toán</option><option>Tiếng Việt</option><option>Mĩ thuật</option><option>Khoa học</option><option>Sinh hoạt lớp</option><option>Họp, việc khác</option></select></label>
+      <label class="field"><span class="label">Lớp</span><select class="select"><option>5A</option><option>5B</option><option>5C</option></select></label>
+      <label class="field"><span class="label">Phòng</span><input class="input" value="201"></label>
+      <button class="switch" type="button" role="switch" aria-checked="true" style="align-self:end"><span class="switch-ui" aria-hidden="true"></span><span>Lặp hằng tuần</span></button>
+      <label class="field span-2"><span class="label">Gắn giáo án</span><select class="select"><option>Toán · Bài 26. Hình thang. Diện tích hình thang (tiết 3/4)</option><option>— Không gắn —</option></select><span class="hint">Chỉ liệt kê giáo án cùng môn, cùng lớp. Bấm tên giáo án trong lịch sẽ mở bản soạn.</span></label>
+    </div>
+    <div class="modal-foot"><button class="btn btn-danger-outline" type="button" style="margin-right:auto">Xoá tiết</button><a class="btn btn-ghost" href="giao-an-soan.html">Mở giáo án</a><button class="btn btn-outline" type="button" data-show="none" data-group="modal">Huỷ</button><button class="btn btn-primary" type="button" data-show="none" data-group="modal">Lưu</button></div>
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="Điều hướng chính"><a href="index.html"><i data-lucide="house"></i>Trang chủ</a><a href="lop-hoc.html"><i data-lucide="school"></i>Lớp học</a><a class="tab-fab" href="diem-danh.html" aria-label="Điểm danh lớp 5A"><span><i data-lucide="user-check" class="ic-24"></i></span></a><a href="so-diem.html"><i data-lucide="clipboard-list"></i>Sổ điểm</a><button type="button"><i data-lucide="ellipsis"></i>Thêm</button></nav>
+<div class="mock-bar no-print" aria-label="Xem trạng thái (mockup)"><b>Xem:</b>
+  <button type="button" data-show="v-ok" data-group="state" aria-pressed="true">Có dữ liệu</button>
+  <button type="button" data-show="v-loading" data-group="state" aria-pressed="false">Đang tải</button>
+  <button type="button" data-show="v-empty" data-group="state" aria-pressed="false">Tuần trống</button>
+  <button type="button" data-show="v-error" data-group="state" aria-pressed="false">Lỗi</button>
+  <button type="button" data-show="m-slot" data-group="modal">Sửa tiết</button></div>
+</body>
+</html>

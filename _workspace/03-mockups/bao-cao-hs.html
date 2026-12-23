@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo cáo học sinh · Nguyễn Minh Khang · Sprout (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sprout.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<script src="mock.js" defer></script>
+<style>
+  .print-bar .select { min-height: 44px; width: auto; font-size: 14px; border-radius: 999px; }
+  .doc-kv { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 24px; }
+  .doc-kv p { margin: 0 !important; }
+  .cmt { display: grid; grid-template-columns: 86px 1fr; gap: 8px; padding: 4px 0; border-bottom: 1px dotted var(--color-ink-300); }
+  .doc-sign.two { justify-content: space-between; }
+</style>
+</head>
+<body class="print-page">
+<a class="skip-link" href="#noi-dung">Bỏ qua điều hướng</a>
+<div class="app">
+  <nav class="sidebar" aria-label="Điều hướng chính">
+    <a class="sb-brand" href="index.html" aria-label="Sprout — về Trang chủ">
+      <span class="logo"><img src="../../design/brand/sprout-logo.png" alt="Sprout" width="232" height="123"></span>
+      <span class="sb-mark logo-mark" aria-hidden="true"><img src="../../design/brand/sprout-logo.png" alt="" width="232" height="123"></span>
+      <span class="sb-slogan" lang="en">Grow every lesson</span>
+    </a>
+    <ul class="nav">
+      <li><a class="nav-item" href="index.html"><i data-lucide="house"></i><span class="nav-text"><span class="nav-vi">Trang chủ</span><span class="nav-en" lang="en">Home</span></span></a></li>
+      <li><a class="nav-item" href="lop-hoc.html" aria-current="page"><i data-lucide="school"></i><span class="nav-text"><span class="nav-vi">Lớp học</span><span class="nav-en" lang="en">Classes</span></span></a></li>
+      <li><a class="nav-item" href="giao-an.html"><i data-lucide="notebook-pen"></i><span class="nav-text"><span class="nav-vi">Giáo án</span><span class="nav-en" lang="en">Lesson plans</span></span></a></li>
+      <li><a class="nav-item" href="so-diem.html"><i data-lucide="clipboard-list"></i><span class="nav-text"><span class="nav-vi">Sổ điểm</span><span class="nav-en" lang="en">Gradebook</span></span></a></li>
+      <li><a class="nav-item" href="hoc-lieu.html"><i data-lucide="library"></i><span class="nav-text"><span class="nav-vi">Thư viện</span><span class="nav-en" lang="en">Library</span></span></a></li>
+      <li><a class="nav-item" href="lich-day.html"><i data-lucide="calendar-days"></i><span class="nav-text"><span class="nav-vi">Lịch dạy</span><span class="nav-en" lang="en">Schedule</span></span></a></li>
+      <li><a class="nav-item" href="bai-tap.html"><i data-lucide="clipboard-check"></i><span class="nav-text"><span class="nav-vi">Bài tập</span><span class="nav-en" lang="en">Homework</span></span></a></li>
+      <li><a class="nav-item" href="phu-huynh.html"><i data-lucide="users"></i><span class="nav-text"><span class="nav-vi">Phụ huynh</span><span class="nav-en" lang="en">Parents</span></span></a></li>
+      <li><a class="nav-item" href="bao-cao.html"><i data-lucide="chart-column"></i><span class="nav-text"><span class="nav-vi">Báo cáo</span><span class="nav-en" lang="en">Reports</span></span></a></li>
+    </ul>
+    <div class="sb-spacer"></div>
+    <div class="sb-teacher">
+      <button class="sb-teacher-btn" type="button" aria-haspopup="true" aria-expanded="false">
+        <span class="avatar av-3" aria-hidden="true">LA</span>
+        <span class="sb-teacher-text"><span class="sb-teacher-name">Cô Lan Anh</span><span class="sb-teacher-role">GV chủ nhiệm 5A</span></span>
+      </button>
+      <a class="btn-icon" href="cai-dat.html" aria-label="Cài đặt" title="Cài đặt"><i data-lucide="settings"></i></a>
+    </div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <form class="search" role="search" action="tim-kiem.html">
+        <i data-lucide="search" class="ic-18" style="color:var(--color-ink-500)"></i>
+        <label class="sr-only" for="q">Tìm học sinh, giáo án, học liệu</label>
+        <input id="q" name="q" type="search" placeholder="Tìm học sinh, giáo án, học liệu… · Search" autocomplete="off">
+      </form>
+      <div class="grow"></div>
+      <button class="pill-btn mask-toggle" type="button" role="switch" aria-checked="false" data-mask-toggle title="Ẩn mức, điểm, nhận xét, SĐT phụ huynh khi chiếu màn hình">
+        <i data-lucide="eye-off" class="ic-18"></i><span class="hide-lg">Che kết quả</span><span class="switch-track" aria-hidden="true"></span>
+      </button>
+    </header>
+    <header class="topbar-mobile">
+      <a class="btn-icon" href="ho-so-hs.html" aria-label="Về hồ sơ"><i data-lucide="chevron-left"></i></a>
+      <p class="title">Báo cáo · Minh Khang</p>
+      <button class="btn-icon" type="button" role="switch" aria-checked="false" data-mask-toggle aria-label="Che kết quả khi chiếu"><i data-lucide="eye-off"></i></button>
+      <button class="btn-icon" type="button" onclick="window.print()" aria-label="In"><i data-lucide="printer"></i></button>
+    </header>
+
+    <main id="noi-dung" class="content" tabindex="-1">
+      <div class="alert alert-mask mask-banner mb-16" role="status"><i data-lucide="eye-off" class="ic-18"></i><span class="grow">Đang che kết quả. Nếu in lúc này, mức, điểm, nhận xét, SĐT cũng in thành “•••”.</span><button class="btn btn-ghost" type="button" data-mask-toggle style="color:var(--color-violet-700)">Tắt che</button></div>
+      <nav class="crumbs" aria-label="Đường dẫn"><a href="lop-hoc.html">Lớp học</a><i data-lucide="chevron-right" class="ic-14"></i><a href="danh-sach-hs.html">5A</a><i data-lucide="chevron-right" class="ic-14"></i><a href="ho-so-hs.html">Nguyễn Minh Khang</a><i data-lucide="chevron-right" class="ic-14"></i><span aria-current="page">Báo cáo</span></nav>
+      <div class="page-head">
+        <div>
+          <h1 class="h1">Báo cáo một học sinh</h1>
+          <p class="page-sub"><span lang="en">Student report</span> · Chỉ thông tin của riêng em, A4 dọc · In/Lưu PDF trên máy</p>
+        </div>
+      </div>
+
+      <div class="print-bar no-print" role="group" aria-label="Tuỳ chọn báo cáo">
+        <label class="row"><span class="body-sm semibold">Khoảng</span><select class="select"><option>HK1 đến nay (07/09–02/12/2026)</option><option>Cả năm học</option><option>Tháng 11/2026</option><option>Từ ngày… đến ngày…</option></select></label>
+        <button class="switch" type="button" role="switch" aria-checked="true"><span class="switch-ui" aria-hidden="true"></span><span class="body-sm">Đi học</span></button>
+        <button class="switch" type="button" role="switch" aria-checked="true"><span class="switch-ui" aria-hidden="true"></span><span class="body-sm">Kết quả</span></button>
+        <button class="switch" type="button" role="switch" aria-checked="true"><span class="switch-ui" aria-hidden="true"></span><span class="body-sm">Nhận xét</span></button>
+        <button class="switch" type="button" role="switch" aria-checked="false"><span class="switch-ui" aria-hidden="true"></span><span class="body-sm">SĐT đầy đủ</span></button>
+        <div class="grow"></div>
+        <button class="btn btn-primary" type="button" onclick="window.print()"><i data-lucide="printer" class="ic-18"></i> In / Lưu PDF</button>
+      </div>
+
+      <div class="paper-stack">
+        <article class="paper" aria-label="Bản xem trước báo cáo">
+          <div class="doc-head">
+            <div class="c">PHÒNG GD&amp;ĐT [Tên phòng]<br><b>TRƯỜNG TIỂU HỌC [Tên trường]</b></div>
+            <div class="c">Năm học 2026–2027<br>In ngày 02/12/2026</div>
+          </div>
+          <h1>Báo cáo học tập của học sinh</h1>
+          <p class="doc-sub">Học kỳ 1 · tính đến 02/12/2026</p>
+
+          <h2>1. Thông tin học sinh</h2>
+          <div class="doc-kv">
+            <p>Họ và tên: <b>Nguyễn Minh Khang</b></p><p>Mã học sinh: 5A-001</p>
+            <p>Ngày sinh: 01/01/2015</p><p>Giới tính: Nam</p>
+            <p>Lớp: 5A · Tổ 1</p><p>GV chủ nhiệm: Trần Lan Anh</p>
+            <p>Phụ huynh: Phạm Thu Hà (Mẹ)</p><p>Điện thoại: <span class="sensitive"><span>0123 ••• 137</span></span></p>
+          </div>
+
+          <h2>2. Đi học theo tháng</h2>
+          <table class="doc-tbl">
+            <thead><tr><th>Tháng</th><th class="num">Buổi học</th><th class="num">Có mặt</th><th class="num">Vắng có phép</th><th class="num">Vắng không phép</th><th class="num">Đi muộn</th></tr></thead>
+            <tbody>
+              <tr><td>Tháng 9</td><td class="num">18</td><td class="num">18</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+              <tr><td>Tháng 10</td><td class="num">22</td><td class="num">21</td><td class="num">1 <span style="font-size:11px">(15/10)</span></td><td class="num">0</td><td class="num">0</td></tr>
+              <tr><td>Tháng 11</td><td class="num">21</td><td class="num">21</td><td class="num">0</td><td class="num">0</td><td class="num">1 <span style="font-size:11px">(19/11)</span></td></tr>
+              <tr><td>Tháng 12 (đến 02/12)</td><td class="num">2</td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+              <tr><td><b>Cộng</b></td><td class="num"><b>63</b></td><td class="num"><b>62</b></td><td class="num"><b>1</b></td><td class="num"><b>0</b></td><td class="num"><b>1</b></td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:11px;color:var(--color-ink-600)">Đi muộn vẫn tính có mặt.</p>
+
+          <h2>3. Kết quả đánh giá định kỳ · Giữa học kỳ 1</h2>
+          <table class="doc-tbl">
+            <thead><tr><th>Môn học / nội dung</th><th>Mức đạt</th><th class="num">Điểm KTĐK</th><th>Nhận xét</th></tr></thead>
+            <tbody>
+              <tr><td>Toán</td><td><span class="sensitive"><span>Hoàn thành tốt</span></span></td><td class="num"><span class="sensitive"><span>9</span></span></td><td><span class="sensitive"><span>Giải toán có lời văn nhanh.</span></span></td></tr>
+              <tr><td>Tiếng Việt</td><td><span class="sensitive"><span>Hoàn thành</span></span></td><td class="num"><span class="sensitive"><span>7</span></span></td><td><span class="sensitive"><span>Cần luyện đọc diễn cảm.</span></span></td></tr>
+              <tr><td>Tiếng Anh (Ngoại ngữ 1)</td><td><span class="sensitive"><span>Hoàn thành tốt</span></span></td><td class="num">—</td><td><span class="sensitive"><span>Phát âm rõ, mạnh dạn.</span></span></td></tr>
+              <tr><td>Phẩm chất chủ yếu</td><td colspan="3"><span class="sensitive"><span>Yêu nước: Tốt · Nhân ái: Tốt · Chăm chỉ: Tốt · Trung thực: Tốt · Trách nhiệm: Đạt</span></span></td></tr>
+              <tr><td>Năng lực chung</td><td colspan="3"><span class="sensitive"><span>Tự chủ và tự học: Tốt · Giao tiếp và hợp tác: Tốt · Giải quyết vấn đề và sáng tạo: Đạt</span></span></td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:11px;color:var(--color-ink-600)">“—”: môn không có bài kiểm tra giữa kỳ. Mức theo TT27/2020 (sửa đổi bởi TT89/2026). Chỉ in môn đã có đánh giá.</p>
+
+          <h2>4. Nhận xét của giáo viên</h2>
+          <div class="cmt"><span>28/11/2026</span><span class="sensitive"><span>Hoàn thành tốt phiếu Toán, giải toán có lời văn nhanh và trình bày gọn.</span></span></div>
+          <div class="cmt"><span>14/11/2026</span><span class="sensitive"><span>Đọc còn chậm ở bài dài, cần luyện đọc thêm 10 phút mỗi tối.</span></span></div>
+          <div class="cmt"><span>02/11/2026</span><span class="sensitive"><span>Tích cực giúp bạn cùng nhóm làm thí nghiệm Khoa học.</span></span></div>
+
+          <div class="doc-sign two"><div>Ý kiến phụ huynh<div class="sp"></div>(Ký, ghi rõ họ tên)</div><div>Giáo viên chủ nhiệm<div class="sp"></div>Trần Lan Anh</div></div>
+          <div class="doc-foot"><span>Báo cáo chỉ gồm thông tin của riêng học sinh này.</span><span>Trang 1/1</span></div>
+        </article>
+      </div>
+
+      <div class="mock-note">
+        <h2>Ghi chú thiết kế (không thuộc giao diện)</h2>
+        <ul>
+          <li>US-06: thông tin, đi học, kết quả, nhận xét của <b>riêng em</b>; không trung bình lớp, không số liệu bạn khác.</li>
+          <li>SĐT mặc định che 3 số giữa; GV bật “SĐT đầy đủ” nếu cần. Mỗi mục bật/tắt được; mục tắt không in.</li>
+          <li>Dữ liệu khớp hồ sơ đợt 1 (đi học T9–T12, kết quả Giữa HK1, 3 nhận xét). Nhận xét để trống thì mục 4 ghi “Chưa có nhận xét.” — không phải lỗi.</li>
+          <li>Nếu đang bật “Che kết quả”, bản in cũng che (băng tím nhắc trước khi in).</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+</div>
+<nav class="tabbar" aria-label="Điều hướng chính">
+  <a href="index.html"><i data-lucide="house"></i>Trang chủ</a>
+  <a href="lop-hoc.html" aria-current="page"><i data-lucide="school"></i>Lớp học</a>
+  <a class="tab-fab" href="diem-danh.html" aria-label="Điểm danh lớp 5A"><span><i data-lucide="user-check" class="ic-24"></i></span></a>
+  <a href="so-diem.html"><i data-lucide="clipboard-list"></i>Sổ điểm</a>
+  <button type="button"><i data-lucide="ellipsis"></i>Thêm</button>
+</nav>
+</body>
+</html>

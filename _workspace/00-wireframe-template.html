@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="b34c1407-d26b-4a52-80c8-561ed9fc4a4d"></script>
+</head>
+
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* vietnamese */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fe585f70-0ab0-4ba7-824e-34d7081e6d92") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("cb502cbd-3bb1-49b6-a2b8-38f6cd1a1d8c") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("aea4f9f2-c798-4389-bca1-37d0f7a20fe3") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("774b7600-6e0a-4f62-a62b-35bd96b94ab7") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("b3369624-6767-41a0-a282-94b38b033bc3") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("5b227432-d903-479e-bd0f-fc5a548861c2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("aa199870-b33e-4ae5-a27b-6fd11e0420f0") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("d034c067-a584-4fde-9b15-24d870b0aa33") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("678485f9-8317-4d93-9308-496c6f1be1f7") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("d6c35b4b-9151-4b9f-b322-3b2f04c33c29") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("a19cee98-0276-4d2f-951d-4a87c4e836b3") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("77f64ffd-1ec1-4ca0-8292-35c266efce30") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fe13057c-da63-4c36-840e-fe8e4771413c") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("fbf4022d-0ace-4768-bdb0-4a45249ba756") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("defdc711-bca4-4a24-b7cf-90e6cf0c5841") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>body{margin:0;font-family:'Be Vietnam Pro',sans-serif;background:#dfe9f5;color:#0f1b33}a{color:#0a6cff}a:hover{color:#0752c4}</style>
+</helmet>
+<section style="display:flex;gap:80px;padding:60px;align-items:flex-start">
+
+<div id="1a" style="width:1280px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;align-items:center;gap:14px"><span style="background:#0f1b33;color:#fff;font-weight:700;font-size:20px;padding:6px 14px;border-radius:999px">1a</span><span style="font-size:32px;font-weight:800">Wireframe · 8 màn hình</span></div>
+<sc-for list="{{ wires }}" as="w" hint-placeholder-count="2">
+<div>
+<div style="font-size:20px;font-weight:700;margin-bottom:10px">{{ w.title }}</div>
+<div style="position:relative;width:1280px;height:800px;background:#fff;border:2px solid #7a8699;overflow:hidden">
+<sc-for list="{{ w.boxes }}" as="b" hint-placeholder-count="5">
+<div style="position:absolute;left:{{ b.x }}px;top:{{ b.y }}px;width:{{ b.w }}px;height:{{ b.h }}px;box-sizing:border-box;border:2px solid #7a8699;background:{{ b.bg }};display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;color:#4a5568;padding:6px;line-height:1.35">{{ b.t }}</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div id="1b" style="width:1280px;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;align-items:center;gap:14px"><span style="background:#0a6cff;color:#fff;font-weight:700;font-size:20px;padding:6px 14px;border-radius:999px">1b</span><span style="font-size:32px;font-weight:800">UI mockup · 8 màn hình</span></div>
+<sc-for list="{{ screens }}" as="s" hint-placeholder-count="2">
+<div>
+<div style="font-size:20px;font-weight:700;margin-bottom:10px">{{ s.title }}</div>
+<div style="position:relative;width:1280px;height:800px;background:linear-gradient(160deg,#eaf4ff,#f6faff);border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(30,70,140,.18);display:flex">
+
+<sc-if value="{{ s.hasNav }}" hint-placeholder-val="{{ true }}">
+<div style="width:220px;flex:none;background:rgba(255,255,255,.7);border-right:1px solid #dbe7f6;padding:22px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:center;gap:10px;padding:0 8px 18px"><div style="width:40px;height:40px;border-radius:12px;background:#0a6cff;color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center">L</div><div><div style="font-size:19px;font-weight:800">Lớp Vui</div><div style="font-size:10px;color:#5b6b84">Dạy · Kết nối · Theo dõi</div></div></div>
+<sc-for list="{{ s.nav }}" as="n" hint-placeholder-count="8">
+<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:{{ n.bg }};color:{{ n.fg }}"><div style="width:20px;height:20px;border-radius:6px;border:2px solid {{ n.fg }};box-sizing:border-box"></div><div><div style="font-size:14px;font-weight:600;line-height:1.2">{{ n.vn }}</div><div style="font-size:10px;opacity:.7">{{ n.en }}</div></div></div>
+</sc-for>
+<div style="flex:1"></div>
+<div style="background:#e3f0ff;border-radius:18px;padding:14px"><div style="font-size:13px;font-weight:700;color:#0a6cff">Mẹo hôm nay · Tip</div><div style="font-size:11px;color:#4a5b75;margin:4px 0 10px;line-height:1.4">Nhận xét ngắn mỗi tuần giúp phụ huynh theo sát con.</div><div style="background:#0a6cff;color:#fff;text-align:center;padding:8px;border-radius:12px;font-size:12px;font-weight:600">Viết nhận xét</div></div>
+<div style="display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px;margin-top:6px"><div style="width:36px;height:36px;border-radius:50%;background:#cfe2fb;border:1px dashed #7aa6e6"></div><div><div style="font-size:13px;font-weight:700">Cô Lan Anh</div><div style="font-size:11px;color:#5b6b84">GV chủ nhiệm 3A</div></div></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.hasNav }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;min-width:0;padding:24px 28px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;align-items:center;gap:16px">
+<div style="width:380px;height:44px;border-radius:999px;background:#fff;border:1px solid #d5e3f5;display:flex;align-items:center;padding:0 18px;box-sizing:border-box;font-size:14px;color:#7a8aa3">Tìm học sinh, giáo án, học liệu… · Search</div>
+<div style="flex:1"></div>
+<div style="font-size:13px;font-weight:600;background:#fff;border-radius:999px;padding:10px 16px;border:1px solid #d5e3f5">Học kỳ 1 · 2026–2027</div>
+<div style="font-size:13px;font-weight:600;background:#fff;border-radius:999px;padding:10px 16px;border:1px solid #d5e3f5">3 thông báo</div>
+</div>
+
+<sc-if value="{{ s.isDash }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:18px;flex:1;min-height:0">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;min-width:0">
+<div style="height:190px;border-radius:24px;background:linear-gradient(120deg,#bfe0ff,#dff0ff);display:flex;align-items:center;padding:0 30px;position:relative;flex:none">
+<div style="flex:1"><div style="font-size:30px;font-weight:800;line-height:1.2">Chào buổi sáng,<br><span style="color:#0a6cff">Cô Lan Anh!</span></div><div style="font-size:14px;margin:8px 0 14px;color:#34476a">Hôm nay lớp 3A có 4 tiết · Good morning, 4 periods today</div><div style="display:inline-block;background:#0a6cff;color:#fff;font-weight:600;font-size:14px;padding:10px 20px;border-radius:999px">Tiếp tục soạn bài →</div></div>
+<div style="width:170px;height:150px;border:2px dashed #7aa6e6;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#34476a;text-align:center;background:rgba(255,255,255,.5)">Ảnh linh vật<br>Mascot image</div>
+</div>
+<div style="display:flex;gap:12px;flex:none">
+<sc-for list="{{ stats }}" as="t" hint-placeholder-count="4"><div style="flex:1;background:{{ t.bg }};border-radius:18px;padding:14px 16px"><div style="font-size:12px;color:#34476a">{{ t.label }}</div><div style="font-size:28px;font-weight:800">{{ t.val }}</div></div></sc-for>
+</div>
+<div style="display:flex;gap:16px;flex:1;min-height:0">
+<div style="flex:1.2;background:#fff;border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between"><b style="font-size:16px">Lịch dạy hôm nay · Today</b><span style="font-size:12px;color:#0a6cff;font-weight:600">Xem tất cả</span></div>
+<sc-for list="{{ today }}" as="p" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:12px;background:{{ p.bg }};border-radius:14px;padding:9px 12px"><div style="font-size:12px;font-weight:700;width:52px">{{ p.time }}</div><div style="flex:1"><div style="font-size:14px;font-weight:700">{{ p.name }}</div><div style="font-size:11px;color:#4a5b75">{{ p.sub }}</div></div></div></sc-for></div>
+<div style="flex:1;background:#fff;border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:10px"><b style="font-size:16px">Bài tập cần chấm · To grade</b>
+<sc-for list="{{ tasks }}" as="k" hint-placeholder-count="3"><div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span style="font-weight:600">{{ k.name }}</span><span style="color:#5b6b84">{{ k.done }}</span></div><div style="height:8px;border-radius:99px;background:#e3edf9"><div style="height:8px;border-radius:99px;background:#0a6cff;width:{{ k.pct }}"></div></div></div></sc-for>
+<div style="margin-top:auto;background:#e7f1ff;color:#0a6cff;text-align:center;padding:9px;border-radius:12px;font-size:13px;font-weight:700">+ Giao bài tập mới</div></div>
+</div></div>
+<div style="width:250px;flex:none;display:flex;flex-direction:column;gap:16px">
+<div style="background:#fff;border-radius:20px;padding:16px"><b style="font-size:16px">Điểm danh · Attendance</b><div style="display:flex;align-items:center;gap:14px;margin-top:12px"><div style="width:84px;height:84px;border-radius:50%;border:10px solid #0a6cff;border-right-color:#dbe7f6;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px">34/36</div><div style="font-size:12px;color:#4a5b75;line-height:1.5">Vắng có phép: 1<br>Vắng không phép: 1</div></div><div style="margin-top:12px;background:#e7f1ff;color:#0a6cff;text-align:center;padding:8px;border-radius:12px;font-size:13px;font-weight:700">Điểm danh nhanh</div></div>
+<div style="background:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px"><b style="font-size:16px">Phụ huynh · Parents</b>
+<sc-for list="{{ msgs }}" as="m" hint-placeholder-count="3"><div style="display:flex;gap:10px;align-items:center"><div style="width:32px;height:32px;border-radius:50%;background:{{ m.c }};flex:none"></div><div style="min-width:0"><div style="font-size:13px;font-weight:700">{{ m.who }}</div><div style="font-size:11px;color:#5b6b84;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.txt }}</div></div></div></sc-for></div>
+<div style="flex:1;background:linear-gradient(140deg,#dcd3ff,#c6dcff);border-radius:20px;padding:16px"><div style="font-size:12px;color:#34476a">Trò chơi lớp học · Class game</div><div style="font-size:17px;font-weight:800;margin:4px 0 8px">Đố vui nhân chia</div><div style="font-size:12px;color:#34476a">Toán 3 · 15 phút</div><div style="margin-top:12px;background:#fff;text-align:center;padding:8px;border-radius:12px;font-size:13px;font-weight:700;color:#5b3fd0">Bắt đầu chơi</div></div>
+</div></div>
+</sc-if>
+
+<sc-if value="{{ s.isClasses }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:16px;flex:1;min-height:0">
+<div style="display:flex;align-items:center;justify-content:space-between"><div><div style="font-size:26px;font-weight:800">Lớp học của tôi</div><div style="font-size:13px;color:#5b6b84">My classes · 3 lớp, 104 học sinh</div></div><div style="background:#0a6cff;color:#fff;font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px">+ Thêm lớp</div></div>
+<div style="display:flex;gap:14px;flex:none">
+<sc-for list="{{ classes }}" as="c" hint-placeholder-count="3"><div style="flex:1;background:{{ c.bg }};border-radius:20px;padding:16px;border:{{ c.bd }}"><div style="font-size:12px;color:#34476a">{{ c.sub }}</div><div style="font-size:24px;font-weight:800">{{ c.name }}</div><div style="display:flex;gap:16px;font-size:12px;margin:8px 0 10px"><span>{{ c.n }} học sinh</span><span>TB {{ c.avg }}</span></div><div style="height:7px;border-radius:99px;background:rgba(255,255,255,.7)"><div style="height:7px;border-radius:99px;background:#0a6cff;width:{{ c.pct }}"></div></div><div style="font-size:11px;margin-top:5px;color:#34476a">Tiến độ chương trình {{ c.pct }}</div></div></sc-for>
+</div>
+<div style="flex:1;min-height:0;background:#fff;border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="font-size:17px">Lớp 3A · Danh sách học sinh</b><div style="display:flex;gap:8px;font-size:12px;font-weight:600"><span style="background:#e7f1ff;color:#0a6cff;padding:6px 12px;border-radius:99px">Tất cả</span><span style="background:#f1f5fb;padding:6px 12px;border-radius:99px">Cần quan tâm</span><span style="background:#f1f5fb;padding:6px 12px;border-radius:99px">Tổ 1</span></div></div>
+<div style="display:grid;grid-template-columns:40px 1.6fr 1fr 1fr 1fr 110px;gap:8px;font-size:11px;color:#5b6b84;padding:4px 8px"><span>STT</span><span>Họ tên · Name</span><span>Điểm danh</span><span>Điểm TB</span><span>Bài tập</span><span>Trạng thái</span></div>
+<sc-for list="{{ students }}" as="st" hint-placeholder-count="6"><div style="display:grid;grid-template-columns:40px 1.6fr 1fr 1fr 1fr 110px;gap:8px;align-items:center;padding:8px;border-radius:12px;background:{{ st.bg }};font-size:13px"><span>{{ st.i }}</span><span style="display:flex;align-items:center;gap:8px;font-weight:600"><span style="width:26px;height:26px;border-radius:50%;background:{{ st.c }}"></span>{{ st.name }}</span><span>{{ st.att }}</span><span style="font-weight:700">{{ st.avg }}</span><span>{{ st.hw }}</span><span style="font-size:11px;font-weight:700;color:{{ st.sc }};background:#fff;padding:4px 10px;border-radius:99px;text-align:center">{{ st.status }}</span></div></sc-for></div>
+</div></sc-if>
+
+<sc-if value="{{ s.isStudent }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:18px;flex:1;min-height:0">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;min-width:0">
+<div style="background:#fff;border-radius:22px;padding:20px;display:flex;gap:18px;align-items:center"><div style="width:92px;height:92px;border-radius:50%;background:#cfe2fb;border:2px dashed #7aa6e6;display:flex;align-items:center;justify-content:center;font-size:11px;text-align:center;color:#34476a">Ảnh học sinh</div><div style="flex:1"><div style="font-size:26px;font-weight:800">Nguyễn Minh Khang</div><div style="font-size:13px;color:#5b6b84;margin:2px 0 10px">Lớp 3A · Mã HS 3A-014 · Sinh 12/05/2018</div><div style="display:flex;gap:8px;font-size:12px;font-weight:600"><span style="background:#e3f8e8;color:#1b7a3a;padding:5px 12px;border-radius:99px">Chăm chỉ</span><span style="background:#fff0dc;color:#b45f06;padding:5px 12px;border-radius:99px">Cần luyện đọc</span></div></div><div style="display:flex;flex-direction:column;gap:8px"><div style="background:#0a6cff;color:#fff;font-size:13px;font-weight:600;padding:9px 16px;border-radius:999px;text-align:center">Nhắn phụ huynh</div><div style="background:#e7f1ff;color:#0a6cff;font-size:13px;font-weight:600;padding:9px 16px;border-radius:999px;text-align:center">Xuất báo cáo</div></div></div>
+<div style="display:flex;gap:12px;flex:none"><sc-for list="{{ subj }}" as="j" hint-placeholder-count="4"><div style="flex:1;background:{{ j.bg }};border-radius:18px;padding:14px"><div style="font-size:12px;color:#34476a">{{ j.name }}</div><div style="font-size:28px;font-weight:800">{{ j.val }}</div><div style="font-size:11px;color:#34476a">{{ j.note }}</div></div></sc-for></div>
+<div style="flex:1;background:#fff;border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;min-height:0"><b style="font-size:16px">Tiến bộ theo tháng · Progress</b><div style="flex:1;display:flex;align-items:flex-end;gap:22px;padding:14px 10px 0"><sc-for list="{{ bars }}" as="r" hint-placeholder-count="6"><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:100%;border-radius:10px 10px 4px 4px;background:#0a6cff;opacity:{{ r.o }};height:{{ r.h }}px"></div><span style="font-size:11px;color:#5b6b84">{{ r.m }}</span></div></sc-for></div></div>
+</div>
+<div style="width:300px;flex:none;display:flex;flex-direction:column;gap:16px">
+<div style="background:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;flex:1"><b style="font-size:16px">Nhận xét · Comments</b>
+<sc-for list="{{ notes }}" as="o" hint-placeholder-count="3"><div style="background:{{ o.bg }};border-radius:14px;padding:10px 12px"><div style="font-size:11px;color:#5b6b84">{{ o.d }}</div><div style="font-size:13px;line-height:1.4">{{ o.t }}</div></div></sc-for>
+<div style="margin-top:auto;background:#e7f1ff;color:#0a6cff;text-align:center;padding:9px;border-radius:12px;font-size:13px;font-weight:700">+ Thêm nhận xét</div></div>
+<div style="background:#fff;border-radius:20px;padding:16px"><b style="font-size:16px">Phụ huynh · Guardian</b><div style="font-size:13px;margin-top:8px;line-height:1.6">Chị Phạm Thu Hà<br><span style="color:#5b6b84">09xx xxx 214 · Zalo</span></div></div>
+</div></div>
+</sc-if>
+
+<sc-if value="{{ s.isPlan }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:16px;flex:1;min-height:0">
+<div style="width:200px;flex:none;background:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px"><b style="font-size:15px">Cấu trúc bài</b><sc-for list="{{ outline }}" as="u" hint-placeholder-count="6"><div style="font-size:13px;padding:8px 10px;border-radius:10px;background:{{ u.bg }};font-weight:{{ u.w }}">{{ u.t }}</div></sc-for></div>
+<div style="flex:1;min-width:0;background:#fff;border-radius:20px;padding:20px 24px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:12px;color:#5b6b84">Toán 3 · Tuần 12 · Tiết 56</div><div style="font-size:24px;font-weight:800">Bảng nhân 7</div></div><div style="display:flex;gap:8px;font-size:13px;font-weight:600"><span style="background:#f1f5fb;padding:9px 16px;border-radius:99px">Lưu nháp</span><span style="background:#0a6cff;color:#fff;padding:9px 16px;border-radius:99px">Xuất giáo án</span></div></div>
+<div style="background:#f4f8fe;border-radius:14px;padding:12px 14px"><div style="font-size:12px;font-weight:700;color:#0a6cff">Yêu cầu cần đạt · Objectives</div><div style="font-size:13px;line-height:1.6;margin-top:4px">• Thuộc bảng nhân 7 và vận dụng giải bài toán có lời văn.<br>• Hợp tác nhóm, trình bày cách làm.</div></div>
+<div style="font-size:12px;font-weight:700;color:#0a6cff">Hoạt động dạy học · Activities</div>
+<sc-for list="{{ acts }}" as="a" hint-placeholder-count="3"><div style="display:flex;gap:12px;border-radius:14px;padding:10px 14px;background:{{ a.bg }}"><div style="font-size:12px;font-weight:700;width:60px;flex:none">{{ a.min }}</div><div><div style="font-size:14px;font-weight:700">{{ a.name }}</div><div style="font-size:12px;color:#4a5b75;margin-top:2px">{{ a.desc }}</div></div></div></sc-for>
+<div style="border:2px dashed #b9d0ee;border-radius:14px;padding:10px;text-align:center;font-size:13px;color:#5b6b84">+ Thêm hoạt động · Add activity</div></div>
+<div style="width:230px;flex:none;display:flex;flex-direction:column;gap:14px"><div style="background:#fff;border-radius:20px;padding:16px;flex:1"><b style="font-size:15px">Học liệu gợi ý</b><div style="display:flex;flex-direction:column;gap:10px;margin-top:10px"><sc-for list="{{ res }}" as="e" hint-placeholder-count="3"><div style="background:{{ e.bg }};border-radius:14px;padding:10px;font-size:12px"><div style="height:50px;border-radius:10px;background:rgba(255,255,255,.7);border:1px dashed #9db8dd;margin-bottom:6px"></div><b>{{ e.t }}</b></div></sc-for></div></div>
+<div style="background:linear-gradient(140deg,#dcd3ff,#c6dcff);border-radius:20px;padding:14px;font-size:13px"><b>Giao bài tập từ giáo án</b><div style="font-size:12px;color:#34476a;margin:4px 0 8px">Tạo phiếu 5 câu cho tiết này.</div><div style="background:#fff;text-align:center;padding:8px;border-radius:12px;font-weight:700;color:#5b3fd0">Tạo bài tập</div></div></div>
+</div></sc-if>
+
+<sc-if value="{{ s.isGrade }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px;flex:1;min-height:0">
+<div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:26px;font-weight:800">Sổ điểm · Lớp 3A</div><div style="font-size:13px;color:#5b6b84">Gradebook · Học kỳ 1</div></div><div style="display:flex;gap:8px;font-size:13px;font-weight:600"><span style="background:#fff;padding:9px 16px;border-radius:99px;border:1px solid #d5e3f5">Môn: Toán</span><span style="background:#0a6cff;color:#fff;padding:9px 16px;border-radius:99px">Nhập điểm</span></div></div>
+<div style="flex:1;min-height:0;background:#fff;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:3px">
+<div style="display:grid;grid-template-columns:36px 1.6fr repeat(5,1fr) 1.4fr;gap:6px;font-size:11px;color:#5b6b84;padding:4px 8px"><span>STT</span><span>Họ tên</span><span>Miệng</span><span>15 phút</span><span>45 phút</span><span>Giữa kỳ</span><span>Cuối kỳ</span><span>Nhận xét nhanh</span></div>
+<sc-for list="{{ grades }}" as="g" hint-placeholder-count="8"><div style="display:grid;grid-template-columns:36px 1.6fr repeat(5,1fr) 1.4fr;gap:6px;align-items:center;padding:6px 8px;border-radius:10px;background:{{ g.bg }};font-size:13px"><span>{{ g.i }}</span><span style="font-weight:600">{{ g.name }}</span><span>{{ g.a }}</span><span>{{ g.b }}</span><span>{{ g.c }}</span><span>{{ g.d }}</span><span style="color:#8a97ab">—</span><span style="font-size:11px;color:#0a6cff;font-weight:600">{{ g.n }}</span></div></sc-for></div>
+<div style="display:flex;gap:12px;flex:none"><div style="flex:1;background:#e3f8e8;border-radius:16px;padding:12px 16px;font-size:13px">Giỏi: <b>12</b> · Khá: <b>15</b> · Đạt: <b>7</b> · Cần cố gắng: <b>2</b></div><div style="flex:1;background:#fff0dc;border-radius:16px;padding:12px 16px;font-size:13px">4 học sinh chưa có điểm 45 phút</div></div>
+</div></sc-if>
+
+<sc-if value="{{ s.isLib }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px;flex:1;min-height:0">
+<div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:26px;font-weight:800">Thư viện học liệu</div><div style="font-size:13px;color:#5b6b84">Resource library · Slide, phiếu bài tập, trò chơi</div></div><div style="background:#0a6cff;color:#fff;font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px">+ Tải lên</div></div>
+<div style="display:flex;gap:8px;font-size:13px;font-weight:600"><sc-for list="{{ chips }}" as="h" hint-placeholder-count="6"><span style="padding:8px 16px;border-radius:99px;background:{{ h.bg }};color:{{ h.fg }}">{{ h.t }}</span></sc-for></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex:1;min-height:0"><sc-for list="{{ cards }}" as="d" hint-placeholder-count="8"><div style="background:#fff;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px"><div style="flex:1;border-radius:12px;background:{{ d.bg }};border:1px dashed #9db8dd;display:flex;align-items:center;justify-content:center;font-size:11px;color:#34476a">Ảnh xem trước</div><div style="font-size:13px;font-weight:700;line-height:1.3">{{ d.t }}</div><div style="font-size:11px;color:#5b6b84">{{ d.s }}</div></div></sc-for></div>
+</div></sc-if>
+
+<sc-if value="{{ s.isCal }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px;flex:1;min-height:0">
+<div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:26px;font-weight:800">Lịch dạy · Tuần 12</div><div style="font-size:13px;color:#5b6b84">Schedule · 30/11 – 04/12/2026</div></div><div style="display:flex;gap:8px;font-size:13px;font-weight:600"><span style="background:#fff;padding:9px 14px;border-radius:99px;border:1px solid #d5e3f5">‹</span><span style="background:#fff;padding:9px 14px;border-radius:99px;border:1px solid #d5e3f5">Tuần này</span><span style="background:#fff;padding:9px 14px;border-radius:99px;border:1px solid #d5e3f5">›</span></div></div>
+<div style="flex:1;min-height:0;background:#fff;border-radius:20px;padding:14px;display:grid;grid-template-columns:70px repeat(5,1fr);grid-template-rows:34px repeat(5,1fr);gap:6px">
+<div></div><sc-for list="{{ days }}" as="y" hint-placeholder-count="5"><div style="text-align:center;font-size:13px;font-weight:700;color:#34476a">{{ y }}</div></sc-for>
+<sc-for list="{{ cells }}" as="q" hint-placeholder-count="30"><div style="border-radius:12px;background:{{ q.bg }};padding:{{ q.p }};font-size:12px;font-weight:600;display:flex;flex-direction:column;justify-content:center;color:{{ q.fg }}">{{ q.t }}<span style="font-weight:400;font-size:10px">{{ q.s }}</span></div></sc-for></div>
+</div></sc-if>
+
+</div>
+</sc-if>
+
+<sc-if value="{{ s.isLogin }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex">
+<div style="flex:1.1;background:linear-gradient(140deg,#bfe0ff,#e4f2ff);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:40px">
+<div style="width:380px;height:300px;border:2px dashed #7aa6e6;border-radius:28px;background:rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;color:#34476a">Ảnh linh vật + lớp học<br>Mascot / classroom illustration</div>
+<div style="font-size:26px;font-weight:800;text-align:center;line-height:1.3">Mỗi ngày dạy học nhẹ nhàng hơn</div><div style="font-size:14px;color:#34476a">Soạn bài, chấm điểm, kết nối phụ huynh trong một nơi.</div></div>
+<div style="flex:1;display:flex;align-items:center;justify-content:center;background:#f7fbff"><div style="width:380px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:10px"><div style="width:44px;height:44px;border-radius:13px;background:#0a6cff;color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center">L</div><div style="font-size:24px;font-weight:800">Lớp Vui</div></div>
+<div style="font-size:28px;font-weight:800;margin-top:10px">Đăng nhập</div><div style="font-size:13px;color:#5b6b84;margin-top:-8px">Sign in to your teacher account</div>
+<div><div style="font-size:12px;font-weight:600;margin-bottom:5px">Email hoặc mã giáo viên</div><div style="height:46px;border-radius:14px;background:#fff;border:1px solid #d5e3f5;padding:0 16px;display:flex;align-items:center;font-size:14px;color:#8a97ab">lananh@truong.edu.vn</div></div>
+<div><div style="font-size:12px;font-weight:600;margin-bottom:5px">Mật khẩu · Password</div><div style="height:46px;border-radius:14px;background:#fff;border:1px solid #d5e3f5;padding:0 16px;display:flex;align-items:center;font-size:14px;color:#8a97ab">••••••••••</div></div>
+<div style="display:flex;justify-content:space-between;font-size:12px"><span>Ghi nhớ đăng nhập</span><span style="color:#0a6cff;font-weight:600">Quên mật khẩu?</span></div>
+<div style="height:48px;border-radius:999px;background:#0a6cff;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center">Đăng nhập →</div>
+<div style="height:46px;border-radius:999px;background:#fff;border:1px solid #d5e3f5;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center">Đăng nhập bằng tài khoản trường</div>
+</div></div></div>
+</sc-if>
+
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script="">
+class Component extends DCLogic {
+  renderVals() {
+    const list = [
+      ['login','Đăng nhập · Login',[]],
+      ['dash','Trang chủ · Dashboard',['Trang chủ']],
+      ['classes','Danh sách lớp · Classes',['Lớp học']],
+      ['student','Chi tiết học sinh · Student',['Lớp học']],
+      ['plan','Soạn giáo án · Lesson plan',['Giáo án']],
+      ['grade','Sổ điểm · Gradebook',['Sổ điểm']],
+      ['lib','Thư viện học liệu · Library',['Thư viện']],
+      ['cal','Lịch dạy · Schedule',['Lịch dạy']],
+    ];
+    const navItems = [['Trang chủ','Home'],['Lớp học','Classes'],['Giáo án','Lesson plans'],['Sổ điểm','Gradebook'],['Thư viện','Library'],['Lịch dạy','Schedule'],['Bài tập','Assignments'],['Phụ huynh','Parents'],['Báo cáo','Reports']];
+    const screens = list.map(([id,title,act]) => ({
+      id, title, hasNav: id!=='login',
+      isLogin:id==='login',isDash:id==='dash',isClasses:id==='classes',isStudent:id==='student',isPlan:id==='plan',isGrade:id==='grade',isLib:id==='lib',isCal:id==='cal',
+      nav: navItems.map(([vn,en]) => { const on = act.includes(vn); return {vn,en,bg:on?'#dbeaff':'transparent',fg:on?'#0a6cff':'#44546f'}; })
+    }));
+    const B='#f2f5fa', I='repeating-linear-gradient(45deg,#e6ebf3,#e6ebf3 8px,#f4f6fa 8px,#f4f6fa 16px)';
+    const bx=(x,y,w,h,t,img)=>({x,y,w,h,t,bg:img?I:'#fff'});
+    const chrome=[bx(0,0,220,800,'Thanh bên: logo + 9 mục điều hướng + hồ sơ GV',false),bx(250,24,420,44,'Ô tìm kiếm',false),bx(1000,24,250,44,'Học kỳ · Thông báo · Hồ sơ',false)];
+    const W=(title,boxes,nav=true)=>({title,boxes:(nav?chrome:[]).concat(boxes)});
+    const wires=[
+      W('Đăng nhập · Login',[bx(0,0,640,800,'Ảnh linh vật / minh họa lớp học + câu giới thiệu',true),bx(760,200,360,50,'Logo Lớp Vui'),bx(760,280,360,50,'Tiêu đề: Đăng nhập'),bx(760,350,360,50,'Email / mã giáo viên'),bx(760,415,360,50,'Mật khẩu'),bx(760,480,360,30,'Ghi nhớ · Quên mật khẩu'),bx(760,525,360,50,'Nút Đăng nhập'),bx(760,590,360,46,'Đăng nhập tài khoản trường')],false),
+      W('Trang chủ · Dashboard',[bx(250,90,720,190,'Lời chào + nút “Tiếp tục soạn bài”'),bx(790,100,160,170,'Linh vật',true),bx(250,300,170,90,'Số HS'),bx(435,300,170,90,'Có mặt'),bx(620,300,170,90,'Bài chờ chấm'),bx(805,300,165,90,'Tin nhắn'),bx(250,410,420,360,'Lịch dạy hôm nay (danh sách tiết)'),bx(685,410,285,360,'Bài tập cần chấm (thanh tiến độ) + nút Giao bài'),bx(990,90,260,200,'Điểm danh nhanh (vòng tròn)'),bx(990,310,260,250,'Tin nhắn phụ huynh'),bx(990,580,260,190,'Trò chơi lớp học gợi ý')]),
+      W('Danh sách lớp · Classes',[bx(250,90,600,60,'Tiêu đề + số lớp'),bx(1050,95,200,46,'+ Thêm lớp'),bx(250,170,320,160,'Thẻ lớp 3A'),bx(590,170,320,160,'Thẻ lớp 3B'),bx(930,170,320,160,'Thẻ lớp 3C'),bx(250,350,1000,50,'Lọc: Tất cả · Cần quan tâm · Tổ'),bx(250,410,1000,360,'Bảng học sinh: STT · Họ tên · Điểm danh · Điểm TB · Bài tập · Trạng thái')]),
+      W('Chi tiết học sinh · Student',[bx(250,90,720,150,'Ảnh + tên, lớp, thẻ nhận xét + nút Nhắn phụ huynh / Xuất báo cáo'),bx(250,260,170,110,'Toán'),bx(435,260,170,110,'Tiếng Việt'),bx(620,260,170,110,'Tiếng Anh'),bx(805,260,165,110,'Rèn luyện'),bx(250,390,720,380,'Biểu đồ tiến bộ theo tháng'),bx(990,90,260,490,'Danh sách nhận xét + nút thêm'),bx(990,600,260,170,'Thông tin phụ huynh')]),
+      W('Soạn giáo án · Lesson plan',[bx(250,90,190,680,'Cấu trúc bài (mục lục)'),bx(460,90,520,60,'Môn · Tuần · Tiết · Tên bài + Lưu / Xuất'),bx(460,165,520,110,'Yêu cầu cần đạt'),bx(460,290,520,100,'Hoạt động 1 (thời lượng + mô tả)'),bx(460,405,520,100,'Hoạt động 2'),bx(460,520,520,100,'Hoạt động 3'),bx(460,635,520,60,'+ Thêm hoạt động'),bx(1000,90,250,440,'Học liệu gợi ý (ảnh + tiêu đề)',true),bx(1000,550,250,220,'Giao bài tập từ giáo án')]),
+      W('Sổ điểm · Gradebook',[bx(250,90,600,60,'Tiêu đề lớp + học kỳ'),bx(900,95,350,46,'Chọn môn · Nhập điểm'),bx(250,170,1000,520,'Bảng: STT · Họ tên · Miệng · 15 phút · 45 phút · Giữa kỳ · Cuối kỳ · Nhận xét nhanh'),bx(250,710,495,60,'Thống kê xếp loại'),bx(755,710,495,60,'Cảnh báo thiếu điểm')]),
+      W('Thư viện học liệu · Library',[bx(250,90,600,60,'Tiêu đề + mô tả'),bx(1090,95,160,46,'+ Tải lên'),bx(250,165,1000,44,'Chip lọc: Tất cả · Slide · Phiếu BT · Trò chơi · Video · Môn'),bx(250,225,235,260,'Thẻ học liệu',true),bx(500,225,235,260,'Thẻ học liệu',true),bx(750,225,235,260,'Thẻ học liệu',true),bx(1005,225,245,260,'Thẻ học liệu',true),bx(250,505,235,260,'Thẻ học liệu',true),bx(500,505,235,260,'Thẻ học liệu',true),bx(750,505,235,260,'Thẻ học liệu',true),bx(1005,505,245,260,'Thẻ học liệu',true)]),
+      W('Lịch dạy · Schedule',[bx(250,90,600,60,'Tiêu đề tuần + ngày'),bx(1000,95,250,46,'‹ Tuần này ›'),bx(250,170,70,600,'Tiết 1–5'),bx(330,170,184,40,'Thứ 2'),bx(524,170,184,40,'Thứ 3'),bx(718,170,184,40,'Thứ 4'),bx(912,170,184,40,'Thứ 5'),bx(1106,170,144,40,'Thứ 6'),bx(330,220,920,550,'Lưới 5 ngày × 5 tiết: ô tiết dạy (môn + lớp), ô trống để thêm')])
+    ];
+    const stats=[['Học sinh','36','#dbeaff'],['Có mặt','34','#e3f8e8'],['Bài chờ chấm','18','#fff0dc'],['Tin nhắn mới','5','#ede7ff']].map(([label,val,bg])=>({label,val,bg}));
+    const today=[['07:30','Toán · Bảng nhân 7','Lớp 3A · Phòng 201','#dbeaff'],['08:25','Tiếng Việt · Tập đọc','Lớp 3A · Phòng 201','#ede7ff'],['09:30','Tiếng Anh · Unit 5','Lớp 3B · Phòng 203','#e3f8e8'],['10:25','Sinh hoạt lớp','Lớp 3A · Phòng 201','#fff0dc']].map(([time,name,sub,bg])=>({time,name,sub,bg}));
+    const tasks=[['Phiếu Toán tuần 11','28/36','78%'],['Bài viết Tập làm văn','19/36','53%'],['Luyện đọc Unit 4','33/36','92%']].map(([name,done,pct])=>({name,done,pct}));
+    const msgs=[['Chị Thu Hà','Con bị sốt, xin cho cháu nghỉ ngày mai.','#ffd7a8'],['Anh Quốc Bảo','Cảm ơn cô đã nhắc bài tập ạ.','#bfe6c8'],['Chị Mai Phương','Cô cho em xin lịch họp phụ huynh.','#d5cdfa']].map(([who,txt,c])=>({who,txt,c}));
+    const classes=[['Khối 3 · GV chủ nhiệm','3A',36,'8,4','72%','#dbeaff','2px solid #0a6cff'],['Khối 3 · Dạy Toán','3B',35,'8,1','68%','#ede7ff','none'],['Khối 3 · Dạy Toán','3C',33,'7,9','65%','#e3f8e8','none']].map(([sub,name,n,avg,pct,bg,bd])=>({sub,name,n,avg,pct,bg,bd}));
+    const nm=['Nguyễn Minh Khang','Trần Bảo Ngọc','Lê Gia Hân','Phạm Đức Anh','Hoàng Thảo My','Vũ Quang Huy'];
+    const cs=['#ffd7a8','#bfe6c8','#d5cdfa','#bcdcff','#ffc9c9','#f6e3a1'];
+    const sv=[['98%','9,0','10/10','Tốt','#1b7a3a'],['100%','9,5','10/10','Tốt','#1b7a3a'],['94%','7,8','8/10','Khá','#0a6cff'],['88%','6,5','6/10','Cần quan tâm','#b45f06'],['97%','8,8','9/10','Tốt','#1b7a3a'],['92%','8,0','9/10','Khá','#0a6cff']];
+    const students=nm.map((name,i)=>({i:i+1,name,c:cs[i],att:sv[i][0],avg:sv[i][1],hw:sv[i][2],status:sv[i][3],sc:sv[i][4],bg:i%2?'#f6f9fe':'#fff'}));
+    const subj=[['Toán','9,0','Tốt hơn học kỳ trước','#dbeaff'],['Tiếng Việt','7,5','Cần luyện đọc','#fff0dc'],['Tiếng Anh','8,5','Phát âm tốt','#e3f8e8'],['Rèn luyện','Tốt','Tích cực trong nhóm','#ede7ff']].map(([name,val,note,bg])=>({name,val,note,bg}));
+    const bars=[['T8',70],['T9',90],['T10',100],['T11',120],['T12',135],['T1',150]].map(([m,h],i)=>({m,h,o:0.45+i*0.11}));
+    const notes=[['28/11','Hoàn thành tốt phiếu Toán, giải bài có lời văn nhanh.','#e3f8e8'],['14/11','Đọc còn chậm, cần luyện đọc 10 phút mỗi tối.','#fff0dc'],['02/11','Tích cực giúp bạn trong hoạt động nhóm.','#ede7ff']].map(([d,t,bg])=>({d,t,bg}));
+    const outline=['Mục tiêu','Chuẩn bị','Khởi động','Khám phá','Luyện tập','Vận dụng','Đánh giá'].map((t,i)=>({t,bg:i===3?'#dbeaff':'transparent',w:i===3?700:500}));
+    const acts=[['5 phút','Khởi động: trò chơi “Nhẩm nhanh”','Cả lớp đọc nối tiếp bảng nhân 2 đến 6.','#fff0dc'],['15 phút','Khám phá bảng nhân 7','Dùng que tính lập bảng, học sinh làm việc theo cặp.','#dbeaff'],['12 phút','Luyện tập: phiếu 5 câu','Cá nhân làm, giáo viên chấm nhanh tại chỗ.','#e3f8e8']].map(([min,name,desc,bg])=>({min,name,desc,bg}));
+    const res=[['Slide Bảng nhân 7','#dbeaff'],['Phiếu luyện tập x7','#ede7ff'],['Trò chơi Đố vui','#e3f8e8']].map(([t,bg])=>({t,bg}));
+    const gv=[[9,8,9,9],[10,9,10,9],[8,7,8,8],[6,7,6,7],[9,9,9,10],[8,8,7,8],[10,10,9,9],[7,6,8,7]];
+    const gn=['Tích cực','Giỏi','Cần ôn bảng nhân','Cần hỗ trợ','Giỏi','Khá','Xuất sắc','Cố gắng thêm'];
+    const grades=gv.map((r,i)=>({i:i+1,name:[...nm,'Đỗ Hải Nam','Bùi Lan Chi'][i],a:r[0],b:r[1],c:r[2],d:r[3],n:gn[i],bg:i%2?'#f6f9fe':'#fff'}));
+    const chips=['Tất cả','Slide','Phiếu bài tập','Trò chơi','Video','Toán'].map((t,i)=>({t,bg:i?'#fff':'#0a6cff',fg:i?'#34476a':'#fff'}));
+    const bgs=['#dbeaff','#ede7ff','#e3f8e8','#fff0dc'];
+    const ct=[['Bảng nhân 7','Slide · Toán 3'],['Phiếu luyện đọc','Phiếu BT · Tiếng Việt'],['Đố vui nhân chia','Trò chơi · Toán 3'],['Video: Vòng đời bướm','Video · Tự nhiên XH'],['Unit 5 Flashcards','Slide · Tiếng Anh'],['Ôn tập giữa kỳ','Phiếu BT · Toán 3'],['Ai nhanh hơn?','Trò chơi · Tiếng Việt'],['Bài hát tuần 12','Video · Âm nhạc']];
+    const cards=ct.map(([t,s],i)=>({t,s,bg:bgs[i%4]}));
+    const days=['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6'];
+    const grid=[['Toán 3A','Tiếng Việt 3A','Toán 3A','Toán 3B','Tiếng Việt 3A'],['Tiếng Việt 3A','Toán 3A','Tiếng Anh 3B','Tiếng Việt 3A','Toán 3B'],['Tiếng Anh 3B','','Toán 3C','Toán 3C','Sinh hoạt 3A'],['Sinh hoạt 3A','Toán 3B','','Tiếng Anh 3B',''],['','Họp tổ','','','Toán 3A']];
+    const pal={'Toán':['#dbeaff','#0a4fb8'],'Tiếng Việt':['#ede7ff','#4b2fb8'],'Tiếng Anh':['#e3f8e8','#17703a'],'Sinh hoạt':['#fff0dc','#a85a05'],'Họp tổ':['#ffe3e3','#a52a2a']};
+    const cells=[];
+    grid.forEach((row,r)=>{ cells.push({t:'Tiết '+(r+1),s:['7:30','8:25','9:30','10:25','11:20'][r],bg:'transparent',fg:'#5b6b84',p:'0 4px'});
+      row.forEach(v=>{ const k=Object.keys(pal).find(x=>v.startsWith(x)); cells.push(k?{t:v.split(' ').slice(0,-1).join(' ')||v,s:'Lớp '+v.split(' ').pop(),bg:pal[k][0],fg:pal[k][1],p:'6px 10px'}:{t:'',s:'',bg:'#f4f8fe',fg:'#999',p:'0'}); }); });
+    return {screens,wires,stats,today,tasks,msgs,classes,students,subj,bars,notes,outline,acts,res,grades,chips,cards,days,cells};
+  }
+}
+</script>
+
+
+</body></html>

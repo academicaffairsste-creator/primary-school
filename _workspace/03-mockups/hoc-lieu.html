@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thư viện học liệu · Sprout (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sprout.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+<script src="mock.js" defer></script>
+<style>
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-bottom: 14px; }
+  .toolbar .select { width: auto; min-height: 44px; border-radius: 999px; }
+  .res-card .res-body { padding-bottom: 8px; }
+  .res-actions { display: flex; gap: 4px; margin-top: auto; padding-top: 4px; }
+  .res-actions .btn { min-height: 44px; padding: 0 12px; }
+  .ph .lucide { width: 28px; height: 28px; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#noi-dung">Bỏ qua điều hướng</a>
+<div class="app">
+  <nav class="sidebar" aria-label="Điều hướng chính">
+    <a class="sb-brand" href="index.html" aria-label="Sprout — về Trang chủ"><span class="logo"><img src="../../design/brand/sprout-logo.png" alt="Sprout" width="232" height="123"></span><span class="sb-mark logo-mark" aria-hidden="true"><img src="../../design/brand/sprout-logo.png" alt="" width="232" height="123"></span><span class="sb-slogan" lang="en">Grow every lesson</span></a>
+    <ul class="nav">
+      <li><a class="nav-item" href="index.html"><i data-lucide="house"></i><span class="nav-text"><span class="nav-vi">Trang chủ</span><span class="nav-en" lang="en">Home</span></span></a></li>
+      <li><a class="nav-item" href="lop-hoc.html"><i data-lucide="school"></i><span class="nav-text"><span class="nav-vi">Lớp học</span><span class="nav-en" lang="en">Classes</span></span></a></li>
+      <li><a class="nav-item" href="giao-an.html"><i data-lucide="notebook-pen"></i><span class="nav-text"><span class="nav-vi">Giáo án</span><span class="nav-en" lang="en">Lesson plans</span></span></a></li>
+      <li><a class="nav-item" href="so-diem.html"><i data-lucide="clipboard-list"></i><span class="nav-text"><span class="nav-vi">Sổ điểm</span><span class="nav-en" lang="en">Gradebook</span></span></a></li>
+      <li><a class="nav-item" href="hoc-lieu.html" aria-current="page"><i data-lucide="library"></i><span class="nav-text"><span class="nav-vi">Thư viện</span><span class="nav-en" lang="en">Library</span></span></a></li>
+      <li><a class="nav-item" href="lich-day.html"><i data-lucide="calendar-days"></i><span class="nav-text"><span class="nav-vi">Lịch dạy</span><span class="nav-en" lang="en">Schedule</span></span></a></li>
+      <li><a class="nav-item" href="bai-tap.html"><i data-lucide="clipboard-check"></i><span class="nav-text"><span class="nav-vi">Bài tập</span><span class="nav-en" lang="en">Homework</span></span></a></li>
+      <li><a class="nav-item" href="phu-huynh.html"><i data-lucide="users"></i><span class="nav-text"><span class="nav-vi">Phụ huynh</span><span class="nav-en" lang="en">Parents</span></span></a></li>
+      <li><a class="nav-item" href="bao-cao.html"><i data-lucide="chart-column"></i><span class="nav-text"><span class="nav-vi">Báo cáo</span><span class="nav-en" lang="en">Reports</span></span></a></li>
+    </ul>
+    <div class="sb-spacer"></div>
+    <div class="sb-tip"><p class="sb-tip-title"><i data-lucide="lightbulb" class="ic-16"></i> Mẹo hôm nay · Tip</p><p>Dán link Google Drive thay vì tải file lên để đỡ tốn dung lượng trên máy.</p></div>
+    <div class="sb-teacher"><button class="sb-teacher-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="avatar av-3" aria-hidden="true">LA</span><span class="sb-teacher-text"><span class="sb-teacher-name">Cô Lan Anh</span><span class="sb-teacher-role">GV chủ nhiệm 5A</span></span></button><a class="btn-icon" href="cai-dat.html" aria-label="Cài đặt" title="Cài đặt"><i data-lucide="settings"></i></a></div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <form class="search" role="search" action="tim-kiem.html"><i data-lucide="search" class="ic-18" style="color:var(--color-ink-500)"></i><label class="sr-only" for="q">Tìm học sinh, giáo án, học liệu</label><input id="q" name="q" type="search" placeholder="Tìm học sinh, giáo án, học liệu… · Search" autocomplete="off"><span class="kbd hide-lg">Ctrl K</span></form>
+      <div class="grow"></div>
+      <button class="pill-btn" type="button" aria-haspopup="listbox"><i data-lucide="calendar-range" class="ic-16"></i><span class="hide-lg">Học kỳ 1 · 2026–2027</span><span class="only-lg">HK1</span> ▾</button>
+      <button class="pill-btn mask-toggle" type="button" role="switch" aria-checked="false" data-mask-toggle title="Ẩn mức, điểm, nhận xét, SĐT phụ huynh khi chiếu màn hình"><i data-lucide="eye-off" class="ic-18"></i><span class="hide-lg">Che kết quả</span><span class="switch-track" aria-hidden="true"></span></button>
+      <button class="pill-btn" type="button" aria-label="Thông báo: 1 nhắc việc"><i data-lucide="bell" class="ic-18"></i><span class="hide-lg">1 thông báo</span></button>
+    </header>
+    <header class="topbar-mobile">
+      <span class="logo-mark" aria-hidden="true"><img src="../../design/brand/sprout-logo.png" alt="" width="232" height="123"></span>
+      <p class="title">Thư viện học liệu</p>
+      <button class="btn-icon" type="button" role="switch" aria-checked="false" data-mask-toggle aria-label="Che kết quả khi chiếu"><i data-lucide="eye-off"></i></button>
+      <button class="btn-icon" type="button" data-show="m-add" data-group="modal" aria-label="Thêm học liệu"><i data-lucide="plus"></i></button>
+    </header>
+
+    <main id="noi-dung" class="content" tabindex="-1">
+      <div class="alert alert-mask mask-banner mb-16" role="status"><i data-lucide="eye-off" class="ic-18"></i><span class="grow">Đang che kết quả. Thư viện không có kết quả học sinh nên hiển thị bình thường.</span><button class="btn btn-ghost" type="button" data-mask-toggle style="color:var(--color-violet-700)">Tắt che</button></div>
+
+      <div class="page-head">
+        <div>
+          <h1 class="h1">Thư viện học liệu</h1>
+          <p class="page-sub"><span lang="en">Resource library</span> · Slide, phiếu bài tập, trò chơi, link · 8 học liệu</p>
+        </div>
+        <div class="page-actions"><button class="btn btn-primary btn-lg" type="button" data-show="m-add" data-group="modal"><i data-lucide="plus" class="ic-18"></i> Thêm học liệu</button></div>
+      </div>
+
+      <section class="card" aria-label="Học liệu">
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Lọc theo loại">
+            <button class="filter-chip" type="button" aria-pressed="true">Tất cả <span class="count">8</span></button>
+            <button class="filter-chip" type="button" aria-pressed="false"><i data-lucide="presentation" class="ic-16"></i> Slide <span class="count">3</span></button>
+            <button class="filter-chip" type="button" aria-pressed="false"><i data-lucide="file-text" class="ic-16"></i> Phiếu bài tập <span class="count">3</span></button>
+            <button class="filter-chip" type="button" aria-pressed="false"><i data-lucide="gamepad-2" class="ic-16"></i> Trò chơi <span class="count">1</span></button>
+            <button class="filter-chip" type="button" aria-pressed="false"><i data-lucide="link" class="ic-16"></i> Link / Video <span class="count">1</span></button>
+          </div>
+          <div class="grow"></div>
+          <label class="row"><span class="sr-only">Môn</span><select class="select"><option>Mọi môn</option><option>Toán</option><option>Tiếng Việt</option><option>Mĩ thuật</option><option>Khoa học</option></select></label>
+          <label class="row"><span class="sr-only">Tuần</span><select class="select"><option>Mọi tuần</option><option>Tuần 13</option><option>Tuần 12</option><option>Tuần 14</option></select></label>
+        </div>
+
+        <div id="v-ok" data-variant-group="state">
+          <div class="res-grid">
+            <article class="res-card"><div class="ph"><i data-lucide="presentation"></i>P8 · Slide<small>320×180</small></div><div class="res-body"><span class="chip tone-sky" style="width:fit-content">Toán · Tuần 13</span><h2 class="res-title">Hình thang – nhận biết và tính diện tích</h2><p class="res-meta">Slide · link Google Drive · thêm 28/11</p><div class="res-actions"><a class="btn btn-soft" href="#"><i data-lucide="external-link" class="ic-16"></i> Mở</a><a class="btn btn-ghost" href="giao-an-soan.html">Gắn vào giáo án</a></div></div></article>
+            <article class="res-card"><div class="ph"><i data-lucide="file-text"></i>P9 · Phiếu bài tập<small>320×180</small></div><div class="res-body"><span class="chip tone-sky" style="width:fit-content">Toán · Tuần 13</span><h2 class="res-title">Phiếu luyện tập diện tích hình thang</h2><p class="res-meta">Phiếu bài tập · PDF trên máy (420 KB)</p><div class="res-actions"><a class="btn btn-soft" href="#"><i data-lucide="eye" class="ic-16"></i> Xem</a><a class="btn btn-ghost" href="bai-tap.html">Giao bài</a></div></div></article>
+            <article class="res-card"><div class="ph"><i data-lucide="gamepad-2"></i>P10 · Trò chơi<small>320×180</small></div><div class="res-body"><span class="chip tone-sky" style="width:fit-content">Toán · Tuần 13</span><h2 class="res-title">Ai nhanh – Ai đúng: nhận dạng hình</h2><p class="res-meta">Trò chơi · link · thêm 27/11</p><div class="res-actions"><a class="btn btn-soft" href="#"><i data-lucide="external-link" class="ic-16"></i> Mở</a><a class="btn btn-ghost" href="giao-an-soan.html">Gắn vào giáo án</a></div></div></article>
+            <article class="res-card"><div class="ph"><i data-lucide="presentation"></i>P8 · Slide<small>320×180</small></div><div class="res-body"><span class="chip tone-violet" style="width:fit-content">Tiếng Việt · Tuần 13</span><h2 class="res-title">Giới thiệu sách Dế Mèn phiêu lưu kí</h2><p class="res-meta">Slide · link Google Drive</p><div class="res-actions"><a class="btn btn-soft" href="#"><i data-lucide="external-link" class="ic-16"></i> Mở</a><a class="btn btn-ghost" href="giao-an-soan.html">Gắn vào giáo án</a></div></div></article>
+            <article class="res-card"><div class="ph"><i data-lucide="file-text"></i>P9 · Phiếu bài tập<small>320×180</small></div><div class="res-body"><span class="chip tone-violet" style="width:fit-content">Tiếng Việt · Tuần 13</span><h2 class="res-title">Phiếu luyện tập về dấu gạch ngang</h2><p class="res-meta">Phiếu bài tập · PDF trên máy (310 KB)</p><div class="res-actions"><a class="btn btn-soft" href="#"><i data-lucide="eye" class="ic-16"></i> Xem</a><a class="btn btn-ghost" href="bai-tap.html">Giao bài</a></div></div></article>
+            <article class="res-card"><div class="ph"><i data-lucide="link"></i>P8 · Link<small>320×180</small></div><div class="res-body"><span class="chip tone-pink" style="width:fit-content">Mĩ thuật · Tuần 13</span><h2 class="res-title">Hình ảnh hoạt động ở trường (tham khảo)</h2><p class="res-meta">Link · trang web ngoài (mở ở thẻ mới)</p><div class="res-actions"><a class="btn btn-soft" href="#"><i data-lucide="external-link" class="ic-16"></i> Mở</a><a class="btn btn-ghost" href="giao-an-soan.html">Gắn vào giáo án</a></div></div></article>
+            <article class="res-card"><div class="ph"><i data-lucide="presentation"></i>P8 · Slide<small>320×180</small></div><div class="res-body"><span class="chip tone-teal" style="width:fit-content">Khoa học · Tuần 12</span><h2 class="res-title">[Tên slide Khoa học do cô đặt]</h2><p class="res-meta">Slide · link</p><div class="res-actions"><a class="btn btn-soft" href="#"><i data-lucide="external-link" class="ic-16"></i> Mở</a><a class="btn btn-ghost" href="giao-an-soan.html">Gắn vào giáo án</a></div></div></article>
+            <article class="res-card"><div class="ph"><i data-lucide="file-text"></i>P9 · Phiếu bài tập<small>320×180</small></div><div class="res-body"><span class="chip tone-sky" style="width:fit-content">Toán · Tuần 12</span><h2 class="res-title">Phiếu diện tích hình tam giác</h2><p class="res-meta">Phiếu bài tập · PDF trên máy (380 KB)</p><div class="res-actions"><a class="btn btn-soft" href="#"><i data-lucide="eye" class="ic-16"></i> Xem</a><a class="btn btn-ghost" href="bai-tap.html">Giao bài</a></div></div></article>
+          </div>
+          <p class="caption muted mt-12">Tên và nội dung học liệu là ví dụ minh hoạ. Ảnh xem trước là khung giữ chỗ P8–P10; app sẽ dùng biểu tượng theo loại hoặc ảnh cô tải lên.</p>
+        </div>
+        <div id="v-loading" data-variant-group="state" hidden aria-busy="true"><div class="res-grid"><span class="skeleton block" style="height:230px"></span><span class="skeleton block" style="height:230px"></span><span class="skeleton block" style="height:230px"></span><span class="skeleton block" style="height:230px"></span></div><p class="caption muted row mt-12"><span class="spinner"></span> Đang đọc thư viện trên máy…</p></div>
+        <div id="v-empty" data-variant-group="state" hidden><div class="empty"><div class="ph" style="width:240px;height:180px"><i data-lucide="image"></i>P13 · Trạng thái trống<small>240×180</small></div><h2 class="h3">Chưa có học liệu nào</h2><p>Dán link Google Drive để dùng lại sau, hoặc tải một phiếu bài tập (tối đa 5 MB).</p><button class="btn btn-primary btn-lg" type="button" data-show="m-add" data-group="modal"><i data-lucide="plus" class="ic-18"></i> Thêm học liệu đầu tiên</button></div></div>
+        <div id="v-nomatch" data-variant-group="state" hidden><div class="empty"><h2 class="h3">Không có học liệu khớp bộ lọc</h2><p>Thử chọn “Mọi môn” hoặc “Mọi tuần”.</p><button class="btn btn-outline" type="button" data-show="v-ok" data-group="state">Xoá bộ lọc</button></div></div>
+        <div id="v-error" data-variant-group="state" hidden><div class="alert alert-error"><i data-lucide="circle-alert" class="ic-18"></i><div class="grow"><p class="alert-title">Không đọc được thư viện trên máy này.</p><p>Cô thử tải lại trang, hoặc khôi phục từ file sao lưu.</p><div class="row mt-8"><button class="btn btn-outline" type="button">Thử lại</button><a class="btn btn-ghost" href="cai-dat.html">Khôi phục</a></div></div></div></div>
+      </section>
+
+      <div class="mock-note">
+        <h2>Ghi chú thiết kế (không thuộc giao diện)</h2>
+        <ul>
+          <li>Một việc chính: “Thêm học liệu” (nút lớn ở đầu trang). Thẻ có hai hành động rõ nghĩa: Mở/Xem và Gắn vào giáo án (hoặc Giao bài với phiếu).</li>
+          <li>Ảnh xem trước P8/P9/P10 là <b>placeholder có nhãn</b>; link ngoài không lấy ảnh tự động (không gọi dịch vụ ngoài khi mở trang). File tải lên tối đa 5 MB lưu trên máy; khuyến nghị dán link.</li>
+          <li>Lưới 4 cột (≥1280), 3 (≥1024), 2 (≥768), 1 cột trên điện thoại. Tên học liệu minh hoạ, không chép nội dung SGK.</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="modal-layer" id="m-add" data-variant-group="modal" hidden>
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="m-add-t">
+    <span class="sheet-handle" aria-hidden="true"></span>
+    <div class="modal-head"><h2 class="h2" id="m-add-t">Thêm học liệu</h2><button class="btn-icon modal-close" type="button" data-show="none" data-group="modal" aria-label="Đóng"><i data-lucide="x"></i></button></div>
+    <div class="tabs mb-16" role="tablist" aria-label="Cách thêm">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="a-link" id="ta-link"><i data-lucide="link" class="ic-18"></i> Dán link <span class="chip tone-brand">Khuyên dùng</span></button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="a-file" id="ta-file"><i data-lucide="upload" class="ic-18"></i> Tải file</button>
+    </div>
+    <div id="a-link" role="tabpanel" aria-labelledby="ta-link"><label class="field"><span class="label">Đường link (Google Drive, YouTube, trang web…)</span><input class="input" placeholder="https://"></label></div>
+    <div id="a-file" role="tabpanel" aria-labelledby="ta-file" hidden>
+      <label class="dropzone" for="f1"><i data-lucide="upload-cloud"></i><span class="h3">Kéo file vào đây hoặc bấm để chọn</span><span class="body-sm soft-ink">PDF, Word, PowerPoint, ảnh · tối đa 5 MB · lưu trên máy này</span><input id="f1" type="file" class="sr-only"></label>
+      <div class="alert alert-error mt-12"><i data-lucide="circle-alert" class="ic-18"></i><div><p class="alert-title">File “bai-giang.pptx” nặng 8,4 MB, vượt mức 5 MB.</p><p>Cô dán link Google Drive thay vì tải lên nhé.</p></div></div>
+    </div>
+    <div class="form-grid mt-16">
+      <label class="field span-2"><span class="label">Tên học liệu</span><input class="input" placeholder="Ví dụ: Phiếu luyện tập diện tích hình thang"></label>
+      <label class="field"><span class="label">Loại</span><select class="select"><option>Slide</option><option>Phiếu bài tập</option><option>Trò chơi</option><option>Link / Video</option></select></label>
+      <label class="field"><span class="label">Môn</span><select class="select"><option>Toán</option><option>Tiếng Việt</option><option>Mĩ thuật</option><option>Khoa học</option><option>Khác</option></select></label>
+      <label class="field"><span class="label">Tuần <span class="muted">(không bắt buộc)</span></span><select class="select"><option>Tuần 13</option><option>Tuần 14</option></select></label>
+    </div>
+    <div class="modal-foot"><button class="btn btn-outline" type="button" data-show="none" data-group="modal">Huỷ</button><button class="btn btn-primary" type="button" data-show="none" data-group="modal">Thêm học liệu</button></div>
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="Điều hướng chính"><a href="index.html"><i data-lucide="house"></i>Trang chủ</a><a href="lop-hoc.html"><i data-lucide="school"></i>Lớp học</a><a class="tab-fab" href="diem-danh.html" aria-label="Điểm danh lớp 5A"><span><i data-lucide="user-check" class="ic-24"></i></span></a><a href="so-diem.html"><i data-lucide="clipboard-list"></i>Sổ điểm</a><button type="button"><i data-lucide="ellipsis"></i>Thêm</button></nav>
+<div class="mock-bar no-print" aria-label="Xem trạng thái (mockup)"><b>Xem:</b>
+  <button type="button" data-show="v-ok" data-group="state" aria-pressed="true">Có dữ liệu</button>
+  <button type="button" data-show="v-loading" data-group="state" aria-pressed="false">Đang tải</button>
+  <button type="button" data-show="v-empty" data-group="state" aria-pressed="false">Rỗng</button>
+  <button type="button" data-show="v-nomatch" data-group="state" aria-pressed="false">Không khớp</button>
+  <button type="button" data-show="v-error" data-group="state" aria-pressed="false">Lỗi</button>
+  <button type="button" data-show="m-add" data-group="modal">Thêm học liệu</button></div>
+</body>
+</html>

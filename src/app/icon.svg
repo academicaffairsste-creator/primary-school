@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Favicon TẠM (P5d): mầm cây vẽ tay, thay bằng bản xuất từ logo SVG khi có -->
+  <rect width="32" height="32" rx="8" fill="#1f7d47"/>
+  <path d="M16 27V15" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M16 16C16 11 12.5 8 7 8c0 5 3.5 8 9 8Z" fill="#cdebd5"/>
+  <path d="M16 14c0-4.5 3-7.5 8.5-7.5 0 4.5-3 7.5-8.5 7.5Z" fill="#a3d96b"/>
+</svg>
