@@ -736,7 +736,7 @@ dialog.sp-dialog {
    ========================================================================= */
 .class-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 18px;
 }
 .class-card {
@@ -1349,5 +1349,121 @@ dialog.sp-dialog {
   }
   .doc-tbl th {
     background: #eee;
+  }
+}
+
+/* =========================================================================
+   M4 — Sổ chủ nhiệm và báo cáo học sinh (mục .cover, .doc-kv, .cmt, .scale-note trong mockup sprout.css)
+   ========================================================================= */
+.paper .cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 200mm;
+  text-align: center;
+  font-size: 15px;
+  line-height: 22px;
+}
+.paper .cover .t {
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 40px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+.paper .cover .h2 {
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 800;
+}
+.doc-tbl .wide {
+  width: auto;
+  white-space: nowrap;
+}
+.doc-tbl .nowrap {
+  white-space: nowrap;
+}
+.doc-tbl.kv-tbl th {
+  text-align: left;
+}
+.paper .scale-note {
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--color-ink-600);
+}
+.doc-kv {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 24px;
+}
+.doc-kv p + p {
+  margin-top: 0;
+}
+.cmt {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--color-ink-300);
+}
+.cmt > span:first-child {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-700);
+}
+.doc-sign.two {
+  justify-content: space-between;
+}
+@media (max-width: 767px) {
+  .doc-kv {
+    grid-template-columns: 1fr;
+  }
+  .paper .cover {
+    min-height: 120mm;
+  }
+  .paper-stack .doc-tbl {
+    display: block;
+    overflow-x: auto;
+  }
+}
+@media print {
+  /* Sổ chủ nhiệm: đánh số trang ở lề dưới (trình duyệt nào chưa hỗ trợ thì bỏ qua, vẫn in bình thường) */
+  .book-doc {
+    page: sochunhiem;
+  }
+  @page sochunhiem {
+    size: A4 portrait;
+    margin: 14mm 14mm 18mm;
+    @bottom-right {
+      content: "Trang " counter(page) " / " counter(pages);
+      font-size: 9pt;
+      color: #555;
+    }
+  }
+  .paper .cover {
+    min-height: 220mm;
+  }
+  .paper-stack .doc-tbl {
+    display: table;
+  }
+  .doc-tbl thead {
+    display: table-header-group;
+  }
+  .paper h2 {
+    break-after: avoid;
+  }
+}
+
+/* =========================================================================
+   M8 — Bàn giao lên lớp 6: vùng chỉ hiện khi in (in cả lớp từ trang danh sách)
+   ========================================================================= */
+.print-only {
+  display: none;
+}
+@media print {
+  .print-only {
+    display: block;
   }
 }

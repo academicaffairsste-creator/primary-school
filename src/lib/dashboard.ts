@@ -2,10 +2,12 @@
  * Tính số liệu Trang chủ từ dữ liệu trong máy. Hàm thuần (nhận `now`) để test được.
  */
 import { effectiveMaxClassSize } from "@/config/school-rules";
+import { homeworkSummary, type HomeworkSummary } from "./assignments";
 import { activeStudents, studentsOnDate } from "./classroom";
-import { lessonLabel, lessonsForWeek } from "./curriculum";
 import { daysBetween, hmToMinutes, isoWeekday, isWeekend, schoolWeekNumber, toISODate } from "./date";
 import { fullNameOf, type AppData, type ClassRecord, type StudentRecord } from "./db/types";
+import { appliesToClass, countByStatus, handoverReminder } from "./handover";
+import { needsLessonPlan, OTHER_SUBJECT_NAME, entriesForWeek, planForSlot, slotTitle, addMinutesToHm } from "./schedule";
 import { subjectShortName } from "./subjects";
 
 export interface AttendanceSummary {
@@ -31,13 +33,17 @@ export interface TodaySlot {
   period: number;
   start: string;
   end: string;
+  /** Rỗng với họp, việc khác (không thuộc lớp nào) */
   classId: string;
   className: string;
   room?: string;
   subjectId: string;
   subjectLabel: string;
   note?: string;
+  /** Tên giáo án đã gắn vào tiết (lịch dạy thật, không phải gợi ý) */
   lessonLabel?: string;
+  /** Tiết dạy một môn của một lớp mà chưa gắn giáo án */
+  needsPlan: boolean;
   status: SlotStatus;
 }
 
@@ -74,6 +80,8 @@ export interface DashboardModel {
   maxClassSize: number;
   /** Lớp vượt sĩ số tối đa (cảnh báo nhẹ) */
   oversizedClasses: ClassSizeIssue[];
+  /** Bài tập: số bài theo tab và các bài đang cần chấm */
+  homework: HomeworkSummary;
 }
 
 /** Số buổi vắng của từng em trong tháng (YYYY-MM) của `now`. */
@@ -120,11 +128,6 @@ export function attendanceFor(data: AppData, classId: string, dateISO: string): 
   return { taken: true, total, present: total - excused - unexcused, excused, unexcused, late, savedAt: rec.savedAt };
 }
 
-function addMinutes(hm: string, minutes: number): string {
-  const t = hmToMinutes(hm) + minutes;
-  return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
-}
-
 /** Lớp có số học sinh vượt sĩ số tối đa (khoản 3 Điều 16 Điều lệ trường, mặc định 35). */
 export function oversizedClasses(data: AppData): ClassSizeIssue[] {
   const max = effectiveMaxClassSize(data.settings?.maxClassSize);
@@ -133,46 +136,43 @@ export function oversizedClasses(data: AppData): ClassSizeIssue[] {
     .filter((x) => x.count > max);
 }
 
+/**
+ * Lịch hôm nay lấy từ Lịch dạy thật: các tiết có hiệu lực ở tuần hiện tại (kể cả tiết lặp hằng tuần), kèm giáo án đã gắn.
+ * Trước tuần 1 (chưa vào năm học) hoặc cuối tuần: không có tiết.
+ */
 export function todaySchedule(data: AppData, now: Date): TodaySlot[] {
   const settings = data.settings;
   if (!settings) return [];
   const weekday = isoWeekday(now);
   if (weekday > 5) return [];
   const week = schoolWeekNumber(now, settings.week1Start);
+  if (week < 1) return [];
   const nowMin = now.getHours() * 60 + now.getMinutes();
   const classes = new Map(data.classes.map((c) => [c.id, c]));
-  const slots = data.schedule.filter((s) => s.weekday === weekday && classes.has(s.classId)).sort((a, b) => a.period - b.period);
+  const slots = entriesForWeek(data.schedule, week).filter((s) => s.weekday === weekday && (!s.classId || classes.has(s.classId)));
 
   return slots.map((slot) => {
     const start = settings.periodTimes[slot.period - 1] ?? "00:00";
-    const end = addMinutes(start, settings.periodMinutes);
+    const end = addMinutesToHm(start, settings.periodMinutes);
     const startMin = hmToMinutes(start);
     const endMin = startMin + settings.periodMinutes;
     const status: SlotStatus = nowMin >= endMin ? "past" : nowMin >= startMin ? "now" : "upcoming";
-
-    // Gợi ý bài theo tuần: tiết thứ k trong tuần của môn đó ở lớp đó → bài thứ k (vòng lại).
-    let label: string | undefined;
-    const lessons = week > 0 ? lessonsForWeek(slot.subjectId, week) : [];
-    if (lessons.length) {
-      const k = data.schedule.filter(
-        (s) => s.classId === slot.classId && s.subjectId === slot.subjectId && (s.weekday < slot.weekday || (s.weekday === slot.weekday && s.period < slot.period)),
-      ).length;
-      label = lessonLabel(slot.subjectId, lessons[k % lessons.length]);
-    }
-
-    const cls = classes.get(slot.classId)!;
+    const cls = slot.classId ? classes.get(slot.classId) : undefined;
+    const attached = planForSlot(data.lessonPlans, slot, week);
     return {
       id: slot.id,
       period: slot.period,
       start,
       end,
-      classId: slot.classId,
-      className: cls.name,
-      room: slot.room ?? cls.room,
+      classId: slot.classId ?? "",
+      className: cls?.name ?? "",
+      room: slot.room ?? cls?.room,
       subjectId: slot.subjectId,
-      subjectLabel: subjectShortName(slot.subjectId),
-      note: slot.note,
-      lessonLabel: label,
+      subjectLabel: slotTitle(slot, slot.subjectId === "viec-khac" ? OTHER_SUBJECT_NAME : subjectShortName(slot.subjectId)),
+      // Với HĐTN/việc khác, tên chính đã là ghi chú → không lặp lại
+      note: slot.subjectId === "viec-khac" || (slot.subjectId === "hdtn" && slot.note) ? undefined : slot.note,
+      lessonLabel: attached?.plan.title,
+      needsPlan: needsLessonPlan(slot) && !attached,
       status,
     };
   });
@@ -196,6 +196,11 @@ export function buildDashboard(data: AppData, now: Date): DashboardModel {
       text: `Lớp ${homeroom.name} chưa điểm danh hôm nay`,
       action: { label: "Điểm danh", href: `/lop/${homeroom.id}/diem-danh` },
     });
+  }
+  // Nhắc bàn giao lên lớp 6: CHỈ khi giáo viên đã nhập hạn trong Cài đặt (mặc định để trống = không nhắc)
+  if (homeroom && appliesToClass(homeroom)) {
+    const h = handoverReminder(data.settings?.handoverDeadline, today, countByStatus(activeStudents(data, homeroom.id), data.handovers), homeroom.id);
+    if (h) reminders.push(h);
   }
   if (daysSinceBackup === null) {
     reminders.push({ id: "backup", text: "Chưa sao lưu dữ liệu lần nào", action: { label: "Sao lưu ngay", href: "/cai-dat#du-lieu" } });
@@ -221,5 +226,6 @@ export function buildDashboard(data: AppData, now: Date): DashboardModel {
     daysSinceBackup,
     maxClassSize: effectiveMaxClassSize(data.settings?.maxClassSize),
     oversizedClasses: oversizedClasses(data),
+    homework: homeworkSummary(data, today),
   };
 }

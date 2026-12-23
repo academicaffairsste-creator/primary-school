@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/coming-soon";
+import { Suspense } from "react";
+import { LoadingBlock } from "@/components/classes/bits";
+import { HomeworkPage } from "@/components/homework/homework-page";
 
 export const metadata: Metadata = { title: "Bài tập" };
 
 export default function Page() {
-  return <ComingSoon navKey="homework" />;
+  return (
+    <Suspense fallback={<LoadingBlock label="Đang đọc bài tập trên máy…" />}>
+      <HomeworkPage />
+    </Suspense>
+  );
 }

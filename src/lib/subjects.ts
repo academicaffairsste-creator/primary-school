@@ -2,6 +2,7 @@
 import { ACTIVE_ASSESSMENT_CONFIG } from "@/config/assessment";
 
 export function subjectName(subjectId: string): string {
+  if (subjectId === "viec-khac") return "Họp, việc khác";
   return ACTIVE_ASSESSMENT_CONFIG.subjects.find((s) => s.id === subjectId)?.name ?? subjectId;
 }
 
@@ -35,6 +36,31 @@ export function subjectTint(subjectId: string): string {
   }
 }
 
+/** Vạch màu bên trái ô tiết (cùng màu chấm môn). Màu chỉ là tín hiệu phụ: tên môn luôn ghi bằng chữ. */
+export function subjectStripe(subjectId: string): string {
+  switch (subjectId) {
+    case "toan":
+      return "border-l-sky-700";
+    case "tieng-viet":
+      return "border-l-violet-700";
+    case "ngoai-ngu-1":
+      return "border-l-success-700";
+    case "khoa-hoc":
+    case "ls-dl":
+    case "tin-cn":
+      return "border-l-teal-700";
+    case "am-nhac":
+    case "mi-thuat":
+    case "gdtc":
+    case "dao-duc":
+      return "border-l-pink-700";
+    case "hdtn":
+      return "border-l-warning-700";
+    default:
+      return "border-l-danger-700";
+  }
+}
+
 /** Chấm màu nhỏ trước tên môn (khớp màu ô tiết trong lịch). */
 export function subjectDotClass(subjectId: string): string {
   switch (subjectId) {
@@ -53,6 +79,8 @@ export function subjectDotClass(subjectId: string): string {
       return "bg-teal-700";
     case "hdtn":
       return "bg-warning-700";
+    case "viec-khac":
+      return "bg-danger-700";
     default:
       return "bg-ink-600";
   }

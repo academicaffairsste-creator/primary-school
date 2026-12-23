@@ -9,15 +9,6 @@ export const SAMPLE_PARENT_MESSAGES = [
   { initials: "MP", name: "Chị Mai Phương", child: "Mẹ em Đức Anh", text: "Cảm ơn cô đã nhắc, tối nay cháu sẽ ôn lại bài.", time: "Hôm qua", avatar: 3 },
 ];
 
-export const SAMPLE_HOMEWORK = [
-  { title: "Phiếu Toán tuần 12", done: 28, total: 35 },
-  { title: "Bài viết: Tả người thân", done: 19, total: 35 },
-  { title: "Luyện đọc tuần 12", done: 32, total: 35 },
-];
-
-/** Tổng số bài chờ chấm (mẫu) = tổng phần còn lại của các bài trên. */
-export const SAMPLE_PENDING_GRADING = SAMPLE_HOMEWORK.reduce((n, h) => n + (h.total - h.done), 0);
-
 export const SAMPLE_GAME = {
   title: "Đố vui phân số",
   meta: "Toán 5 · 15 phút",

@@ -4,20 +4,36 @@
  * để M7 thay bằng backend thật (API/Supabase…) mà không sửa component.
  */
 import { createBackup, validateBackup, type BackupFile } from "./backup";
-import { SproutDB, TABLE_NAMES } from "./dexie-db";
+import { FILE_TABLE, SproutDB, TABLE_NAMES } from "./dexie-db";
 import { buildSampleData } from "./seed";
+import { ACTIVE_ASSESSMENT_CONFIG, type AssessmentConfig } from "@/config/assessment";
+import { applyResultPatch, emptyResult, exemptionId, hasAnyContent, resultId, toggleCommonExamKeys, type ResultPatch } from "../assessment";
 import { nextStudentIdentity, undoTransferOut, applyTransferOut } from "../classroom";
+import { applySubmissionPatch, emptySubmission, isEmptySubmission, submissionId, type SubmissionPatch } from "../assignments";
+import { sanitizeHandover } from "../handover";
+import { checkFile } from "../resources";
+import { checkSchoolYear, normalizeSchoolYear, type SchoolYearCheck, type SchoolYearInput } from "../school-year";
+import type { ScheduleChange } from "../schedule";
 import {
   SCHEMA_VERSION,
   type AppData,
   type AttendanceMark,
+  type AssignmentRecord,
   type AttendanceRecord,
   type ClassRecord,
   type CommentRecord,
+  type ExemptionRecord,
+  type HomeroomNoteRecord,
   type LessonPlanRecord,
+  type HandoverRecord,
+  type HomeworkLevelCode,
   type MetaRecord,
+  type ResourceFileRecord,
+  type ResourceRecord,
+  type ResultRecord,
   type SettingsRecord,
   type StudentRecord,
+  type SubmissionRecord,
   type TeacherRecord,
 } from "./types";
 
@@ -30,6 +46,52 @@ export interface DeletedStudentSnapshot {
   comments: CommentRecord[];
   /** id bản điểm danh → dấu + lý do của em đó */
   marks: { attendanceId: string; mark: AttendanceMark; reason?: string }[];
+  /** Mã ghi chép chủ nhiệm đang gắn với em (bị gỡ liên kết khi xoá, gắn lại khi hoàn tác) */
+  noteIds?: string[];
+  /** Kết quả đánh giá và miễn môn của em (bị xoá cùng em, trả lại khi hoàn tác) */
+  results?: ResultRecord[];
+  exemptions?: ExemptionRecord[];
+  /** Kết quả chấm bài tập của em (bị xoá cùng em, trả lại khi hoàn tác) */
+  submissions?: SubmissionRecord[];
+  /** Phiếu bàn giao của em (bị xoá cùng em, trả lại khi hoàn tác) */
+  handover?: HandoverRecord;
+}
+
+/** Tệp học liệu cần lưu (nội dung nhị phân, ở bảng riêng, không vào sao lưu). */
+export interface StoredFileInput {
+  name: string;
+  mime: string;
+  data: ArrayBuffer;
+}
+
+/** Ảnh chụp học liệu đã xoá + tham chiếu bị gỡ, để hoàn tác. */
+export interface DeletedResourceSnapshot {
+  resource: ResourceRecord;
+  file?: ResourceFileRecord;
+  /** Giáo án đang gắn học liệu (đã gỡ khi xoá, gắn lại khi hoàn tác) */
+  planIds: string[];
+  /** Bài tập đang đính kèm học liệu */
+  assignmentIds: string[];
+}
+
+/** Ảnh chụp bài tập đã xoá kèm kết quả chấm, để hoàn tác. */
+export interface DeletedAssignmentSnapshot {
+  assignment: AssignmentRecord;
+  submissions: SubmissionRecord[];
+}
+
+/** Kết quả áp dụng một lần nhập danh sách: dùng để hoàn tác. */
+export interface ImportUndo {
+  classId: string;
+  /** Mã học sinh vừa thêm */
+  addedIds: string[];
+  /** Bản ghi học sinh TRƯỚC khi sửa (để trả lại) */
+  before: StudentRecord[];
+}
+
+export interface ImportOps {
+  adds: NewStudentInput[];
+  updates: { id: string; patch: Partial<Omit<StudentRecord, "id" | "classId">> }[];
 }
 
 /** Số liệu đọc lại từ máy sau khi khôi phục (dùng cho thông báo). */
@@ -39,6 +101,13 @@ export interface RestoreResult {
   attendance: number;
   comments: number;
   lessonPlans: number;
+  homeroomNotes: number;
+  results: number;
+  exemptions: number;
+  resources: number;
+  assignments: number;
+  submissions: number;
+  handovers: number;
   isSample: boolean;
 }
 
@@ -83,6 +152,10 @@ export interface SproutRepository {
   deleteStudent(id: string): Promise<DeletedStudentSnapshot>;
   restoreStudent(snapshot: DeletedStudentSnapshot): Promise<void>;
 
+  /** Nhập danh sách: thêm em mới + cập nhật em đã có trong MỘT giao dịch (lỗi → không ghi gì). Không xoá ai. */
+  importStudents(classId: string, ops: ImportOps): Promise<ImportUndo>;
+  undoImport(undo: ImportUndo): Promise<void>;
+
   // ---- Điểm danh ----
   /** Lưu điểm danh một ngày (ghi đè bản cũ cùng lớp+ngày). */
   saveAttendance(classId: string, date: string, records: Record<string, AttendanceMark>, reasons: Record<string, string>, now: Date): Promise<AttendanceRecord>;
@@ -93,20 +166,74 @@ export interface SproutRepository {
   // ---- Giáo án (M3) ----
   /** Thêm hoặc ghi đè một giáo án (dùng cho cả lưu nháp tự động). */
   saveLessonPlan(plan: LessonPlanRecord): Promise<void>;
-  deleteLessonPlan(id: string): Promise<void>;
+  /** Xoá giáo án. Bài tập từ giáo án này được gỡ liên kết (giữ tên bài). Trả về mã bài tập đã gỡ để hoàn tác. */
+  deleteLessonPlan(id: string): Promise<string[]>;
+  /** Hoàn tác xoá giáo án: ghi lại giáo án và nối lại các bài tập đã gỡ. */
+  restoreLessonPlan(plan: LessonPlanRecord, assignmentIds: string[]): Promise<void>;
+
+  // ---- Lịch dạy (M6) ----
+  /**
+   * Áp dụng một thay đổi lịch (thêm/sửa/xoá tiết) cùng các giáo án cần cập nhật tham chiếu tiết, trong MỘT giao dịch:
+   * lỗi → không ghi gì. Kiểm tra lớp tồn tại.
+   */
+  applyScheduleChange(change: ScheduleChange, plans?: LessonPlanRecord[]): Promise<void>;
+
+  // ---- Thư viện học liệu (M7) ----
+  /** Thêm/ghi đè học liệu. Có `file` thì lưu nội dung tệp (kiểm tra giới hạn) trong cùng giao dịch. Học liệu không phải tệp thì xoá tệp cũ. */
+  saveResource(resource: ResourceRecord, file?: StoredFileInput): Promise<ResourceRecord>;
+  /** Xoá học liệu: gỡ khỏi giáo án và bài tập, trả về ảnh chụp để hoàn tác. */
+  deleteResource(id: string): Promise<DeletedResourceSnapshot>;
+  restoreResource(snapshot: DeletedResourceSnapshot): Promise<void>;
+  getResourceFile(id: string): Promise<ResourceFileRecord | undefined>;
+  /** Mã học liệu đang có nội dung tệp trên máy này (sau khi khôi phục từ file sao lưu, tệp có thể chưa có). */
+  listStoredFileIds(): Promise<string[]>;
+
+  // ---- Bài tập (M7) ----
+  saveAssignment(a: AssignmentRecord): Promise<void>;
+  deleteAssignment(id: string): Promise<DeletedAssignmentSnapshot>;
+  restoreAssignment(snapshot: DeletedAssignmentSnapshot): Promise<void>;
+  /** Sửa MỘT ô chấm của một học sinh (đọc bản hiện tại trong giao dịch). Bản ghi rỗng thì xoá. */
+  patchSubmission(assignmentId: string, studentId: string, patch: SubmissionPatch, now: Date): Promise<SubmissionRecord | null>;
+  /** Đặt một mức cho các em CHƯA có mức và không "Chưa nộp". Trả về số em đã đặt. */
+  fillSubmissionLevel(assignmentId: string, level: HomeworkLevelCode, now: Date): Promise<number>;
+
+  // ---- Cài đặt năm học (M7) ----
+  /** Kiểm tra rồi ghi: ngày bắt đầu tuần 1 (Thứ Hai), giờ tiết, thời lượng, ngưỡng. Sai → ném lỗi, không ghi gì. */
+  saveSchoolYear(input: SchoolYearInput, now: Date): Promise<SchoolYearCheck>;
+
+  // ---- Bàn giao lên lớp 6 (M8) ----
+  /** Ghi phiếu bàn giao của một học sinh (id = mã học sinh). Học sinh không còn → ném lỗi, không ghi. Nội dung bị cắt theo giới hạn. */
+  saveHandover(h: HandoverRecord): Promise<void>;
+  /** Xoá phiếu (về trạng thái "Chưa soạn" như chưa từng có). */
+  deleteHandover(id: string): Promise<void>;
+
+  // ---- Ghi chép công tác chủ nhiệm (M4) ----
+  saveHomeroomNote(note: HomeroomNoteRecord): Promise<void>;
+  deleteHomeroomNote(id: string): Promise<void>;
+
+  // ---- Sổ theo dõi kết quả (M5) ----
+  /** Sửa MỘT ô của một học sinh trong một kỳ (đọc bản hiện tại trong giao dịch rồi ghi, nên ghi liên tiếp không đè nhau). */
+  patchResult(classId: string, studentId: string, periodId: string, patch: ResultPatch, now: Date, config?: AssessmentConfig): Promise<ResultRecord>;
+  /** Đặt mức cho các ô phẩm chất/năng lực CÒN TRỐNG (không ghi đè ô đã có). Trả về số ô đã đặt. */
+  fillEmptyQualities(classId: string, periodId: string, studentIds: string[], cells: { kind: "quality" | "competency"; item: string }[], code: string, now: Date, config?: AssessmentConfig): Promise<number>;
+  /** Đặt hoặc bỏ "Miễn" môn cho một học sinh (mọi kỳ). Dữ liệu đã nhập của môn đó được giữ lại, chỉ ẩn khỏi thống kê. */
+  setExemption(classId: string, studentId: string, subjectId: string, exempt: boolean, now: Date, note?: string): Promise<void>;
+  /** Đánh dấu / bỏ đánh dấu môn × kỳ dùng đề chung của Sở. */
+  setCommonExam(subjectId: string, periodId: string, on: boolean): Promise<void>;
 }
 
 export class DexieRepository implements SproutRepository {
   constructor(private readonly db: SproutDB) {}
 
+  /** Mọi bảng (gồm bảng tệp học liệu) — dùng cho phạm vi giao dịch. */
   private get tables() {
-    return TABLE_NAMES.map((n) => this.db.table(n));
+    return [...TABLE_NAMES, FILE_TABLE].map((n) => this.db.table(n));
   }
 
   async loadAll(): Promise<AppData> {
     const db = this.db;
     return db.transaction("r", this.tables, async () => {
-      const [meta, teacher, settings, classes, students, attendance, schedule, comments, lessonPlans] = await Promise.all([
+      const [meta, teacher, settings, classes, students, attendance, schedule, comments, lessonPlans, homeroomNotes, results, exemptions, resources, assignments, submissions, handovers] = await Promise.all([
         db.meta.get("app"),
         db.teacher.get("me"),
         db.settings.get("settings"),
@@ -116,6 +243,13 @@ export class DexieRepository implements SproutRepository {
         db.schedule.toArray(),
         db.comments.toArray(),
         db.lessonPlans.toArray(),
+        db.homeroomNotes.toArray(),
+        db.results.toArray(),
+        db.exemptions.toArray(),
+        db.resources.toArray(),
+        db.assignments.toArray(),
+        db.submissions.toArray(),
+        db.handovers.toArray(),
       ]);
       return {
         meta: meta ?? null,
@@ -127,14 +261,21 @@ export class DexieRepository implements SproutRepository {
         schedule: schedule.sort((a, b) => a.id.localeCompare(b.id)),
         comments: comments.sort((a, b) => a.id.localeCompare(b.id)),
         lessonPlans: lessonPlans.sort((a, b) => a.id.localeCompare(b.id)),
+        homeroomNotes: homeroomNotes.sort((a, b) => a.id.localeCompare(b.id)),
+        results: results.sort((a, b) => a.id.localeCompare(b.id)),
+        exemptions: exemptions.sort((a, b) => a.id.localeCompare(b.id)),
+        resources: resources.sort((a, b) => a.id.localeCompare(b.id)),
+        assignments: assignments.sort((a, b) => a.id.localeCompare(b.id)),
+        submissions: submissions.sort((a, b) => a.id.localeCompare(b.id)),
+        handovers: handovers.sort((a, b) => a.id.localeCompare(b.id)),
       };
     });
   }
 
   /** Xoá sạch rồi ghi lại toàn bộ — phải gọi bên trong transaction "rw" trên mọi bảng. */
-  private async writeAllInTx(data: AppData) {
+  private async writeAllInTx(data: AppData, keepFiles = false) {
     const db = this.db;
-    for (const t of this.tables) await t.clear();
+    for (const t of this.tables) if (!(keepFiles && t.name === FILE_TABLE)) await t.clear();
     if (data.meta) await db.meta.put(data.meta);
     if (data.teacher) await db.teacher.put(data.teacher);
     if (data.settings) await db.settings.put(data.settings);
@@ -144,6 +285,18 @@ export class DexieRepository implements SproutRepository {
     await db.schedule.bulkPut(data.schedule);
     await db.comments.bulkPut(data.comments);
     await db.lessonPlans.bulkPut(data.lessonPlans);
+    await db.homeroomNotes.bulkPut(data.homeroomNotes);
+    await db.results.bulkPut(data.results);
+    await db.exemptions.bulkPut(data.exemptions);
+    await db.resources.bulkPut(data.resources);
+    await db.assignments.bulkPut(data.assignments);
+    await db.submissions.bulkPut(data.submissions);
+    await db.handovers.bulkPut(data.handovers);
+    if (keepFiles) {
+      // Khôi phục không mang theo tệp: giữ tệp đang có cho học liệu còn trong file, bỏ tệp của học liệu không còn
+      const keep = data.resources.filter((r) => r.source === "file").map((r) => r.id);
+      await db.resourceFiles.where(":id").noneOf(keep).delete();
+    }
   }
 
   /** Ghi đè toàn bộ trong MỘT transaction: lỗi ở bất kỳ bước nào → Dexie huỷ cả transaction, dữ liệu cũ còn nguyên. */
@@ -153,15 +306,22 @@ export class DexieRepository implements SproutRepository {
 
   private async countAll(): Promise<RestoreResult> {
     const db = this.db;
-    const [classes, students, attendance, comments, lessonPlans, meta] = await Promise.all([
+    const [classes, students, attendance, comments, lessonPlans, homeroomNotes, results, exemptions, resources, assignments, submissions, handovers, meta] = await Promise.all([
       db.classes.count(),
       db.students.count(),
       db.attendance.count(),
       db.comments.count(),
       db.lessonPlans.count(),
+      db.homeroomNotes.count(),
+      db.results.count(),
+      db.exemptions.count(),
+      db.resources.count(),
+      db.assignments.count(),
+      db.submissions.count(),
+      db.handovers.count(),
       db.meta.get("app"),
     ]);
-    return { classes, students, attendance, comments, lessonPlans, isSample: meta?.isSample ?? false };
+    return { classes, students, attendance, comments, lessonPlans, homeroomNotes, results, exemptions, resources, assignments, submissions, handovers, isSample: meta?.isSample ?? false };
   }
 
   /**
@@ -193,7 +353,22 @@ export class DexieRepository implements SproutRepository {
   async clearSampleData(): Promise<void> {
     const db = this.db;
     await db.transaction("rw", this.tables, async () => {
-      await Promise.all([db.classes.clear(), db.students.clear(), db.attendance.clear(), db.schedule.clear(), db.comments.clear(), db.lessonPlans.clear()]);
+      await Promise.all([
+        db.classes.clear(),
+        db.students.clear(),
+        db.attendance.clear(),
+        db.schedule.clear(),
+        db.comments.clear(),
+        db.lessonPlans.clear(),
+        db.homeroomNotes.clear(),
+        db.results.clear(),
+        db.exemptions.clear(),
+        db.resources.clear(),
+        db.assignments.clear(),
+        db.submissions.clear(),
+        db.handovers.clear(),
+        db.resourceFiles.clear(),
+      ]);
       const meta = await db.meta.get("app");
       const next: MetaRecord = meta
         ? { ...meta, isSample: false }
@@ -220,7 +395,7 @@ export class DexieRepository implements SproutRepository {
     const expected = check.summary;
     // Đối chiếu NGAY TRONG transaction: không khớp → ném lỗi → Dexie rollback, dữ liệu cũ còn nguyên.
     return this.db.transaction("rw", this.tables, async () => {
-      await this.writeAllInTx(backup.data);
+      await this.writeAllInTx(backup.data, true);
       const result = await this.countAll();
       if (
         result.classes !== expected.classes ||
@@ -228,6 +403,13 @@ export class DexieRepository implements SproutRepository {
         result.attendance !== expected.attendance ||
         result.comments !== expected.comments ||
         result.lessonPlans !== expected.lessonPlans ||
+        result.homeroomNotes !== expected.homeroomNotes ||
+        result.results !== expected.results ||
+        result.exemptions !== expected.exemptions ||
+        result.resources !== expected.resources ||
+        result.assignments !== expected.assignments ||
+        result.submissions !== expected.submissions ||
+        result.handovers !== expected.handovers ||
         !(await this.db.meta.get("app"))
       ) {
         throw new RestoreError("số bản ghi sau khi ghi không khớp với file");
@@ -315,7 +497,7 @@ export class DexieRepository implements SproutRepository {
 
   async deleteStudent(id: string): Promise<DeletedStudentSnapshot> {
     const db = this.db;
-    return db.transaction("rw", db.students, db.comments, db.attendance, async () => {
+    return db.transaction("rw", [db.students, db.comments, db.attendance, db.homeroomNotes, db.results, db.exemptions, db.submissions, db.handovers], async () => {
       const student = await db.students.get(id);
       if (!student) throw new Error("Không tìm thấy học sinh");
       const comments = await db.comments.where("studentId").equals(id).toArray();
@@ -333,15 +515,33 @@ export class DexieRepository implements SproutRepository {
       }
       if (touched.length) await db.attendance.bulkPut(touched);
       await db.comments.bulkDelete(comments.map((c) => c.id));
+      const linked = await db.homeroomNotes.filter((n) => n.studentId === id).toArray();
+      if (linked.length) await db.homeroomNotes.bulkPut(linked.map((n) => ({ ...n, studentId: undefined })));
+      const results = await db.results.where("studentId").equals(id).toArray();
+      const exemptions = await db.exemptions.where("studentId").equals(id).toArray();
+      await db.results.bulkDelete(results.map((r) => r.id));
+      await db.exemptions.bulkDelete(exemptions.map((e) => e.id));
+      const submissions = await db.submissions.where("studentId").equals(id).toArray();
+      await db.submissions.bulkDelete(submissions.map((x) => x.id));
+      const handover = await db.handovers.get(id);
+      if (handover) await db.handovers.delete(id);
       await db.students.delete(id);
-      return { student, comments, marks };
+      return { student, comments, marks, noteIds: linked.map((n) => n.id), results, exemptions, submissions, handover };
     });
   }
 
   async restoreStudent(snapshot: DeletedStudentSnapshot): Promise<void> {
     const db = this.db;
-    await db.transaction("rw", db.students, db.comments, db.attendance, async () => {
+    await db.transaction("rw", [db.students, db.comments, db.attendance, db.homeroomNotes, db.results, db.exemptions, db.submissions, db.handovers], async () => {
       await db.students.put(snapshot.student);
+      if (snapshot.handover) await db.handovers.put(snapshot.handover);
+      if (snapshot.submissions?.length) await db.submissions.bulkPut(snapshot.submissions);
+      if (snapshot.results?.length) await db.results.bulkPut(snapshot.results);
+      if (snapshot.exemptions?.length) await db.exemptions.bulkPut(snapshot.exemptions);
+      for (const nid of snapshot.noteIds ?? []) {
+        const n = await db.homeroomNotes.get(nid);
+        if (n) await db.homeroomNotes.put({ ...n, studentId: snapshot.student.id });
+      }
       if (snapshot.comments.length) await db.comments.bulkPut(snapshot.comments);
       for (const m of snapshot.marks) {
         const a = await db.attendance.get(m.attendanceId);
@@ -352,6 +552,46 @@ export class DexieRepository implements SproutRepository {
           reasons: m.reason ? { ...(a.reasons ?? {}), [snapshot.student.id]: m.reason } : a.reasons,
         });
       }
+    });
+  }
+
+  async importStudents(classId: string, ops: ImportOps): Promise<ImportUndo> {
+    const db = this.db;
+    return db.transaction("rw", db.classes, db.students, async () => {
+      const cls = await db.classes.get(classId);
+      if (!cls) throw new Error("Lớp không tồn tại");
+      const all = await db.students.toArray();
+      const before: StudentRecord[] = [];
+      for (const u of ops.updates) {
+        const cur = all.find((s) => s.id === u.id);
+        if (!cur || cur.classId !== classId) throw new Error("Không tìm thấy học sinh cần cập nhật");
+        before.push(cur);
+        await db.students.put({ ...cur, ...u.patch });
+      }
+      const addedIds: string[] = [];
+      for (const input of ops.adds) {
+        const identity = nextStudentIdentity(all, classId, cls.name);
+        const rec: StudentRecord = { tags: [], flagged: false, ...input, ...identity, classId };
+        await db.students.put(rec);
+        all.push(rec);
+        addedIds.push(rec.id);
+      }
+      return { classId, addedIds, before };
+    });
+  }
+
+  async undoImport(undo: ImportUndo): Promise<void> {
+    const db = this.db;
+    await db.transaction("rw", db.students, db.results, db.exemptions, db.submissions, db.handovers, async () => {
+      if (undo.addedIds.length) {
+        await db.handovers.bulkDelete(undo.addedIds);
+        await db.submissions.where("studentId").anyOf(undo.addedIds).delete();
+        await db.students.bulkDelete(undo.addedIds);
+        // Em mới thêm mà đã kịp nhập kết quả: bỏ luôn để không còn bản ghi mồ côi
+        await db.results.where("studentId").anyOf(undo.addedIds).delete();
+        await db.exemptions.where("studentId").anyOf(undo.addedIds).delete();
+      }
+      if (undo.before.length) await db.students.bulkPut(undo.before);
     });
   }
 
@@ -377,8 +617,296 @@ export class DexieRepository implements SproutRepository {
     await this.db.lessonPlans.put(plan);
   }
 
-  async deleteLessonPlan(id: string): Promise<void> {
-    await this.db.lessonPlans.delete(id);
+  async deleteLessonPlan(id: string): Promise<string[]> {
+    const db = this.db;
+    return db.transaction("rw", db.lessonPlans, db.assignments, async () => {
+      const plan = await db.lessonPlans.get(id);
+      // Bài tập giao từ giáo án này: gỡ liên kết, giữ tên bài để vẫn hiện "Từ giáo án …"
+      const linked = await db.assignments.where("lessonPlanId").equals(id).toArray();
+      if (linked.length) {
+        await db.assignments.bulkPut(
+          linked.map((a) => {
+            const copy = { ...a, lessonTitle: a.lessonTitle ?? plan?.title };
+            delete copy.lessonPlanId;
+            return copy;
+          }),
+        );
+      }
+      await db.lessonPlans.delete(id);
+      return linked.map((a) => a.id);
+    });
+  }
+
+  async restoreLessonPlan(plan: LessonPlanRecord, assignmentIds: string[]): Promise<void> {
+    const db = this.db;
+    await db.transaction("rw", db.lessonPlans, db.assignments, async () => {
+      await db.lessonPlans.put(plan);
+      for (const aid of assignmentIds) {
+        const a = await db.assignments.get(aid);
+        if (a && !a.lessonPlanId) await db.assignments.put({ ...a, lessonPlanId: plan.id });
+      }
+    });
+  }
+
+  async applyScheduleChange(change: ScheduleChange, plans: LessonPlanRecord[] = []): Promise<void> {
+    const db = this.db;
+    await db.transaction("rw", db.classes, db.schedule, db.lessonPlans, async () => {
+      for (const p of change.put) {
+        if (p.classId && !(await db.classes.get(p.classId))) throw new Error("Lớp không tồn tại");
+      }
+      if (change.remove.length) await db.schedule.bulkDelete(change.remove);
+      if (change.put.length) await db.schedule.bulkPut(change.put);
+      if (plans.length) await db.lessonPlans.bulkPut(plans);
+    });
+  }
+
+  async saveResource(resource: ResourceRecord, file?: StoredFileInput): Promise<ResourceRecord> {
+    const db = this.db;
+    return db.transaction("rw", db.resources, db.resourceFiles, async () => {
+      let next: ResourceRecord = { ...resource };
+      if (resource.source === "file") {
+        if (file) {
+          const others = (await db.resources.toArray()).filter((r) => r.id !== resource.id);
+          const problem = checkFile({ name: file.name, size: file.data.byteLength }, others);
+          if (problem) throw new Error(problem);
+          next = { ...next, file: { name: file.name, size: file.data.byteLength, mime: file.mime } };
+          await db.resourceFiles.put({ id: resource.id, name: file.name, mime: file.mime, size: file.data.byteLength, data: file.data });
+        } else if (!(await db.resourceFiles.get(resource.id))) {
+          throw new Error("Học liệu dạng tệp cần có tệp. Hãy chọn tệp.");
+        }
+      } else {
+        await db.resourceFiles.delete(resource.id);
+        delete next.file;
+      }
+      await db.resources.put(next);
+      return next;
+    });
+  }
+
+  async deleteResource(id: string): Promise<DeletedResourceSnapshot> {
+    const db = this.db;
+    return db.transaction("rw", db.resources, db.resourceFiles, db.lessonPlans, db.assignments, async () => {
+      const resource = await db.resources.get(id);
+      if (!resource) throw new Error("Không tìm thấy học liệu");
+      const file = await db.resourceFiles.get(id);
+      const plans = (await db.lessonPlans.toArray()).filter((p) => p.resourceIds?.includes(id));
+      for (const p of plans) {
+        const rest = (p.resourceIds ?? []).filter((x) => x !== id);
+        await db.lessonPlans.put({ ...p, resourceIds: rest.length ? rest : undefined });
+      }
+      const assignments = await db.assignments.where("resourceId").equals(id).toArray();
+      for (const a of assignments) await db.assignments.put({ ...a, resourceId: undefined });
+      await db.resourceFiles.delete(id);
+      await db.resources.delete(id);
+      return { resource, file, planIds: plans.map((p) => p.id), assignmentIds: assignments.map((a) => a.id) };
+    });
+  }
+
+  async restoreResource(snapshot: DeletedResourceSnapshot): Promise<void> {
+    const db = this.db;
+    await db.transaction("rw", db.resources, db.resourceFiles, db.lessonPlans, db.assignments, async () => {
+      await db.resources.put(snapshot.resource);
+      if (snapshot.file) await db.resourceFiles.put(snapshot.file);
+      for (const pid of snapshot.planIds) {
+        const p = await db.lessonPlans.get(pid);
+        if (p && !p.resourceIds?.includes(snapshot.resource.id)) await db.lessonPlans.put({ ...p, resourceIds: [...(p.resourceIds ?? []), snapshot.resource.id] });
+      }
+      for (const aid of snapshot.assignmentIds) {
+        const a = await db.assignments.get(aid);
+        if (a && !a.resourceId) await db.assignments.put({ ...a, resourceId: snapshot.resource.id });
+      }
+    });
+  }
+
+  async getResourceFile(id: string): Promise<ResourceFileRecord | undefined> {
+    return this.db.resourceFiles.get(id);
+  }
+
+  async listStoredFileIds(): Promise<string[]> {
+    return (await this.db.resourceFiles.toCollection().primaryKeys()) as string[];
+  }
+
+  async saveAssignment(a: AssignmentRecord): Promise<void> {
+    const db = this.db;
+    await db.transaction("rw", db.classes, db.lessonPlans, db.resources, db.assignments, async () => {
+      if (!(await db.classes.get(a.classId))) throw new Error("Lớp không tồn tại");
+      if (a.lessonPlanId && !(await db.lessonPlans.get(a.lessonPlanId))) throw new Error("Giáo án không còn tồn tại");
+      if (a.resourceId && !(await db.resources.get(a.resourceId))) throw new Error("Học liệu không còn tồn tại");
+      await db.assignments.put({ ...a, title: a.title.trim() });
+    });
+  }
+
+  async deleteAssignment(id: string): Promise<DeletedAssignmentSnapshot> {
+    const db = this.db;
+    return db.transaction("rw", db.assignments, db.submissions, async () => {
+      const assignment = await db.assignments.get(id);
+      if (!assignment) throw new Error("Không tìm thấy bài tập");
+      const submissions = await db.submissions.where("assignmentId").equals(id).toArray();
+      await db.submissions.bulkDelete(submissions.map((s) => s.id));
+      await db.assignments.delete(id);
+      return { assignment, submissions };
+    });
+  }
+
+  async restoreAssignment(snapshot: DeletedAssignmentSnapshot): Promise<void> {
+    const db = this.db;
+    await db.transaction("rw", [db.lessonPlans, db.resources, db.students, db.assignments, db.submissions], async () => {
+      const a = snapshot.assignment;
+      // Tham chiếu có thể đã biến mất trong lúc chờ hoàn tác: gỡ nhẹ nhàng thay vì báo lỗi
+      const next = { ...a };
+      if (next.lessonPlanId && !(await db.lessonPlans.get(next.lessonPlanId))) delete next.lessonPlanId;
+      if (next.resourceId && !(await db.resources.get(next.resourceId))) delete next.resourceId;
+      await db.assignments.put(next);
+      const keep: SubmissionRecord[] = [];
+      for (const s of snapshot.submissions) if (await db.students.get(s.studentId)) keep.push(s);
+      if (keep.length) await db.submissions.bulkPut(keep);
+    });
+  }
+
+  async patchSubmission(assignmentId: string, studentId: string, patch: SubmissionPatch, now: Date): Promise<SubmissionRecord | null> {
+    const db = this.db;
+    return db.transaction("rw", db.assignments, db.students, db.submissions, async () => {
+      const a = await db.assignments.get(assignmentId);
+      if (!a) throw new Error("Không tìm thấy bài tập");
+      const student = await db.students.get(studentId);
+      if (!student || student.classId !== a.classId) throw new Error("Không tìm thấy học sinh trong lớp này");
+      if (student.leftAt) throw new Error("Em đã chuyển đi, không chấm thêm");
+      const id = submissionId(assignmentId, studentId);
+      const base = (await db.submissions.get(id)) ?? emptySubmission(assignmentId, a.classId, studentId, now.toISOString());
+      const next = applySubmissionPatch(base, patch, now.toISOString());
+      if (isEmptySubmission(next)) {
+        await db.submissions.delete(id);
+        return null;
+      }
+      await db.submissions.put(next);
+      return next;
+    });
+  }
+
+  async fillSubmissionLevel(assignmentId: string, level: HomeworkLevelCode, now: Date): Promise<number> {
+    const db = this.db;
+    return db.transaction("rw", db.assignments, db.students, db.submissions, async () => {
+      const a = await db.assignments.get(assignmentId);
+      if (!a) throw new Error("Không tìm thấy bài tập");
+      const students = (await db.students.where("classId").equals(a.classId).toArray()).filter((s) => !s.leftAt);
+      let n = 0;
+      for (const st of students) {
+        const id = submissionId(assignmentId, st.id);
+        const cur = (await db.submissions.get(id)) ?? emptySubmission(assignmentId, a.classId, st.id, now.toISOString());
+        if (cur.notSubmitted || cur.level) continue;
+        await db.submissions.put(applySubmissionPatch(cur, { type: "level", level }, now.toISOString()));
+        n++;
+      }
+      return n;
+    });
+  }
+
+  async saveSchoolYear(input: SchoolYearInput, now: Date): Promise<SchoolYearCheck> {
+    const db = this.db;
+    return db.transaction("rw", db.settings, db.schedule, db.lessonPlans, db.attendance, async () => {
+      const cur = await db.settings.get("settings");
+      if (!cur) throw new Error("Chưa có cài đặt để sửa");
+      const next = normalizeSchoolYear(input);
+      const check = checkSchoolYear(next, {
+        schoolYear: cur.schoolYear,
+        current: cur,
+        schedule: await db.schedule.toArray(),
+        lessonPlans: await db.lessonPlans.toArray(),
+        attendance: await db.attendance.toArray(),
+        now,
+      });
+      if (!check.ok) {
+        const first = check.errors.week1Start ?? check.errors.periods ?? check.errors.periodMinutes ?? check.errors.concernAbsenceThreshold ?? Object.values(check.errors.periodRows)[0] ?? "Cài đặt chưa hợp lệ";
+        throw new Error(first);
+      }
+      await db.settings.put({ ...cur, ...next });
+      return check;
+    });
+  }
+
+  async saveHandover(h: HandoverRecord): Promise<void> {
+    const db = this.db;
+    await db.transaction("rw", db.students, db.handovers, async () => {
+      const st = await db.students.get(h.studentId);
+      if (!st || st.classId !== h.classId) throw new Error("Không tìm thấy học sinh trong lớp này");
+      await db.handovers.put(sanitizeHandover({ ...h, id: h.studentId }));
+    });
+  }
+
+  async deleteHandover(id: string): Promise<void> {
+    await this.db.handovers.delete(id);
+  }
+
+  async saveHomeroomNote(note: HomeroomNoteRecord): Promise<void> {
+    await this.db.homeroomNotes.put({ ...note, text: note.text.trim() });
+  }
+
+  async deleteHomeroomNote(id: string): Promise<void> {
+    await this.db.homeroomNotes.delete(id);
+  }
+
+  async patchResult(classId: string, studentId: string, periodId: string, patch: ResultPatch, now: Date, config: AssessmentConfig = ACTIVE_ASSESSMENT_CONFIG): Promise<ResultRecord> {
+    const db = this.db;
+    return db.transaction("rw", db.students, db.results, db.exemptions, async () => {
+      const student = await db.students.get(studentId);
+      if (!student || student.classId !== classId) throw new Error("Không tìm thấy học sinh trong lớp này");
+      if (student.leftAt) throw new Error("Em đã chuyển đi, không nhập thêm kết quả");
+      if (!config.periods.some((p) => p.id === periodId)) throw new Error("Kỳ đánh giá không có trong cấu hình");
+      if (patch.type === "subject" && (await db.exemptions.get(exemptionId(studentId, patch.subjectId)))) {
+        throw new Error("Em được miễn môn này, không nhập mức hay điểm");
+      }
+      const base = (await db.results.get(resultId(studentId, periodId))) ?? emptyResult(classId, studentId, periodId, now.toISOString());
+      const next = applyResultPatch(config, base, patch, now.toISOString());
+      // Bản ghi rỗng hoàn toàn thì xoá, không để rác
+      if (!hasAnyContent(next) && next.completionNote === undefined) await db.results.delete(next.id);
+      else await db.results.put(next);
+      return next;
+    });
+  }
+
+  async fillEmptyQualities(classId: string, periodId: string, studentIds: string[], cells: { kind: "quality" | "competency"; item: string }[], code: string, now: Date, config: AssessmentConfig = ACTIVE_ASSESSMENT_CONFIG): Promise<number> {
+    const db = this.db;
+    return db.transaction("rw", db.students, db.results, async () => {
+      let changed = 0;
+      for (const studentId of studentIds) {
+        const student = await db.students.get(studentId);
+        if (!student || student.classId !== classId || student.leftAt) continue;
+        let rec = (await db.results.get(resultId(studentId, periodId))) ?? emptyResult(classId, studentId, periodId, now.toISOString());
+        let touched = false;
+        for (const c of cells) {
+          const cur = c.kind === "quality" ? rec.qualities[c.item] : rec.competencies[c.item];
+          if (cur !== undefined) continue;
+          rec = applyResultPatch(config, rec, { type: c.kind, item: c.item, code }, now.toISOString());
+          touched = true;
+          changed++;
+        }
+        if (touched) await db.results.put(rec);
+      }
+      return changed;
+    });
+  }
+
+  async setExemption(classId: string, studentId: string, subjectId: string, exempt: boolean, now: Date, note?: string): Promise<void> {
+    const db = this.db;
+    await db.transaction("rw", db.students, db.exemptions, async () => {
+      const student = await db.students.get(studentId);
+      if (!student || student.classId !== classId) throw new Error("Không tìm thấy học sinh trong lớp này");
+      const id = exemptionId(studentId, subjectId);
+      if (!exempt) {
+        await db.exemptions.delete(id);
+        return;
+      }
+      const cleanNote = note?.trim();
+      await db.exemptions.put({ id, classId, studentId, subjectId, ...(cleanNote ? { note: cleanNote } : {}), createdAt: now.toISOString() });
+    });
+  }
+
+  async setCommonExam(subjectId: string, periodId: string, on: boolean): Promise<void> {
+    const db = this.db;
+    await db.transaction("rw", db.settings, async () => {
+      const cur = await db.settings.get("settings");
+      if (cur) await db.settings.put({ ...cur, commonExamKeys: toggleCommonExamKeys(cur.commonExamKeys, subjectId, periodId, on) });
+    });
   }
 
   async estimateUsage(): Promise<number | null> {

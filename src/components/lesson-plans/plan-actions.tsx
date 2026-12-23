@@ -69,14 +69,17 @@ export function usePlanActions(data: AppData | null, options: { afterDelete?: ()
     if (!plan) return;
     setDeleting(null);
     try {
-      await repo.deleteLessonPlan(plan.id);
+      const unlinked = await repo.deleteLessonPlan(plan.id);
       await reload();
-      toast("success", `Đã xoá giáo án: ${plan.title}`, { action: { label: "Hoàn tác", onClick: () => void save(plan).catch(fail) } });
+      const extra = unlinked.length ? ` (${unlinked.length} bài tập được gỡ liên kết, vẫn giữ)` : "";
+      toast("success", `Đã xoá giáo án: ${plan.title}${extra}`, {
+        action: { label: "Hoàn tác", onClick: () => void repo.restoreLessonPlan(plan, unlinked).then(reload).catch(fail) },
+      });
       afterDelete?.();
     } catch (e) {
       fail(e);
     }
-  }, [deleting, repo, reload, toast, save, fail, afterDelete]);
+  }, [deleting, repo, reload, toast, fail, afterDelete]);
 
   /** Mục menu "…" của một giáo án. Lớp được nhân bản tới = lớp chủ nhiệm hoặc lớp dạy cùng môn. */
   const menuItems = useCallback(

@@ -13,9 +13,12 @@ export function ComingSoon({ navKey, title, hint }: { navKey: string; title?: st
         <SoonChip label={item?.milestone ? `Sắp có · ${item.milestone}` : "Sắp có"} />
         <h1 className="font-display text-h1 font-extrabold text-ink-900">{title ?? item?.soonTitle ?? "Mục này đang được làm"}</h1>
         <p className="max-w-[440px] text-body-sm text-ink-500">{hint ?? item?.soonHint ?? "Mục này sẽ có ở bản sau."}</p>
-        <ButtonLink href="/" className="mt-2">
-          <House className="size-4" aria-hidden /> Về Trang chủ
-        </ButtonLink>
+        <div className="mt-2 flex flex-wrap justify-center gap-2">
+          {item?.soonAction && <ButtonLink href={item.soonAction.href}>{item.soonAction.label}</ButtonLink>}
+          <ButtonLink href="/" variant={item?.soonAction ? "outline" : "primary"}>
+            <House className="size-4" aria-hidden /> Về Trang chủ
+          </ButtonLink>
+        </div>
       </Card>
     </div>
   );

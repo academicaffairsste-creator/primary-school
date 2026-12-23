@@ -1,29 +1,21 @@
 "use client";
 /** Bản in A4 kế hoạch bài dạy (mockup giao-an-in.html). In / Lưu PDF bằng hộp in của trình duyệt, không gửi dữ liệu đi đâu. */
 import { Printer } from "lucide-react";
+import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Crumbs, NotFoundBlock, PageHead, useDataGate } from "@/components/classes/bits";
 import { Button, SoonChip } from "@/components/ui/primitives";
+import { Switch } from "@/components/ui/switch";
 import { useNow } from "@/lib/client/clock";
 import { useAppData } from "@/lib/client/data-context";
 import { getLesson, pageRange } from "@/lib/curriculum";
 import { formatDateVN, formatLongDateVN, parseISODate } from "@/lib/date";
+import { docHeader } from "@/lib/homeroom-book";
 import type { AppData } from "@/lib/db/types";
 import { objectiveLines, printPages, slotDate, timeBudget, weekRange, type PrintPage, type PrintScope } from "@/lib/lesson-plans";
 import { subjectName } from "@/lib/subjects";
 import { className as classNameOf, fmtRange } from "./bits";
-
-function Switch({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
-  return (
-    <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)} className="inline-flex min-h-11 items-center gap-2.5 rounded-full px-2 text-content">
-      <span aria-hidden className={`relative h-6 w-11 shrink-0 rounded-full border-2 ${checked ? "border-brand-600 bg-brand-600" : "border-ink-300 bg-white"}`}>
-        <span className={`absolute top-0.5 left-0.5 size-4 rounded-full transition-transform ${checked ? "translate-x-5 bg-white" : "bg-ink-500"}`} />
-      </span>
-      {label}
-    </button>
-  );
-}
 
 function Paper({ page, index, total, data, showLines, showSign, printedOn }: { page: PrintPage; index: number; total: number; data: AppData; showLines: boolean; showSign: boolean; printedOn: Date }) {
   const { plan, periodIndex } = page;
@@ -38,14 +30,15 @@ function Paper({ page, index, total, data, showLines, showSign, printedOn }: { p
   const subj = subjectName(plan.subjectId);
   const sgk = lesson ? [lesson.book, pageRange(lesson)].filter(Boolean).join(", ") : "";
   const teacher = data.teacher;
+  const header = docHeader(settings);
 
   return (
     <article className="paper" aria-label={`Bản xem trước ${index + 1}/${total}`}>
       <div className="doc-head">
         <div className="c">
-          PHÒNG GD&amp;ĐT [Tên phòng]
+          {header.office}
           <br />
-          <b>TRƯỜNG TIỂU HỌC [Tên trường]</b>
+          <b>{header.school}</b>
         </div>
         <div className="c">
           Tuần {plan.week}
@@ -206,9 +199,14 @@ export function PrintPageView() {
             <Printer className="size-[18px]" aria-hidden /> In / Lưu PDF
           </Button>
         </div>
-        <p className="mb-3 text-content text-ink-600">
-          Tên phòng và tên trường ghi trong ngoặc vuông vì chưa có ô nhập ở Cài đặt; cô/thầy điền tay sau khi in.
-        </p>
+        {docHeader(data.settings).missing && (
+          <p className="mb-3 text-content text-ink-600">
+            Tên phòng GD&amp;ĐT và tên trường lấy từ Cài đặt; chỗ còn trống ghi trong ngoặc vuông để điền tay.{" "}
+            <Link href="/cai-dat#truong" className="font-semibold text-brand-700 underline underline-offset-2">
+              Nhập ở Cài đặt
+            </Link>
+          </p>
+        )}
       </div>
       <div className="paper-stack">
         {pages.map((p, i) => (

@@ -15,9 +15,6 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { milestoneOf } from "./milestones";
-
-const m = milestoneOf;
 
 export interface NavItem {
   key: string;
@@ -32,6 +29,8 @@ export interface NavItem {
   soonTitle?: string;
   /** Câu gợi ý ở trang "Sắp có" */
   soonHint?: string;
+  /** Nút chính của trang "Sắp có" (mặc định chỉ có "Về Trang chủ") */
+  soonAction?: { label: string; href: string };
 }
 
 export const NAV_ITEMS: NavItem[] = [
@@ -51,10 +50,7 @@ export const NAV_ITEMS: NavItem[] = [
     vi: "Sổ điểm",
     en: "Gradebook",
     icon: ClipboardList,
-    ready: false,
-    milestone: m("gradebook"),
-    soonTitle: "Sổ theo dõi kết quả đang được làm",
-    soonHint: `Mục này sẽ có ở bản sau (${m("gradebook")}), đánh giá theo TT27 (sửa đổi bởi TT89/2026). Hiện cô/thầy có thể ghi nhận xét trong Hồ sơ học sinh khi ${m("classes")} xong.`,
+    ready: true,
   },
   {
     key: "library",
@@ -62,10 +58,7 @@ export const NAV_ITEMS: NavItem[] = [
     vi: "Thư viện",
     en: "Library",
     icon: Library,
-    ready: false,
-    milestone: m("library"),
-    soonTitle: "Thư viện học liệu đang được làm",
-    soonHint: `Lưu link Google Drive, phiếu bài tập, slide để dùng lại sẽ có ở bản sau (${m("library")}).`,
+    ready: true,
   },
   {
     key: "schedule",
@@ -73,10 +66,7 @@ export const NAV_ITEMS: NavItem[] = [
     vi: "Lịch dạy",
     en: "Schedule",
     icon: CalendarDays,
-    ready: false,
-    milestone: m("schedule"),
-    soonTitle: "Lịch dạy theo tuần đang được làm",
-    soonHint: `Lịch tuần, chuyển tuần, sửa tiết sẽ có ở bản sau (${m("schedule")}). Lịch hôm nay đã hiện ở Trang chủ.`,
+    ready: true,
   },
   {
     key: "homework",
@@ -84,10 +74,7 @@ export const NAV_ITEMS: NavItem[] = [
     vi: "Bài tập",
     en: "Homework",
     icon: ClipboardCheck,
-    ready: false,
-    milestone: m("homework"),
-    soonTitle: "Bài tập đang được làm",
-    soonHint: `Danh sách bài tập cần chấm sẽ có ở bản sau (${m("homework")}), cùng Thư viện học liệu. Thẻ Bài tập ở Trang chủ đang là nội dung mẫu.`,
+    ready: true,
   },
   {
     key: "parents",
@@ -97,8 +84,9 @@ export const NAV_ITEMS: NavItem[] = [
     icon: Users,
     ready: false,
     milestone: "chưa lên lịch",
-    soonTitle: "Phụ huynh đang được lên kế hoạch",
-    soonHint: `Mục này chưa có trong kế hoạch MVP. Liên hệ phụ huynh (Zalo/gọi điện) sẽ nằm trong Hồ sơ học sinh ở ${m("classes")}.`,
+    soonTitle: "Mục Phụ huynh đang được chuẩn bị",
+    soonHint: "Hiện chưa có tài khoản phụ huynh và app không tự gửi tin. Thông tin liên hệ của phụ huynh từng em nằm trong Hồ sơ học sinh, có nút Gọi và Zalo.",
+    soonAction: { label: "Mở danh sách học sinh", href: "/lop" },
   },
   {
     key: "reports",
@@ -106,10 +94,7 @@ export const NAV_ITEMS: NavItem[] = [
     vi: "Báo cáo",
     en: "Reports",
     icon: ChartColumn,
-    ready: false,
-    milestone: m("studentReport"),
-    soonTitle: "Báo cáo đang được lên kế hoạch",
-    soonHint: `Xuất báo cáo học sinh (bản in A4) dự kiến ở ${m("studentReport")}, cùng Sổ chủ nhiệm. Báo cáo tổng hợp lớp chưa có trong kế hoạch.`,
+    ready: true,
   },
 ];
 

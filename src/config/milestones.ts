@@ -11,29 +11,29 @@ export const MILESTONES = {
   M5: { id: "M5", name: "Sổ theo dõi kết quả + học bạ số" },
   M6: { id: "M6", name: "Lịch dạy" },
   M7: { id: "M7", name: "Thư viện học liệu + Bài tập cần chấm" },
-  M8: { id: "M8", name: "Bàn giao lên lớp 6" },
+  M8: { id: "M8", name: "Báo cáo, Bàn giao lên lớp 6, Tìm kiếm toàn app" },
   M9: { id: "M9", name: "Đăng nhập + lưu trữ thật" },
 } as const;
 
 export type MilestoneId = keyof typeof MILESTONES;
 
 /** Milestone đang chạy (hiện ở Cài đặt > Giới thiệu). */
-export const CURRENT_MILESTONE: MilestoneId = "M2";
+export const CURRENT_MILESTONE: MilestoneId = "M8";
 
 /** Tính năng → milestone. Component đọc từ đây, không gõ "M3" trực tiếp. */
 export const FEATURE_MILESTONE = {
   classes: "M2",
   attendance: "M2",
-  search: "M2",
+  search: "M8",
   lessonPlans: "M3",
   studentReport: "M4",
   homeroomBook: "M4",
   gradebook: "M5",
   schedule: "M6",
-  /** Sửa giờ tiết, ngày bắt đầu tuần 1, ngưỡng vắng: đi cùng màn Lịch dạy. */
-  schoolYearSettings: "M6",
   library: "M7",
   homework: "M7",
+  reports: "M8",
+  handover: "M8",
   realLogin: "M9",
 } as const satisfies Record<string, MilestoneId>;
 

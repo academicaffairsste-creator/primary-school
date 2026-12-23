@@ -3,7 +3,7 @@
  * Đổi cấu trúc → tăng SCHEMA_VERSION và viết bước nâng cấp (Dexie version + migrateBackup).
  */
 
-export const SCHEMA_VERSION = 2; // 2 = thêm bảng giáo án (lessonPlans)
+export const SCHEMA_VERSION = 7; // 7 = thêm phiếu bàn giao lên lớp 6 (handovers) + hạn bàn giao (handoverDeadline) trong Cài đặt; 6 = thêm thư viện học liệu (resources), bài tập (assignments, submissions), giáo án có resourceIds, tệp học liệu lưu riêng (resourceFiles, KHÔNG nằm trong sao lưu); 5 = lịch dạy theo tuần: tiết có fromWeek/toWeek (lặp hằng tuần), classId tuỳ chọn (họp, việc khác); 2 = thêm bảng giáo án (lessonPlans); 3 = thêm ghi chép chủ nhiệm (homeroomNotes) + tên trường/phòng GD&ĐT trong Cài đặt; 4 = thêm Sổ theo dõi kết quả (results, exemptions) + môn × kỳ dùng đề chung của Sở trong Cài đặt
 
 /** P = vắng có phép, K = vắng không phép, M = đi muộn (vẫn tính CÓ MẶT). Không có trong records = có mặt đúng giờ. */
 export type AttendanceMark = "P" | "K" | "M";
@@ -44,6 +44,14 @@ export interface SettingsRecord {
   concernAbsenceThreshold: number;
   /** Sĩ số tối đa/lớp. Thiếu (file sao lưu cũ) → dùng SCHOOL_RULES.maxClassSize (35). */
   maxClassSize?: number;
+  /** Tên trường, ví dụ "Trường Tiểu học Sao Mai" (in ở đầu tờ giáo án, Sổ chủ nhiệm, báo cáo). Thiếu = in chỗ trống để điền tay. */
+  schoolName?: string;
+  /** Cơ quan quản lý, ví dụ "Phòng GD&ĐT Quận 1". */
+  districtOffice?: string;
+  /** Môn × kỳ dùng đề chung của Sở do giáo viên đánh dấu, dạng "toan:ck1". Thiếu = chưa đánh dấu môn nào. */
+  commonExamKeys?: string[];
+  /** Hạn bàn giao học sinh lên lớp 6 (YYYY-MM-DD) do giáo viên tự nhập theo hướng dẫn của Sở. Thiếu = chưa đặt: app không nhắc. */
+  handoverDeadline?: string;
 }
 
 export interface ClassRecord {
@@ -104,15 +112,24 @@ export interface AttendanceRecord {
   savedAt: string; // ISO datetime
 }
 
+/**
+ * Một tiết trong lịch dạy. Hiệu lực từ tuần `fromWeek` đến hết tuần `toWeek` (thiếu = lặp hằng tuần đến hết năm học).
+ * Tiết "chỉ một tuần" có fromWeek = toWeek. Thời khoá biểu mẫu cũ (trước M6) coi như fromWeek = 1, lặp hằng tuần.
+ */
 export interface ScheduleSlot {
   id: string;
-  classId: string;
+  /** Lớp. Thiếu = việc không thuộc lớp nào (họp, việc khác) */
+  classId?: string;
   weekday: number; // 1 = Thứ Hai … 5 = Thứ Sáu
   period: number; // 1..7
-  subjectId: string; // id môn trong cấu hình đánh giá
+  subjectId: string; // id môn trong cấu hình đánh giá, hoặc "viec-khac" (họp, việc khác)
   room?: string;
-  /** Ghi chú ngắn, ví dụ "Chào cờ", "Sinh hoạt lớp" */
+  /** Ghi chú ngắn, ví dụ "Chào cờ", "Sinh hoạt lớp"; với "viec-khac" là tên việc */
   note?: string;
+  /** Tuần học đầu tiên (1..) có tiết này */
+  fromWeek: number;
+  /** Tuần học cuối cùng (gồm). Thiếu = lặp hằng tuần đến hết năm học */
+  toWeek?: number;
 }
 
 export interface CommentRecord {
@@ -162,9 +179,176 @@ export interface LessonPlanRecord {
   title: string;
   week: number;
   periods: LessonPeriodPlan[];
+  /** Học liệu (thư viện) đã gắn vào giáo án. Thiếu = chưa gắn. */
+  resourceIds?: string[];
   status: LessonPlanStatus;
   taughtAt?: string; // ISO datetime
   createdAt: string;
+  updatedAt: string;
+  isSample?: boolean;
+}
+
+export type HomeroomNoteKind = "meeting" | "incident" | "other";
+
+/** Ghi chép công tác chủ nhiệm (họp phụ huynh, sự việc, khác). In vào Sổ chủ nhiệm. */
+export interface HomeroomNoteRecord {
+  id: string; // "hn-…"
+  classId: string;
+  date: string; // YYYY-MM-DD
+  kind: HomeroomNoteKind;
+  /** Học sinh liên quan (không bắt buộc) */
+  studentId?: string;
+  text: string;
+  createdAt: string;
+  isSample?: boolean;
+}
+
+/** Kết quả một môn của một học sinh trong một kỳ. Mọi trường đều không bắt buộc. */
+export interface SubjectResult {
+  /** Mã mức (T/H/C theo cấu hình đánh giá) */
+  level?: string;
+  /** Điểm kiểm tra định kỳ, số nguyên 0–10 (theo cấu hình), chỉ ở kỳ/môn có KTĐK */
+  score?: number;
+  comment?: string;
+}
+
+/**
+ * Kết quả đánh giá của MỘT học sinh trong MỘT kỳ (id = `${studentId}_${periodId}`).
+ * Không bao giờ chứa điểm trung bình hay thứ hạng (QĐ 16).
+ */
+export interface ResultRecord {
+  id: string;
+  classId: string;
+  studentId: string;
+  periodId: string; // "gk1" | "ck1" | "gk2" | "cn" (cấu hình đánh giá)
+  /** id môn → kết quả */
+  subjects: Record<string, SubjectResult>;
+  /** Phẩm chất: tên phẩm chất → mã mức (T/Đ/C) */
+  qualities: Record<string, string>;
+  /** Năng lực chung + đặc thù: tên năng lực → mã mức */
+  competencies: Record<string, string>;
+  /** Hoàn thành chương trình tiểu học (chỉ kỳ cuối năm). Thiếu = giáo viên chưa chọn. */
+  completion?: "yes" | "no";
+  completionNote?: string;
+  updatedAt: string;
+  isSample?: boolean;
+}
+
+/** Học sinh được miễn một môn (kế hoạch giáo dục cá nhân): áp dụng cho mọi kỳ. id = `${studentId}_${subjectId}`. */
+export interface ExemptionRecord {
+  id: string;
+  classId: string;
+  studentId: string;
+  subjectId: string;
+  note?: string;
+  createdAt: string;
+  isSample?: boolean;
+}
+
+export type ResourceSource = "link" | "file" | "note";
+
+/** Thông tin tệp đính kèm (nội dung tệp lưu riêng ở bảng resourceFiles, không nằm trong file sao lưu). */
+export interface ResourceFileMeta {
+  name: string;
+  size: number; // byte
+  mime: string;
+}
+
+/** Một học liệu trong thư viện của giáo viên: link, ghi chú hoặc tệp nhỏ lưu trên máy. */
+export interface ResourceRecord {
+  id: string; // "hl-…"
+  title: string;
+  kind: string; // id trong RESOURCE_KINDS
+  source: ResourceSource;
+  /** source = link: đường link http(s) */
+  url?: string;
+  /** source = note: nội dung ghi chú (văn bản thuần) */
+  note?: string;
+  /** source = file */
+  file?: ResourceFileMeta;
+  /** id môn trong cấu hình đánh giá, hoặc "khac" */
+  subjectId: string;
+  week?: number;
+  /** Bài trong dữ liệu chương trình (không bắt buộc) */
+  lessonId?: string;
+  createdAt: string;
+  updatedAt: string;
+  isSample?: boolean;
+}
+
+/** Nội dung tệp học liệu (id = id học liệu). Lưu riêng, không nằm trong sao lưu JSON. */
+export interface ResourceFileRecord {
+  id: string;
+  name: string;
+  mime: string;
+  size: number;
+  data: ArrayBuffer;
+}
+
+export type HomeworkLevelCode = "tot" | "dat" | "luyen";
+export type AssignmentStatus = "draft" | "assigned";
+
+/** Bài tập giáo viên giao cho lớp. Học sinh không làm bài trên app: đây là việc của giáo viên (giao, thu, chấm). */
+export interface AssignmentRecord {
+  id: string; // "bt-…"
+  classId: string;
+  title: string;
+  subjectId: string;
+  description?: string;
+  status: AssignmentStatus;
+  /** Ngày giao, YYYY-MM-DD */
+  assignedAt: string;
+  /** Hạn thu, YYYY-MM-DD */
+  dueDate: string;
+  /** Giáo viên đã thu bài sớm (trước hạn) */
+  collectedAt?: string;
+  /** Giáo viên đánh dấu đã chấm xong */
+  doneAt?: string;
+  /** Giáo án nguồn (nếu giao từ giáo án) và tên bài lúc giao, để vẫn hiện khi giáo án bị xoá */
+  lessonPlanId?: string;
+  lessonTitle?: string;
+  /** Học liệu đính kèm (phiếu) */
+  resourceId?: string;
+  createdAt: string;
+  updatedAt: string;
+  isSample?: boolean;
+}
+
+/**
+ * Kết quả chấm của MỘT học sinh cho MỘT bài tập (id = `${assignmentId}_${studentId}`).
+ * Chỉ có mức (Tốt/Đạt/Luyện thêm) và nhận xét ngắn, không điểm số, không thứ hạng.
+ */
+export interface SubmissionRecord {
+  id: string;
+  assignmentId: string;
+  classId: string;
+  studentId: string;
+  level?: HomeworkLevelCode;
+  comment?: string;
+  notSubmitted?: boolean;
+  updatedAt: string;
+  isSample?: boolean;
+}
+
+export type HandoverStatus = "todo" | "doing" | "done";
+
+/**
+ * Phiếu bàn giao MỘT học sinh lên lớp 6 (id = id học sinh). Là tiến độ và nội dung do giáo viên soạn:
+ * ô môn được điền sẵn từ Sổ theo dõi lúc tạo rồi giáo viên sửa tự do; không có điểm trung bình, không xếp hạng.
+ */
+export interface HandoverRecord {
+  id: string; // = studentId
+  classId: string;
+  studentId: string;
+  status: HandoverStatus;
+  /** id môn (toan, tieng-viet, ngoai-ngu-1) → mức, điểm KTĐK, nhận xét ngắn */
+  subjects: Record<string, SubjectResult>;
+  /** id môn → kỳ đánh giá của Sổ theo dõi dùng để điền sẵn (để ghi nguồn khi in) */
+  basedOn?: Record<string, string>;
+  /** Phẩm chất – năng lực nổi trội */
+  strengths: string;
+  /** Ghi chú thêm cho giáo viên lớp 6 */
+  note: string;
   updatedAt: string;
   isSample?: boolean;
 }
@@ -180,6 +364,13 @@ export interface AppData {
   schedule: ScheduleSlot[];
   comments: CommentRecord[];
   lessonPlans: LessonPlanRecord[];
+  homeroomNotes: HomeroomNoteRecord[];
+  results: ResultRecord[];
+  exemptions: ExemptionRecord[];
+  resources: ResourceRecord[];
+  assignments: AssignmentRecord[];
+  submissions: SubmissionRecord[];
+  handovers: HandoverRecord[];
 }
 
 export function fullNameOf(s: Pick<StudentRecord, "familyName" | "middleName" | "givenName">): string {

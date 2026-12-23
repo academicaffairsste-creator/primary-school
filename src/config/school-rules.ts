@@ -15,6 +15,11 @@ export const SCHOOL_RULES = {
   maxClassSizeLimits: { min: 1, max: 35 },
   maxClassSizeSource: "Khoản 3 Điều 16 Điều lệ trường (TT15/2026): tối đa 35 học sinh/lớp; UBND tỉnh có thể quy định thấp hơn.",
   /**
+   * Số tuần thực học mỗi học kỳ (khung kế hoạch năm học: 35 tuần = 18 + 17). Dùng để chia khoảng
+   * "Học kỳ 1 / Học kỳ 2" khi in Sổ chủ nhiệm và báo cáo học sinh. Cần đối chiếu kế hoạch năm học của địa phương.
+   */
+  semesterWeeks: { 1: 18, 2: 17 },
+  /**
    * Khoản 2 Điều 22: không so sánh học sinh này với học sinh khác.
    * → App không có bảng xếp hạng / "top học sinh"; thống kê chỉ tổng hợp theo mức.
    */

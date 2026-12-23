@@ -37,6 +37,7 @@ export function DataSection() {
   const [usage, setUsage] = useState<number | null>(null);
 
   const data = state.data;
+  const fileResourceCount = data?.resources.filter((r) => r.source === "file").length ?? 0;
   const lastBackup = data?.meta?.lastBackupAt ? new Date(data.meta.lastBackupAt) : null;
   const now = useNow();
   const days = lastBackup && now ? Math.max(0, daysBetween(lastBackup, now)) : null;
@@ -79,7 +80,7 @@ export function DataSection() {
       setRestore({ step: "closed" });
       toast(
         "success",
-        `Đã khôi phục từ file: ${r.classes} lớp · ${r.students} học sinh · ${r.attendance} bản điểm danh · ${r.comments} nhận xét${r.isSample ? " (dữ liệu mẫu)" : ""}.`,
+        `Đã khôi phục từ file: ${r.classes} lớp · ${r.students} học sinh · ${r.attendance} bản điểm danh · ${r.comments} nhận xét · ${r.lessonPlans} giáo án · ${r.resources} học liệu · ${r.assignments} bài tập${r.isSample ? " (dữ liệu mẫu)" : ""}.`,
       );
     } catch (e) {
       // restoreBackup chạy trong 1 transaction: lỗi → không có gì được ghi, dữ liệu cũ còn nguyên.
@@ -152,13 +153,21 @@ export function DataSection() {
       <p className="mt-2 text-caption text-ink-500">
         File sao lưu dạng JSON, tên “sprout-saoluu-năm-tháng-ngày.json”. {usage !== null && <>Dung lượng trình duyệt đang dùng: {formatBytes(usage)}.</>}
       </p>
+      {fileResourceCount > 0 && (
+        <p className="mt-2 flex items-start gap-2 rounded-lg bg-warning-50 p-3 text-body-sm text-ink-900">
+          <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning-700" aria-hidden />
+          <span>
+            Thư viện có {fileResourceCount} học liệu dạng tệp tải lên. File sao lưu chỉ ghi tên và thông tin của chúng, <b>không chứa nội dung tệp</b> (để file nhỏ và nhanh). Muốn chuyển sang máy khác, cô/thầy chép riêng các tệp gốc hoặc dán link Google Drive thay vì tải lên.
+          </span>
+        </p>
+      )}
 
       <div className="mt-6 rounded-xl border-2 border-danger-50 p-4">
         <p className="text-caption font-semibold tracking-wide text-danger-700">Vùng cần cẩn thận</p>
         {data?.meta?.isSample && (
           <div className="mt-2">
             <p className="text-body-sm font-semibold text-ink-900">Xoá dữ liệu mẫu / Bắt đầu lớp thật</p>
-            <p className="text-body-sm text-ink-500">Xoá 3 lớp mẫu (5A, 5B, 5C) và toàn bộ học sinh hư cấu, điểm danh, lịch, nhận xét mẫu. Hồ sơ giáo viên và cài đặt được giữ lại.</p>
+            <p className="text-body-sm text-ink-500">Xoá 3 lớp mẫu (5A, 5B, 5C) và toàn bộ học sinh hư cấu, điểm danh, lịch, nhận xét, học liệu và bài tập mẫu. Hồ sơ giáo viên và cài đặt được giữ lại.</p>
             <Button variant="danger-outline" className="mt-2" onClick={() => setClearOpen(true)} disabled={busy !== null}>
               <Trash2 className="size-4" aria-hidden /> Xoá dữ liệu mẫu
             </Button>
@@ -254,9 +263,14 @@ export function DataSection() {
             </p>
             <p className="mt-1">
               Sao lưu ngày {formatDateVN(new Date(restore.summary.exportedAt))} · {restore.summary.classes} lớp · {restore.summary.students} học sinh ·{" "}
-              {restore.summary.attendance} bản điểm danh · {restore.summary.comments} nhận xét
+              {restore.summary.attendance} bản điểm danh · {restore.summary.comments} nhận xét · {restore.summary.lessonPlans} giáo án · {restore.summary.resources} học liệu · {restore.summary.assignments} bài tập
               {restore.summary.isSample && " · dữ liệu mẫu"}
             </p>
+            {restore.summary.fileResources > 0 && (
+              <p className="mt-2 rounded-lg bg-surface-muted p-3 text-ink-900">
+                File có {restore.summary.fileResources} học liệu dạng tệp nhưng không chứa nội dung tệp. Tệp nào đang có sẵn trên máy này (cùng học liệu) được giữ; tệp còn thiếu sẽ hiện nhắc “Chọn lại tệp” ở Thư viện.
+              </p>
+            )}
             <div className="mt-3 flex gap-2 rounded-lg bg-warning-50 p-3 text-warning-700">
               <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
               <div>
@@ -286,7 +300,7 @@ export function DataSection() {
           </>
         }
       >
-        <p>Lớp 5A, 5B, 5C mẫu cùng học sinh, điểm danh, lịch dạy và nhận xét mẫu sẽ bị xoá khỏi máy này. Hồ sơ giáo viên và cài đặt được giữ lại.</p>
+        <p>Lớp 5A, 5B, 5C mẫu cùng học sinh, điểm danh, lịch dạy, nhận xét, học liệu và bài tập mẫu sẽ bị xoá khỏi máy này. Hồ sơ giáo viên và cài đặt được giữ lại.</p>
         <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-2 text-ink-900">
           <input type="checkbox" checked={clearAck} onChange={(e) => setClearAck(e.target.checked)} className="size-5 accent-[#1f7d47]" />
           Tôi đã sao lưu hoặc không cần dữ liệu mẫu nữa

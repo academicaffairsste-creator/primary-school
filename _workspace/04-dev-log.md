@@ -407,3 +407,232 @@ Nguồn: `documents/Điều lệ trường tiểu học 2026 - dành cho giáo v
 - Chưa có tìm kiếm giáo án trong ô tìm kiếm, chưa mẫu giáo án riêng của trường (hỏi người dùng ở README mockup mục 191).
 - Số tiết của bài do GV đặt (SGK chưa có số tiết). Không phát hiện đáp án/nội dung SGK sai.
 - Chưa chạy axe; tương phản dùng đúng cặp màu của design system. Ảnh 500px do headless ép; CDP chỉ chụp bản tĩnh, chưa thử in thật ra máy in.
+
+## Co giãn 16:9 / 16:10
+
+**Thay đổi**
+- `src/components/login/login-screen.tsx`: từ 1024px trở lên, mọi khoảng cách/cỡ chữ/ô nhập/nút co theo chiều cao (`clamp()` + `dvh`): đệm ngoài, chiều cao thanh nav, tiêu đề (min của 5.3dvh và 5.2vw, tối đa 88px), đoạn mô tả, form (ô nhập 44–72px, nút 46–72px), 3 ý nổi bật, thanh số liệu. Thêm hai khoảng đệm `flex` (trước và sau form) để phân bổ khoảng trống ở màn cao. Ở màn thấp (<=830px cao) ẩn dòng phụ của 3 ý nổi bật; <=760px hạ vùng bấm hàng "Ghi nhớ/Quên mật khẩu/Điền demo" xuống 36px. Thanh số liệu chuyển 2x2 dưới 1600px (trước đây 4 cột ở >=1280 làm nhãn gãy 3 dòng). Mobile (<1024) giữ nguyên.
+- `src/components/shell/topbar.tsx`: thanh trên có `max-w-[1440px]` căn giữa khớp vùng nội dung (trước đây lệch ở >=1680); nhóm nút bên phải `nowrap` (ở 1366 các nút "Tự động/Che kết quả/thông báo" bị gãy 2 dòng).
+- `src/components/lesson-plans/editor-page.tsx`: LỖI có sẵn ở >=1536px. `min-[1536px]:grid-cols-3 cột` bị `lg:grid-cols-2 cột` ghi đè (thứ tự CSS), nên nội dung soạn giáo án bị dồn vào cột 300px. Sửa bằng `lg:max-[1535px]:grid-cols-...`.
+- `src/components/lesson-plans/plans-page.tsx`: cùng kiểu lỗi ở lưới gợi ý (`min-[1500px]:grid-cols-4`), sửa tương tự.
+- `src/app/globals.css`: `.class-grid` dùng `auto-fit` thay `auto-fill` để thẻ lớp giãn đầy hàng.
+
+**Đã kiểm (headless Chrome qua CDP, bản build chạy cổng 3303, đăng nhập bằng cách ghi sẵn `sprout.session` vào localStorage, không đổi logic)**
+- Đăng nhập: 1280x720, 1366x768, 1536x864, 1920x1080, 1280x800, 1440x900, 1680x1050, 1920x1200: `scrollHeight == innerHeight` ở cả 8 (không cuộn). Đã mở xem ảnh 1280x720 (vòng đầu), 1366x768 và 1920x1200.
+- Trang chủ, /lop, danh sách HS, điểm danh, /giao-an, soạn giáo án: chụp đủ 8 kích thước, không tràn ngang (scrollWidth == innerWidth) ở tất cả. Đã mở xem: Trang chủ 1366 và 1920; /lop 1920 và 1680; danh sách HS 1536 và 1920; điểm danh 1366 và 1920; /giao-an 1920; soạn giáo án 1280 (720), 1366 và 1920. Cài đặt: chụp 1366 và 1920, chỉ mở xem 1920.
+- Ảnh: `_workspace/06-screens/fit/`. Các ảnh còn lại (kích thước khác) đã chụp, đo tràn ngang, chưa mở xem từng ảnh.
+- Kết quả: `npx tsc --noEmit` sạch; `npm test` 149/149 pass; `npm run lint` 0 lỗi (2 cảnh báo ở `_workspace/03-mockups/mock.js`, ngoài mã app); `npm run build` thành công.
+
+**Hạn chế**
+- Chỉ chụp chế độ ban ngày (giờ chạy là trưa); bố cục ban đêm dùng cùng cấu trúc nên không đổi kích thước, nhưng chưa mở xem ảnh đêm.
+- Ở 1280x720 form rất sát: vùng bấm một số hàng nhỏ 36px (không phải nút chính); nút chính >=46px. Nhãn phụ/ghi chú vẫn dùng caption 12-13px ở màn thấp (chữ "Sắp có" 11px, ghi chú ảnh nền tạm).
+- Mức tối thiểu nội dung 15px chưa áp cho toàn app (token `text-body-sm` = 14px, `caption` = 12px là thiết kế gốc, không đổi).
+- Trang danh sách HS/điểm danh dài nên cuộn dọc là bình thường (chỉ trang đăng nhập yêu cầu vừa một màn hình).
+- Cổng 3000 có tiến trình khác đang chạy (không phải của tôi), không đụng tới.
+
+## 12. Milestone M4 (2026-12-23): Nhập/xuất danh sách, Sổ chủ nhiệm, báo cáo học sinh
+
+### Kết quả kiểm tra (chạy thật)
+| Lệnh | Kết quả |
+|---|---|
+| `npx tsc --noEmit` | Pass |
+| `npm test` | **Pass: 10 file, 222 test** (mới: `roster-io.test.ts` 41, `homeroom-book.test.ts` 28, thêm 4 test sao lưu M4 trong `backup.test.ts`) |
+| `npm run lint` | 0 lỗi; 2 cảnh báo cũ ở `_workspace/03-mockups/mock.js` |
+| `npm run build` | Pass; thêm route `/lop/[maLop]/nhap-xuat`, `/so-chu-nhiem`, `/hoc-sinh/[maHs]/bao-cao` |
+| Chrome headless (CDP, `next start -p 3304`, đã tắt) | 1280 và 500: không lỗi console, không tràn ngang. Ảnh ở `_workspace/06-screens/m4/` |
+
+### Đã làm
+- **Nhập danh sách** (`/lop/[maLop]/nhap-xuat`, `lib/roster-io.ts`): CSV (UTF-8, hoặc Windows-1258 nếu không phải UTF-8) và **dán từ Excel** (tự đoán dấu , ; TAB). 4 bước: chọn file, ghép cột (tự đoán; mã định danh/CCCD, địa chỉ, dân tộc luôn "Không nhập"), xem trước (lỗi từng dòng: thiếu tên, tên 1 từ, ngày sinh không có thật/tương lai, giới tính, tổ 1-4, SĐT; trùng tên+ngày sinh trong file; trùng tên trong lớp; sửa tại chỗ hoặc "Bỏ qua dòng"), nhập. Khớp em đã có theo tên (bỏ dấu) + ngày sinh; mặc định chỉ điền ô trống, hoặc ghi đè (ô trống trong file không bao giờ xoá). Không xoá ai; em chuyển đi chỉ khớp để không nhân đôi. Cảnh báo sĩ số theo `school-rules` (không chặn, hỏi lại "Vẫn nhập"). Nhập trong MỘT giao dịch IndexedDB; **hoàn tác** trong 10 phút khi còn ở trang. SĐT trong bản xem trước che theo "Che kết quả". Tải file mẫu.
+- **Xuất danh sách**: CSV UTF-8 có BOM, CRLF, chọn cột (mặc định không có SĐT), gồm/không gồm em đã chuyển đi, chống công thức Excel (ô bắt đầu = + - @ thêm dấu nháy), SĐT ghi dạng "0912 345 678" để Excel không làm rơi số 0.
+- **Sổ chủ nhiệm** (`/lop/[maLop]/so-chu-nhiem`, `lib/homeroom-book.ts`): chọn HK1/HK2/cả năm/từ-đến, bật/tắt 8 mục, chế độ SĐT (đầy đủ/che 3 số giữa/không in), xem trước A4, in bằng hộp in trình duyệt (CSS in riêng, đánh số "Trang x / y" ở lề dưới bằng `@page` có tên; trình duyệt cũ chưa hỗ trợ thì bỏ qua). Mục: bìa, thông tin lớp, danh sách (em chuyển đi nằm cuối, ghi "Đã chuyển đi ngày"), biến động sĩ số, điểm danh theo tháng (có phép/không phép, muộn không tính vắng, chỉ tính khi em còn trong lớp), ghi chép chủ nhiệm, nhận xét theo ngày (mặc định tắt), tổng hợp kết quả ("Chưa có dữ liệu" tới M5). Không xếp hạng/điểm trung bình. Che kết quả bật thì SĐT, nhận xét, ghi chép "Sự việc"/có tên em in thành "•••".
+- **Ghi chép công tác chủ nhiệm** (tab thứ hai): thêm/sửa/xoá (có hoàn tác), lọc theo loại, gắn học sinh (không bắt buộc). Dữ liệu mới: bảng `homeroomNotes`, `SCHEMA_VERSION` 3, Dexie version 3, validator sao lưu (file cũ không có bảng này vẫn khôi phục được), đối chiếu số lượng khi khôi phục, xoá dữ liệu mẫu xoá cả ghi chép. Xoá học sinh gỡ liên kết ghi chép và hoàn tác gắn lại.
+- **Báo cáo một học sinh** (`.../hoc-sinh/[maHs]/bao-cao`): chỉ dữ liệu của riêng em (thông tin, đi học theo tháng kèm ngày vắng/muộn, nhận xét), chọn khoảng, bật/tắt mục, SĐT mặc định che 3 số giữa, chỗ ký phụ huynh + GVCN.
+- **Cài đặt > Trường**: ô "Tên trường", "Phòng GD&ĐT" (`SettingsRecord.schoolName/districtOffice`, tối đa 120 ký tự, có trong validator). Đầu tờ in của giáo án, Sổ chủ nhiệm, báo cáo HS đọc từ đây (viết hoa tự động); để trống thì in "[Tên trường]" kèm nhắc.
+- Bỏ nhãn "Sắp có": menu "Thêm" ở danh sách lớp (Nhập từ file, Xuất danh sách, Sổ chủ nhiệm: chỉ hiện ở lớp chủ nhiệm) và "Báo cáo học sinh (in / PDF)" ở hồ sơ. Mục "Báo cáo" ở sidebar vẫn "Sắp có" (báo cáo tổng hợp không nằm trong M4). `CURRENT_MILESTONE` = M4. Seed: 4 ghi chép chủ nhiệm mẫu.
+
+### Điểm lệch so với mockup/spec
+1. **Không đọc .xlsx/.xls**: không thêm thư viện. Lý do: thư viện đọc Excel nặng, thêm bề mặt phụ thuộc cho dữ liệu học sinh; thay bằng CSV + dán từ Excel (chọn ô, Ctrl+C, dán). Chọn file Excel sẽ báo cách làm. Xuất cũng chỉ CSV (mở bằng Excel, Lưu thành .xlsx).
+2. Dòng đầu file xuất dùng tên cột tiếng Việt ("Họ và tên", "Ngày sinh"…) thay vì `ho_ten`; file nhập lại vẫn được đoán đúng cột (có test khứ hồi).
+3. Hoàn tác nhập: 10 phút VÀ khi còn ở trang (không theo dõi "sửa dữ liệu khác").
+4. Bật/tắt mục Sổ chủ nhiệm đặt ngay trên trang (không lưu), chưa đưa vào Cài đặt như spec US-18.
+5. Xem trước chia theo nhóm mục (5 tờ), không đủ "12 trang"; số trang thật do trình duyệt chia khi in.
+6. Học kỳ chia 18 + 17 tuần từ tuần 1 (hằng `SCHOOL_RULES.semesterWeeks`, cần đối chiếu kế hoạch năm học địa phương).
+7. Bản xem trước nhập dùng danh sách thẻ thay bảng (chạy tốt cả 390-1920); báo cáo HS mục Kết quả ghi "Chưa có dữ liệu" tới M5.
+
+### Giới hạn / việc cho người khác
+- Chưa thử in ra máy in thật hay "Lưu PDF" thật (headless chỉ chụp màn hình); số trang lề dưới cần Chrome 131+.
+- File CSV chọn bằng hộp thoại chưa test tự động (đã test bằng dán nội dung và test logic); kéo-thả chưa thử.
+- Máy đã có dữ liệu mẫu cũ không có ghi chép mẫu cho tới khi "Nạp lại dữ liệu mẫu".
+- Nếu người dùng gửi mẫu Sổ chủ nhiệm của trường thì cần chỉnh theo mẫu đó (hiện là mẫu đề xuất).
+
+---
+
+## M5 — Sổ theo dõi kết quả + học bạ số (route `/so-diem`)
+
+**Lệnh:** `npm run dev` · `npm run build` · `npm test` · `npx tsc --noEmit` · `npm run lint`
+
+### Đã làm
+- Màn `/so-diem` (`src/components/gradebook/*`): chọn lớp (nếu có nhiều lớp; lớp bộ môn chỉ thấy môn mình dạy, không có tab phẩm chất/năng lực), 4 tab (Môn học, Phẩm chất, Năng lực chung, Năng lực đặc thù), 4 chip kỳ (Giữa HK1, Cuối HK1, Giữa HK2, Cuối năm). Môn mở sẵn = môn đã có dữ liệu mà còn ô thiếu.
+- Môn học: mức T/H/C (nút 44px, phím T/H/C, bấm lại để bỏ chọn), điểm KTĐK số nguyên 0–10 chỉ ở kỳ/môn có KTĐK (đọc từ cấu hình; nhập "8,5", "11"... báo lỗi, không lưu), nhận xét nhanh không bắt buộc, tự lưu từng ô (dừng gõ 0,7s hoặc rời ô), Miễn (xác nhận, ghi chú tuỳ chọn, giữ dữ liệu cũ), đề chung của Sở (công tắc theo môn × kỳ, chỉ ở kỳ cấu hình cho phép, mặc định trống), thống kê chỉ số lượng (không xếp hạng, sắp STT), "Việc cần bổ sung" + lọc "Chỉ hiện em cần bổ sung", trạng thái trống "Bắt đầu nhập", ô "Hoàn thành chương trình tiểu học" (Có/Chưa, mặc định trống, ghi chú) ở kỳ Cuối năm lớp 5. Điện thoại: nhập từng em (Em trước/Em sau).
+- Phẩm chất/năng lực: ô bấm-để-đổi trống → T → Đ → C → trống; "Đặt cả cột…" (chỉ ô trống, có số ô sẽ đặt); bảng thống kê số lượng.
+- Xuất CSV cho học bạ số (cả lớp / môn đang chọn): UTF-8 BOM, CRLF, chống công thức (`'` trước = + - @), 14 cột, mỗi dòng = HS × nội dung × kỳ.
+- Che kết quả: mức, điểm, nhận xét, thống kê, Có/Chưa hiện "•••", không nhập được; banner có chữ riêng cho Sổ điểm.
+- Nối dữ liệu thật: Sổ chủ nhiệm mục "Tổng hợp kết quả" (chỉ số lượng, em đang học), thẻ "Kết quả" trong Hồ sơ HS, mục kết quả trong Báo cáo HS (theo khoảng HK1/HK2/cả năm). Bỏ nhãn "Sắp có" của Sổ điểm; CURRENT_MILESTONE = M5.
+- Dữ liệu: Dexie v4 thêm bảng `results` (1 bản ghi/HS/kỳ) và `exemptions` (HS × môn); `settings.commonExamKeys`. SCHEMA_VERSION = 4; backup validator kiểm tra tham chiếu/trùng khoá/kiểu; file cũ (v1–v3) thiếu results/exemptions vẫn khôi phục (coi là rỗng). Xoá HS xoá kèm kết quả và hoàn tác trả lại; hoàn tác nhập danh sách dọn kết quả của em vừa thêm (không để bản ghi mồ côi).
+- Cấu hình `tt27-tt89-lop5.json` thêm `commonExam`, `completion`, `exemptLabel`. Logic ở `src/lib/assessment.ts` (không hard-code số/quy tắc).
+- Seed mẫu hư cấu: giữa HK1 cho 5A (mọi môn có mức, Toán/Tiếng Việt có điểm), 1 em Miễn Ngoại ngữ 1, vài ô cố ý để trống (Toán: 1 em thiếu mức+điểm, 1 em thiếu điểm; 1 ô phẩm chất, 1 ô năng lực), Khoa học cho 5B/5C. Cuối HK1 để trống.
+
+### Kết quả kiểm tra (thật)
+| Lệnh | Kết quả |
+|---|---|
+| `npx tsc --noEmit` | Pass |
+| `npm test` | 11 file, 268 test pass (mới: `src/lib/assessment.test.ts`, 46 test: điểm hợp lệ/lẻ, kỳ nào có KTĐK, patch + từ chối dữ liệu sai, Miễn, đếm thống kê, thiếu dữ liệu, đề chung, HTCT, tổng hợp Sổ chủ nhiệm, CSV, repository, sao lưu/khôi phục + file cũ + file sai) |
+| `npm run lint` | 0 lỗi; 2 cảnh báo cũ ở `_workspace/03-mockups/mock.js` |
+| `npm run build` | Pass (route `/so-diem`) |
+| Chrome headless (CDP, `next start -p 3305`, đã tắt) | 1280 và 500: không lỗi console, không tràn ngang. Ảnh ở `_workspace/06-screens/m5/` |
+
+### Điểm lệch so với mockup/spec
+1. Đề chung của Sở: công tắc nằm ngay trên màn Sổ điểm (mockup trỏ sang Cài đặt #de-chung); lưu trong `settings.commonExamKeys`. Lý do: GV đánh dấu đúng lúc nhập, ít bước hơn.
+2. Thẻ phân bố điểm và chế độ "Cả năm" không làm (E21).
+3. HTCT hiện thành thẻ riêng dưới bảng môn ở kỳ Cuối năm (mockup vẽ thay bảng).
+4. Miễn áp cho mọi kỳ của môn (theo spec "HS × môn"), không theo từng kỳ.
+5. Tablet/desktop < 1536px: cột thống kê rơi xuống dưới bảng để bảng đủ rộng.
+6. "Đặt cả cột" dùng hộp thoại chọn cột + mức (mockup chỉ vẽ menu).
+
+### Hạn chế / ghi lại
+- Quy định TT27/TT89 vẫn "bản tạm, cần đối chiếu văn bản gốc" (kỳ có KTĐK từng môn, danh sách phẩm chất/năng lực, kỳ dùng đề chung đều trong JSON cấu hình).
+- Em đã chuyển đi không hiện trong sổ/CSV/tổng hợp (hồ sơ cũ vẫn giữ dữ liệu đã nhập).
+- Khoá phẩm chất/năng lực lưu theo tên; đổi tên trong cấu hình sau này sẽ làm dữ liệu cũ không hiện (cần bước chuyển).
+- Chưa có test component UI; chưa kiểm axe/trình đọc màn hình; ảnh 500px do headless ép (CSS 390 theo cùng breakpoint). Định dạng CSV là định dạng chung, chưa theo phần mềm học bạ số cụ thể.
+- Không sửa nội dung SGK/đáp án nào.
+
+---
+
+## M6 — Lịch dạy (route `/lich-day`)
+
+**Lệnh:** `npm run dev` · `npm run build` · `npm test` · `npx tsc --noEmit` · `npm run lint`
+
+### Đã làm
+- Màn `/lich-day` (`src/components/schedule/*`, logic thuần `src/lib/schedule.ts`):
+  - Lưới tuần Thứ Hai–Thứ Sáu × các tiết (số hàng và giờ tiết lấy từ `settings.periodTimes`, độ dài tiết `periodMinutes`; tiêu đề BUỔI SÁNG/BUỔI CHIỀU tính từ giờ >= 12:00). Đổi tuần ‹ ›, "Tuần này", `?tuan=N` mở thẳng một tuần (nút "Mở Lịch dạy" ở soạn giáo án dùng).
+  - Màu theo môn luôn kèm tên môn bằng chữ; "Hôm nay" (cột có viền + chữ), "Đang diễn ra" (viền 3px + chip chữ), tiết đã qua: nền xám đặc `surface-muted`, không dùng opacity, chữ "Đã qua" kèm dấu tick; chỉ báo "Chưa gắn giáo án".
+  - Thêm / sửa / xoá tiết (môn, lớp, phòng, ghi chú, lặp hằng tuần); loại "Họp, việc khác" không cần lớp (tên việc bắt buộc); tiết HĐTN có ghi chú ("Chào cờ", "Sinh hoạt lớp") hiện theo ghi chú.
+  - Tiết lặp: khi sửa/xoá chọn "Chỉ tuần N" hoặc "Từ tuần N trở đi" (tách tiết lặp thành đoạn trước / riêng tuần này / đoạn sau). Kiểm tra xung đột ô (cùng thứ, tiết, tuần giao nhau) và báo rõ tiết nào đang chiếm. Mọi thao tác có "Hoàn tác" (toast).
+  - Gắn giáo án vào tiết (lấy từ bảng giáo án M3: cùng lớp, môn, tuần, tiết của bài chưa gắn nơi khác); "Mở giáo án" từ hộp thoại; "Soạn giáo án mới cho tiết này" (chọn bài SGK trong tuần chưa soạn, hoặc tự nhập tên bài) tạo giáo án, gắn sẵn tiết rồi mở trang soạn. Tiết đã gắn ở trang soạn giáo án hiện ngược lên lịch (không có dữ liệu trùng: lịch đọc `lessonPlans[].periods[].slot`).
+  - "Việc cần làm tuần này" (tiết chưa gắn giáo án theo môn + lớp, và số đã gắn/tổng), chú thích màu, "Chép lịch tuần N sang tuần N+1" (chỉ chép tiết riêng của tuần, không đè ô đã có; tiết lặp tự có sẵn). Tuần trống có màn "Chép lịch tuần trước sang / Thêm tiết đầu tiên".
+  - Điện thoại (< 768px): xem theo ngày (5 nút ngày, mặc định hôm nay), mỗi tiết một thẻ; hộp thoại thành bottom sheet.
+- Dữ liệu: **không thêm bảng mới**, mở rộng bảng `schedule` hiện có: `ScheduleSlot.fromWeek` (bắt buộc), `toWeek?`, `classId?` (họp/việc khác không thuộc lớp). Dexie **version 5** thêm chỉ mục `fromWeek` + nâng cấp: tiết cũ được gán `fromWeek = 1` (lặp hằng tuần). `SCHEMA_VERSION` = 5. Repository thêm `applyScheduleChange(change, plans?)` (thêm/sửa/xoá tiết + cập nhật tham chiếu giáo án trong MỘT giao dịch; lớp không tồn tại → không ghi gì).
+- Sao lưu/khôi phục: validator kiểm `fromWeek` (1–60), `toWeek >= fromWeek`, `classId` (nếu có) phải tồn tại; **file cũ không có `fromWeek` vẫn khôi phục** (chuẩn hoá thành 1). Test có file cũ thật.
+- Seed mẫu: tiết có `fromWeek: 1`, thêm "Họp tổ chuyên môn" (Thứ Sáu tiết 7, Phòng họp, không lớp).
+- Trang chủ: thẻ "Lịch dạy hôm nay" lấy từ lịch thật theo tuần hiện tại (tiết lặp + tiết riêng của tuần, tiết họp không thuộc lớp), tên bài = giáo án đã gắn (bỏ gợi ý SGK "ước lượng"), thêm "Chưa gắn giáo án" cho tiết thiếu; bỏ nhãn "Sắp có" ở "Xem tất cả". `todaySchedule` trước tuần 1 không có tiết.
+- Thẻ lớp (`/lop`): tiến độ chương trình dùng số bài **"Đã dạy" thật** (`programProgress`, cùng số với trang Giáo án) thay cho ước tính theo tuần; số tiết/tuần của lớp bộ môn chỉ đếm tiết đang có hiệu lực ở tuần hiện tại. Với dữ liệu mẫu số vẫn là 73/173 (42%) vì giáo án mẫu "đã dạy" được dựng khớp ước tính.
+- Bỏ nhãn "Sắp có" của Lịch dạy (`nav.ts`), `CURRENT_MILESTONE` = M6, sửa chữ "sẽ có ở bản sau" ở trang soạn giáo án. `Switch` (dùng chung) cỡ chữ gợi ý 14px → 15px.
+
+### Kết quả kiểm tra (chạy thật)
+| Lệnh | Kết quả |
+|---|---|
+| `npx tsc --noEmit` | Pass |
+| `npm test` | **Pass: 13 file, 305 test** (mới: `schedule.test.ts` 30 test, `db/schedule-repo.test.ts` 6 test, +1 test Trang chủ) |
+| `npm run lint` | 0 lỗi; 2 cảnh báo cũ ở `_workspace/03-mockups/mock.js` |
+| `npm run build` | Pass (route `/lich-day`) |
+| Chrome headless (CDP, `next start -p 3306`, đã tắt) | 1280 và 500: không lỗi console, không tràn ngang. Chạy thật các luồng: thêm tiết lặp rồi hoàn tác, sửa "Chỉ tuần này" (tuần sau giữ nguyên), xung đột ô, chép tuần, soạn giáo án mới từ tiết (mở trang soạn, tiết đã gắn trên lịch), xoá chỉ tuần này, thêm tiết họp không lớp. Ảnh ở `_workspace/06-screens/m6/` |
+
+Test logic: tính tuần từ ngày (tuần 13 = 30/11–04/12, Chủ nhật, trước tuần 1, sau tuần 35), lặp tuần (mở/giới hạn, dữ liệu cũ thiếu `fromWeek`), xung đột (kể cả tiết lặp va tiết tương lai), sửa/xoá "chỉ tuần này"/"từ tuần này" (đầu, giữa, cuối khoảng) + hoàn tác trả đúng như cũ, trạng thái đã qua/đang diễn ra (ranh giới đúng phút, hôm trước/sau, tuần trước/sau, giờ chiều), chép tuần, gắn/đổi/bỏ gắn giáo án và từ chối giáo án khác lớp/môn/tuần, gỡ tham chiếu mồ côi, việc cần làm, nâng cấp Dexie 4→5, giao dịch ghi lịch + giáo án, sao lưu/khôi phục (cả file cũ và file sai).
+
+Tương phản đo thật (công thức WCAG, màu token): tiết đã qua tên môn/lớp ink-900 trên xám đặc 15,5:1, "Đã qua" ink-700 8,4:1; tên môn trên ô màu: Toán 5,72, Tiếng Việt 7,29, Khoa học 5,60, Mĩ thuật 6,00, HĐTN 4,54, Họp 5,85; chữ lớp/bài ink-900 trên mọi nền màu >= 14,06; "Đang diễn ra" trắng/brand-600 5,14; tiêu đề cột hôm nay 8,22. Tối thiểu 4,54:1. Đo cỡ chữ trên trang thật (DOM): không chữ nào dưới 15px trong vùng lịch và hộp thoại (còn lại 14px là dải "Bạn đang xem dữ liệu mẫu" của khung app, không thuộc M6); không nút/ô nhập nào dưới 44px.
+
+### Điểm lệch so với mockup/spec
+1. **Không có bảng Dexie mới**: dùng lại `schedule` (thêm trường + chỉ mục + nâng cấp). Lý do: tiết lặp/tiết riêng cùng một khái niệm, tách bảng sẽ phải đồng bộ hai nơi; vẫn là version 5 và `SCHEMA_VERSION` 5 như yêu cầu.
+2. Chữ ô tiết 15px (mockup 13px) theo yêu cầu chất lượng; vì vậy ô cao hơn mockup, trang Lịch dạy ở 1280x720 phải cuộn dọc (cao khoảng 1680px kể cả 3 thẻ phụ). Không ép vừa một màn hình.
+3. Thẻ phụ (Việc cần làm, Màu theo môn, Lịch lặp lại) nằm DƯỚI lưới ở màn < 1536px, bên phải từ 1536px (như mockup rail-below).
+4. Nút "Soạn giáo án" ở "Việc cần làm" mở trang Giáo án chung (chưa lọc theo tuần/môn); soạn riêng từng tiết dùng hộp thoại của tiết.
+5. Lặp hằng tuần: không có ngày kết thúc do người dùng đặt (mặc định đến hết năm học); muốn dừng thì dùng "Xoá, từ tuần N trở đi".
+6. Cài đặt năm học (ngày bắt đầu tuần 1, giờ tiết, ngưỡng vắng) **vẫn chưa sửa được**: spec cũ gắn với M6 nhưng không nằm trong yêu cầu lần này. Đã bỏ cờ `schoolYearSettings` trong `milestones.ts` và sửa chữ ở Cài đặt thành "chưa sửa được trong bản này". Cần người dùng quyết định có làm không.
+
+### Hạn chế / ghi lại
+- Không có kéo-thả tiết, không đổi thứ/tiết của tiết đã có (xoá rồi thêm lại); không có tiết thứ Bảy/Chủ nhật.
+- Tiết lặp "chỉ một lần trong nhiều tuần" (ví dụ 2 tuần một lần) chưa có; dùng "Chép sang tuần sau".
+- Chép tuần không chép giáo án đã gắn (giáo án thuộc từng tuần).
+- Đổi lớp/môn của tiết thì giáo án đã gắn ở các tuần bị ảnh hưởng được bỏ gắn (giáo án vẫn còn).
+- Giáo án mẫu của tuần hiện tại chỉ gắn cho lớp 5A và Khoa học 5B; các tiết còn lại hiện "Chưa gắn giáo án" là đúng thiết kế.
+- Máy đã có dữ liệu mẫu cũ: sau nâng cấp tiết cũ vẫn dùng được nhưng không có "Họp tổ chuyên môn" mẫu cho tới khi "Nạp lại dữ liệu mẫu".
+- Chưa chạy axe/đọc màn hình; chưa có test component UI; chưa thử ban đêm (chỉ chụp ngày). Không phát hiện nội dung SGK/đáp án sai.
+
+---
+
+## M7 — Thư viện học liệu (`/hoc-lieu`), Bài tập (`/bai-tap`), Cài đặt năm học
+
+**Lệnh:** `npm run dev` · `npm run build` · `npm test` · `npx tsc --noEmit` · `npm run lint`
+
+### Kết quả kiểm tra (chạy thật)
+| Lệnh | Kết quả |
+|---|---|
+| `npx tsc --noEmit` | Pass |
+| `npm test` | **17 file, 365 test pass** (mới: `resources.test.ts`, `assignments.test.ts`, `school-year.test.ts`, `db/m7-repo.test.ts`; sửa fixture `backup.test.ts`) |
+| `npm run lint` | 0 lỗi; 2 cảnh báo cũ ở `_workspace/03-mockups/mock.js` |
+| `npm run build` | Pass (route `/hoc-lieu`, `/bai-tap`) |
+| Chrome headless (CDP, `next start -p 3307`, đã tắt) | 1280 và 500: không lỗi console, không tràn ngang. Chạy thật: thêm link (link `javascript:` bị từ chối), tải tệp (6 MB và .exe bị từ chối, PDF nhỏ được lưu), chấm nhanh, "Đặt Đạt cho em chưa chấm", che kết quả, tạo bài từ giáo án, đổi ngày tuần 1 (Thứ Ba bị từ chối, Thứ Hai lưu và tuần hiện tại 16 → 15). Ảnh: `_workspace/06-screens/m7/` |
+
+### Đã làm
+- **Thư viện**: học liệu = link (http/https), ghi chú, hoặc tệp nhỏ. Lọc theo loại (chip có số), môn, tuần; tìm không dấu (tên, ghi chú, tên tệp, tên miền, môn, loại). Thẻ có khung ảnh giữ chỗ có nhãn P8/P9/P10. Mở (link mở thẻ mới `noopener`, chỉ khi bấm), Xem/Tải tệp, Đọc ghi chú, Gắn vào giáo án (bật/tắt từng giáo án, lưu ngay), Giao bài, Sửa, Xoá có Hoàn tác. Trạng thái tải/rỗng/không khớp/lỗi. Nhắc link trùng.
+- **Tệp**: lưu trong IndexedDB (bảng `resourceFiles`), tối đa 5 MB/tệp, 50 MB tổng, chỉ nhận PDF/Word/PowerPoint/Excel/txt/ảnh (không html/svg/exe). Không tải lên dịch vụ nào. Giao diện và Cài đặt ghi rõ giới hạn.
+- **Gắn vào giáo án**: thẻ "Học liệu" ở soạn giáo án (đã gắn + Mở/Gỡ, gợi ý cùng bài/cùng tuần chỉ từ thư viện của GV, nút "Gắn học liệu" mở bộ chọn có tìm). `LessonPlanRecord.resourceIds`.
+- **Bài tập**: tab Cần chấm / Đã giao / Đã chấm / Nháp. Đến hạn thu hoặc "Đánh dấu đã thu" thì sang Cần chấm (không chữ "quá hạn"). Tạo/sửa (tên, lớp, môn, ngày giao, hạn thu, giáo án, học liệu, ghi chú), Lưu nháp / Đánh dấu đã giao, xoá + hoàn tác kèm kết quả chấm. **Chấm nhanh** (`/bai-tap?cham=mã`): mức Tốt/Đạt/Luyện thêm, nhận xét ≤200 ký tự, "Chưa nộp", "Đặt Đạt cho em chưa chấm" (không ghi đè), lọc "chỉ em chưa chấm", tự lưu từng dòng, "Đánh dấu đã chấm xong". Không điểm số, không xếp hạng. Che kết quả: mức và nhận xét hiện "•••", không chấm được. "Giao bài tập từ giáo án" (soạn giáo án) và "Giao bài" (thư viện) mở sẵn hộp tạo bài với tên bài, môn, phiếu. Trang chủ: thẻ "Bài chờ chấm" và "Bài tập cần chấm" dùng dữ liệu thật (bỏ số mẫu tĩnh).
+- **Cài đặt năm học** (`school-year-form.tsx`, logic `lib/school-year.ts`, `repo.saveSchoolYear`): sửa ngày bắt đầu tuần 1 (phải Thứ Hai, đúng năm của năm học; ngoài tháng 8–giữa tháng 10 chỉ cảnh báo), giờ từng tiết (1–10 tiết, tiết sau phải bắt đầu sau khi tiết trước kết thúc), thời lượng 15–120 phút, ngưỡng 1–31. Bỏ tiết đang dùng trong Lịch dạy/giáo án bị chặn. Hiện trước ảnh hưởng (tuần hiện tại đổi từ… sang…, giáo án/lịch dời, điểm danh không đổi) và hỏi xác nhận khi đổi tuần 1. Ghi trong một giao dịch, kiểm tra lại ở repository.
+- **Dữ liệu**: Dexie v6 (bảng `resources`, `assignments`, `submissions`, `resourceFiles`), `SCHEMA_VERSION` 6. Validator sao lưu kiểm tham chiếu (giáo án→học liệu, bài→lớp/giáo án/học liệu, chấm→bài/em/lớp/mức, link phải http(s)); file cũ thiếu 3 bảng mới và `resourceIds` vẫn khôi phục. Xoá học liệu gỡ khỏi giáo án/bài tập và hoàn tác trả lại cả tệp; xoá giáo án gỡ liên kết bài tập (giữ tên bài), hoàn tác nối lại (`restoreLessonPlan`); xoá HS xoá kèm kết quả chấm, hoàn tác trả lại; hoàn tác nhập danh sách dọn kết quả chấm của em mới. "Xoá/Nạp lại dữ liệu mẫu" dọn cả tệp.
+- **Sao lưu và tệp**: `resourceFiles` KHÔNG nằm trong file sao lưu (nặng, và JSON không chứa nhị phân). Cài đặt > Dữ liệu cảnh báo số học liệu dạng tệp; bản xem trước khôi phục cũng báo. Khôi phục giữ tệp đang có của học liệu còn trong file, bỏ tệp mồ côi; học liệu thiếu tệp hiện "Chọn lại tệp".
+- Seed mẫu hư cấu (đều gắn "Mẫu"): 8 học liệu (link `example.com`, phiếu dạng ghi chú, không tệp thật), 6 bài tập đủ 4 tab, kết quả chấm của 5A/5B. Bỏ nhãn "Sắp có" của Thư viện và Bài tập; `CURRENT_MILESTONE` = M7.
+
+### Điểm lệch so với mockup/spec
+1. Phiếu bài tập mẫu là ghi chú, không phải PDF (không có tệp thật để đính kèm).
+2. Thêm tab "Nháp" (mockup chỉ có 3 tab) để "Lưu nháp" có chỗ hiển thị.
+3. Mẫu số tiến độ = số bài đã nộp ("19/34 bài đã chấm · 1 chưa nộp"), mockup ghi /35 cố định.
+4. Chấm nhanh dùng `?cham=mã` trong `/bai-tap` thay vì route riêng.
+5. Lưới học liệu 4 cột từ 1536px (1280 là 3 cột) vì thanh bên 220px.
+6. Loại "Link / Video" đặt tên "Link / Video / khác"; thêm nguồn "Ghi chú" (yêu cầu lần này).
+7. Giờ trong ô giờ tiết dùng ô giờ gốc của trình duyệt (hiện AM/PM theo ngôn ngữ trình duyệt).
+
+### Hạn chế / ghi lại
+- Chưa có tìm kiếm toàn app (ô tìm ở thanh trên vẫn "sẽ có ở bản sau"); chưa xem trước ảnh thật của học liệu (không gọi dịch vụ ngoài).
+- Đổi tên/lớp của lớp không ảnh hưởng bài tập (tham chiếu theo mã). Không có kéo-thả tệp ngoài hộp thoại (có kéo-thả trong hộp "Tải tệp").
+- Mở/tải tệp lưu trong máy dùng Blob URL; chưa thử trên Safari/điện thoại thật; chưa chạy axe/đọc màn hình; chưa có test component UI (chỉ chạy tay qua CDP).
+- Máy đã có dữ liệu mẫu cũ không có học liệu/bài tập mẫu cho tới khi "Nạp lại dữ liệu mẫu".
+- Không phát hiện nội dung SGK/đáp án sai (M7 không soạn nội dung bài học).
+
+---
+
+## M8 — Báo cáo (`/bao-cao`), Bàn giao lên lớp 6 (`/lop/[maLop]/ban-giao`), Tìm kiếm toàn app (`/tim-kiem` + ô ở thanh trên)
+
+**Lệnh:** `npm run dev` · `npm run build` · `npm test` · `npx tsc --noEmit` · `npm run lint`
+
+### Kết quả kiểm tra (chạy thật)
+| Lệnh | Kết quả |
+|---|---|
+| `npx tsc --noEmit` | Pass |
+| `npm test` | **20 file, 422 test pass** (mới: `handover.test.ts` 31, `search.test.ts` 18, `report-summary.test.ts` 8; sửa fixture `backup.test.ts`) |
+| `npm run lint` | 0 lỗi; 2 cảnh báo cũ ở `_workspace/03-mockups/mock.js` |
+| `npm run build` | Pass (route `/bao-cao`, `/tim-kiem`, `/lop/[maLop]/ban-giao`, `/lop/[maLop]/ban-giao/[maHs]`) |
+| Chrome headless (CDP, `next start -p 3308`, đã tắt) | 1280 và 500: không lỗi console, không tràn ngang. Chạy thật: sửa phiếu + tự lưu, "Đánh dấu đã xong", che kết quả (•••, không sửa được), đặt hạn trong Cài đặt rồi thấy nhắc ở chuông Trang chủ, bỏ hạn, tìm bằng bàn phím (↓ ↓ Enter), trang kết quả. Ảnh: `_workspace/06-screens/m8/` |
+
+### Đã làm
+- **Báo cáo**: đúng mockup (6 thẻ lối vào: Giáo án — nút "In tuần N" nếu tuần này có giáo án; Sổ chủ nhiệm; Báo cáo một học sinh có chọn em; Học bạ số → Sổ theo dõi; Phiếu bàn giao; Danh sách lớp). Thêm dải **số liệu cả lớp** (sĩ số, điểm danh tháng, giáo án đã dạy, Sổ theo dõi, bài tập cần chấm, phiếu bàn giao) — chỉ số lượng, không tên em, không xếp hạng; chọn lớp nếu có nhiều lớp. Logic ở `lib/report-summary.ts`.
+- **Bàn giao lên lớp 6**: danh sách phiếu (lọc Chưa soạn/Đang soạn/Đã xong, số lượng, hạn bàn giao, Xuất Excel = CSV, In cả lớp có chọn phạm vi), phiếu từng em (điền sẵn từ kết quả MỚI NHẤT từng môn trong Sổ theo dõi, sửa mọi ô, tự lưu nháp, gợi ý phẩm chất–năng lực mức "Tốt" bấm mới thêm, "Điền lại từ Sổ theo dõi" có Hoàn tác, HTCT chỉ đọc, trạng thái, Em trước/sau, in A4). Bản in ghi **nguồn số liệu** ("Chưa có kết quả cuối năm. Số liệu lấy từ kết quả mới nhất… (Giữa HK1)"). Đầu tờ lấy Tên trường/Phòng GD&ĐT từ Cài đặt. Môn được miễn ghi "Miễn". Em chuyển đi không có phiếu nhưng hồ sơ và phiếu đã có vẫn giữ (QĐ 18). Lối vào: menu "Thêm" của lớp 5 chủ nhiệm, menu "…" hồ sơ học sinh, thẻ ở Báo cáo (không thêm mục nav mới).
+- **Hạn bàn giao**: ô ngày ở Cài đặt > Năm học (`#han-ban-giao`), mặc định trống = không nhắc. Có hạn: Trang chủ/chuông nhắc từ 30 ngày trước hạn nếu còn phiếu chưa xong (`config/handover.ts`).
+- **Tìm kiếm**: ô ở thanh trên (≥2 ký tự, ≤8 dòng, ↑↓ Enter Esc, `/` và Ctrl K) + trang `/tim-kiem?q=` có nhóm Học sinh/Giáo án/Học liệu/Bài tập, nhóm rỗng vẫn hiện, "Tên gần giống". Không dấu, tô sáng phần khớp. Học sinh chỉ khớp theo tên/mã; KHÔNG khớp nhận xét, thẻ, cờ, SĐT, phụ huynh, lý do vắng, kết quả chấm. Đang che: không tìm trong "Điều chỉnh sau bài dạy" của giáo án. Học liệu mở thư viện đã lọc sẵn (`/hoc-lieu?tim=`). Chạy hoàn toàn trên máy.
+- **Phụ huynh**: giữ trang "Sắp có", sửa chữ khớp mockup (tiêu đề, mô tả, nút "Mở danh sách học sinh" + "Về Trang chủ").
+- **Dữ liệu**: Dexie v7 (bảng `handovers`), `SCHEMA_VERSION` 7, `settings.handoverDeadline`; validator sao lưu kiểm tra phiếu (em tồn tại, cùng lớp, id = mã em, trạng thái, mức, điểm) và hạn; file cũ thiếu `handovers` vẫn khôi phục. Xoá học sinh kèm phiếu, hoàn tác trả lại; hoàn tác nhập danh sách dọn phiếu. Seed mẫu: 2 phiếu (Khang đang soạn, Ngọc đã xong), đều gắn "Mẫu". `CURRENT_MILESTONE` = M8; bỏ nhãn "Sắp có" của Báo cáo.
+
+### Điểm lệch so với mockup/spec
+1. Báo cáo thêm dải số liệu cả lớp (mockup chỉ là lối vào; yêu cầu lần này có tổng hợp số liệu).
+2. Mockup ban-giao.html/phiếu lệch nhau về trạng thái của Khang (đã xong / đang soạn); seed theo bản phiếu (Khang đang soạn, Ngọc đã xong).
+3. Nút "Giáo án" ở Báo cáo mở bản in cả tuần của tuần hiện tại (app chưa có in "theo môn").
+4. Mockup nhắc ví dụ hạn 15/07; app KHÔNG điền sẵn hạn nào.
+5. Điểm KTĐK của phiếu có ở mọi môn có bài kiểm tra trong cấu hình (Tiếng Anh có ở cuối kỳ); kỳ không có KTĐK chỉ hiện ghi chú.
+6. Thanh lưu bám đáy ở điện thoại cao 2 dòng (che bớt nội dung phiếu khi cuộn).
+
+### Hạn chế / ghi lại
+- Chưa in thật ra máy in/Lưu PDF thật (headless chỉ chụp màn hình); "In cả lớp" dựng các tờ rồi gọi hộp in, chưa thử 35 tờ trên máy in.
+- Mẫu phiếu là mẫu đề xuất, cần so với mẫu của Phòng/Sở (câu hỏi mở 7). Mốc "30 ngày trước hạn" và "bắt buộc 4 nội dung" lấy từ mockup/US-21, chưa đối chiếu văn bản gốc QĐ 19.
+- Tìm kiếm chưa khớp trong ghi chú chủ nhiệm hay nhận xét học sinh (cố ý, để an toàn khi chiếu). Học liệu không mở thẳng từng thẻ, chỉ lọc theo tên.
+- Chưa test component UI (chạy tay qua CDP); chưa chạy axe/đọc màn hình.
+- Không phát hiện nội dung SGK/đáp án sai (M8 không soạn nội dung bài học).

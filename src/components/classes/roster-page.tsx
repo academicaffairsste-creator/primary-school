@@ -1,5 +1,5 @@
 "use client";
-import { EllipsisVertical, Flag, Plus, Search, SearchX, TriangleAlert, UserCheck, UserPlus, LogOut, FileUp, FileDown, BookOpenCheck, UserRound } from "lucide-react";
+import { EllipsisVertical, Flag, Plus, Search, SearchX, TriangleAlert, UserCheck, UserPlus, LogOut, FileUp, FileDown, BookOpenCheck, GraduationCap, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -12,6 +12,7 @@ import { activeStudents, classSize, filterRoster, groupCounts, isLeft, markOnDat
 import { concernStudents } from "@/lib/dashboard";
 import { schoolWeekNumber, toISODate } from "@/lib/date";
 import { fullNameOf, type StudentRecord } from "@/lib/db/types";
+import { appliesToClass } from "@/lib/handover";
 import { subjectName } from "@/lib/subjects";
 import { AttendanceLegend, Crumbs, NotFoundBlock, PageHead, StudentAvatar, WeekCells, fmtDM, fmtDMY, stateWord, useDataGate } from "./bits";
 import { useStudentActions } from "./student-actions";
@@ -94,9 +95,10 @@ export function RosterPage() {
               triggerClassName="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-200 bg-surface px-5 text-content font-semibold text-ink-900 hover:bg-brand-50"
               width={260}
               items={[
-                { key: "imp", label: "Nhập từ file (sắp có)", icon: <FileUp />, disabled: true, hint: "Có ở bản sau (M4)." },
-                { key: "exp", label: "Xuất danh sách (sắp có)", icon: <FileDown />, disabled: true },
-                { key: "book", label: "Sổ chủ nhiệm (sắp có)", icon: <BookOpenCheck />, disabled: true },
+                { key: "imp", label: "Nhập từ file", icon: <FileUp />, href: `/lop/${cls.id}/nhap-xuat` },
+                { key: "exp", label: "Xuất danh sách", icon: <FileDown />, href: `/lop/${cls.id}/nhap-xuat?tab=xuat` },
+                ...(homeroom ? [{ key: "book", label: "Sổ chủ nhiệm", icon: <BookOpenCheck />, href: `/lop/${cls.id}/so-chu-nhiem` }] : []),
+                ...(appliesToClass(cls) ? [{ key: "handover", label: "Bàn giao lên lớp 6", icon: <GraduationCap />, href: `/lop/${cls.id}/ban-giao` }] : []),
               ]}
             />
             {homeroom && (

@@ -2,7 +2,7 @@
  * Cấu hình đánh giá tập trung (03-design.md mục 4).
  * Mọi cột, mức, kỳ, môn có KTĐK, thang điểm đều đọc từ file JSON đang dùng.
  * Đổi quy định = thay file JSON (hoặc đổi ACTIVE_ASSESSMENT_CONFIG), không sửa màn hình.
- * M1 chỉ tạo cấu hình + kiểu; màn Sổ theo dõi kết quả làm ở M3.
+ * Màn Sổ theo dõi kết quả (M5) đọc mọi con số/quy tắc từ đây; logic ở src/lib/assessment.ts.
  */
 import tt27tt89Lop5 from "./tt27-tt89-lop5.json";
 
@@ -44,6 +44,21 @@ export interface ItemGroup {
 
 export type AssessmentWarningType = "missingTestScore" | "missingLevel";
 
+export interface CommonExamRule {
+  /** Các kỳ có thể dùng đề chung của Sở (id trong periods). */
+  periods: string[];
+  label: string;
+  note: string;
+}
+
+export interface CompletionRule {
+  /** Kỳ có ô "Hoàn thành chương trình tiểu học" */
+  periodId: string;
+  label: string;
+  /** Khối lớp áp dụng */
+  grade: number;
+}
+
 export interface AssessmentConfig {
   id: string;
   version: number;
@@ -61,6 +76,10 @@ export interface AssessmentConfig {
   subjects: AssessmentSubject[];
   qualities: ItemGroup;
   competencyGroups: ItemGroup[];
+  commonExam: CommonExamRule;
+  completion: CompletionRule;
+  /** Chữ hiện ở ô môn được miễn */
+  exemptLabel: string;
   warnings: { type: AssessmentWarningType }[];
 }
 

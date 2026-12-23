@@ -6,6 +6,7 @@ import { SAMPLE_TIPS } from "@/data/sample/static-cards";
 import { buildDashboard, concernStudents, oversizedClasses } from "./dashboard";
 import { schoolWeekNumber } from "./date";
 import { buildSampleData } from "./db/seed";
+import { applyChange, changeOccurrence, slotIdGenerator } from "./schedule";
 
 const WED_0915 = new Date(2026, 11, 2, 9, 15); // Thứ Tư 02/12/2026
 const WED_0700 = new Date(2026, 11, 2, 7, 0);
@@ -75,11 +76,32 @@ describe("Trang chủ", () => {
     expect(m.homeroomPeriodsToday).toBe(4);
   });
 
-  it("tên bài gợi ý lấy từ dữ liệu SGK theo tuần", () => {
+  it("tên bài lấy từ giáo án đã gắn vào tiết (lịch dạy thật)", () => {
     const m = buildDashboard(buildSampleData(WED_0915), WED_0915);
     expect(m.week).toBe(schoolWeekNumber(WED_0915, "2026-09-07"));
     const toan = m.todaySlots.find((s) => s.subjectId === "toan");
     expect(toan?.lessonLabel).toMatch(/^Bài \d+\. /);
+  });
+
+  it("lịch hôm nay theo tuần: tiết chỉ một tuần thay tiết lặp; tiết chưa gắn giáo án được đánh dấu; họp không thuộc lớp", () => {
+    const data = buildSampleData(WED_0915);
+    const week = schoolWeekNumber(WED_0915, "2026-09-07");
+    // Thứ Tư tiết 1 (Toán 5A, lặp): tuần này đổi thành Tiếng Việt, không có giáo án
+    const base = data.schedule.find((s) => s.id === "5a-t3-p1")!;
+    const change = changeOccurrence(base, week, "week", { subjectId: "tieng-viet", classId: "5a" }, slotIdGenerator(WED_0915));
+    data.schedule = applyChange(data.schedule, change);
+    data.lessonPlans = [];
+    const first = buildDashboard(data, WED_0915).todaySlots.find((s) => s.period === 1)!;
+    expect(first.subjectId).toBe("tieng-viet");
+    expect(first.needsPlan).toBe(true);
+    expect(first.lessonLabel).toBeUndefined();
+    // Tuần sau vẫn là Toán
+    const next = new Date(2026, 11, 9, 9, 15);
+    expect(buildDashboard(buildSampleData(next), next).todaySlots.find((s) => s.period === 1)?.subjectId).toBe("toan");
+    // Thứ Sáu có họp tổ (không thuộc lớp, không cần giáo án)
+    const fri = new Date(2026, 11, 4, 9, 0);
+    const meeting = buildDashboard(buildSampleData(fri), fri).todaySlots.find((s) => s.subjectId === "viec-khac")!;
+    expect(meeting).toMatchObject({ subjectLabel: "Họp tổ chuyên môn", className: "", needsPlan: false });
   });
 
   it("Chủ nhật: không có tiết, không nhắc điểm danh", () => {

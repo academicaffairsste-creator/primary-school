@@ -263,11 +263,11 @@ describe("Gợi ý soạn trước và tiến độ", () => {
 
 describe("Gắn vào tiết trong thời khoá biểu", () => {
   const schedule: ScheduleSlot[] = [
-    { id: "s1", classId: "5a", weekday: 1, period: 3, subjectId: "toan" },
-    { id: "s2", classId: "5a", weekday: 2, period: 1, subjectId: "toan" },
-    { id: "s3", classId: "5a", weekday: 3, period: 1, subjectId: "toan" },
-    { id: "s4", classId: "5a", weekday: 3, period: 2, subjectId: "tieng-viet" },
-    { id: "s5", classId: "5b", weekday: 3, period: 3, subjectId: "toan" },
+    { id: "s1", classId: "5a", weekday: 1, period: 3, subjectId: "toan", fromWeek: 1 },
+    { id: "s2", classId: "5a", weekday: 2, period: 1, subjectId: "toan", fromWeek: 1 },
+    { id: "s3", classId: "5a", weekday: 3, period: 1, subjectId: "toan", fromWeek: 1 },
+    { id: "s4", classId: "5a", weekday: 3, period: 2, subjectId: "tieng-viet", fromWeek: 1 },
+    { id: "s5", classId: "5b", weekday: 3, period: 3, subjectId: "toan", fromWeek: 1 },
   ];
 
   it("chỉ gợi ý tiết cùng lớp + cùng môn, theo thứ tự trong tuần", () => {

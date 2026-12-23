@@ -209,6 +209,13 @@ function realLookingBackup() {
   b.data.schedule = [];
   b.data.comments = [];
   b.data.lessonPlans = [];
+  b.data.homeroomNotes = [];
+  b.data.results = [];
+  b.data.exemptions = [];
+  b.data.resources = [];
+  b.data.assignments = [];
+  b.data.submissions = [];
+  b.data.handovers = [];
   return b;
 }
 
@@ -243,7 +250,7 @@ describe("QA S1 — khôi phục không bao giờ thay dữ liệu bằng dữ l
     if (!parsed.ok) throw new Error(parsed.detail);
 
     const result = await repo.restoreBackup(parsed.backup);
-    expect(result).toEqual({ classes: 1, students: 1, attendance: 0, comments: 0, lessonPlans: 0, isSample: false });
+    expect(result).toEqual({ classes: 1, students: 1, attendance: 0, comments: 0, lessonPlans: 0, homeroomNotes: 0, results: 0, exemptions: 0, resources: 0, assignments: 0, submissions: 0, handovers: 0, isSample: false });
 
     expect(await repo.ensureSeeded(new Date(2026, 11, 3))).toBe(false);
     const after = await repo.loadAll();
@@ -359,5 +366,61 @@ describe("M3 — giáo án trong sao lưu/khôi phục", () => {
     await repo.ensureSeeded(NOW);
     await repo.clearSampleData();
     expect((await repo.loadAll()).lessonPlans).toEqual([]);
+  });
+});
+
+describe("M4 — ghi chép chủ nhiệm và tên trường trong sao lưu", () => {
+  const withNote = (patch: Record<string, unknown> = {}) => {
+    const b = realLookingBackup();
+    b.data.homeroomNotes = [{ id: "hn-1", classId: "5d", date: "2026-10-05", kind: "meeting", text: "Họp phụ huynh", createdAt: "2026-10-05T01:00:00.000Z", ...patch }];
+    return b;
+  };
+
+  it("ghi chép hợp lệ đi qua; lớp/học sinh/loại sai bị từ chối", () => {
+    expect(validateBackup(withNote())).toMatchObject({ ok: true });
+    expect(validateBackup(withNote({ studentId: "5d-001" }))).toMatchObject({ ok: true });
+    expect(validateBackup(withNote({ classId: "khong-co" }))).toMatchObject({ ok: false });
+    expect(validateBackup(withNote({ studentId: "khong-co" }))).toMatchObject({ ok: false });
+    expect(validateBackup(withNote({ kind: "khac-la" }))).toMatchObject({ ok: false });
+    expect(validateBackup(withNote({ date: "05/10/2026" }))).toMatchObject({ ok: false });
+  });
+
+  it("file cũ chưa có homeroomNotes vẫn khôi phục được, ghi chép rỗng", async () => {
+    const file = realLookingBackup();
+    delete file.data.homeroomNotes;
+    file.schemaVersion = 2;
+    const parsed = parseBackupText(JSON.stringify(file));
+    if (!parsed.ok) throw new Error(parsed.detail);
+    const repo = freshRepo();
+    await repo.ensureSeeded(NOW);
+    const result = await repo.restoreBackup(parsed.backup);
+    expect(result.homeroomNotes).toBe(0);
+    expect((await repo.loadAll()).homeroomNotes).toEqual([]);
+  });
+
+  it("sao lưu dữ liệu mẫu rồi khôi phục: ghi chép và tên trường giữ nguyên", async () => {
+    const src = freshRepo();
+    await src.ensureSeeded(NOW);
+    await src.updateSettings({ schoolName: "Trường Tiểu học Sao Mai", districtOffice: "Phòng GD&ĐT Quận 1" });
+    const file = JSON.parse(JSON.stringify(await src.exportBackup(NOW)));
+    const parsed = parseBackupText(JSON.stringify(file));
+    if (!parsed.ok) throw new Error(parsed.detail);
+    expect(parsed.summary.homeroomNotes).toBeGreaterThan(0);
+    const dst = freshRepo();
+    await dst.ensureSeeded(NOW);
+    const result = await dst.restoreBackup(parsed.backup);
+    expect(result.homeroomNotes).toBe(parsed.summary.homeroomNotes);
+    const after = await dst.loadAll();
+    expect(after.homeroomNotes).toEqual((await src.loadAll()).homeroomNotes);
+    expect(after.settings?.schoolName).toBe("Trường Tiểu học Sao Mai");
+  });
+
+  it("tên trường quá dài hoặc sai kiểu bị từ chối", () => {
+    const a = realLookingBackup();
+    a.data.settings = { ...a.data.settings, schoolName: "x".repeat(121) };
+    expect(validateBackup(a)).toMatchObject({ ok: false });
+    const b = realLookingBackup();
+    b.data.settings = { ...b.data.settings, districtOffice: 5 };
+    expect(validateBackup(b)).toMatchObject({ ok: false });
   });
 });

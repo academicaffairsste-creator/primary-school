@@ -170,7 +170,7 @@ export function PlansPage() {
                 en={settings ? fmtRange(weekRange(settings.week1Start, nextWeek)) : undefined}
                 right={<span className="text-caption text-ink-600 max-md:hidden">Theo mục lục SGK, tuần là ước lượng</span>}
               />
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 min-[1500px]:grid-cols-4">
+              <div className="grid gap-3 sm:grid-cols-2 lg:max-[1499px]:grid-cols-3 min-[1500px]:grid-cols-4">
                 {suggestions.slice(0, 8).map(({ subjectId, lesson }) => (
                   <article key={lesson.id} className="flex flex-col gap-1.5 rounded-xl border border-line-200 p-3.5">
                     <span className="text-content text-ink-700">

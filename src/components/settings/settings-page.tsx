@@ -6,19 +6,23 @@ import { useId, useState } from "react";
 import { Button, Card, Chip } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/toast";
 import { ACTIVE_ASSESSMENT_CONFIG, TONE_CLASSES } from "@/config/assessment";
-import { CURRENT_MILESTONE, milestoneOf } from "@/config/milestones";
+import { CURRENT_MILESTONE } from "@/config/milestones";
 import { SCHOOL_RULES, effectiveMaxClassSize } from "@/config/school-rules";
 import { useAppData } from "@/lib/client/data-context";
 import { setBannerMode, setLoginMode, useBannerMode, useLoginMode } from "@/lib/client/prefs";
 import { signOut } from "@/lib/client/session";
+import { checkDeadlineInput } from "@/lib/handover";
+import { HANDOVER } from "@/config/handover";
 import { formatDateVN, parseISODate } from "@/lib/date";
 import type { TeacherRecord } from "@/lib/db/types";
 import { DataSection } from "./data-section";
+import { SchoolYearForm } from "./school-year-form";
 import { Segmented } from "./segmented";
 
 const TOC = [
   { id: "du-lieu", label: "Dữ liệu" },
   { id: "ho-so", label: "Hồ sơ GV" },
+  { id: "truong", label: "Trường" },
   { id: "nam-hoc", label: "Năm học" },
   { id: "danh-gia", label: "Đánh giá" },
   { id: "giao-dien", label: "Giao diện" },
@@ -100,6 +104,67 @@ function ProfileForm({ teacher }: { teacher: TeacherRecord }) {
   );
 }
 
+/** Tên trường và phòng GD&ĐT: in ở đầu tờ giáo án, Sổ chủ nhiệm, báo cáo học sinh. Để trống = in chỗ trống để điền tay. */
+function SchoolForm({ schoolName, districtOffice }: { schoolName: string; districtOffice: string }) {
+  const { repo, reload } = useAppData();
+  const toast = useToast();
+  const [school, setSchool] = useState(schoolName);
+  const [office, setOffice] = useState(districtOffice);
+  const ids = { school: useId(), office: useId(), hint: useId() };
+
+  const save = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      await repo.updateSettings({ schoolName: school.trim() || undefined, districtOffice: office.trim() || undefined });
+      await reload();
+      toast("success", "Đã lưu thông tin trường. Tên này sẽ tự điền vào bản in.");
+    } catch {
+      toast("error", "Chưa lưu được. Cô thử lại nhé.");
+    }
+  };
+
+  return (
+    <form onSubmit={save} className="flex flex-col gap-4">
+      <div className="max-w-md">
+        <label htmlFor={ids.school} className="mb-1.5 block text-caption font-semibold text-ink-900">
+          Tên trường
+        </label>
+        <input
+          id={ids.school}
+          value={school}
+          maxLength={120}
+          autoComplete="off"
+          placeholder="Ví dụ: Trường Tiểu học Sao Mai"
+          onChange={(e) => setSchool(e.target.value)}
+          aria-describedby={ids.hint}
+          className="h-[46px] w-full rounded-lg border border-ink-300 bg-surface px-4 text-body outline-none placeholder:text-ink-400 focus-visible:border-brand-600"
+        />
+      </div>
+      <div className="max-w-md">
+        <label htmlFor={ids.office} className="mb-1.5 block text-caption font-semibold text-ink-900">
+          Phòng GD&amp;ĐT (cơ quan quản lý)
+        </label>
+        <input
+          id={ids.office}
+          value={office}
+          maxLength={120}
+          autoComplete="off"
+          placeholder="Ví dụ: Phòng GD&ĐT Quận 1"
+          onChange={(e) => setOffice(e.target.value)}
+          aria-describedby={ids.hint}
+          className="h-[46px] w-full rounded-lg border border-ink-300 bg-surface px-4 text-body outline-none placeholder:text-ink-400 focus-visible:border-brand-600"
+        />
+      </div>
+      <p id={ids.hint} className="text-caption text-ink-600">
+        Nhập đầy đủ như muốn in (app tự viết hoa ở đầu tờ). Dùng cho bản in giáo án, Sổ chủ nhiệm và báo cáo học sinh. Để trống thì bản in chừa chỗ “[Tên trường]” để điền tay.
+      </p>
+      <div>
+        <Button type="submit">Lưu thông tin trường</Button>
+      </div>
+    </form>
+  );
+}
+
 /** Sĩ số tối đa/lớp: mặc định 35 (khoản 3 Điều 16 Điều lệ trường), tỉnh có thể quy định thấp hơn. */
 function MaxClassSizeForm({ current }: { current: number }) {
   const { repo, reload } = useAppData();
@@ -153,6 +218,75 @@ function MaxClassSizeForm({ current }: { current: number }) {
   );
 }
 
+/** Hạn bàn giao học sinh lên lớp 6: do giáo viên tự nhập theo hướng dẫn của Sở. Mặc định để trống và app không nhắc. */
+function HandoverDeadlineForm({ current }: { current: string }) {
+  const { repo, reload } = useAppData();
+  const toast = useToast();
+  const [value, setValue] = useState(current);
+  const [error, setError] = useState<string | null>(null);
+  const ids = { input: useId(), err: useId(), hint: useId() };
+
+  const save = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const r = checkDeadlineInput(value);
+    if (!r.ok) {
+      setError(r.message);
+      return;
+    }
+    setError(null);
+    try {
+      await repo.updateSettings({ handoverDeadline: r.value });
+      await reload();
+      toast("success", r.value ? "Đã lưu hạn bàn giao. App sẽ nhắc ở Trang chủ trước hạn." : "Đã bỏ hạn bàn giao. App sẽ không nhắc.");
+    } catch {
+      toast("error", "Chưa lưu được. Cô thử lại nhé.");
+    }
+  };
+
+  return (
+    <form onSubmit={save} id="han-ban-giao" className="mt-4 flex scroll-mt-24 flex-wrap items-end gap-3 border-t border-line-100 pt-4">
+      <div>
+        <label htmlFor={ids.input} className="mb-1.5 block text-caption font-semibold text-ink-900">
+          Hạn bàn giao học sinh lên lớp 6
+        </label>
+        <input
+          id={ids.input}
+          type="date"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          aria-invalid={Boolean(error) || undefined}
+          aria-describedby={error ? `${ids.hint} ${ids.err}` : ids.hint}
+          className={`h-[46px] rounded-lg border bg-surface px-3 text-body outline-none focus-visible:border-brand-600 ${error ? "border-danger-700" : "border-ink-300"}`}
+        />
+      </div>
+      <Button type="submit" variant="soft">
+        Lưu hạn
+      </Button>
+      {current !== "" && (
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => {
+            setValue("");
+            setError(null);
+            void repo.updateSettings({ handoverDeadline: undefined }).then(reload).then(() => toast("success", "Đã bỏ hạn bàn giao. App sẽ không nhắc."));
+          }}
+        >
+          Bỏ hạn
+        </Button>
+      )}
+      <p id={ids.hint} className="w-full text-caption text-ink-500">
+        Hạn do Sở GD&amp;ĐT địa phương quy định, cô nhập khi có hướng dẫn. Để trống thì app không nhắc. Có hạn thì Trang chủ nhắc từ {HANDOVER.remindDaysBefore} ngày trước hạn, nếu còn phiếu bàn giao chưa xong.
+      </p>
+      {error && (
+        <p id={ids.err} className="w-full text-caption text-danger-700">
+          {error}
+        </p>
+      )}
+    </form>
+  );
+}
+
 export function SettingsPage() {
   const { state } = useAppData();
   const router = useRouter();
@@ -190,6 +324,13 @@ export function SettingsPage() {
             {data?.teacher ? <ProfileForm key={JSON.stringify(data.teacher)} teacher={data.teacher} /> : <p className="text-body-sm text-ink-500">Đang tải…</p>}
           </Card>
 
+          <Card id="truong" aria-labelledby="truong-title" className="scroll-mt-24">
+            <h2 id="truong-title" className="mb-3 text-h3 font-bold">
+              Trường
+            </h2>
+            {s ? <SchoolForm key={`${s.schoolName ?? ""}|${s.districtOffice ?? ""}`} schoolName={s.schoolName ?? ""} districtOffice={s.districtOffice ?? ""} /> : <p className="text-body-sm text-ink-500">Đang tải…</p>}
+          </Card>
+
           <Card id="nam-hoc" aria-labelledby="nam-hoc-title" className="scroll-mt-24">
             <h2 id="nam-hoc-title" className="mb-3 text-h3 font-bold">
               Năm học
@@ -210,8 +351,10 @@ export function SettingsPage() {
                 <dd>Vắng ≥ {s.concernAbsenceThreshold} buổi/tháng</dd>
               </dl>
             ) : null}
-            <p className="mt-3 text-caption text-ink-500">Chỉnh các mục trên sẽ có ở bản sau (cùng Lịch dạy, {milestoneOf("schoolYearSettings")}).</p>
+            <p className="mt-3 text-caption text-ink-500">Lịch dạy, Giáo án và Trang chủ đọc ngày bắt đầu tuần 1 và giờ các tiết từ đây.</p>
+            {s && data && <SchoolYearForm key={JSON.stringify([s.week1Start, s.periodTimes, s.periodMinutes, s.concernAbsenceThreshold])} settings={s} data={data} />}
             {s && <MaxClassSizeForm key={s.maxClassSize ?? "mac-dinh"} current={effectiveMaxClassSize(s.maxClassSize)} />}
+            {s && <HandoverDeadlineForm key={s.handoverDeadline ?? "chua-dat"} current={s.handoverDeadline ?? ""} />}
           </Card>
 
           <Card id="danh-gia" aria-labelledby="danh-gia-title" className="scroll-mt-24">
@@ -279,7 +422,7 @@ export function SettingsPage() {
                     </tbody>
                   </table>
                 </div>
-                <p className="text-caption text-ink-500">Màn Sổ theo dõi kết quả dùng cấu hình này sẽ có ở {milestoneOf("gradebook")}. File: src/config/assessment/{cfg.id}.json</p>
+                <p className="text-caption text-ink-500">Màn Sổ theo dõi kết quả (mục Sổ điểm) đọc mọi mức, kỳ, môn, thang điểm từ cấu hình này. File: src/config/assessment/{cfg.id}.json</p>
               </div>
             </details>
           </Card>

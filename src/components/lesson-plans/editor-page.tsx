@@ -31,7 +31,8 @@ import { Crumbs, NotFoundBlock, useDataGate } from "@/components/classes/bits";
 import { Field, SelectInput, TextArea, TextInput } from "@/components/ui/form";
 import { ActionMenu } from "@/components/ui/menu";
 import { Modal } from "@/components/ui/modal";
-import { Button, ButtonLink, Card, CardTitle, Chip, SoonChip } from "@/components/ui/primitives";
+import { PlanResourcesCard } from "@/components/library/plan-resources-card";
+import { Button, ButtonLink, Card, CardTitle, Chip } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/toast";
 import { useNow } from "@/lib/client/clock";
 import { useAppData } from "@/lib/client/data-context";
@@ -58,6 +59,7 @@ import {
   weekRange,
   weekdayShort,
 } from "@/lib/lesson-plans";
+import { toggleResourceInPlan } from "@/lib/resources";
 import { subjectName } from "@/lib/subjects";
 import { StatusChip, className as classNameOf, fmtRange } from "./bits";
 
@@ -259,6 +261,7 @@ export function EditorPage() {
   const past = settings ? pastAttachedSlot(plan, settings.week1Start, settings.periodTimes, settings.periodMinutes, now) : null;
 
   const range = settings ? weekRange(settings.week1Start, plan.week) : null;
+  const linkedAssignments = data.assignments.filter((a) => a.lessonPlanId === plan.id);
   const sameLessonOther = plan.lessonId ? hasPlanFor(data.lessonPlans.filter((p) => p.id !== plan.id), plan.classId, plan.lessonId) : undefined;
   const timerTone =
     budget.state === "over" ? "border-warning-700 bg-warning-50" : budget.state === "ok" ? "border-brand-300 bg-brand-50" : "border-line-200 bg-surface";
@@ -323,7 +326,7 @@ export function EditorPage() {
         </p>
       )}
 
-      <div className="grid items-start gap-[18px] lg:grid-cols-[minmax(0,1fr)_300px] min-[1536px]:grid-cols-[200px_minmax(0,1fr)_300px]">
+      <div className="grid items-start gap-[18px] lg:max-[1535px]:grid-cols-[minmax(0,1fr)_300px] min-[1536px]:grid-cols-[200px_minmax(0,1fr)_300px]">
         {/* Trái: cấu trúc bài (chỉ hiện khi màn rộng) */}
         <nav aria-label="Cấu trúc kế hoạch bài dạy" className="sticky top-4 flex flex-col gap-1 max-[1535px]:hidden">
           {[
@@ -533,13 +536,7 @@ export function EditorPage() {
 
         {/* Phải */}
         <aside className="flex flex-col gap-[18px]" aria-label="Học liệu và lịch dạy">
-          <Card>
-            <CardTitle vi="Học liệu gợi ý" right={<SoonChip />} />
-            <p className="text-content text-ink-700">Thư viện học liệu (slide, phiếu bài tập, trò chơi) sẽ có ở bản sau. Khi có, học liệu cùng bài sẽ gợi ý ở đây để gắn vào giáo án.</p>
-            <Button variant="outline" className="mt-3 w-full" disabled>
-              Gắn học liệu
-            </Button>
-          </Card>
+          <PlanResourcesCard plan={plan} resources={data.resources} onToggle={(id, on) => update((p) => toggleResourceInPlan(p, id, on))} />
 
           <Card id="gan-lich" className="scroll-mt-20" aria-labelledby="gl-t">
             <CardTitle id="gl-t" vi="Gắn vào lịch dạy" />
@@ -557,8 +554,8 @@ export function EditorPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-2 text-caption text-ink-600">Chọn từ thời khoá biểu đã có. Màn Lịch dạy (xem và sắp xếp cả tuần) sẽ có ở bản sau, lúc đó các tiết đã gắn tự hiện lên lịch.</p>
-            <Link href="/lich-day" className="mt-1 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-content font-semibold text-brand-700 hover:bg-brand-100">
+            <p className="mt-2 text-caption text-ink-600">Chọn từ các tiết trong lịch dạy của tuần này. Tiết đã gắn tự hiện trên Lịch dạy.</p>
+            <Link href={`/lich-day?tuan=${plan.week}`} className="mt-1 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-content font-semibold text-brand-700 hover:bg-brand-100">
               <CalendarPlus className="size-4" aria-hidden /> Mở Lịch dạy
             </Link>
           </Card>
@@ -567,10 +564,18 @@ export function EditorPage() {
             <h2 id="gb-t" className="text-h3 font-bold text-violet-700">
               Giao bài tập từ giáo án
             </h2>
-            <p className="mt-1 text-content text-ink-700">Tạo việc “bài cần chấm” kèm phiếu đã gắn. Học sinh không làm bài trên app.</p>
-            <p className="mt-2 flex items-center gap-2 text-content text-ink-600">
-              <SoonChip /> Làm cùng mục Bài tập, ở bản sau.
-            </p>
+            <p className="mt-1 text-content text-ink-700">Tạo việc “bài cần chấm” kèm tên bài và phiếu đã gắn. Học sinh không làm bài trên app.</p>
+            <ButtonLink href={`/bai-tap?tao=1&giaoan=${plan.id}`} className="mt-3 w-full">
+              <Plus className="size-[18px]" aria-hidden /> Tạo bài tập
+            </ButtonLink>
+            {linkedAssignments.length > 0 && (
+              <p className="mt-2 text-content text-ink-700">
+                Đã giao {linkedAssignments.length} bài từ giáo án này.{" "}
+                <Link href="/bai-tap" className="font-semibold text-brand-700 underline underline-offset-2">
+                  Xem ở Bài tập
+                </Link>
+              </p>
+            )}
           </section>
         </aside>
       </div>
@@ -603,7 +608,7 @@ export function EditorPage() {
           <>
             {attachOptions.length === 0 ? (
               <p className="rounded-lg bg-surface-muted p-3">
-                Thời khoá biểu chưa có tiết {subjectName(plan.subjectId)} còn trống của lớp {cls}. Cô/thầy nhập thời khoá biểu ở Lịch dạy (sắp có).
+                Thời khoá biểu chưa có tiết {subjectName(plan.subjectId)} còn trống của lớp {cls}. Cô/thầy thêm tiết ở Lịch dạy.
               </p>
             ) : (
               <div role="radiogroup" aria-label="Tiết trong thời khoá biểu" className="flex flex-col gap-2">

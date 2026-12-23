@@ -1,19 +1,21 @@
 "use client";
-import { Archive, ChevronLeft, ChevronRight, Eye, EyeOff, EllipsisVertical, FileDown, MessageCircle, Phone, Plus, Printer, Undo2, X } from "lucide-react";
+import { Archive, ChevronLeft, ChevronRight, Eye, EyeOff, EllipsisVertical, FileDown, GraduationCap, MessageCircle, Phone, Plus, Printer, Undo2, X } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Sensitive } from "@/components/shell/mask-toggle";
 import { Field, TextArea, TextInput } from "@/components/ui/form";
 import { ActionMenu } from "@/components/ui/menu";
-import { Button, Card, ProgressBar, SoonChip } from "@/components/ui/primitives";
+import { Button, Card, ProgressBar } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/toast";
+import { appliesToClass } from "@/lib/handover";
 import { useNow } from "@/lib/client/clock";
 import { useAppData } from "@/lib/client/data-context";
 import { useMaskResults } from "@/lib/client/prefs";
 import { activeStudents, isLeft, maskPhone, studentMonthlyAttendance, tagTone } from "@/lib/classroom";
 import { toISODate } from "@/lib/date";
 import { fullNameOf, type StudentRecord } from "@/lib/db/types";
+import { StudentResults } from "@/components/gradebook/student-results";
 import { AttendanceLegend, Crumbs, NotFoundBlock, StudentAvatar, fmtDM, fmtDMY, useDataGate } from "./bits";
 import { useStudentActions } from "./student-actions";
 
@@ -168,7 +170,7 @@ export function ProfilePage() {
             trigger={<EllipsisVertical className="size-5" aria-hidden />}
             triggerLabel="Thao tác khác"
             triggerClassName="grid size-11 place-items-center rounded-full border border-line-200 bg-surface text-ink-700 hover:bg-brand-100"
-            items={[{ key: "pdf", label: "Xuất báo cáo PDF (sắp có)", icon: <FileDown />, disabled: true, hint: "Có ở bản sau (M4)." }, ...actions.menuItems(student)]}
+            items={[{ key: "pdf", label: "Báo cáo học sinh (in / PDF)", icon: <FileDown />, href: `/lop/${cls.id}/hoc-sinh/${student.id}/bao-cao` }, ...(appliesToClass(cls) && !isLeft(student) ? [{ key: "handover", label: "Phiếu bàn giao lên lớp 6", icon: <GraduationCap />, href: `/lop/${cls.id}/ban-giao/${student.id}` }] : []), ...actions.menuItems(student)]}
           />
         </div>
       </header>
@@ -261,11 +263,7 @@ export function ProfilePage() {
 
         {/* 5. Kết quả */}
         <div id="tp-kq" role="tabpanel" aria-labelledby="tab-kq" hidden={tab !== "kq"}>
-          <div className="flex flex-col items-center gap-2 px-4 py-8 text-center">
-            <SoonChip label="Sắp có · M5" />
-            <h2 className="text-h3 font-bold text-ink-900">Kết quả học tập sẽ nằm ở đây</h2>
-            <p className="max-w-[440px] text-content text-ink-600">Mức Tốt / Hoàn thành / Chưa hoàn thành từng môn sẽ lấy từ Sổ theo dõi kết quả khi sổ được làm xong. Chỉ so em với chính em, không có điểm trung bình hay so sánh với bạn.</p>
-          </div>
+          <StudentResults data={data} student={student} classGrade={cls.grade} />
         </div>
       </Card>
       {actions.node}

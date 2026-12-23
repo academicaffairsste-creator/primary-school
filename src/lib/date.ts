@@ -12,6 +12,13 @@ export function parseISODate(iso: string): Date {
   return new Date(y, m - 1, d);
 }
 
+/** Chuỗi YYYY-MM-DD có phải ngày có thật (không có 31/02)? */
+export function isRealISODate(s: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const d = parseISODate(s);
+  return !Number.isNaN(d.getTime()) && toISODate(d) === s;
+}
+
 export function addDays(date: Date, days: number): Date {
   const d = new Date(date.getTime());
   d.setDate(d.getDate() + days);

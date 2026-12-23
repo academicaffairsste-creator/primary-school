@@ -2,6 +2,8 @@
  * Định dạng file sao lưu Sprout + kiểm tra file khôi phục.
  * Hàm thuần, không đụng IndexedDB → test được độc lập.
  */
+import { HOMEWORK_LEVEL_CODES, RESOURCE_KINDS } from "@/config/homework";
+import { HANDOVER, HANDOVER_STATUS_ORDER } from "@/config/handover";
 import { isValidMaxClassSize } from "@/config/school-rules";
 import { SCHEMA_VERSION, type AppData, type Gender, type Guardian } from "./types";
 
@@ -25,6 +27,15 @@ export interface BackupSummary {
   attendance: number;
   comments: number;
   lessonPlans: number;
+  homeroomNotes: number;
+  results: number;
+  exemptions: number;
+  resources: number;
+  /** Học liệu dạng tệp: nội dung tệp KHÔNG nằm trong file sao lưu */
+  fileResources: number;
+  assignments: number;
+  submissions: number;
+  handovers: number;
   isSample: boolean;
 }
 
@@ -59,6 +70,14 @@ export function summarizeBackup(b: BackupFile): BackupSummary {
     attendance: b.data.attendance.length,
     comments: b.data.comments.length,
     lessonPlans: b.data.lessonPlans.length,
+    homeroomNotes: b.data.homeroomNotes.length,
+    results: b.data.results.length,
+    exemptions: b.data.exemptions.length,
+    resources: b.data.resources.length,
+    fileResources: b.data.resources.filter((r) => r.source === "file").length,
+    assignments: b.data.assignments.length,
+    submissions: b.data.submissions.length,
+    handovers: b.data.handovers.length,
     isSample: b.data.meta?.isSample ?? false,
   };
 }
@@ -147,7 +166,11 @@ function validateData(data: unknown): asserts data is AppData {
       ISO_DATE.test(settings.week1Start) &&
       isInt(settings.periodMinutes, 1, 120) &&
       isInt(settings.concernAbsenceThreshold, 1, 31) &&
-      (settings.maxClassSize === undefined || isValidMaxClassSize(settings.maxClassSize)),
+      (settings.maxClassSize === undefined || isValidMaxClassSize(settings.maxClassSize)) &&
+      (settings.schoolName === undefined || (isStr(settings.schoolName) && settings.schoolName.length <= 120)) &&
+      (settings.districtOffice === undefined || (isStr(settings.districtOffice) && settings.districtOffice.length <= 120)) &&
+      (settings.commonExamKeys === undefined || (Array.isArray(settings.commonExamKeys) && settings.commonExamKeys.length <= 200 && settings.commonExamKeys.every(isStr))) &&
+      (settings.handoverDeadline === undefined || (isStr(settings.handoverDeadline) && ISO_DATE.test(settings.handoverDeadline))),
     "data.settings sai",
   );
   check(
@@ -207,9 +230,11 @@ function validateData(data: unknown): asserts data is AppData {
 
   const slotIds = new Set<string>();
   checkArray(d, "schedule", (s, i) => {
-    check(isStr(s.id) && isStr(s.classId) && isInt(s.weekday, 1, 7) && isInt(s.period, 1, 20) && isStr(s.subjectId), `data.schedule[${i}] thiếu trường`);
-    check(isOptStr(s.room) && isOptStr(s.note), `data.schedule[${i}] trường phụ sai`);
-    check(classIds.has(s.classId as string), `data.schedule[${i}] thuộc lớp không tồn tại`);
+    const where = `data.schedule[${i}]`;
+    check(isStr(s.id) && isInt(s.weekday, 1, 7) && isInt(s.period, 1, 20) && isStr(s.subjectId), `${where} thiếu trường`);
+    check(isOptStr(s.classId) && isOptStr(s.room) && isOptStr(s.note), `${where} trường phụ sai`);
+    check(isInt(s.fromWeek, 1, 60) && (s.toWeek === undefined || (isInt(s.toWeek, 1, 60) && s.toWeek >= s.fromWeek)), `${where} tuần bắt đầu/kết thúc sai`);
+    check(s.classId === undefined || classIds.has(s.classId as string), `${where} thuộc lớp không tồn tại`);
     check(!slotIds.has(s.id as string), `trùng mã tiết ${String(s.id)}`);
     slotIds.add(s.id as string);
   });
@@ -225,6 +250,67 @@ function validateData(data: unknown): asserts data is AppData {
     commentIds.add(c.id as string);
   });
 
+  const noteIds = new Set<string>();
+  checkArray(d, "homeroomNotes", (n, i) => {
+    const where = `data.homeroomNotes[${i}]`;
+    check(isStr(n.id) && isStr(n.classId) && isStr(n.date) && ISO_DATE.test(n.date as string) && isStr(n.text) && isStr(n.createdAt), `${where} thiếu trường`);
+    check(n.kind === "meeting" || n.kind === "incident" || n.kind === "other", `${where}.kind sai`);
+    check(isOptStr(n.studentId) && isOptBool(n.isSample), `${where} trường phụ sai`);
+    check(classIds.has(n.classId as string), `${where} thuộc lớp không tồn tại`);
+    check(n.studentId === undefined || studentIds.has(n.studentId as string), `${where} gắn với học sinh không tồn tại`);
+    check(!noteIds.has(n.id as string), `trùng mã ghi chép ${String(n.id)}`);
+    noteIds.add(n.id as string);
+  });
+
+  const resultIds = new Set<string>();
+  checkArray(d, "results", (r, i) => {
+    const where = `data.results[${i}]`;
+    check(isStr(r.id) && isStr(r.classId) && isStr(r.studentId) && isStr(r.periodId) && isStr(r.updatedAt) && isOptBool(r.isSample), `${where} thiếu trường`);
+    check(classIds.has(r.classId as string), `${where} thuộc lớp không tồn tại`);
+    check(studentIds.has(r.studentId as string), `${where} gắn với học sinh không tồn tại`);
+    check(!resultIds.has(r.id as string), `trùng mã kết quả ${String(r.id)}`);
+    resultIds.add(r.id as string);
+    check(isObj(r.subjects) && isObj(r.qualities) && isObj(r.competencies), `${where} thiếu môn/phẩm chất/năng lực`);
+    for (const [sid, v] of Object.entries(r.subjects as Obj)) {
+      check(isObj(v) && (v.level === undefined || isStr(v.level)) && (v.comment === undefined || isStr(v.comment)), `${where}.subjects.${sid} sai`);
+      check(v.score === undefined || (isNum(v.score) && v.score >= 0 && v.score <= 100), `${where}.subjects.${sid}.score sai`);
+    }
+    for (const key of ["qualities", "competencies"] as const) {
+      check(Object.values(r[key] as Obj).every(isStr), `${where}.${key} sai`);
+    }
+    check(r.completion === undefined || r.completion === "yes" || r.completion === "no", `${where}.completion sai`);
+    check(isOptStr(r.completionNote), `${where}.completionNote sai`);
+  });
+
+  const exemptionIds = new Set<string>();
+  checkArray(d, "exemptions", (e, i) => {
+    const where = `data.exemptions[${i}]`;
+    check(isStr(e.id) && isStr(e.classId) && isStr(e.studentId) && isStr(e.subjectId) && isStr(e.createdAt) && isOptStr(e.note) && isOptBool(e.isSample), `${where} thiếu trường`);
+    check(classIds.has(e.classId as string), `${where} thuộc lớp không tồn tại`);
+    check(studentIds.has(e.studentId as string), `${where} gắn với học sinh không tồn tại`);
+    check(!exemptionIds.has(e.id as string), `trùng mã miễn môn ${String(e.id)}`);
+    exemptionIds.add(e.id as string);
+  });
+
+  const resourceIds = new Set<string>();
+  checkArray(d, "resources", (r, i) => {
+    const where = `data.resources[${i}]`;
+    check(isStr(r.id) && isStr(r.title) && r.title.trim().length > 0 && isStr(r.subjectId) && isStr(r.createdAt) && isStr(r.updatedAt) && isOptBool(r.isSample), `${where} thiếu trường`);
+    check(isStr(r.kind) && RESOURCE_KINDS.some((k) => k.id === r.kind), `${where}.kind sai`);
+    check(r.source === "link" || r.source === "file" || r.source === "note", `${where}.source sai`);
+    check(r.week === undefined || isInt(r.week, 1, 60), `${where}.week sai`);
+    check(isOptStr(r.lessonId), `${where}.lessonId sai`);
+    if (r.source === "link") {
+      check(isStr(r.url) && /^https?:\/\//i.test(r.url), `${where}.url phải là link http(s)`);
+    } else if (r.source === "note") {
+      check(isStr(r.note), `${where}.note thiếu`);
+    } else {
+      check(isObj(r.file) && isStr(r.file.name) && isNum(r.file.size) && r.file.size >= 0 && isStr(r.file.mime), `${where}.file sai`);
+    }
+    check(!resourceIds.has(r.id as string), `trùng mã học liệu ${String(r.id)}`);
+    resourceIds.add(r.id as string);
+  });
+
   const planIds = new Set<string>();
   checkArray(d, "lessonPlans", (p, i) => {
     const where = `data.lessonPlans[${i}]`;
@@ -234,6 +320,7 @@ function validateData(data: unknown): asserts data is AppData {
     check(classIds.has(p.classId as string), `${where} thuộc lớp không tồn tại`);
     check(!planIds.has(p.id as string), `trùng mã giáo án ${String(p.id)}`);
     planIds.add(p.id as string);
+    check(p.resourceIds === undefined || (Array.isArray(p.resourceIds) && p.resourceIds.length <= 200 && p.resourceIds.every((x) => isStr(x) && resourceIds.has(x))), `${where}.resourceIds gắn học liệu không tồn tại`);
     check(Array.isArray(p.periods) && p.periods.length >= 1 && p.periods.length <= 50, `${where}.periods phải có ít nhất 1 tiết`);
     (p.periods as unknown[]).forEach((per, j) => {
       const at = `${where}.periods[${j}]`;
@@ -250,6 +337,57 @@ function validateData(data: unknown): asserts data is AppData {
       }
     });
   });
+
+  const assignmentIds = new Set<string>();
+  const assignmentClass = new Map<string, string>();
+  checkArray(d, "assignments", (a, i) => {
+    const where = `data.assignments[${i}]`;
+    check(isStr(a.id) && isStr(a.classId) && isStr(a.title) && a.title.trim().length > 0 && isStr(a.subjectId) && isStr(a.createdAt) && isStr(a.updatedAt) && isOptBool(a.isSample), `${where} thiếu trường`);
+    check(a.status === "draft" || a.status === "assigned", `${where}.status sai`);
+    check(isStr(a.assignedAt) && ISO_DATE.test(a.assignedAt) && isStr(a.dueDate) && ISO_DATE.test(a.dueDate), `${where} ngày giao/hạn thu sai`);
+    check(isOptStr(a.description) && isOptStr(a.lessonTitle) && isOptStr(a.lessonPlanId) && isOptStr(a.resourceId), `${where} trường phụ sai`);
+    check((a.collectedAt === undefined || isStr(a.collectedAt)) && (a.doneAt === undefined || isStr(a.doneAt)), `${where} ngày thu/chấm xong sai`);
+    check(classIds.has(a.classId as string), `${where} thuộc lớp không tồn tại`);
+    check(a.lessonPlanId === undefined || planIds.has(a.lessonPlanId as string), `${where} gắn với giáo án không tồn tại`);
+    check(a.resourceId === undefined || resourceIds.has(a.resourceId as string), `${where} đính kèm học liệu không tồn tại`);
+    check(!assignmentIds.has(a.id as string), `trùng mã bài tập ${String(a.id)}`);
+    assignmentIds.add(a.id as string);
+    assignmentClass.set(a.id as string, a.classId as string);
+  });
+
+  const submissionIds = new Set<string>();
+  checkArray(d, "submissions", (x, i) => {
+    const where = `data.submissions[${i}]`;
+    check(isStr(x.id) && isStr(x.assignmentId) && isStr(x.classId) && isStr(x.studentId) && isStr(x.updatedAt) && isOptBool(x.isSample), `${where} thiếu trường`);
+    check(assignmentIds.has(x.assignmentId as string), `${where} thuộc bài tập không tồn tại`);
+    check(assignmentClass.get(x.assignmentId as string) === x.classId, `${where} khác lớp với bài tập`);
+    check(studentIds.has(x.studentId as string), `${where} gắn với học sinh không tồn tại`);
+    check(x.level === undefined || (isStr(x.level) && HOMEWORK_LEVEL_CODES.includes(x.level)), `${where}.level sai`);
+    check(x.comment === undefined || (isStr(x.comment) && x.comment.length <= 1000), `${where}.comment sai`);
+    check(isOptBool(x.notSubmitted), `${where}.notSubmitted sai`);
+    check(!submissionIds.has(x.id as string), `trùng mã kết quả chấm ${String(x.id)}`);
+    submissionIds.add(x.id as string);
+  });
+
+  const handoverIds = new Set<string>();
+  const studentClass = new Map<string, string>((d.students as Obj[]).map((s) => [s.id as string, s.classId as string]));
+  checkArray(d, "handovers", (h, i) => {
+    const where = `data.handovers[${i}]`;
+    check(isStr(h.id) && isStr(h.classId) && isStr(h.studentId) && isStr(h.updatedAt) && isOptBool(h.isSample), `${where} thiếu trường`);
+    check(isStr(h.status) && (HANDOVER_STATUS_ORDER as string[]).includes(h.status), `${where}.status sai`);
+    check(studentIds.has(h.studentId as string), `${where} gắn với học sinh không tồn tại`);
+    check(classIds.has(h.classId as string) && studentClass.get(h.studentId as string) === h.classId, `${where} khác lớp với học sinh`);
+    check(h.id === h.studentId, `${where}.id phải trùng mã học sinh`);
+    check(!handoverIds.has(h.id as string), `trùng mã phiếu bàn giao ${String(h.id)}`);
+    handoverIds.add(h.id as string);
+    check(isStr(h.strengths) && h.strengths.length <= HANDOVER.maxTextLength * 4 && isStr(h.note) && h.note.length <= HANDOVER.maxTextLength * 4, `${where} nội dung phiếu sai`);
+    check(isObj(h.subjects), `${where}.subjects sai`);
+    for (const [sid, v] of Object.entries(h.subjects as Obj)) {
+      check(isObj(v) && (v.level === undefined || isStr(v.level)) && (v.comment === undefined || isStr(v.comment)), `${where}.subjects.${sid} sai`);
+      check(v.score === undefined || (isNum(v.score) && v.score >= 0 && v.score <= 100), `${where}.subjects.${sid}.score sai`);
+    }
+    check(h.basedOn === undefined || (isObj(h.basedOn) && Object.values(h.basedOn).every(isStr)), `${where}.basedOn sai`);
+  });
 }
 
 export function validateBackup(input: unknown): BackupValidation {
@@ -262,8 +400,26 @@ export function validateBackup(input: unknown): BackupValidation {
   if (input.formatVersion > BACKUP_FORMAT_VERSION || input.schemaVersion > SCHEMA_VERSION) {
     return { ok: false, reason: "newer-version", message: MSG_NEWER };
   }
-  // File sao lưu cũ (schemaVersion 1) chưa có bảng giáo án → coi như rỗng, không từ chối.
-  const data = isObj(input.data) && input.data.lessonPlans === undefined ? { ...input.data, lessonPlans: [] } : input.data;
+  // File sao lưu cũ chưa có bảng giáo án (v1), ghi chép chủ nhiệm (v1–v2) hoặc sổ kết quả (v1–v3) → coi như rỗng, không từ chối.
+  // File sao lưu cũ (trước M6): tiết trong lịch chưa có fromWeek → coi là lặp hằng tuần từ tuần 1.
+  const data = isObj(input.data)
+    ? {
+        ...input.data,
+        ...(Array.isArray(input.data.schedule)
+          ? { schedule: input.data.schedule.map((s: unknown) => (isObj(s) && s.fromWeek === undefined ? { ...s, fromWeek: 1 } : s)) }
+          : {}),
+        ...(input.data.lessonPlans === undefined ? { lessonPlans: [] } : {}),
+        ...(input.data.homeroomNotes === undefined ? { homeroomNotes: [] } : {}),
+        ...(input.data.results === undefined ? { results: [] } : {}),
+        ...(input.data.exemptions === undefined ? { exemptions: [] } : {}),
+        // File sao lưu cũ (trước M7) chưa có thư viện học liệu và bài tập → coi như rỗng
+        ...(input.data.resources === undefined ? { resources: [] } : {}),
+        ...(input.data.assignments === undefined ? { assignments: [] } : {}),
+        ...(input.data.submissions === undefined ? { submissions: [] } : {}),
+        // File sao lưu cũ (trước M8) chưa có phiếu bàn giao → coi như rỗng
+        ...(input.data.handovers === undefined ? { handovers: [] } : {}),
+      }
+    : input.data;
   try {
     validateData(data);
   } catch (e) {

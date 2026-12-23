@@ -8,14 +8,13 @@ import Link from "next/link";
 import { useMemo, type ReactNode } from "react";
 import { Placeholder } from "@/components/ui/placeholder";
 import { AttendanceRing, Avatar, ButtonLink, Card, CardTitle, Chip, ProgressBar, SampleChip, SoonChip } from "@/components/ui/primitives";
-import { SAMPLE_GAME, SAMPLE_HOMEWORK, SAMPLE_PARENT_MESSAGES, SAMPLE_PENDING_GRADING } from "@/data/sample/static-cards";
+import { SAMPLE_GAME, SAMPLE_PARENT_MESSAGES } from "@/data/sample/static-cards";
 import { useDaypart, useNow } from "@/lib/client/clock";
 import { useAppData } from "@/lib/client/data-context";
 import { useBannerMode } from "@/lib/client/prefs";
 import { buildDashboard, type DashboardModel } from "@/lib/dashboard";
 import { formatLongDateVN, formatTime } from "@/lib/date";
 import { getGreeting } from "@/lib/daypart";
-import { milestoneOf } from "@/config/milestones";
 import { subjectTint } from "@/lib/subjects";
 
 // ---------------------------------------------------------------------------
@@ -96,7 +95,7 @@ function StatCard({ href, tint, label, value, sub, extra }: { href: string; tint
   );
 }
 
-function StatsRow({ m, showSample }: { m: DashboardModel; showSample: boolean }) {
+function StatsRow({ m }: { m: DashboardModel }) {
   const a = m.attendance;
   const homeroomId = m.homeroom?.id ?? "5a";
   const homeroomOver = m.homeroom ? m.oversizedClasses.find((x) => x.classId === m.homeroom!.id) : undefined;
@@ -120,11 +119,7 @@ function StatsRow({ m, showSample }: { m: DashboardModel; showSample: boolean })
         value={a?.taken ? String(a.present) : "—"}
         sub={!m.homeroom ? "Chưa có lớp chủ nhiệm" : a?.taken ? `${m.presentRate}% · ${a.present}/${a.total}` : m.isWeekend ? "Hôm nay nghỉ" : "Chưa điểm danh"}
       />
-      {showSample ? (
-        <StatCard href="/bai-tap" tint="bg-warning-50" label="Bài chờ chấm" value={String(SAMPLE_PENDING_GRADING)} sub={`${SAMPLE_HOMEWORK.length} bài`} extra={<SampleChip />} />
-      ) : (
-        <StatCard href="/bai-tap" tint="bg-warning-50" label="Bài chờ chấm" value="—" sub={`Sắp có (${milestoneOf("homework")})`} />
-      )}
+      <StatCard href="/bai-tap" tint="bg-warning-50" label="Bài chờ chấm" value={String(m.homework.pendingStudents)} sub={m.homework.need > 0 ? `${m.homework.need} bài tập cần chấm` : "Không có bài cần chấm"} />
       <StatCard href={`/lop/${homeroomId}?loc=can-quan-tam`} tint="bg-violet-50" label="Cần quan tâm" value={String(m.concerns.length)} sub={m.concerns.length ? "Xem danh sách →" : "Không có em nào"} />
     </div>
   );
@@ -160,7 +155,7 @@ function ScheduleCard({ m }: { m: DashboardModel }) {
         en="Today"
         right={
           <Link href="/lich-day" className="inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-body-sm font-semibold text-brand-700 hover:bg-brand-100">
-            Xem tất cả <SoonChip />
+            Xem tất cả <ArrowRight className="size-4" aria-hidden />
           </Link>
         }
       />
@@ -192,8 +187,9 @@ function ScheduleCard({ m }: { m: DashboardModel }) {
                           {s.lessonLabel && <span className="font-normal"> · {s.lessonLabel}</span>}
                         </p>
                         <p className={`truncate text-caption ${s.status === "past" ? "text-ink-600" : "text-ink-700"}`}>
-                          Lớp {s.className}
+                          {s.className ? `Lớp ${s.className}` : "Không thuộc lớp"}
                           {s.room && ` · ${s.room}`} · Tiết {s.period} ({s.start}–{s.end})
+                          {s.needsPlan && <span className="font-semibold"> · Chưa gắn giáo án</span>}
                         </p>
                       </div>
                       {s.status === "now" && <Chip className="bg-brand-600 text-white">Đang dạy</Chip>}
@@ -210,7 +206,7 @@ function ScheduleCard({ m }: { m: DashboardModel }) {
           </ol>
           {m.week > 0 && (
             <p className="mt-3 text-caption text-ink-500">
-              Tuần {m.week}. Tên bài gợi ý từ SGK lớp 5 theo tuần <em>ước lượng</em>, chưa phải giáo án.
+              Tuần {m.week}. Tên bài là giáo án đã gắn vào tiết. Mở Lịch dạy để sửa tiết và gắn giáo án.
             </p>
           )}
         </>
@@ -220,33 +216,39 @@ function ScheduleCard({ m }: { m: DashboardModel }) {
 }
 
 // ---------------------------------------------------------------------------
-// Bài tập cần chấm (mẫu)
+// Bài tập cần chấm (dữ liệu thật từ mục Bài tập)
 // ---------------------------------------------------------------------------
-function HomeworkCard() {
+function HomeworkCard({ m, isSample }: { m: DashboardModel; isSample: boolean }) {
+  const list = m.homework.needList.slice(0, 3);
   return (
     <Card aria-labelledby="bai-tap-title">
-      <CardTitle id="bai-tap-title" vi="Bài tập cần chấm" en="To grade" right={<SampleChip />} />
-      <ul className="flex flex-col gap-3">
-        {SAMPLE_HOMEWORK.map((h) => (
-          <li key={h.title}>
-            <div className="mb-1 flex items-center justify-between gap-2 text-body-sm">
-              <span className="truncate text-ink-900">{h.title}</span>
-              <span className="shrink-0 font-semibold text-ink-700 tabular">
-                {h.done}/{h.total}
-              </span>
-            </div>
-            <ProgressBar value={h.done} max={h.total} label={`${h.title}: đã nộp`} />
-          </li>
-        ))}
-      </ul>
-      <button
-        type="button"
-        disabled
-        title="Sắp có ở bản sau"
-        className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-md border-2 border-dashed border-[#b9d0ee] text-body-sm font-semibold text-ink-500 disabled:cursor-not-allowed"
+      <CardTitle id="bai-tap-title" vi="Bài tập cần chấm" en="To grade" right={isSample ? <SampleChip /> : undefined} />
+      {list.length === 0 ? (
+        <p className="text-body-sm text-ink-700">Không có bài nào cần chấm. Khi giao bài và đến hạn thu, bài sẽ hiện ở đây.</p>
+      ) : (
+        <ul className="flex flex-col gap-3">
+          {list.map(({ assignment: a, progress: p }) => (
+            <li key={a.id}>
+              <div className="mb-1 flex items-center justify-between gap-2 text-body-sm">
+                <Link href={`/bai-tap?cham=${a.id}`} className="inline-flex min-h-11 min-w-0 items-center truncate text-ink-900 hover:underline">
+                  {a.title}
+                </Link>
+                <span className="shrink-0 font-semibold text-ink-700 tabular">
+                  {p.graded}/{p.submitted}
+                </span>
+              </div>
+              <ProgressBar value={p.graded} max={Math.max(p.submitted, 1)} label={`${a.title}: đã chấm ${p.graded} trên ${p.submitted}`} />
+            </li>
+          ))}
+        </ul>
+      )}
+      {m.homework.need > list.length && <p className="mt-2 text-body-sm text-ink-700">Còn {m.homework.need - list.length} bài nữa ở mục Bài tập.</p>}
+      <Link
+        href="/bai-tap?tao=1"
+        className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-md border-2 border-dashed border-[#b9d0ee] text-body-sm font-semibold text-brand-700 hover:bg-brand-50"
       >
-        <Plus className="size-4" aria-hidden /> Giao bài tập mới <SoonChip />
-      </button>
+        <Plus className="size-4" aria-hidden /> Giao bài tập mới
+      </Link>
     </Card>
   );
 }
@@ -399,11 +401,11 @@ export function Dashboard() {
       <div className="flex min-w-0 flex-col gap-[18px]">
         <GreetingBanner m={model} now={now} />
         <ClassSizeNotice m={model} />
-        <StatsRow m={model} showSample={showSample} />
+        <StatsRow m={model} />
         <div className="grid grid-cols-[minmax(0,1fr)] gap-[18px] md:grid-cols-2 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
           <ScheduleCard m={model} />
           <div className="flex flex-col gap-[18px]">
-            {showSample && <HomeworkCard />}
+            <HomeworkCard m={model} isSample={showSample} />
             <ConcernList m={model} />
           </div>
         </div>

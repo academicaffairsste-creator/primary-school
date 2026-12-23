@@ -7,7 +7,8 @@ import { Placeholder } from "@/components/ui/placeholder";
 import { useNow } from "@/lib/client/clock";
 import { useAppData } from "@/lib/client/data-context";
 import { classSize } from "@/lib/classroom";
-import { curriculumProgress } from "@/lib/curriculum";
+import { programProgress } from "@/lib/lesson-plans";
+import { isActiveInWeek } from "@/lib/schedule";
 import { attendanceFor } from "@/lib/dashboard";
 import { schoolWeekNumber, toISODate } from "@/lib/date";
 import type { AppData, ClassRecord } from "@/lib/db/types";
@@ -20,8 +21,8 @@ function ClassCard({ cls, data, todayISO, week }: { cls: ClassRecord; data: AppD
   const size = classSize(data, cls.id);
   const homeroom = cls.role === "homeroom";
   const att = homeroom ? attendanceFor(data, cls.id, todayISO) : null;
-  const progress = useMemo(() => (homeroom && week > 0 ? curriculumProgress(week) : null), [homeroom, week]);
-  const weeklySlots = data.schedule.filter((s) => s.classId === cls.id).length;
+  const progress = useMemo(() => (homeroom ? programProgress(data.lessonPlans, cls.id) : null), [homeroom, data.lessonPlans, cls.id]);
+  const weeklySlots = data.schedule.filter((s) => s.classId === cls.id && isActiveInWeek(s, Math.max(1, week))).length;
   const subject = cls.subjectId ? subjectName(cls.subjectId) : "";
   const headingId = `lop-${cls.id}`;
 
@@ -77,12 +78,12 @@ function ClassCard({ cls, data, todayISO, week }: { cls: ClassRecord; data: AppD
       {progress ? (
         <div className="flex flex-col gap-1.5">
           <div className="flex items-baseline justify-between text-content">
-            <span className="text-ink-700">Tiến độ chương trình (ước tính)</span>
+            <span className="text-ink-700">Tiến độ chương trình</span>
             <b className="tabular">{progress.percent}%</b>
           </div>
           <ProgressBar value={progress.done} max={progress.total} label={`Tiến độ chương trình lớp ${cls.name}`} />
           <p className="text-content text-ink-600">
-            {progress.done}/{progress.total} bài theo kế hoạch tuần {week} · Toán · Tiếng Việt · Mĩ thuật
+            {progress.done}/{progress.total} bài đã dạy · Toán · Tiếng Việt · Mĩ thuật
           </p>
         </div>
       ) : (

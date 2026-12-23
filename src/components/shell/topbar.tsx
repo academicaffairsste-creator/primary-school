@@ -1,25 +1,34 @@
 "use client";
 /**
- * Topbar (03-design.md 3.2): ô tìm kiếm (M1: chỉ giao diện), chọn học kỳ, nhắc việc.
+ * Topbar (03-design.md 3.2): ô tìm kiếm toàn app (M8), chọn học kỳ, nhắc việc.
  */
-import { Bell, CalendarRange, Search, X } from "lucide-react";
+import { Bell, CalendarRange, CornerDownLeft, Search, X } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useDeferredValue, useEffect, useId, useMemo, useRef, useState } from "react";
 import { SproutMark } from "@/components/ui/primitives";
-import { milestoneOf } from "@/config/milestones";
 import { findNavItem } from "@/config/nav";
 import { useNow } from "@/lib/client/clock";
+import { HitRow } from "@/components/search/bits";
 import { useAppData } from "@/lib/client/data-context";
+import { useMaskResults } from "@/lib/client/prefs";
+import { GROUP_LABEL, GROUP_ORDER, MIN_QUERY_LENGTH, dropdownHits, searchAll } from "@/lib/search";
 import { usePopover } from "@/lib/client/use-popover";
 import { MaskIconButton, MaskPill } from "./mask-toggle";
 import { ThemeIconButton, ThemePill } from "./theme-toggle";
 import { buildDashboard } from "@/lib/dashboard";
 
 function SearchBox({ autoFocus = false, onClose }: { autoFocus?: boolean; onClose?: () => void }) {
+  const router = useRouter();
+  const { state } = useAppData();
+  const masked = useMaskResults();
   const [q, setQ] = useState("");
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const listId = useId();
+  const deferred = useDeferredValue(q);
 
   useEffect(() => {
     if (autoFocus) inputRef.current?.focus();
@@ -33,45 +42,154 @@ function SearchBox({ autoFocus = false, onClose }: { autoFocus?: boolean; onClos
       if ((e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !typing)) {
         e.preventDefault();
         inputRef.current?.focus();
+        setOpen(true);
       }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
-  const showDropdown = q.trim().length >= 2;
+  // Bấm ra ngoài thì đóng ô gợi ý
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, [open]);
+
+  const trimmed = q.trim();
+  const long = deferred.trim().replace(/\s+/g, "").length >= MIN_QUERY_LENGTH;
+  const data = state.data;
+  const result = useMemo(() => (data && long ? searchAll(data, deferred, { masked }) : null), [data, long, deferred, masked]);
+  const hits = useMemo(() => (result ? dropdownHits(result) : []), [result]);
+  const showDropdown = open && trimmed.length > 0;
+  const stale = deferred !== q;
+
+  const finish = () => {
+    setOpen(false);
+    setQ("");
+    setActive(-1);
+    inputRef.current?.blur();
+    onClose?.();
+  };
+  const goAll = () => {
+    if (trimmed.length === 0) return;
+    router.push(`/tim-kiem?q=${encodeURIComponent(trimmed)}`);
+    setOpen(false);
+    setActive(-1);
+    inputRef.current?.blur();
+    onClose?.();
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape") {
+      if (open && trimmed) {
+        setOpen(false);
+        setActive(-1);
+        return;
+      }
+      setQ("");
+      onClose?.();
+    } else if (e.key === "ArrowDown" && hits.length > 0) {
+      e.preventDefault();
+      setOpen(true);
+      setActive((i) => (i + 1) % hits.length);
+    } else if (e.key === "ArrowUp" && hits.length > 0) {
+      e.preventDefault();
+      setActive((i) => (i <= 0 ? hits.length - 1 : i - 1));
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (active >= 0 && hits[active]) {
+        router.push(hits[active].href);
+        finish();
+      } else goAll();
+    }
+  };
+
+  // Nhóm theo thứ tự, giữ chỉ số phẳng để điều khiển bằng phím
+  const grouped = GROUP_ORDER.map((g) => ({ g, items: hits.filter((h) => h.group === g) })).filter((x) => x.items.length > 0);
 
   return (
-    <div className="relative w-full">
+    <div ref={rootRef} className="relative w-full">
       <label className="flex h-11 w-full items-center gap-2 rounded-full border border-line-200 bg-surface pr-2 pl-4 focus-within:border-brand-600 focus-within:shadow-[var(--sp-focus)]">
         <Search className="size-[18px] shrink-0 text-ink-500" aria-hidden />
-        <span className="sr-only">Tìm học sinh, giáo án, học liệu</span>
+        <span className="sr-only">Tìm học sinh, giáo án, học liệu, bài tập</span>
         <input
           ref={inputRef}
           type="search"
+          role="combobox"
+          aria-expanded={showDropdown}
+          aria-controls={showDropdown ? listId : undefined}
+          aria-autocomplete="list"
+          aria-activedescendant={showDropdown && active >= 0 ? `${listId}-${active}` : undefined}
+          autoComplete="off"
           value={q}
-          onChange={(e) => setQ(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              setQ("");
-              onClose?.();
-            }
+          onChange={(e) => {
+            setQ(e.target.value);
+            setOpen(true);
+            setActive(-1);
           }}
-          aria-describedby={showDropdown ? listId : undefined}
+          onFocus={() => setOpen(true)}
+          onKeyDown={onKeyDown}
           placeholder="Tìm học sinh, giáo án, học liệu… · Search"
-          className="h-full min-w-0 flex-1 bg-transparent text-body-sm text-ink-900 outline-none placeholder:text-ink-400 focus-visible:shadow-none"
+          className="h-full min-w-0 flex-1 bg-transparent text-body-sm text-ink-900 outline-none placeholder:text-ink-400 focus-visible:shadow-none focus-visible:outline-none"
         />
         <kbd className="hidden rounded-md border border-line-200 px-1.5 text-caption text-ink-500 xl:inline">Ctrl K</kbd>
         {onClose && (
-          <button type="button" onClick={onClose} className="grid size-11 shrink-0 place-items-center rounded-full text-ink-600 hover:bg-surface-muted" aria-label="Đóng tìm kiếm">
+          <button type="button" onClick={finish} className="grid size-11 shrink-0 place-items-center rounded-full text-ink-600 hover:bg-surface-muted" aria-label="Đóng tìm kiếm">
             <X className="size-4" aria-hidden />
           </button>
         )}
       </label>
       {showDropdown && (
-        <div id={listId} role="status" className="absolute inset-x-0 top-full z-40 mt-2 rounded-lg bg-surface p-4 text-body-sm shadow-raised">
-          <p className="font-semibold text-ink-900">Tìm kiếm sẽ có ở bản sau ({milestoneOf("search")})</p>
-          <p className="mt-1 text-ink-500">Khi đó cô/thầy gõ tên học sinh (không dấu cũng được, ví dụ “nguyen an”) để mở nhanh hồ sơ.</p>
+        <div className="absolute inset-x-0 top-full z-40 mt-2 max-h-[min(70vh,520px)] min-w-[min(100%,340px)] overflow-y-auto rounded-lg bg-surface p-2 text-body-sm shadow-raised md:min-w-[420px]" onMouseDown={(e) => e.preventDefault()}>
+          {!long ? (
+            <p role="status" className="px-3 py-3 text-ink-700">
+              Gõ ít nhất {MIN_QUERY_LENGTH} ký tự để tìm.
+            </p>
+          ) : !data ? (
+            <p role="status" className="px-3 py-3 text-ink-700">
+              Đang đọc dữ liệu trên máy…
+            </p>
+          ) : stale && !result ? (
+            <p role="status" className="px-3 py-3 text-ink-700">
+              Đang tìm…
+            </p>
+          ) : result && hits.length === 0 ? (
+            <div role="status" className="px-3 py-3">
+              <p className="font-semibold text-ink-900">Không thấy kết quả cho “{trimmed}”</p>
+              <p className="mt-1 text-ink-700">Thử gõ tên gọi, ví dụ “an”, hoặc bớt một chữ.</p>
+            </div>
+          ) : (
+            <div id={listId} role="listbox" aria-label="Gợi ý tìm kiếm">
+              {grouped.map(({ g, items }) => (
+                <div key={g} role="group" aria-label={GROUP_LABEL[g]}>
+                  <p className="px-3 pt-2 pb-1 text-caption font-semibold text-ink-600">{GROUP_LABEL[g]}</p>
+                  {items.map((h) => {
+                    const i = hits.indexOf(h);
+                    return <HitRow key={`${h.group}-${h.id}`} hit={h} compact role="option" id={`${listId}-${i}`} selected={i === active} onNavigate={finish} />;
+                  })}
+                </div>
+              ))}
+            </div>
+          )}
+          {long && result && hits.length > 0 && (
+            <Link
+              href={`/tim-kiem?q=${encodeURIComponent(trimmed)}`}
+              onClick={() => {
+                setOpen(false);
+                onClose?.();
+              }}
+              className="mt-1 flex min-h-11 items-center gap-2 border-t border-line-100 px-3 pt-1 font-semibold text-brand-700 hover:bg-brand-50"
+            >
+              <CornerDownLeft className="size-4" aria-hidden /> Xem tất cả kết quả ({result.total}) · Enter
+            </Link>
+          )}
+          <span className="sr-only" role="status" aria-live="polite">
+            {result ? `${result.total} kết quả` : ""}
+          </span>
         </div>
       )}
     </div>
@@ -168,15 +286,17 @@ export function Topbar() {
   return (
     <header className="print:hidden sticky top-0 z-30 bg-[#eef8f0]/85 backdrop-blur-md md:static md:bg-transparent md:backdrop-blur-none">
       {/* ≥ 768 */}
-      <div className="hidden h-[68px] items-center gap-3 px-[var(--sp-content-px)] md:flex">
-        <div className="w-[380px] min-w-[240px] shrink">
+      <div className="mx-auto hidden h-[68px] w-full max-w-[1440px] items-center gap-3 px-[var(--sp-content-px)] md:flex">
+        <div className="w-[380px] min-w-[200px] shrink">
           <SearchBox />
         </div>
         <div className="flex-1" />
-        <SemesterPicker />
-        <ThemePill />
-        <MaskPill />
-        <Notifications />
+        <div className="flex shrink-0 items-center gap-3 whitespace-nowrap">
+          <SemesterPicker />
+          <ThemePill />
+          <MaskPill />
+          <Notifications />
+        </div>
       </div>
       {/* < 768 */}
       <div className="flex h-14 items-center gap-2 px-4 md:hidden">

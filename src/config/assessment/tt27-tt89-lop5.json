@@ -54,5 +54,8 @@
       "items": ["Ngôn ngữ", "Tính toán", "Khoa học", "Công nghệ", "Tin học", "Thẩm mĩ", "Thể chất"]
     }
   ],
+  "commonExam": { "periods": ["ck1", "cn"], "label": "Đề chung của Sở", "note": "Lớp 5 kiểm tra định kỳ cuối học kỳ 1 và cuối năm theo đề chung của Sở GD&ĐT. Môn nào dùng đề chung do Sở chọn: giáo viên tự đánh dấu, app không điền sẵn. Cần đối chiếu văn bản gốc." },
+  "completion": { "periodId": "cn", "label": "Hoàn thành chương trình tiểu học", "grade": 5 },
+  "exemptLabel": "Miễn",
   "warnings": [{ "type": "missingTestScore" }, { "type": "missingLevel" }]
 }

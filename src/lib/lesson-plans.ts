@@ -5,8 +5,9 @@
 import { CURRICULUM_SUBJECTS, countLessons, getLesson, lessonPlanTitle, lessonsForWeek, lessonsOfSubject, type CurriculumLesson } from "./curriculum";
 import { addDays, parseISODate, toISODate } from "./date";
 import type { LessonActivity, LessonPeriodPlan, LessonPlanRecord, LessonPlanStatus, PlanSlotRef, ScheduleSlot } from "./db/types";
+import { MAX_SCHEDULE_WEEK, entriesForWeek } from "./schedule";
 
-export const MAX_WEEK = 35;
+export const MAX_WEEK = MAX_SCHEDULE_WEEK;
 export const MAX_PERIODS_PER_LESSON = 10;
 
 // ---------------------------------------------------------------------------
@@ -381,7 +382,8 @@ export function availableSlots(
       if (per.slot && !(p.id === plan.id && i === periodIndex)) taken.add(slotKey(per.slot));
     });
   }
-  return schedule
+  // Chỉ tiết có hiệu lực ở đúng tuần của giáo án (lịch dạy M6 có tiết chỉ một tuần / lặp từ tuần nào đó)
+  return entriesForWeek(schedule, plan.week)
     .filter((s) => s.classId === plan.classId && s.subjectId === plan.subjectId && !taken.has(slotKey(s)))
     .sort((a, b) => a.weekday - b.weekday || a.period - b.period);
 }
