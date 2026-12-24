@@ -5,6 +5,7 @@
 import { HOMEWORK_LEVEL_CODES, RESOURCE_KINDS } from "@/config/homework";
 import { HANDOVER, HANDOVER_STATUS_ORDER } from "@/config/handover";
 import { isValidMaxClassSize } from "@/config/school-rules";
+import { isRealISODate, parseISODate } from "../date";
 import { SCHEMA_VERSION, type AppData, type Gender, type Guardian } from "./types";
 
 export const BACKUP_APP_ID = "sprout";
@@ -173,6 +174,8 @@ function validateData(data: unknown): asserts data is AppData {
       (settings.handoverDeadline === undefined || (isStr(settings.handoverDeadline) && ISO_DATE.test(settings.handoverDeadline))),
     "data.settings sai",
   );
+  // QA N-02: tuần 1 phải bắt đầu Thứ Hai (như Cài đặt năm học), nếu không số tuần của lịch/giáo án bị lệch.
+  check(isRealISODate(settings.week1Start as string) && parseISODate(settings.week1Start as string).getDay() === 1, "data.settings.week1Start phải là một ngày Thứ Hai");
   check(
     Array.isArray(settings.periodTimes) && settings.periodTimes.length > 0 && settings.periodTimes.every((t) => isStr(t) && HH_MM.test(t)),
     "data.settings.periodTimes phải là giờ dạng HH:MM",

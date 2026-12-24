@@ -38,7 +38,7 @@ export function MobileTabBar() {
         </span>
         <span>
           {item.vi}
-          {!item.ready && <span className="block text-[10px] leading-3 font-normal text-ink-500">Sắp có</span>}
+          {!item.ready && <span className="block text-[13px] leading-4 font-normal text-ink-500">Sắp có</span>}
         </span>
       </Link>
     );

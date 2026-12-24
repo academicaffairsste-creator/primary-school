@@ -1,191 +1,88 @@
-# 05 · QA report: Sprout, Milestone M1 (Khung app + Trang chủ)
+# 05 · QA report: Sprout, toàn bộ M1–M8
 
-Người kiểm tra: QA reviewer · Ngày: 2026-12-02 · Môi trường: Windows 11, Node 24.21, Chrome 158 headless (điều khiển qua CDP bằng script tự viết), `next start` bản build production.
+Người kiểm tra: qa-reviewer · Ngày: 2026-12-23 · Môi trường: Windows 11, Node 24.21, Chrome headless (CDP, script tự viết), bản `next build` chạy `next start -p 3309` (đã tắt). Dữ liệu thử nằm trong hồ sơ Chrome tạm, không đụng dữ liệu của người dùng. Ảnh bằng chứng: `_workspace/06-screens/qa/`.
 
 ## Kết luận: **CHƯA ĐẠT**
 
-Các tiêu chí chấp nhận chức năng của M1 đều chạy đúng: đăng nhập, Dashboard có số liệu 33/35, các mục sidebar chưa làm hiện "Sắp có", biên ngày/đêm, sao lưu và khôi phục, đăng xuất. Dù vậy vẫn phải kết luận **CHƯA ĐẠT** vì có **1 lỗi Nghiêm trọng gây mất dữ liệu** (S1). Theo quy tắc QA, lỗi mất dữ liệu luôn xếp mức Nghiêm trọng. Lỗi chỉ xảy ra với file sao lưu không do app tạo ra. Sửa xong S1 (và nên sửa luôn M-04) thì M1 có thể đạt.
+Lý do: 2 lỗi Nghiêm trọng (mất dữ liệu thật khi "Xoá dữ liệu mẫu"; "Che kết quả" vẫn lộ tên và lý do của em "Cần quan tâm" ở Trang chủ). Phần còn lại chạy đúng; lỗi S1 cũ (khôi phục ghi đè mất dữ liệu) đã sửa thật.
 
-| Mức độ | Số lỗi |
-|---|---|
-| Nghiêm trọng | 1 |
-| Trung bình | 5 |
-| Nhỏ | 11 |
-| Lỗi tài liệu (03-design.md, không tính vào lỗi app) | 5 nhóm |
+| Milestone | Kết luận | Ghi chú |
+|---|---|---|
+| M1 Khung + Trang chủ + Sao lưu | **CHƯA ĐẠT** | S-01 (Xoá dữ liệu mẫu xoá cả dữ liệu thật). Khôi phục an toàn đã đạt |
+| M2 Lớp, HS, Hồ sơ, Điểm danh | **CHƯA ĐẠT** | S-02 (che kết quả hở ở Trang chủ) |
+| M3 Giáo án | ĐẠT | Lỗi Trung bình/Nhẹ ở mục dưới |
+| M4 Nhập/xuất, Sổ chủ nhiệm, báo cáo HS | ĐẠT có điều kiện | T-01: Sổ chủ nhiệm tràn ngang ở 390 và 768 |
+| M5 Sổ điểm | ĐẠT có điều kiện | T-02: tràn ngang ở 768 |
+| M6 Lịch dạy | ĐẠT | |
+| M7 Thư viện, Bài tập, Cài đặt năm học | ĐẠT | |
+| M8 Báo cáo, Bàn giao, Tìm kiếm | ĐẠT | |
 
----
+## Lịch sử
+QA M1 (2026-12-02) kết luận CHƯA ĐẠT với S1 (khôi phục file `meta: null` làm mất dữ liệu), M-01..M-05. Nay đối chiếu từng mục:
+- **S1: ĐÃ SỬA.** Đã thử 15 file hỏng (meta null/thiếu, thiếu bảng students, không phải JSON, phiên bản mới, HS thuộc lớp không có, teacher/settings null, mã điểm danh lạ, `{}`, kết quả mồ côi, app khác, sĩ số 99): tất cả bị từ chối và so sánh toàn bộ IndexedDB trước/sau thì **không đổi một byte**. Khôi phục round-trip chỉ khác `meta.lastBackupAt` (đúng kỳ vọng). Khôi phục file v1 (thiếu 8 bảng mới, thiếu `fromWeek`) thành công, lịch/giáo án/điểm danh dùng được.
+- M-01 (nhãn milestone lệch): đã sửa (một nguồn `milestones.ts`). M-02 (sĩ số 1–35): đã sửa (cấu hình + validator + test). M-03 (tiết đã qua dùng opacity): đã sửa (nền xám đặc, đạt tương phản). M-04 (validator lỏng): đã sửa (kiểm tra tham chiếu, kiểu, trùng khoá). M-05 (focus trap): **sửa một phần**, xem T-04.
 
-## 1. Lệnh build, test, lint (chạy thật)
-
+## 1. Lệnh chạy thật
 | Lệnh | Kết quả |
 |---|---|
-| `npm run build` | **Pass** (exit 0). Next.js 16.4.6, TypeScript pass, 16 route (`/lop/[maLop]` và `/lop/[maLop]/diem-danh` là Partial Prerender) |
-| `npm test` | **Pass**: 3 file, 55 test (vitest 5.1.2, 377 ms) |
-| `npm run lint` | **Pass**, exit 0, không có thông báo nào |
+| `npx tsc --noEmit` | Pass |
+| `npm test` | Pass: 20 file, 422 test |
+| `npm run lint` | 0 lỗi, 2 cảnh báo ở `_workspace/03-mockups/mock.js` (ngoài mã app) |
+| `npm run build` | Pass, 25 trang, các route động là Partial Prerender |
 
-## 2. Những gì đã kiểm tra và đạt
-
-- **Luồng M1**: mở `/` khi chưa đăng nhập thì chuyển về `/login`. Bấm Đăng nhập khi để trống ô thì hiện lỗi và focus về ô email. Mã GV "ab" bị từ chối, email "abc@x" bị từ chối. Bấm "Điền tài khoản demo" rồi Đăng nhập thì vào `/`. Dashboard hiện **Học sinh 5A 35 · 3 lớp · 103 HS**, **Có mặt 33 · 94% · 33/35**, vòng 33/35, **Có phép 1 / Không phép 1**, "Đã lưu lúc 07:32". 8 mục sidebar chưa làm (cùng `/lop/5a` và `/lop/5a/diem-danh`) đều mở trang "Sắp có", tiêu đề tab đúng, mục đang chọn có `aria-current`.
-- **Số liệu khớp dữ liệu**: tôi đọc `seed.ts` và `dashboard.ts` rồi so với IndexedDB thật (meta 1, classes 3, students 103 = 35 + 35 + 33, attendance 63, schedule 27, comments 7). Ngày 02/12 có bản điểm danh ghi 5a-003 = P và 5a-004 = K, nên 35 − 2 = 33, và 33/35 = 94,3% làm tròn thành 94%. Thứ Tư lớp 5A có các tiết 1, 2, 4, 5, đúng như dòng "4 tiết". Trong tháng 12, em Đức Anh vắng 2 buổi, dưới ngưỡng 3, nên chỉ có lý do "GV gắn cờ". Thẻ "Cần quan tâm" có 3 em, sắp theo STT. Bài chờ chấm 26 = 7 + 16 + 3, có gắn chip "Mẫu".
-- **Ngày/đêm** (giả lập đồng hồ trong trình duyệt): 05:59 là đêm, 06:00 là ngày, 17:59 là ngày, 18:00 là đêm. **Tự đổi khi đang mở trang** mà không cần tải lại: trang đăng nhập đổi lúc 17:59:48 → 18:00, banner Trang chủ đổi lúc 05:59:48 → 06:00. Công tắc Tự động/Ngày/Đêm đổi được bằng phím mũi tên và lưu vào `localStorage`. Lời chào đổi theo buổi.
-- **Trạng thái khác**: Thứ Bảy hiện "Hôm nay là Thứ Bảy. Nghỉ ngơi nhé!" và lịch rỗng. Lúc 07:10 hiện "Chưa điểm danh", nút "Điểm danh lớp 5A" và 2 nhắc việc.
-- **Sao lưu → xoá → khôi phục**: bấm Sao lưu thì tải về `sprout-saoluu-2026-12-02.json` và dòng "lần sao lưu gần nhất" được cập nhật. Sau đó tôi xoá dữ liệu mẫu (nút Xoá chỉ bật khi đã tick ô xác nhận), khôi phục từ file, rồi so 8 bảng IndexedDB với dữ liệu trước khi xoá: **giống hệt**. Nút "Chọn file" mở được hộp chọn file thật dù modal đang mở.
-- **File khôi phục sai bị từ chối**: không phải JSON, JSON của app khác, phiên bản mới hơn (báo riêng), HS thiếu họ tên, mã điểm danh lạ. Các trường hợp này đều hiện thông báo đúng microcopy và dữ liệu trên máy giữ nguyên.
-- **Đăng xuất**: xoá phiên ở cả `localStorage` và `sessionStorage`. Sau đó mở lại `/`, `/cai-dat` hay bấm Back đều về `/login`, không lộ dữ liệu HS. Nếu bỏ tick "Ghi nhớ" thì phiên chỉ nằm trong `sessionStorage`.
-- **QĐ 14**: 5A có 35 HS. Đặt sĩ số tối đa = 30 thì Trang chủ hiện băng cam (`role=status`) liệt kê 5A/5B/5C và thẻ Học sinh có chip "Vượt 30". Cảnh báo không chặn thao tác. Ô sĩ số từ chối 36, 60, 5, 3.5 và "abc".
-- **QĐ 16**: không có xếp hạng, "top" hay sắp xếp theo điểm. Thẻ Mẹo không còn mẹo "nhận xét mỗi tuần" và không có nút "Viết nhận xét". Không có lời nhắc hay bộ đếm nhận xét nào.
-- **Dữ liệu hư cấu**: tên HS ghép từ họ, đệm, tên phổ biến. SĐT có dạng `0123xxxxxx` (10 số, đầu 012 hiện không còn cấp cho di động hay cố định). **SĐT phụ huynh không hiển thị ở bất cứ đâu trong M1.**
-- **Quyền riêng tư**: trong suốt cả luồng có 351 request, **0 request ra ngoài**, 0 request khác GET. Chỉ tải tài nguyên của chính app: font tự host, logo, ảnh nền tạm. Không có lỗi console (ngoài 404 cố ý). Metadata có `robots noindex`.
-- **Thiết kế**: token màu và font đúng mục 2.10 (đã reset bảng màu Tailwind; Nunito cho tiêu đề, Be Vietnam Pro cho chữ thân). Tôi đo tương phản trên chính các pixel chữ: **chữ trong thẻ kính đạt ở cả 2 chế độ và mọi bề rộng** (ngày ≥ 6,36:1, đêm ≥ 7,73:1). Banner ngày có tên GV 4,89:1, câu phụ 6,88:1. Banner đêm có tên GV 8,2:1.
-- **Tiếp cận**: `prefers-reduced-transparency` làm nền kính thành đặc và bỏ blur. `prefers-reduced-motion` tắt đom đóm và chuyển cảnh. `forced-colors` cho kính có viền CanvasText. Có rule fallback `@supports not (backdrop-filter)`. Thứ tự Tab ở trang đăng nhập và sidebar hợp lý, có vòng focus. Link "Bỏ qua điều hướng" đưa focus tới `#noi-dung`. Phím `/` focus vào ô tìm kiếm. Menu thẻ GV mở bằng Enter, đóng bằng Esc và trả focus về nút. Logo có `alt="Sprout"`, ảnh trang trí có `alt=""` hoặc `aria-hidden`.
-- **Responsive**: 390, 768, 1024, 1280 px (và 1440 ở trang đăng nhập) đều không tràn ngang. 390 có tab bar dưới và sheet "Thêm". 768–1279 có rail 72 px và drawer. 1280 có sidebar 220 px.
-- **Chính tả tiếng Việt**: đã đọc toàn bộ chữ trên Đăng nhập, Trang chủ, Cài đặt và 10 trang "Sắp có". Không thấy lỗi dấu thanh; chỉ có một chỗ không thống nhất (N-10).
-
----
-
-## 3. Danh sách lỗi
+## 2. Lỗi
 
 ### Nghiêm trọng
+**S-01. "Xoá dữ liệu mẫu" xoá luôn lớp/HS/điểm danh/giáo án THẬT do GV tự nhập** (mất dữ liệu). Agent sửa: web-developer.
+- Tái hiện: nạp dữ liệu mẫu, Lớp học > Thêm lớp "5D" (lớp thật, `isSample` không có), Cài đặt > Dữ liệu > Xoá dữ liệu mẫu > tick > xác nhận. IndexedDB sau đó: classes 0, students 0 (trước đó `5a(S),5b(S),5c(S),5d`). Hộp thoại chỉ nói "Lớp 5A, 5B, 5C mẫu … sẽ bị xoá".
+- Kỳ vọng: chỉ xoá bản ghi `isSample`, hoặc nói rõ "xoá TOÀN BỘ lớp học" và bắt sao lưu trước. Băng "Bắt đầu lớp thật" ngay trên mọi trang mời GV thêm lớp thật khi còn dữ liệu mẫu, nên kịch bản này rất dễ gặp.
+- Vị trí: `src/lib/db/repository.ts:353-380` (`clearSampleData` gọi `.clear()` mọi bảng), `src/components/settings/data-section.tsx:97`.
 
-**S1. Khôi phục file sao lưu có `data.meta = null` thì dữ liệu bị thay bằng dữ liệu mẫu, kèm thông báo "thành công" (mất dữ liệu)**
-- **Vị trí**:
-  - `src/lib/db/backup.ts:93`: validator chấp nhận `meta === null`.
-  - `src/lib/db/repository.ts:63-76, 110-112`: `writeAll` xoá sạch bảng và không ghi meta.
-  - `src/lib/client/data-context.tsx:29`: `reload()` gọi `ensureSeeded()`. Hàm này thấy chưa có meta nên nạp đè dữ liệu mẫu.
-- **Tái hiện** (đã chạy thật):
-  1. Vào Cài đặt > Khôi phục từ file.
-  2. Thả vào một file Sprout hợp lệ có `"meta": null`, GV tên "Tên Thật", 1 lớp "5D", 1 HS.
-  3. Màn xem trước hiện "1 lớp · 1 học sinh". Bấm [Khôi phục].
-  4. Toast báo "Đã khôi phục dữ liệu từ file sao lưu." nhưng IndexedDB lại chứa **5A/5B/5C, 103 HS, GV "Lan Anh", isSample = true**. Dữ liệu cũ trên máy đã bị xoá, dữ liệu trong file cũng mất.
-- **Phạm vi**: file do app tự xuất luôn có meta, nên lỗi chỉ xảy ra với file sửa tay, file từ công cụ khác hoặc file của phiên bản sau. Tuy vậy, validator đã cho file "hợp lệ" và app báo thành công, nên giáo viên không có cách nào nhận ra dữ liệu đã bị thay.
-- **Mong đợi**: một trong hai cách:
-  - từ chối file không có meta;
-  - hoặc khi khôi phục thì tự tạo meta (`isSample` lấy từ dữ liệu, `createdAt` = lúc khôi phục) để `ensureSeeded` không nạp đè.
-
-  Nên thêm test vitest cho trường hợp này: restore rồi `ensureSeeded()` phải trả về `false`.
-- **Agent sửa**: web-developer
+**S-02. "Che kết quả" không che khối "Cần quan tâm" và thẻ "Phụ huynh" ở Trang chủ** (lộ dữ liệu HS khi chiếu màn hình). Agent sửa: web-developer.
+- Tái hiện: bật "Che kết quả" (topbar), mở `/`. Vẫn hiện "Phạm Đức Anh · Vắng 4 buổi trong tháng · GV gắn cờ", "Lý Hoàng Nam · GV gắn cờ", "Hà Minh Châu · GV gắn cờ", và thẻ Phụ huynh có tên phụ huynh, "Mẹ em Minh Khang", "Con bị sốt nhẹ, xin cho con nghỉ buổi chiều ạ". Banner báo "đang che" ở các trang khác nhưng Trang chủ lộ.
+- Kỳ vọng: che cờ, lý do, nội dung tin nhắn (như ở `/lop/5a`, hồ sơ, điểm danh, tìm kiếm, in: đã quét 23 trang, các nơi đó sạch).
+- Vị trí: `src/components/dashboard/*` (khối Cần quan tâm, thẻ Phụ huynh). Dev-log M1 N-06 hứa "gom vào công tắc che ở M2" nhưng chưa làm.
 
 ### Trung bình
+- **T-01. Sổ chủ nhiệm tràn ngang ở 390px (scrollWidth 433) và 768px (886).** Thẻ "Khoảng thời gian / Các mục" rộng hơn khung, chữ bị cắt ("học kỳ 2 t…"). Tái hiện: `/lop/5a/so-chu-nhiem` ở 390 hoặc 768. Ảnh `40-so-cn-390.png`. Sửa: web-developer (`src/components/homeroom/*`).
+- **T-02. Sổ điểm tràn ngang ở 768px (985px).** Bảng 857px trong khung 768, cột Nhận xét bị cắt, cả trang cuộn ngang. Ảnh `39-so-diem-768.png`. Sửa: web-developer (`src/components/gradebook/*`, `md:` hiện bảng quá sớm).
+- **T-03. Chữ nội dung nhỏ hơn 15px.** Đo DOM: nhãn thẻ thống kê Trang chủ 12px; tiêu đề cột và ô điểm danh tuần ở danh sách HS, bảng Giáo án, Sổ điểm 13px; thanh bên và nhiều dòng phụ 14px. Mockup E17 và yêu cầu "bảng 15px" chưa áp cho bảng, dev-log không ghi lệch này. Sửa: web-developer (token `text-body-sm`/`caption`), ui-ux-designer chốt.
+- **T-04. Hộp thoại: focus trap còn hở, Esc không trả focus.** Tab liên tục: sau nút cuối, focus nhảy ra "Bỏ qua điều hướng" (ngoài hộp thoại) rồi mới quay lại. Đóng bằng Esc thì focus về `BODY`, không về nút mở. Các `role=dialog` không có `aria-modal`. Vị trí: `src/lib/client/use-focus-trap.ts`, `src/components/ui/modal.tsx`. Sửa: web-developer.
+- **T-05. Câu chữ nội bộ của đội dev hiện cho giáo viên.** Sổ điểm và Cài đặt > Đánh giá: "Tạm theo spec mục 9.2 — cần đối chiếu nguyên văn Thông tư … trước M3". Nên đổi thành "Bản tạm, cần đối chiếu văn bản gốc". Vị trí: `src/config/assessment/tt27-tt89-lop5.json` (`sourceNote`). Sửa: web-developer.
+- **T-06. Lệch mockup chưa ghi trong dev-log** (đối chiếu chữ mockup với app): (a) Cài đặt thiếu nhóm "Quy định nhà trường" và ô "Họ và tên đầy đủ (in trên hồ sơ)" (E26/E20), nút ghi "Sao lưu" thay vì "Sao lưu ngay" và không có dòng nhắc "Nên sao lưu mỗi tuần"; (b) Sổ điểm thiếu dòng "Muốn xem một em qua cả 4 kỳ: mở Hồ sơ học sinh" và mục "Bỏ “Miễn” (có xác nhận)" nằm trong menu nhưng không có ghi chú; (c) chữ cỡ 12–14px (T-03). Các lệch còn lại (tuần 13 và tuần 16, ngày, số trang "12 trang") đã ghi hoặc chỉ do ngày chạy. Sửa: web-developer, ui-ux-designer cập nhật mockup/README.
 
-**M-01. Trang "Sắp có" và Cài đặt ghi milestone theo bảng cũ, lệch với bảng v2 của spec (mục 8)**
-- **Vị trí**:
-  - `src/config/nav.ts:43-122`: Giáo án "M5" (v2: M3), Sổ điểm "M3" (v2: M5), Thư viện "M6" (v2: M7), Lịch dạy "M4" (v2: M6), Bài tập "M5+" (v2: M7), Báo cáo "M2b" (v2: M4 cho báo cáo 1 HS).
-  - `src/components/settings/settings-page.tsx:212`: "(cùng Lịch dạy, M4)".
-  - `settings-page.tsx:281`: "sẽ có ở M3".
-- **Tái hiện**: bấm Giáo án ở sidebar thì thấy chip "Sắp có · M5" và câu "(M5)".
-- **Mong đợi**: số milestone khớp bảng v2 (hoặc bỏ số và chỉ ghi "bản sau" cho tới khi người dùng duyệt bảng). Nguồn gốc lỗi là 03-design.md §8 vẫn dùng số cũ (xem mục Lỗi tài liệu).
-- **Agent sửa**: web-developer (code), ui-ux-designer (tài liệu)
+### Nhẹ
+- N-01. Vùng bấm dưới 44px: ô tìm kiếm cao 42px, breadcrumb "Lớp học"/"5A" 36px, chip lớp ở `/lop` 38px, link tên bài trong bảng Giáo án chỉ cao 19px, link nội dòng "Cài đặt", "Xem cài đặt" 18px. (web-developer)
+- N-02. Khôi phục không kiểm `week1Start` là Thứ Hai (`src/lib/db/backup.ts:165`), trong khi Cài đặt chặn. File `week1Start=2026-09-08` vẫn khôi phục được, làm lệch số tuần. (web-developer)
+- N-03. Seed tự mâu thuẫn: ghi chép chủ nhiệm "26/10 Tiếp nhận em Đặng Phương Nhi chuyển đến" nhưng em vào lớp 05/10 (biến động sĩ số). `src/lib/db/seed.ts` (buildHomeroomNotes). (web-developer)
+- N-04. Nút "Gọi/Zalo" ở Hồ sơ HS giữ nguyên số đầy đủ trong `href` (`tel:0123100448`, `https://zalo.me/0123100448`) kể cả khi bật Che kết quả: rê chuột thấy URL ở thanh trạng thái. Chỉ gửi đi khi bấm. (web-developer)
+- N-05. Tìm "Khoa học" gợi ý "Tên gần giống: Phan Phương Hoa, Ngô Khánh Hoa…" (không liên quan). (web-developer, `src/lib/search.ts`)
+- N-06. Cài đặt: 28 dấu "—" màu `#7f90aa` 14px chỉ 3,24:1 trên nền trắng. (ui-ux-designer)
+- N-07. Sổ điểm mở mặc định "Giữa HK1" dù hôm nay (23/12, tuần 16/18) gần Cuối HK1. (web-developer, tuỳ chọn)
+- N-08. Sau "Đăng xuất" (đăng nhập giả lập), dữ liệu HS vẫn nằm nguyên trong IndexedDB (105 HS) và đọc được qua DevTools. Đã ghi ở dev-log mục "Giới hạn"; nhắc lại vì máy dùng chung.
+- N-09. Hộp thoại "Chuyển đi" chưa thử chặn ngày tương lai bằng tay (kết quả đo không rõ). Xem "Chưa kiểm được".
 
-**M-02. Ô "Sĩ số tối đa" chỉ nhận 10–35, trong khi spec US-16 ghi "Chỉ nhận số nguyên 1–60"**
-- **Vị trí**: `src/config/school-rules.ts:9` và `effectiveMaxClassSize()` (dòng 18-22). Hàm này còn kẹp ngầm giá trị 36–60 đọc từ file sao lưu về 35.
-- **Tái hiện**: Cài đặt > Năm học, nhập 36 hoặc 60 rồi Lưu. App báo "Nhập số nguyên từ 10 đến 35."
-- **Mong đợi**: làm theo spec (1–60), hoặc product-planner sửa spec thành 10–35. Điểm lệch này chưa có trong bảng D1–D15; R2 trong dev-log có nhắc nhưng không ghi là lệch so với spec.
-- **Agent sửa**: web-developer (cần product-planner chốt)
+## 3. Đã kiểm tra và đạt (có bằng chứng)
 
-**M-03. Tiết đã qua trong "Lịch dạy hôm nay" (opacity 0,6) có tương phản chữ khoảng 2,8:1, không đạt AA**
-- **Vị trí**: `src/components/dashboard/dashboard.tsx:173` (`opacity-60`), theo đúng 03-design.md §7.2 dòng 1115 ("Tiết đã qua có opacity .6").
-- **Tái hiện**: mở Trang chủ sau 10:15 (hoặc chiều). Tên môn sky-700 trên sky-200, sau khi nhân opacity 0,6, chỉ còn khoảng **2,8:1**. Dòng caption ink-700 còn khoảng 3,7:1. Đến chiều thì gần như cả thẻ bị mờ.
-- **Mong đợi**: chữ ≥ 4,5:1. Ví dụ chỉ làm mờ nền hoặc thêm nhãn "Đã qua" thay cho opacity toàn dòng.
-- **Agent sửa**: ui-ux-designer (đổi quy định), web-developer
+**Bảo mật phiên:** 10 route trong `(app)` khi chưa đăng nhập đều về `/login`; đăng xuất xoá phiên, vào lại `/lop/5a` bị chuyển; lỗi form (trống, mã ngắn, email sai) đúng chữ.
 
-**M-04. Validator khôi phục còn bỏ lọt dữ liệu không nhất quán**
-- **Vị trí**: `src/lib/db/backup.ts`
-  - dòng 145-147: không kiểm tra `comments[].studentId` có tồn tại hay không;
-  - dòng 122-130: không kiểm tra kiểu của `guardian`, `gender`, `group`;
-  - dòng 105-106: `periodTimes` chỉ cần là chuỗi, không kiểm tra dạng `HH:MM`.
-- **Tái hiện** (đã chạy): thả file có nhận xét gắn với HS "ghost", hoặc `guardian: "abc"`, hoặc `periodTimes: ["abc"]`. Cả ba đều qua kiểm tra và hiện màn xem trước kèm nút [Khôi phục]. Tôi chưa kiểm hậu quả hiển thị ở M1; M2 sẽ đọc các trường này.
-- **Mong đợi**: từ chối các file này bằng cùng thông báo "không phải file sao lưu… hoặc đã bị hỏng".
-- **Agent sửa**: web-developer
+**Luồng thật:** Thêm HS (cảnh báo 36/35 không chặn), sửa, chuyển đi (có ngày), hoàn tác, xoá + hoàn tác, em chuyển đi vẫn nằm ở "Đã chuyển đi" và Sổ chủ nhiệm. Điểm danh: Cả lớp có mặt, Vắng có phép/không phép + lý do, Muộn; lưu, tải lại còn; số liệu đồng bộ Trang chủ, danh sách (T2–T6) và Sổ chủ nhiệm; ngày tương lai bị chặn (nút "Ngày sau" tắt, thông báo "Chưa tới ngày này"). Nhập CSV (dán): bắt đúng ngày không có thật (31/02), thiếu tên, tổ 9, SĐT sai; cảnh báo sĩ số 39/35 và 36/35 hỏi "Vẫn nhập"; nhập đúng 3 em mới, không xoá ai. Xuất CSV: BOM + CRLF, không có SĐT mặc định, mặc định không gồm em chuyển đi. Giáo án: tự lưu sau 2 giây, tải lại còn, vượt phút hiện "81/35 phút" (không chặn), đánh dấu đã dạy + hoàn tác, in A4 đúng. Sổ điểm: điểm "8,5", "8.5", "11", "-1", "abc" bị từ chối kèm thông báo và không lưu; "8" lưu và còn sau tải lại; mức T đặt được; Miễn có xác nhận, loại em khỏi thống kê ("Tổng 34 em, Miễn 1") và bỏ Miễn trả lại dữ liệu; điểm chỉ xuất hiện ở kỳ/môn có KTĐK; đề chung chỉ ở Cuối HK1 và Cuối năm; CSV học bạ đủ 14 cột. Lịch dạy: thêm tiết lặp (hiện từ tuần 16 trở đi, không có tuần 15), xung đột ô báo rõ "đã có Chào cờ từ tuần 1", sửa "chỉ tuần này/từ tuần này". Thư viện: `javascript:`, `data:`, `ftp:`, `localhost` bị từ chối; `example.com` tự thành https; tệp 6MB, `.exe`, `.html`, `.svg` bị từ chối; PDF nhỏ lưu được. Link ngoài `target=_blank rel="noopener noreferrer"`. Chấm nhanh: giới hạn nhận xét 200 ký tự, "Đặt Đạt cho em chưa chấm (15)" khớp 35−19−1. Báo cáo, Bàn giao (phiếu in có ghi nguồn số liệu), Tìm kiếm (không khớp nhận xét/SĐT/lý do), Cài đặt năm học (Thứ Ba, năm 2025, 5 phút, ngưỡng 0, tiết chồng giờ đều bị từ chối).
 
-**M-05. Drawer điều hướng (768–1279 px) có `aria-modal="true"` nhưng không chuyển focus vào trong và không giữ focus**
-- **Vị trí**: `src/components/shell/sidebar.tsx:220-234`
-- **Tái hiện**: ở 1024 px, bấm nút `panel-left-open`. Drawer mở nhưng `document.activeElement` vẫn là BODY. Nhấn Tab thì focus đi vào nội dung phía sau lớp phủ.
-- **Mong đợi**: focus vào nút đầu tiên trong drawer, Tab chỉ chạy vòng bên trong drawer, đóng thì trả focus về nút mở. Có thể dùng `<dialog>` như `Modal` đang làm.
-- **Agent sửa**: web-developer
+**Nghiệp vụ và dữ liệu:** `tt27-tt89-lop5.json` khớp quy tắc TT27: mức T/H/C, Tốt/Đạt/Cần cố gắng, điểm nguyên 0–10, KTĐK Toán/Tiếng Việt cả 4 kỳ, 4 môn Ngoại ngữ 1/LS-ĐL/Khoa học/Tin học-CN chỉ Cuối HK1 và Cuối năm, 5 phẩm chất, 3 + 7 năng lực. Sĩ số tối đa 35 (1–35 trong cấu hình + test). Tuần 13 = 30/11–04/12/2026 (danh sách tuần của trình soạn giáo án: Tuần 13 · 30/11 – 04/12, Tuần 16 · 21/12 – 25/12). Muộn tính có mặt: 35−3 vắng = 32/35 (Muộn 2 không trừ), khớp Trang chủ, trang điểm danh, Báo cáo. Đếm vắng theo tháng trong Sổ chủ nhiệm khớp phép tính độc lập từ file sao lưu (kiểm 4 em: Linh, Đức Anh, Phúc, Ngọc). Tổng hợp kết quả: mỗi môn cộng đủ 35 (hoặc 34 khi có Miễn). Không có xếp hạng, xếp loại, điểm trung bình ở bất kỳ màn nào (tìm trong mã nguồn và UI). Em chuyển đi giữ hồ sơ, không có phiếu bàn giao, không bị đếm sĩ số. Dữ liệu mẫu hư cấu, SĐT đầu 0123. `src/data/curriculum/*.json` **giống hệt** `_workspace/02-data/*.json` (so sánh byte). Dữ liệu chương trình: 75 + 66 + 32 = 173 bài, khớp ô "73/173".
 
-### Nhỏ
+**Ngày/đêm:** 05:59 → đêm, 06:00 → ngày, 17:59 → ngày, 18:00 → đêm (đo trên trang đăng nhập và Trang chủ bằng đồng hồ giả); lời chào đổi đúng. Nút chuyển Tự động → Ngày → Đêm → Tự động hoạt động trên Trang chủ (có hình đom đóm ở chế độ Đêm, `38-dem-trang-chu.png`).
 
-**N-01. Khẩu hiệu bên trái trang đăng nhập ban ngày không đạt 4,5:1 như design yêu cầu**
-- **Vị trí**: `src/components/login/login-screen.tsx:162-170`, design §7.1 dòng 1051.
-- **Số đo** (pixel chữ, không tính text-shadow):
-  - câu phụ 16 px trắng 92%: min 3,16, trung vị 4,39 (ở 1440 px);
-  - chip "Grow every lesson" 12 px: min 2,80;
-  - tiêu đề 30 px: min 2,98, p5 3,19 (chữ lớn, gần ngưỡng 3:1).
-- Ban đêm đạt. Lỗi phụ thuộc ảnh nền tạm, cần đo lại khi có P4a.
-- **Agent sửa**: ui-ux-designer, web-developer
+**Quyền riêng tư:** 0 request ra ngoài (quan sát Network xuyên các luồng, gồm font: tự host). Link ngoài chỉ mở khi bấm. Không thu thập CCCD/định danh (nhập CSV luôn bỏ qua cột này). Che kết quả: không lộ SĐT/nhận xét/thẻ/lý do ở 22 trong 23 trang quét (kể cả tìm kiếm, in, báo cáo HS, bàn giao); chỉ trừ S-02.
 
-**N-02. Nút "Mở phần Dữ liệu" trong thẻ Mẹo chỉ cao 36 px (< 44)**
-- **Vị trí**: `src/components/shell/sidebar.tsx:143` (`min-h-9`)
-- **Agent sửa**: web-developer
+**Giao diện:** Không tràn ngang ở 1024, 1280, 1366×768, 1536×864, 1440×900, 1920×1200 trên 22 trang (trừ T-01, T-02 ở 390 và 768). Tương phản đo DOM (nền đặc): không có chữ dưới ngưỡng ở ngày/đêm, các điểm thấp duy nhất là nút bị tắt ("Sắp có", "Tuần này" đang ở tuần hiện tại) và N-06. In (emulate print A4): giáo án, Sổ chủ nhiệm, báo cáo HS, phiếu bàn giao đều ẩn thanh điều hướng và nút, không tràn. Trạng thái trống (sau Xoá dữ liệu mẫu), lỗi, đang tải có chữ tiếng Việt thân thiện. Esc đóng hộp thoại (tay).
 
-**N-03. Tab bar điện thoại: tab "Lớp học" và "Sổ điểm" không có dấu "Sắp có"**
-- Sheet "Thêm" và nút Điểm danh thì có.
-- **Vị trí**: `src/components/shell/mobile-tabbar.tsx:32-41`
-- **Tái hiện**: ở 390 px, nhìn tab bar dưới.
-- **Agent sửa**: web-developer
-
-**N-04. Vùng bấm nhỏ**
-- Nút đóng ô tìm kiếm trên điện thoại 36×36 (`src/components/shell/topbar.tsx:66`, `size-9`).
-- Link "Bỏ qua điều hướng" cao 24 px khi hiện (`src/components/shell/app-shell.tsx:80`).
-- **Agent sửa**: web-developer
-
-**N-05. Trang 404 là trang mặc định tiếng Anh ("This page could not be found.")**
-- Thiếu trang `not-found.tsx` tiếng Việt có nút về Trang chủ.
-- **Tái hiện**: mở `/khong-ton-tai`.
-- **Agent sửa**: web-developer
-
-**N-06. Thẻ thống kê "Cần quan tâm" hiện tên các em ("Đức Anh · Hoàng Nam · Minh Châu")**
-- Wireframe §7.2 chỉ có số và "xem →". Khi chiếu màn hình lên lớp (chế độ che kết quả phải tới M2 mới có), tên HS được GV gắn cờ hiện ngay ở hàng thẻ đầu, và danh sách bên dưới cũng hiện tên kèm lý do.
-- **Vị trí**: `dashboard.tsx:102, 123, 329-350`
-- **Mong đợi**: thẻ thống kê chỉ hiện số. Cân nhắc gom danh sách tên vào phạm vi của công tắc che kết quả ở M2.
-- **Agent sửa**: ui-ux-designer, web-developer
-
-**N-07. Dữ liệu mẫu tự mâu thuẫn**
-- Nhận xét của 5a-004 ngày 30/11 ghi "Vắng không phép buổi sáng, đã nhắn phụ huynh." nhưng điểm danh ngày 30/11 lại ghi em này **P** (có phép, "Ốm").
-- **Vị trí**: `src/lib/db/seed.ts:245` so với `seed.ts:211-214`. Ngày phụ thuộc thời điểm nạp seed.
-- M1 chưa hiển thị nhận xét, nhưng M2 sẽ hiện.
-- **Agent sửa**: web-developer
-
-**N-08. Sau "Xoá dữ liệu mẫu / Bắt đầu lớp thật", Trang chủ vẫn còn nội dung mẫu nhắc đến HS hư cấu**
-- Các thẻ mẫu vẫn hiện: "Bài chờ chấm 26", "28/35"; tin phụ huynh "Mẹ em Minh Khang", "Bố em Gia Hân". Thẻ "Có mặt hôm nay" ghi "Chưa điểm danh" dù chưa có lớp nào.
-- **Vị trí**: `dashboard.tsx:120-122, 210-237, 285-305`
-- **Mong đợi**: khi `meta.isSample = false`, ẩn các thẻ mẫu hoặc hiện trạng thái rỗng.
-- **Agent sửa**: web-developer
-
-**N-09. ARIA chưa đúng mẫu**
-- Menu thẻ GV có `role="menu"` nhưng khi mở không chuyển focus vào mục đầu và không hỗ trợ phím mũi tên (`sidebar.tsx:116-128`).
-- Ô tìm kiếm khai `role="combobox"` cùng `role="listbox"` nhưng trong listbox không có `option` nào, chỉ có đoạn văn (`topbar.tsx:57-75`).
-- **Mong đợi**: dùng nút + danh sách thường, hoặc làm đủ theo mẫu ARIA.
-- **Agent sửa**: web-developer
-
-**N-10. Chính tả không thống nhất: "cuối kì" và "Học kỳ"**
-- "Cô cho em hỏi lịch kiểm tra cuối **kì** ạ." (`src/data/sample/static-cards.ts:8`), trong khi mọi chỗ khác viết "Học **kỳ**".
-- **Agent sửa**: web-developer
-
-**N-11. Trên 390 px, nút "Đăng nhập bằng tài khoản trường" bị xuống 2 dòng, chip "Sắp có" nằm lệch**
-- **Vị trí**: `login-screen.tsx:281-288`
-- **Agent sửa**: web-developer
-
----
-
-## 4. Lỗi tài liệu trong `_workspace/03-design.md` (app M1 đã làm đúng quy định; không tính là lỗi app)
-
-Agent sửa: **ui-ux-designer**. Nên sửa trước khi bắt đầu M2.
-
-1. **Trái QĐ 16 (nhận xét không bắt buộc)**:
-   - dòng 678-680: thẻ Mẹo "Nhận xét ngắn mỗi tuần…" và nút [Viết nhận xét] "→ mở hồ sơ HS gần nhất chưa có nhận xét trong tuần";
-   - dòng 1207 và 1380: "Chưa có nhận xét nào. Một câu ngắn mỗi tuần là đủ."
-2. **Sĩ số 36/34 (QĐ 14 là 35)**: các dòng 22, 207, 796, 833, 946, 949-950, 984, 1100-1101 ("36", "3 lớp·104"), 1108, 1116, 1128-1136, 1214, 1226, 1232, 1256, 1272, 1387, 1414, 1504.
-3. **Slogan cũ "Dạy·Kết nối·Theo dõi"** (QĐ 12 là "Grow every lesson"): dòng 663 và 995.
-4. **Số milestone cũ**: §7.7 (Sổ điểm "M3"), §8.0 Sổ theo dõi (M3), §8.1 Lịch dạy (M4), §8.2 Giáo án (M5), §8.3 Thư viện (M6), Luồng 3 (M3), dòng 1206, L19 "M2b". Bảng v2 của spec là M5, M6, M3, M7, M4. Lỗi này dẫn tới M-01.
-5. §7.6 dòng 1277: "Xong thì chuyển tới Lớp học". App chuyển về Trang chủ (D13, hợp lý ở M1 vì `/lop` là "Sắp có"); cần ghi rõ cách xử lý này cho M1.
-
-## 5. Chưa kiểm tra được (và lý do)
-
-- **Safari, Firefox, iPad thật, trình đọc màn hình (NVDA/VoiceOver)**: máy chỉ có Chrome/Edge, và tôi chạy headless.
-- **Trình duyệt thật sự không hỗ trợ `backdrop-filter`**: Chrome có hỗ trợ, nên tôi chỉ xác nhận rule `@supports not (...)` có trong CSS đã build. `prefers-reduced-transparency` và `forced-colors` chỉ kiểm bằng giả lập của Chrome.
-- **Phóng to 200%** và **ảnh chụp ở chế độ forced-colors**: chưa đánh giá bằng mắt.
-- **Nhắc sao lưu "Đã N ngày chưa sao lưu"** khi quá 7 ngày: chưa giả lập. Mới thấy nhánh "Chưa sao lưu lần nào".
-- **Tên bài gợi ý theo tuần** (dữ liệu của curriculum-analyst): app ghi rõ là "ước lượng". Tôi không lấy mẫu đối chiếu SGK vì tên bài không thuộc tiêu chí chấp nhận của M1.
-- **Câu hỏi/đáp án**: M1 không có phần này.
-- **Giấy phép ảnh nền tạm `public/tam/*-TAM.jpg`**: chưa rõ, như dev-log đã ghi. Không được deploy công khai.
+## 4. Chưa kiểm được (và lý do)
+- In ra máy in/Lưu PDF thật, số trang `@page` (headless chỉ chụp màn hình; đã emulate print media).
+- Safari, Firefox, iPad/điện thoại thật, trình đọc màn hình, axe. 390px kiểm bằng viewport emulation (CDP), không phải thiết bị thật; Chrome headless ép ≥500px nên ảnh `42-ds-390.png`, `41-home-390.png` là bản emulation.
+- 1920×1080: log tràn ngang của cỡ này không đọc được trong kết quả lệnh (bị cắt); các cỡ lân cận 1536 và 1920×1200 sạch.
+- Tương phản trang đăng nhập (kính + ảnh): không đo lại, tin số đo pixel của dev-log mục 0.4. Banner Trang chủ ban đêm chỉ xem bằng mắt qua ảnh (DOM không đo được trên ảnh nền).
+- Sĩ số tối đa trong Cài đặt: thử nhập 36/0/abc bằng tay không kết luận được (script chọn nhầm ô); chỉ tin test đơn vị `school-rules`.
+- Chặn ngày chuyển đi ở tương lai trong hộp thoại "Chuyển đi" (script không đọc được thông báo).
+- Đọc file .xlsx/.xls (app cố ý không hỗ trợ), CSV Windows-1258, kéo-thả file, tệp lưu trong IndexedDB khi quota đầy.
+- Đối chiếu mẫu với SGK: so 5 bài Toán tập một (bài 1, 4, 8, 12, 16: tên và trang khớp mục lục) và 4 bài Tiếng Việt tập một (bài 16, 20, 24, 28/31 theo tên và trang khớp mục lục ảnh). Mĩ thuật không có ảnh mục lục trong `02-pages` nên chưa đối chiếu. Chưa đạt mức "10 bài mỗi môn": chỉ ~9 bài; nhưng JSON đúng bản của curriculum-analyst nên rủi ro thấp.
+- Nội dung quy định TT27/TT89/Điều lệ trong cấu hình vẫn "bản tạm"; QA chỉ đối chiếu với nội dung đã ghi trong spec và file `documents/Điều lệ trường tiểu học 2026 …md`, chưa với văn bản gốc.

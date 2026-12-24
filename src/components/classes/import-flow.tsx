@@ -62,7 +62,7 @@ function Stepper({ step }: { step: Step }) {
           <li key={label} aria-current={current ? "step" : undefined} className="flex items-center gap-2 text-content font-semibold text-ink-900">
             <span
               aria-hidden
-              className={`grid size-7 shrink-0 place-items-center rounded-full text-[14px] ${done ? "bg-brand-600 text-white" : current ? "border-2 border-brand-600 bg-brand-150 text-brand-700" : "border border-ink-300 text-ink-600"}`}
+              className={`grid size-7 shrink-0 place-items-center rounded-full text-[15px] ${done ? "bg-brand-600 text-white" : current ? "border-2 border-brand-600 bg-brand-150 text-brand-700" : "border border-ink-300 text-ink-600"}`}
             >
               {done ? <Check className="size-4" /> : n}
             </span>
@@ -81,14 +81,14 @@ function Stepper({ step }: { step: Step }) {
 function StatCard({ label, value, tone = "" }: { label: string; value: number; tone?: string }) {
   return (
     <div className={`rounded-2xl p-3.5 ${tone || "bg-surface-alt"}`}>
-      <p className="text-[14px] leading-5 text-ink-700">{label}</p>
+      <p className="text-[15px] leading-5 text-ink-700">{label}</p>
       <p className="font-display text-stat font-extrabold tabular text-ink-900">{value}</p>
     </div>
   );
 }
 
 function StatusBadge({ row }: { row: AnalyzedRow }) {
-  const base = "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[14px] font-semibold";
+  const base = "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[15px] font-semibold";
   if (row.status === "error") {
     return (
       <span className={`${base} bg-warning-50 text-warning-700`}>
@@ -402,11 +402,11 @@ export function ImportFlow({ classId }: { classId: string }) {
             {(table[0] ?? []).map((header, c) => (
               <li key={c} className="grid items-center gap-x-4 gap-y-1.5 py-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)]">
                 <p className="text-content">
-                  <span className="text-[14px] text-ink-600 md:hidden">Cột trong file: </span>
+                  <span className="text-[15px] text-ink-600 md:hidden">Cột trong file: </span>
                   <b>{header || `(cột ${c + 1} không có tên)`}</b>
                 </p>
                 <p className="text-content text-ink-700">
-                  <span className="text-[14px] text-ink-600">Ví dụ (dòng 1): </span>
+                  <span className="text-[15px] text-ink-600">Ví dụ (dòng 1): </span>
                   {mapping[c] === "phone" ? <Sensitive>{exampleRow[c] ? maskPhone(exampleRow[c].replace(/\s/g, "")) : "—"}</Sensitive> : exampleRow[c] || "—"}
                 </p>
                 <SelectInput
@@ -460,7 +460,7 @@ export function ImportFlow({ classId }: { classId: string }) {
                 </p>
                 <p>
                   Vẫn nhập được: app chỉ nhắc để cô báo nhà trường.{" "}
-                  <Link href="/cai-dat#nam-hoc" className="font-semibold text-brand-700 underline underline-offset-2">
+                  <Link href="/cai-dat#nam-hoc" className="-my-3 inline-block py-3 font-semibold text-brand-700 underline underline-offset-2">
                     Xem sĩ số tối đa
                   </Link>{" "}
                   (khoản 3 Điều 16, TT15/2026).
@@ -531,7 +531,7 @@ export function ImportFlow({ classId }: { classId: string }) {
                             </Button>
                           )}
                         </div>
-                        {r.note && r.status !== "match-left" && <p className="text-[14px] leading-5 text-ink-700">{r.note}</p>}
+                        {r.note && r.status !== "match-left" && <p className="text-[15px] leading-5 text-ink-700">{r.note}</p>}
                         {rowErr && (
                           <div className="flex flex-wrap items-center gap-2">
                             {r.issues.map((iss) => (
@@ -577,7 +577,7 @@ export function ImportFlow({ classId }: { classId: string }) {
               </Button>
               <Button disabled={importable === 0 || busy} onClick={onImportClick}>
                 {importable === 0 ? "Chưa có dòng nào để nhập" : `Nhập ${importable} dòng`}
-                {importable > 0 && reviewCount > 0 && <span className="text-[14px] font-normal">(bỏ qua {reviewCount})</span>}
+                {importable > 0 && reviewCount > 0 && <span className="text-[15px] font-normal">(bỏ qua {reviewCount})</span>}
               </Button>
             </div>
           </Card>
@@ -630,7 +630,7 @@ export function ImportFlow({ classId }: { classId: string }) {
               </Button>
               <ButtonLink href={`/lop/${target}`}>Xem danh sách</ButtonLink>
             </div>
-            {!done.undone && <p className="text-[14px] text-ink-600">Hoàn tác được trong 10 phút, khi cô còn ở trang này.</p>}
+            {!done.undone && <p className="text-[15px] text-ink-600">Hoàn tác được trong 10 phút, khi cô còn ở trang này.</p>}
           </div>
         </Card>
       )}

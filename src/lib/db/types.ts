@@ -110,6 +110,7 @@ export interface AttendanceRecord {
   records: Record<string, AttendanceMark>;
   reasons?: Record<string, string>;
   savedAt: string; // ISO datetime
+  isSample?: boolean;
 }
 
 /**
@@ -130,6 +131,7 @@ export interface ScheduleSlot {
   fromWeek: number;
   /** Tuần học cuối cùng (gồm). Thiếu = lặp hằng tuần đến hết năm học */
   toWeek?: number;
+  isSample?: boolean;
 }
 
 export interface CommentRecord {
@@ -138,6 +140,7 @@ export interface CommentRecord {
   date: string; // YYYY-MM-DD
   text: string;
   createdAt: string;
+  isSample?: boolean;
 }
 
 export type LessonPlanStatus = "draft" | "taught";

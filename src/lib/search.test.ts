@@ -173,6 +173,11 @@ describe("nhóm, giới hạn, tên gần giống", () => {
     expect(r.similar.map((h) => h.title)).toEqual(expect.arrayContaining(["Nguyễn Minh Khang"]));
     expect(find(d, "nguyen").similar).toEqual([]);
   });
+  it("tìm từ không phải tên (Khoa học) không gợi ý tên gần giống vô nghĩa (QA N-05)", () => {
+    const d = data();
+    expect(find(d, "khoa hoc").similar).toEqual([]);
+    expect(find(d, "khoa").similar.every((h) => /khoa/i.test(h.title.normalize("NFD").replace(/[\u0300-\u036f]/g, "")))).toBe(true);
+  });
   it("snippet cắt không giữa từ và thêm dấu …", () => {
     const text = "Một hai ba bốn năm sáu bảy tám chín mười mười-một mười-hai mười-ba mười-bốn mười-lăm mười-sáu mười-bảy cuối";
     const s = makeSnippet("Mục", text, ["muoi-ba"], 20)!;

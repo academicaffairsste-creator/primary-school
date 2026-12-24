@@ -100,6 +100,15 @@ describe("File khôi phục sai định dạng bị từ chối", () => {
     expect(validateBackup(b)).toMatchObject({ ok: false, reason: "newer-version", message: MSG_NEWER });
   });
 
+  it("ngày bắt đầu tuần 1 không phải Thứ Hai bị từ chối (QA N-02)", () => {
+    const b = good();
+    b.data.settings.week1Start = "2026-09-08"; // Thứ Ba
+    expect(validateBackup(b)).toMatchObject({ ok: false, reason: "invalid" });
+    const ok = good();
+    ok.data.settings.week1Start = "2026-09-07"; // Thứ Hai
+    expect(validateBackup(ok).ok).toBe(true);
+  });
+
   it("thiếu mảng dữ liệu", () => {
     const b = good();
     delete b.data.students;

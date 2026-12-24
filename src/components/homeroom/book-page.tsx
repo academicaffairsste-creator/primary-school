@@ -114,7 +114,7 @@ export function HomeroomBookPage() {
       </div>
 
       <div id="sc-panel-xem" role="tabpanel" aria-labelledby="sc-tab-xem" hidden={tab !== "xem"}>
-        <div className="grid items-start gap-[18px] lg:grid-cols-[300px_minmax(0,1fr)] print:block">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-[18px] lg:grid-cols-[300px_minmax(0,1fr)] print:block">
           <Card as="div" className="no-print" aria-label="Tuỳ chọn bản in">
             <div className="flex flex-col gap-4">
               <div>
@@ -141,7 +141,7 @@ export function HomeroomBookPage() {
                     {customInvalid && <p className="text-content text-ink-600">Cô chọn cả hai ngày để xem trước.</p>}
                   </div>
                 ) : (
-                  <p className="mt-1.5 text-[14px] leading-5 text-ink-600">
+                  <p className="mt-1.5 text-[15px] leading-5 text-ink-600">
                     {fmt(range.from)} – {range.to === todayISO ? "nay" : fmt(range.to)}. Học kỳ 1 tính 18 tuần, học kỳ 2 tính 17 tuần từ tuần 1 ({fmt(settings!.week1Start)}).
                   </p>
                 )}
@@ -166,7 +166,7 @@ export function HomeroomBookPage() {
                   <option value="none">Không in</option>
                 </SelectInput>
               </div>
-              <p className="text-[14px] leading-5 text-ink-600">Bản xem trước chia theo nhóm mục; số trang A4 thật do trình duyệt chia khi in. Đang bật “Che kết quả” thì SĐT và nội dung về từng em cũng in thành “•••”.</p>
+              <p className="text-[15px] leading-5 text-ink-600">Bản xem trước chia theo nhóm mục; số trang A4 thật do trình duyệt chia khi in. Đang bật “Che kết quả” thì SĐT và nội dung về từng em cũng in thành “•••”.</p>
               <Button onClick={print} disabled={noSection || customInvalid} className="w-full">
                 <Printer className="size-[18px]" aria-hidden /> In / Lưu PDF
               </Button>
@@ -179,7 +179,7 @@ export function HomeroomBookPage() {
                 <TriangleAlert className="mt-0.5 size-5 shrink-0 text-warning-700" aria-hidden />
                 <span>
                   Đầu tờ in còn để trống tên trường hoặc phòng GD&amp;ĐT.{" "}
-                  <Link href="/cai-dat#truong" className="font-semibold text-brand-700 underline underline-offset-2">
+                  <Link href="/cai-dat#truong" className="-my-3 inline-block py-3 font-semibold text-brand-700 underline underline-offset-2">
                     Nhập ở Cài đặt
                   </Link>{" "}
                   để tự điền vào mọi bản in.

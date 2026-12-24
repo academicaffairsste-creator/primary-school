@@ -10,7 +10,9 @@ import { ActionMenu } from "@/components/ui/menu";
 import { Tabs, type TabItem } from "@/components/ui/tabs";
 import { ButtonLink, Card, Chip } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/toast";
+import { useNow } from "@/lib/client/clock";
 import { useAppData } from "@/lib/client/data-context";
+import { schoolWeekNumber } from "@/lib/date";
 import { downloadText } from "@/lib/client/download";
 import { activeStudents } from "@/lib/classroom";
 import { completionApplies, defaultPeriod, indexResults, missingForSubject, periodOf, subjectPeriodHasData, resultsCsv, resultsFileName, subjectOf, type ResultPatch } from "@/lib/assessment";
@@ -54,6 +56,8 @@ function Gradebook() {
   const data = state.data!;
   const settings = data.settings;
   const semester = settings?.semester ?? 1;
+  const now = useNow();
+  const week = now && settings ? schoolWeekNumber(now, settings.week1Start) : undefined;
 
   const [classPick, setClassPick] = useState<string | null>(null);
   const classId = data.classes.some((c) => c.id === classPick) ? classPick! : (data.teacher?.homeroomClassId && data.classes.some((c) => c.id === data.teacher?.homeroomClassId) ? data.teacher.homeroomClassId : data.classes[0].id);
@@ -75,7 +79,7 @@ function Gradebook() {
     [data.results, data.exemptions, classId],
   );
   const subjectIds = subjectIdsFor(cls);
-  const periodId = periodPick ?? defaultPeriod(config, data.results, classId, semester);
+  const periodId = periodPick ?? defaultPeriod(config, data.results, classId, semester, week);
   // Môn mở sẵn: môn đã có dữ liệu mà còn ô thiếu (việc cần làm); không có thì môn đầu danh sách
   const needsWork = subjectIds.find((sid) => {
     const ids = students.map((s) => s.id);
@@ -227,8 +231,12 @@ function Gradebook() {
           </div>
 
           <p className="mt-4 text-caption text-ink-600">
-            Kỳ đang xem: {periodOf(config, periodId)?.label}. {config.meta.sourceNote}{" "}
-            <Link href="/cai-dat" className="font-semibold text-brand-700 underline underline-offset-2">
+            Kỳ đang xem: {periodOf(config, periodId)?.label}. Muốn xem một em qua cả 4 kỳ: mở{" "}
+            <Link href={`/lop/${cls.id}`} className="-my-3 inline-block py-3 font-semibold text-brand-700 underline underline-offset-2">
+              Hồ sơ học sinh
+            </Link>
+            . {config.meta.sourceNote} Xem thêm ở{" "}
+            <Link href="/cai-dat" className="-my-3 inline-block py-3 font-semibold text-brand-700 underline underline-offset-2">
               Cài đặt
             </Link>
           </p>

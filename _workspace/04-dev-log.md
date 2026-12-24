@@ -636,3 +636,29 @@ Tương phản đo thật (công thức WCAG, màu token): tiết đã qua tên 
 - Tìm kiếm chưa khớp trong ghi chú chủ nhiệm hay nhận xét học sinh (cố ý, để an toàn khi chiếu). Học liệu không mở thẳng từng thẻ, chỉ lọc theo tên.
 - Chưa test component UI (chạy tay qua CDP); chưa chạy axe/đọc màn hình.
 - Không phát hiện nội dung SGK/đáp án sai (M8 không soạn nội dung bài học).
+
+
+## Sửa lỗi QA (2026-12-24, theo `05-qa-report.md`)
+
+| Mã | Trạng thái | Đã làm / lý do |
+|---|---|---|
+| S-01 | Đã sửa | `clearSampleData` chỉ xoá bản ghi có cờ `isSample` hoặc thuộc lớp/học sinh mẫu. Thêm cờ `isSample` (không đổi Dexie schema, không nâng SCHEMA_VERSION) cho điểm danh, lịch, nhận xét mẫu; dữ liệu mẫu cũ chưa có cờ vẫn xoá được qua lớp/học sinh mẫu + tiết "Họp tổ chuyên môn" mẫu. Lớp mẫu mà GV đã thêm học sinh/giáo án/bài tập thật thì giữ lớp (bỏ cờ mẫu). Học liệu thật + tệp được giữ; giáo án/bài tập thật không còn trỏ học liệu mẫu đã xoá. Chữ hộp thoại/ mô tả nói rõ "chỉ xoá mẫu". Test mới `src/lib/db/clear-sample.test.ts` (4 test: lớp thật + điểm danh + nhận xét còn nguyên; chỉ có mẫu thì sạch; mẫu cũ chưa cờ; lớp mẫu có HS thật được giữ). Sửa test `m7-repo.test.ts` vốn kỳ vọng hành vi cũ (xoá luôn học liệu thật). |
+| S-02 | Đã sửa | `dashboard.tsx`: khối "Cần quan tâm" (tên, lý do, chữ cái ảnh đại diện) và thẻ "Phụ huynh" (tên, tên em, nội dung, chữ cái) dùng `Sensitive`/`useMaskResults`. Đo bằng trình duyệt thật với Che bật: 8 chuỗi bị QA nêu đều ẩn; tắt Che thì hiện lại (ảnh `trang-chu-che-1366.png`). |
+| T-01 | Đã sửa | Lưới 1 cột thiếu `minmax(0,1fr)` làm thẻ phình ra (`book-page.tsx`, `notes-panel.tsx`) và thanh trên ở 768 rộng hơn 2px (`topbar.tsx`: ô tìm kiếm min 120px). Đo 390/768/1024 trên 16 trang: không còn tràn ngang. |
+| T-02 | Đã sửa | Gốc lỗi: lưới `subject-panel` thiếu `minmax(0,1fr)` và các phần tử `sr-only` (absolute) trong bảng cuộn ngang làm rộng cả trang. Thêm `grid-cols-[minmax(0,1fr)]` và `relative` cho các khung `overflow-x-auto` của Sổ điểm. Bảng cuộn ngang trong khung ở 768. |
+| T-03 | Đã sửa (còn ngoại lệ) | Token `caption` 12→14px, `body-sm` 14→15px, tiêu đề cột bảng 13→14px, `text-[13px]`→14, `text-[14px]`→15 trong mọi màn trừ trang đăng nhập; "Sắp có" ở thanh tab điện thoại 10→13px. Đo lại: ở 9 trang chính không còn chữ <14px ngoài bản in. Ngoại lệ: (a) nhãn phụ còn 14px (caption, tiêu đề cột bảng, nhãn thẻ thống kê); (b) giấy in/xem trước in (Sổ chủ nhiệm, giáo án, phiếu bàn giao: 11–13px theo khổ A4); (c) trang đăng nhập (chữ 11–12px "Sắp có" theo thiết kế kính). |
+| T-04 | Đã sửa | `Modal` gắn `useFocusTrap` (Tab/Shift+Tab chạy vòng trong hộp thoại), `aria-modal="true"`, nhớ nút đã mở và trả focus khi đóng (Esc, Huỷ, X). Hook thêm tuỳ chọn `autoFocus/handleEscape/restoreFocus`. Đo thật: 7 lần Tab đều ở trong hộp thoại; Esc đóng và focus về đúng nút "Nạp lại dữ liệu mẫu". |
+| T-05 | Đã sửa | `sourceNote`: "Bản tạm: cần đối chiếu với văn bản gốc Thông tư 27/2020/TT-BGDĐT và Thông tư 89/2026/TT-BGDĐT." Cài đặt > Giới thiệu bỏ "(M8, bản demo)" thành "(bản dùng thử)"; khung xem trước học liệu bỏ mã "P8/P9/P10" và "Ảnh tạm 320×180". Còn lại: khung ảnh giữ chỗ (P13...) có nhãn mã, theo thiết kế, chờ ảnh thật. |
+| T-06 | Làm một phần | Đã làm: nhóm "Quy định nhà trường" (gom sĩ số tối đa + hạn bàn giao, có câu nhắc đối chiếu văn bản gốc), ô "Họ và tên đầy đủ (in trên hồ sơ)" (lưu `teacher.fullName`), nút "Sao lưu ngay", câu "Nên sao lưu mỗi tuần.", dòng "Muốn xem một em qua cả 4 kỳ: mở Hồ sơ học sinh" ở Sổ điểm. Chưa làm: trong "Quy định" của mockup còn "Mốc thủ tục chuyển trường", bảng chọn "Môn dùng đề chung của Sở" (đề chung vẫn đánh dấu ngay ở Sổ điểm), "Nhắc trước hạn (ngày)", "Mục trong Sổ chủ nhiệm", nút "Lưu cài đặt" chung (app lưu theo từng form), ghi chú cho mục "Bỏ Miễn" trong menu. Các mục này cần quyết định sản phẩm/số liệu quy định chưa xác minh. |
+| N-01 | Đã sửa một phần | Breadcrumb 36→44px, tên lớp ở `/lop` thành vùng bấm 44px, link nội dòng ("Cài đặt", "Hồ sơ học sinh", tên bài trong bảng Giáo án, link giáo án ở Bài tập) mở rộng vùng bấm bằng `py-3 -my-3`. Ô tìm kiếm: nhãn bao ngoài 44px (ô nhập bên trong đo 42px, bấm vào nhãn là focus), giữ nguyên. |
+| N-02 | Đã sửa | `validateBackup` từ chối `week1Start` không phải Thứ Hai (hoặc ngày không có thật); test mới trong `backup.test.ts`. |
+| N-03 | Đã sửa | Ghi chép "Tiếp nhận em Đặng Phương Nhi…" dùng ngày cố định 05/10/2026 (đúng ngày em vào lớp) thay vì "58 ngày trước". |
+| N-04 | Đã sửa | Hồ sơ HS: khi Che bật, "Gọi" và "Nhắn Zalo" là nút tắt không có `href` (không có số trong DOM); tắt Che mới có liên kết. |
+| N-05 | Đã sửa | "Tên gần giống" chỉ khi không có kết quả giáo án/học liệu/bài tập, và so lệch 1 ký tự chỉ với từ ≥4 ký tự. Tìm "Khoa học" không còn gợi ý tên HS; test mới trong `search.test.ts`. |
+| N-06 | Đã sửa | Dấu "—" trong bảng cấu hình Cài đặt đổi `ink-300` (3,24:1) sang `ink-600`. |
+| N-07 | Đã sửa | `defaultPeriod(..., week)`: từ ~60% học kỳ (tuần 11/18) mở kỳ cuối của học kỳ; Sổ điểm truyền tuần hiện tại. 23/12 (tuần 16) mở "Cuối HK1". Test mới trong `assessment.test.ts`. |
+| N-08 | Bỏ qua | Theo yêu cầu (đã ghi ở "Giới hạn": đăng nhập giả lập, dữ liệu vẫn nằm trên máy). |
+
+Không đổi Dexie schema/SCHEMA_VERSION. Các cờ `isSample` thêm vào kiểu `AttendanceRecord`, `ScheduleSlot`, `CommentRecord` là trường tuỳ chọn, file sao lưu cũ vẫn đọc được.
+
+Lệnh chạy lần này: `npx tsc --noEmit` (sạch), `npm test` (21 file, 429 test, pass), `npm run lint` (0 lỗi, 2 cảnh báo cũ ở `_workspace/03-mockups/mock.js`), `npm run build` (pass). Ảnh: `_workspace/06-screens/fix/` (`trang-chu-che-1366`, `so-chu-nhiem-768/390`, `so-diem-768/390`, `hop-thoai-1366`, `cai-dat-1366`, `trang-chu-390`; hai ảnh `*-truoc` là trước khi sửa).

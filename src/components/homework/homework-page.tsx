@@ -217,7 +217,7 @@ function HomeworkList() {
                             <span>
                               Từ giáo án{" "}
                               {a.lessonPlanId ? (
-                                <Link href={`/giao-an/${a.lessonPlanId}`} className="font-semibold text-brand-700 underline underline-offset-2">
+                                <Link href={`/giao-an/${a.lessonPlanId}`} className="-my-3 inline-block py-3 font-semibold text-brand-700 underline underline-offset-2">
                                   {lessonLabel}
                                 </Link>
                               ) : (

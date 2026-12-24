@@ -285,7 +285,7 @@ export function EditorPage() {
           <h1 className="mt-1 font-display text-h1 font-extrabold text-ink-900">{plan.title}</h1>
           <p className="mt-1 flex flex-wrap items-center gap-2 text-content text-ink-600">
             <span lang="en">Lesson plan</span> · Tiết {pIndex + 1}/{plan.periods.length} · <StatusChip status={plan.status} />
-            <span role="status" aria-live="polite" className="inline-flex items-center gap-1.5 text-[13px]">
+            <span role="status" aria-live="polite" className="inline-flex items-center gap-1.5 text-[14px]">
               {saveError ? (
                 <span className="text-danger-700">
                   <TriangleAlert className="mr-1 inline size-3.5" aria-hidden />

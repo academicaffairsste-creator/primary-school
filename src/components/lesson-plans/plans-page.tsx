@@ -57,7 +57,7 @@ function PlanTitle({ plan }: { plan: LessonPlanRecord }) {
   const lesson = plan.lessonId ? getLesson(plan.subjectId, plan.lessonId) : undefined;
   return (
     <>
-      <Link href={`/giao-an/${plan.id}`} className="font-semibold text-brand-700 underline-offset-2 hover:underline">
+      <Link href={`/giao-an/${plan.id}`} className="-my-3 inline-block py-3 font-semibold text-brand-700 underline-offset-2 hover:underline">
         {plan.title}
       </Link>
       {!plan.lessonId && <Chip className="ml-2 bg-surface-muted text-ink-600">Nhập tay</Chip>}
@@ -259,7 +259,7 @@ export function PlansPage() {
                   const range = settings ? fmtRange(weekRange(settings.week1Start, g.week)) : "";
                   return (
                     <section key={g.week} aria-label={`Tuần ${g.week}`} className="mb-4 last:mb-0">
-                      <h2 className="rounded-lg bg-surface-muted px-3 py-2 text-[13px] font-bold tracking-wide text-ink-700 uppercase">
+                      <h2 className="rounded-lg bg-surface-muted px-3 py-2 text-[14px] font-bold tracking-wide text-ink-700 uppercase">
                         Tuần {g.week} · {range}
                         {g.week === week ? " · tuần này" : ""}
                       </h2>

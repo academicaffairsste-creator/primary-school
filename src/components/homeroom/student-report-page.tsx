@@ -125,7 +125,7 @@ export function StudentReportPage() {
             <TriangleAlert className="mt-0.5 size-5 shrink-0 text-warning-700" aria-hidden />
             <span>
               Đầu tờ in còn để trống tên trường hoặc phòng GD&amp;ĐT.{" "}
-              <Link href="/cai-dat#truong" className="font-semibold text-brand-700 underline underline-offset-2">
+              <Link href="/cai-dat#truong" className="-my-3 inline-block py-3 font-semibold text-brand-700 underline underline-offset-2">
                 Nhập ở Cài đặt
               </Link>
               .

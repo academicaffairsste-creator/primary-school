@@ -112,7 +112,7 @@ export function SubjectPanel({ env, subjectId, periodId, subjectIds, onSubject }
               label={`${subject.name} · ${period.label} dùng ${examLabel.toLocaleLowerCase("vi")}`}
               hint="Cô/thầy tự đánh dấu theo thông báo của trường; app không điền sẵn."
             />
-            <p className="px-2 text-[14px] leading-5 text-ink-700">{config.commonExam.note}</p>
+            <p className="px-2 text-[15px] leading-5 text-ink-700">{config.commonExam.note}</p>
           </div>
         </div>
       )}
@@ -131,7 +131,7 @@ export function SubjectPanel({ env, subjectId, periodId, subjectIds, onSubject }
           </div>
         </Card>
       ) : (
-        <div className="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 2xl:grid-cols-[minmax(0,1fr)_340px]">
           <Card>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-caption text-ink-600">
               <p className="flex items-center gap-1.5" role="status">
@@ -141,7 +141,7 @@ export function SubjectPanel({ env, subjectId, periodId, subjectIds, onSubject }
               <p>Sắp theo STT (không sắp theo điểm)</p>
             </div>
 
-            <p className="mb-2 text-[14px] leading-5 text-ink-600">
+            <p className="mb-2 text-[15px] leading-5 text-ink-600">
               {config.subjectLevels.map((l) => `${l.code} = ${l.label}`).join(" · ")}. Bấm lại nút đang chọn để bỏ chọn.
             </p>
 
@@ -155,7 +155,7 @@ export function SubjectPanel({ env, subjectId, periodId, subjectIds, onSubject }
             )}
 
             {/* Máy tính, máy tính bảng: bảng */}
-            <div className="hidden overflow-x-auto md:block">
+            <div className="relative hidden overflow-x-auto md:block">
               <table className="tbl">
                 <caption className="sr-only">
                   Kết quả {subject.name} {period.label}, {students.length} học sinh
@@ -556,7 +556,7 @@ function CompletionCard({ env }: { env: PanelEnv }) {
           Có <b className="tabular">{c.yes}</b> · Chưa <b className="tabular">{c.no}</b> · Chưa chọn <b className="tabular">{c.none}</b>
         </Sensitive>
       </p>
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="tbl">
           <caption className="sr-only">{config.completion.label}, cuối năm</caption>
           <thead>

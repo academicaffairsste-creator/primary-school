@@ -385,14 +385,16 @@ describe("Sao lưu / khôi phục M7", () => {
     expect(await repo.listStoredFileIds()).toEqual(["hl-f"]);
   });
 
-  it("xoá dữ liệu mẫu và nạp lại dữ liệu mẫu cũng dọn học liệu, bài tập và tệp", async () => {
+  it("xoá dữ liệu mẫu dọn học liệu/bài tập mẫu nhưng giữ học liệu thật (và tệp của nó); nạp lại mẫu thì thay hết", async () => {
     const repo = freshRepo();
     await repo.ensureSeeded(NOW);
     await repo.saveResource(fileRes("hl-f"), { name: "a.pdf", mime: "application/pdf", data: bytes(10) });
     await repo.clearSampleData();
     const d = await repo.loadAll();
-    expect([d.resources, d.assignments, d.submissions]).toEqual([[], [], []]);
-    expect(await repo.listStoredFileIds()).toEqual([]);
+    // học liệu "hl-f" do giáo viên tự thêm (không có cờ mẫu) được giữ nguyên cùng tệp (QA S-01)
+    expect(d.resources.map((r) => r.id)).toEqual(["hl-f"]);
+    expect([d.assignments, d.submissions]).toEqual([[], []]);
+    expect(await repo.listStoredFileIds()).toEqual(["hl-f"]);
     await repo.saveResource(fileRes("hl-g"), { name: "a.pdf", mime: "application/pdf", data: bytes(10) });
     await repo.resetToSample(NOW);
     expect(await repo.listStoredFileIds()).toEqual([]);

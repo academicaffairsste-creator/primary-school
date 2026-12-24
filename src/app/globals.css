@@ -85,10 +85,10 @@
   --color-avatar-6: #f6e3a1;
 
   /* Chữ */
-  --text-caption: 12px;
-  --text-caption--line-height: 16px;
-  --text-body-sm: 14px;
-  --text-body-sm--line-height: 20px;
+  --text-caption: 14px;
+  --text-caption--line-height: 20px;
+  --text-body-sm: 15px;
+  --text-body-sm--line-height: 22px;
   --text-body: 16px;
   --text-body--line-height: 24px;
   --text-content: 15px; /* chữ nội dung bảng/nút/hộp thoại của M2 (mockup E17) */
@@ -771,7 +771,7 @@ dialog.sp-dialog {
   font-variant-numeric: tabular-nums;
 }
 .class-card .fact span {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--color-ink-600);
 }
 .class-card .foot {
@@ -790,7 +790,7 @@ dialog.sp-dialog {
 }
 .tbl th {
   text-align: left;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 18px;
   font-weight: 600;
   color: var(--color-ink-500);
@@ -842,7 +842,7 @@ dialog.sp-dialog {
 }
 .person-sub {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 18px;
   color: var(--color-ink-600);
 }
@@ -858,7 +858,7 @@ dialog.sp-dialog {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 .wd-C {
@@ -952,7 +952,7 @@ dialog.sp-dialog {
 }
 .menu .menu-hint {
   padding: 0 12px 6px 38px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 18px;
   color: var(--color-ink-600);
 }

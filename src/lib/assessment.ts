@@ -3,6 +3,7 @@
  * đề chung, hoàn thành chương trình) đọc từ cấu hình đánh giá, KHÔNG viết cứng ở đây.
  * Nguyên tắc (QĐ 16): chỉ đếm số lượng; không điểm trung bình, không xếp hạng, không so sánh học sinh.
  */
+import { SCHOOL_RULES } from "@/config/school-rules";
 import { subjectHasTest, validateScore, type AssessmentConfig } from "@/config/assessment";
 import { safeCell, toCsv } from "./roster-io";
 import { fullNameOf, type ExemptionRecord, type ResultRecord, type StudentRecord, type SubjectResult } from "./db/types";
@@ -177,9 +178,20 @@ export function hasAnyContent(r: ResultRecord): boolean {
   return Object.keys(r.subjects).length > 0 || Object.keys(r.qualities).length > 0 || Object.keys(r.competencies).length > 0 || r.completion !== undefined;
 }
 
-/** Kỳ mở sẵn: kỳ đã có dữ liệu mới nhất trong học kỳ hiện tại, không có thì kỳ đầu của học kỳ hiện tại. */
-export function defaultPeriod(config: AssessmentConfig, results: readonly ResultRecord[], classId: string, semester: 1 | 2): string {
+/**
+ * Kỳ mở sẵn.
+ * - Có `week` (tuần học hiện tại, 1..): chọn theo thời điểm trong học kỳ đang xem. Từ ~60% học kỳ trở đi (gần kỳ cuối) mở kỳ cuối của học kỳ
+ *   (Cuối HK1 / Cuối năm), trước đó mở kỳ đầu (Giữa kỳ). Ngoài khoảng học kỳ: trước → kỳ đầu, sau → kỳ cuối. (QA N-07)
+ * - Không có `week`: kỳ đã có dữ liệu mới nhất trong học kỳ hiện tại, không có thì kỳ đầu của học kỳ.
+ */
+export function defaultPeriod(config: AssessmentConfig, results: readonly ResultRecord[], classId: string, semester: 1 | 2, week?: number): string {
   const inSem = config.periods.filter((p) => p.semester === semester);
+  if (week !== undefined && inSem.length > 0) {
+    const total = SCHOOL_RULES.semesterWeeks[semester];
+    const offset = semester === 1 ? 0 : SCHOOL_RULES.semesterWeeks[1];
+    const frac = (week - offset) / total;
+    return (frac >= 0.6 ? inSem[inSem.length - 1] : inSem[0]).id;
+  }
   const withData = periodsWithData(config, results, classId);
   const found = [...inSem].reverse().find((p) => withData.includes(p.id));
   return (found ?? inSem[0] ?? config.periods[0]).id;

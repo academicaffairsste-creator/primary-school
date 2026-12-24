@@ -6,7 +6,6 @@ import { useId, useState } from "react";
 import { Button, Card, Chip } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/toast";
 import { ACTIVE_ASSESSMENT_CONFIG, TONE_CLASSES } from "@/config/assessment";
-import { CURRENT_MILESTONE } from "@/config/milestones";
 import { SCHOOL_RULES, effectiveMaxClassSize } from "@/config/school-rules";
 import { useAppData } from "@/lib/client/data-context";
 import { setBannerMode, setLoginMode, useBannerMode, useLoginMode } from "@/lib/client/prefs";
@@ -24,6 +23,7 @@ const TOC = [
   { id: "ho-so", label: "Hồ sơ GV" },
   { id: "truong", label: "Trường" },
   { id: "nam-hoc", label: "Năm học" },
+  { id: "quy-dinh", label: "Quy định" },
   { id: "danh-gia", label: "Đánh giá" },
   { id: "giao-dien", label: "Giao diện" },
   { id: "gioi-thieu", label: "Giới thiệu" },
@@ -34,9 +34,10 @@ function ProfileForm({ teacher }: { teacher: TeacherRecord }) {
   const toast = useToast();
   const [honorific, setHonorific] = useState<TeacherRecord["honorific"]>(teacher.honorific);
   const [displayName, setDisplayName] = useState(teacher.displayName);
+  const [fullName, setFullName] = useState(teacher.fullName);
   const [homeroom, setHomeroom] = useState(teacher.homeroomClassId ?? "");
   const [error, setError] = useState<string | null>(null);
-  const ids = { name: useId(), err: useId(), cls: useId() };
+  const ids = { name: useId(), err: useId(), cls: useId(), full: useId() };
   const classes = state.data?.classes ?? [];
 
   const save = async (e: React.FormEvent) => {
@@ -46,7 +47,7 @@ function ProfileForm({ teacher }: { teacher: TeacherRecord }) {
       return;
     }
     setError(null);
-    await repo.updateTeacher({ honorific, displayName: displayName.trim(), homeroomClassId: homeroom || undefined });
+    await repo.updateTeacher({ honorific, displayName: displayName.trim(), fullName: fullName.trim() || displayName.trim(), homeroomClassId: homeroom || undefined });
     await reload();
     toast("success", "Đã lưu hồ sơ giáo viên.");
   };
@@ -83,6 +84,21 @@ function ProfileForm({ teacher }: { teacher: TeacherRecord }) {
           </p>
         )}
         <p className="mt-1 text-caption text-ink-500">Dùng trong lời chào: “Chào buổi sáng, {honorific} {displayName || "…"}!”</p>
+      </div>
+      <div className="max-w-sm">
+        <label htmlFor={ids.full} className="mb-1.5 block text-caption font-semibold text-ink-900">
+          Họ và tên đầy đủ (in trên hồ sơ)
+        </label>
+        <input
+          id={ids.full}
+          value={fullName}
+          maxLength={80}
+          autoComplete="off"
+          placeholder="Ví dụ: Trần Lan Anh"
+          onChange={(e) => setFullName(e.target.value)}
+          className="h-[46px] w-full rounded-lg border border-ink-300 bg-surface px-4 text-body outline-none placeholder:text-ink-400 focus-visible:border-brand-600"
+        />
+        <p className="mt-1 text-caption text-ink-500">In ở cuối giáo án, Sổ chủ nhiệm, báo cáo học sinh và phiếu bàn giao.</p>
       </div>
       <div className="max-w-sm">
         <label htmlFor={ids.cls} className="mb-1.5 block text-caption font-semibold text-ink-900">
@@ -353,6 +369,15 @@ export function SettingsPage() {
             ) : null}
             <p className="mt-3 text-caption text-ink-500">Lịch dạy, Giáo án và Trang chủ đọc ngày bắt đầu tuần 1 và giờ các tiết từ đây.</p>
             {s && data && <SchoolYearForm key={JSON.stringify([s.week1Start, s.periodTimes, s.periodMinutes, s.concernAbsenceThreshold])} settings={s} data={data} />}
+          </Card>
+
+          <Card id="quy-dinh" aria-labelledby="quy-dinh-title" className="scroll-mt-24">
+            <h2 id="quy-dinh-title" className="mb-1 text-h3 font-bold">
+              Quy định nhà trường
+            </h2>
+            <p className="text-caption text-ink-600">
+              Các con số theo Điều lệ trường tiểu học 2026 (TT15/2026). Cô/thầy đối chiếu văn bản gốc hoặc hướng dẫn của Sở/Phòng GD&amp;ĐT rồi sửa nếu địa phương quy định khác.
+            </p>
             {s && <MaxClassSizeForm key={s.maxClassSize ?? "mac-dinh"} current={effectiveMaxClassSize(s.maxClassSize)} />}
             {s && <HandoverDeadlineForm key={s.handoverDeadline ?? "chua-dat"} current={s.handoverDeadline ?? ""} />}
           </Card>
@@ -414,7 +439,7 @@ export function SettingsPage() {
                           <td className="py-1.5 pr-3">{sub.name}</td>
                           {cfg.periods.map((p) => (
                             <td key={p.id} className="px-2 text-center">
-                              {sub.tests.includes(p.id) ? <span title="Có bài kiểm tra định kỳ">✓</span> : <span className="text-ink-300">—</span>}
+                              {sub.tests.includes(p.id) ? <span title="Có bài kiểm tra định kỳ">✓</span> : <span className="text-ink-600">—</span>}
                             </td>
                           ))}
                         </tr>
@@ -468,7 +493,7 @@ export function SettingsPage() {
             </h2>
             <ul className="flex flex-col gap-1.5 text-body-sm text-ink-700">
               <li>
-                <strong className="text-ink-900">Sprout</strong> · Grow every lesson · phiên bản 0.1.0 ({CURRENT_MILESTONE}, bản demo)
+                <strong className="text-ink-900">Sprout</strong> · Grow every lesson · phiên bản 0.1.0 (bản dùng thử)
               </li>
               <li>Quyền riêng tư: không gửi dữ liệu ra ngoài, không theo dõi, không dùng công cụ thống kê truy cập. Dữ liệu chỉ nằm trong trình duyệt của máy này.</li>
               <li>Đăng nhập hiện là giả lập, chưa có tài khoản thật.</li>

@@ -505,3 +505,15 @@ describe("Repository M5", () => {
     expect(bad((f) => (f.data.settings.commonExamKeys = [1]))).toBe(false);
   });
 });
+
+describe("defaultPeriod theo tuần học hiện tại (QA N-07)", () => {
+  it("đầu học kỳ mở kỳ giữa, gần cuối học kỳ mở kỳ cuối, bất kể đã có dữ liệu ở kỳ nào", () => {
+    expect(defaultPeriod(config, [], "5a", 1, 3)).toBe("gk1");
+    expect(defaultPeriod(config, [], "5a", 1, 10)).toBe("gk1");
+    expect(defaultPeriod(config, [], "5a", 1, 16)).toBe("ck1");
+    expect(defaultPeriod(config, [], "5a", 1, 0)).toBe("gk1");
+    expect(defaultPeriod(config, [], "5a", 2, 20)).toBe("gk2");
+    expect(defaultPeriod(config, [], "5a", 2, 32)).toBe("cn");
+    expect(defaultPeriod(config, [], "5a", 2, 16)).toBe("gk2");
+  });
+});

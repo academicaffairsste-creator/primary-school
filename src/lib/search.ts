@@ -364,13 +364,14 @@ export function searchAll(data: AppData, query: string, opts: SearchOptions): Se
 
   // "Tên gần giống": ít kết quả học sinh thì gợi ý em có một từ trong tên sai khác 1 ký tự
   let similar: StudentHit[] = [];
-  if (studentsAll.length < 3 && tokens.every((t) => t.length >= 3)) {
+  // Chỉ gợi ý khi cụm tìm trông giống một cái tên: từ ngắn (<4 ký tự) dễ trùng ngẫu nhiên nên không so lệch 1 ký tự (QA N-05).
+  if (studentsAll.length < 3 && tokens.every((t) => t.length >= 3) && tokens.some((t) => t.length >= 4) && plansAll.length + resourcesAll.length + assignmentsAll.length === 0) {
     const found = new Set(studentsAll.map((h) => h.id));
     similar = data.students
       .filter((s) => !found.has(s.id))
       .filter((s) => {
         const ws = words(normalizeWithMap(fullNameOf(s)).norm);
-        return tokens.every((t) => ws.some((w) => editDistanceAtMost1(w, t) || (w.length >= 3 && w.startsWith(t))));
+        return tokens.every((t) => ws.some((w) => (w.length >= 4 && t.length >= 4 && editDistanceAtMost1(w, t)) || (w.length >= 3 && w.startsWith(t))));
       })
       .map((s) => studentHit(s, data, []))
       .sort((a, b) => compareStudents(a, b, byId))

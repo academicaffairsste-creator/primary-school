@@ -42,7 +42,7 @@ export function StudentResults({ data, student, classGrade }: { data: AppData; s
 
   return (
     <div>
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="tbl">
           <caption className="sr-only">Kết quả theo môn và kỳ của {student.givenName}</caption>
           <thead>
@@ -114,12 +114,12 @@ export function StudentResults({ data, student, classGrade }: { data: AppData; s
 function ChipList({ title, items, map }: { title: string; items: string[]; map: Record<string, string> }) {
   return (
     <div>
-      <p className="mb-1 text-[14px] font-semibold text-ink-600">{title}</p>
+      <p className="mb-1 text-[15px] font-semibold text-ink-600">{title}</p>
       <ul className="flex flex-wrap gap-1.5">
         {items.map((it) => {
           const lv = config.qualityLevels.find((l) => l.code === map[it]);
           return (
-            <li key={it} className={`inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-[14px] font-semibold ${lv ? BADGE_TONE[lv.tone] : "bg-surface-muted text-ink-500"}`}>
+            <li key={it} className={`inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-[15px] font-semibold ${lv ? BADGE_TONE[lv.tone] : "bg-surface-muted text-ink-500"}`}>
               {it}: {lv ? lv.label : "chưa có"}
             </li>
           );

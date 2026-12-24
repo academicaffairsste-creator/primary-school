@@ -44,7 +44,7 @@ export function QualityPanel({ env, kind, title, items, periodId }: { env: Panel
             {emptyCells === 0 ? "Đã đủ mọi ô." : `Còn ${emptyCells} ô chưa có mức.`}
           </p>
         </div>
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="tbl text-center">
             <caption className="sr-only">
               {title}, {period.label}, {students.length} học sinh
@@ -56,7 +56,7 @@ export function QualityPanel({ env, kind, title, items, periodId }: { env: Panel
                 </th>
                 <th scope="col">Họ tên</th>
                 {items.map((it) => (
-                  <th key={it} scope="col" className="!text-center !whitespace-normal !text-[14px]">
+                  <th key={it} scope="col" className="!text-center !whitespace-normal !text-[15px]">
                     {it}
                   </th>
                 ))}
@@ -102,7 +102,7 @@ export function QualityPanel({ env, kind, title, items, periodId }: { env: Panel
       <Card className="mt-4" aria-label="Thống kê số lượng">
         <h2 className="text-h3 font-bold text-ink-900">Thống kê số lượng · {period.label}</h2>
         <p className="mt-1 mb-2 text-caption text-ink-600">Chỉ đếm số em theo từng mục, không kèm tên.</p>
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="tbl">
             <thead>
               <tr>

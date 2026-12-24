@@ -95,7 +95,7 @@ export function NotesPanel({ classId, now, todayISO }: { classId: string; now: D
   };
 
   return (
-    <div className="grid items-start gap-[18px] xl:grid-cols-[minmax(0,1fr)_360px]">
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-[18px] xl:grid-cols-[minmax(0,1fr)_360px]">
       <Card aria-label="Danh sách ghi chép công tác chủ nhiệm">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-h3 font-bold">Ghi chép công tác chủ nhiệm</h2>
@@ -131,7 +131,7 @@ export function NotesPanel({ classId, now, todayISO }: { classId: string; now: D
                   <div className="min-w-0">
                     <Chip className={KIND_TONE[n.kind]}>{noteKindLabel(n.kind)}</Chip>
                     {st && (
-                      <span className="ml-2 text-[14px] text-ink-600">
+                      <span className="ml-2 text-[15px] text-ink-600">
                         · <Sensitive>{fullNameOf(st)}</Sensitive>
                       </span>
                     )}

@@ -115,7 +115,7 @@ export function RosterPage() {
           <TriangleAlert className="mt-0.5 size-5 shrink-0 text-warning-700" aria-hidden />
           <span>
             Lớp đang có {size.count}/{size.max} em, vượt sĩ số tối đa đã cài. Đây chỉ là nhắc nhẹ, cô vẫn dùng bình thường.{" "}
-            <Link href="/cai-dat#nam-hoc" className="font-semibold text-brand-700 underline underline-offset-2">
+            <Link href="/cai-dat#nam-hoc" className="-my-3 inline-block py-3 font-semibold text-brand-700 underline underline-offset-2">
               Xem cài đặt
             </Link>
           </span>
@@ -201,20 +201,20 @@ export function RosterPage() {
                             <span className="person-name">{name}</span>
                             <span className="person-sub">
                               {left ? (
-                                <span className="inline-flex items-center rounded-full bg-surface-muted px-2 py-0.5 text-[13px] font-semibold text-ink-600">Đã chuyển đi {fmtDMY(s.leftAt!)}</span>
+                                <span className="inline-flex items-center rounded-full bg-surface-muted px-2 py-0.5 text-[14px] font-semibold text-ink-600">Đã chuyển đi {fmtDMY(s.leftAt!)}</span>
                               ) : (
                                 <>
                                   {s.group ? `Tổ ${s.group}` : "Chưa chia tổ"}
                                   {s.transferredIn && s.joinedAt && (
                                     <>
                                       {" · "}
-                                      <span className="inline-flex items-center rounded-full bg-teal-50 px-2 py-0.5 text-[13px] font-semibold text-teal-700">Chuyển đến {fmtDM(s.joinedAt)}</span>
+                                      <span className="inline-flex items-center rounded-full bg-teal-50 px-2 py-0.5 text-[14px] font-semibold text-teal-700">Chuyển đến {fmtDM(s.joinedAt)}</span>
                                     </>
                                   )}
                                   {concern && (
                                     <>
                                       {" "}
-                                      <span className="inline-flex items-center gap-1 rounded-full bg-warning-50 px-2 py-0.5 text-[13px] font-semibold text-warning-700">
+                                      <span className="inline-flex items-center gap-1 rounded-full bg-warning-50 px-2 py-0.5 text-[14px] font-semibold text-warning-700">
                                         <Sensitive>
                                           <Flag className="size-3.5" aria-hidden /> Cần quan tâm
                                         </Sensitive>

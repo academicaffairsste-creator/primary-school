@@ -43,7 +43,7 @@ export function ExportPanel({ classId }: { classId: string }) {
           <div>
             <p className="mb-1 text-content font-semibold text-ink-900">Định dạng</p>
             <p className="text-content text-ink-800">CSV (UTF-8). Mở được bằng Excel, giữ đúng dấu tiếng Việt.</p>
-            <p className="text-[14px] leading-5 text-ink-600">Muốn dạng .xlsx: mở file CSV bằng Excel rồi Lưu thành .xlsx.</p>
+            <p className="text-[15px] leading-5 text-ink-600">Muốn dạng .xlsx: mở file CSV bằng Excel rồi Lưu thành .xlsx.</p>
           </div>
           <fieldset>
             <legend className="text-content font-semibold text-ink-900">Cột</legend>
@@ -62,7 +62,7 @@ export function ExportPanel({ classId }: { classId: string }) {
           />
           <div>
             <p className="mb-1 text-content font-semibold text-ink-900">Dòng đầu file</p>
-            <p className="overflow-x-auto rounded-lg bg-surface-muted px-3 py-2.5 font-mono text-[14px] whitespace-nowrap text-ink-900">{header || "(chưa chọn cột nào)"}</p>
+            <p className="overflow-x-auto rounded-lg bg-surface-muted px-3 py-2.5 font-mono text-[15px] whitespace-nowrap text-ink-900">{header || "(chưa chọn cột nào)"}</p>
           </div>
           <Button className="w-fit" disabled={columns.length === 0 || count === 0} onClick={download}>
             <Download className="size-[18px]" aria-hidden /> Tải file ({count} dòng)

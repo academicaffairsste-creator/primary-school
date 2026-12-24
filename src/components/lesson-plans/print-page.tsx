@@ -202,7 +202,7 @@ export function PrintPageView() {
         {docHeader(data.settings).missing && (
           <p className="mb-3 text-content text-ink-600">
             Tên phòng GD&amp;ĐT và tên trường lấy từ Cài đặt; chỗ còn trống ghi trong ngoặc vuông để điền tay.{" "}
-            <Link href="/cai-dat#truong" className="font-semibold text-brand-700 underline underline-offset-2">
+            <Link href="/cai-dat#truong" className="-my-3 inline-block py-3 font-semibold text-brand-700 underline underline-offset-2">
               Nhập ở Cài đặt
             </Link>
           </p>

@@ -137,7 +137,7 @@ function TipCard() {
   const tip = SAMPLE_TIPS[now ? now.getDate() % SAMPLE_TIPS.length : 0];
   return (
     <div className="rounded-xl bg-brand-150 p-3.5 [@media(max-height:759px)]:hidden">
-      <p className="flex items-center gap-1.5 text-[13px] font-bold text-brand-700">
+      <p className="flex items-center gap-1.5 text-[14px] font-bold text-brand-700">
         <Lightbulb className="size-4" aria-hidden /> Mẹo hôm nay · Tip
       </p>
       <p className="mt-1 text-caption text-ink-700">{tip}</p>

@@ -30,11 +30,11 @@ function ClassCard({ cls, data, todayISO, week }: { cls: ClassRecord; data: AppD
     <article className="class-card" aria-labelledby={headingId}>
       <div className="flex flex-wrap items-center gap-2">
         {homeroom ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-brand-150 px-2.5 py-0.5 text-[13px] font-semibold text-brand-700">
+          <span className="inline-flex items-center gap-1 rounded-full bg-brand-150 px-2.5 py-0.5 text-[14px] font-semibold text-brand-700">
             <Star className="size-3.5" aria-hidden /> Chủ nhiệm
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-0.5 text-[13px] font-semibold text-teal-700">
+          <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-0.5 text-[14px] font-semibold text-teal-700">
             <FlaskConical className="size-3.5" aria-hidden /> Dạy {subject}
           </span>
         )}
@@ -44,7 +44,7 @@ function ClassCard({ cls, data, todayISO, week }: { cls: ClassRecord; data: AppD
         </span>
       </div>
       <h2 id={headingId}>
-        <Link href={`/lop/${cls.id}`} className="rounded-md hover:underline">
+        <Link href={`/lop/${cls.id}`} className="inline-flex min-h-11 items-center rounded-md hover:underline">
           Lớp {cls.name}
         </Link>
       </h2>
@@ -71,7 +71,7 @@ function ClassCard({ cls, data, todayISO, week }: { cls: ClassRecord; data: AppD
         <div className="flex items-start gap-2 rounded-lg bg-warning-50 px-3 py-2.5 text-content text-ink-900" role="note">
           <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning-700" aria-hidden />
           <span>
-            Vượt sĩ số tối đa đã cài ({size.max}). <Link href="/cai-dat#nam-hoc" className="font-semibold text-brand-700 underline underline-offset-2">Xem cài đặt</Link>
+            Vượt sĩ số tối đa đã cài ({size.max}). <Link href="/cai-dat#nam-hoc" className="-my-3 inline-block py-3 font-semibold text-brand-700 underline underline-offset-2">Xem cài đặt</Link>
           </span>
         </div>
       )}

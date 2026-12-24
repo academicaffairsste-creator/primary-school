@@ -134,14 +134,14 @@ export function ProfilePage() {
           </p>
           <p className="mt-2 flex flex-wrap items-center gap-2">
             {left ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-muted px-2.5 py-1 text-[13px] font-semibold text-ink-600">Đã chuyển đi · {fmtDMY(student.leftAt!)}</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-muted px-2.5 py-1 text-[14px] font-semibold text-ink-600">Đã chuyển đi · {fmtDMY(student.leftAt!)}</span>
             ) : student.transferredIn ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-2.5 py-1 text-[13px] font-semibold text-teal-700">Chuyển đến · {student.joinedAt ? fmtDMY(student.joinedAt) : ""}</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-2.5 py-1 text-[14px] font-semibold text-teal-700">Chuyển đến · {student.joinedAt ? fmtDMY(student.joinedAt) : ""}</span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-success-50 px-2.5 py-1 text-[13px] font-semibold text-success-700">Đang học</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-success-50 px-2.5 py-1 text-[14px] font-semibold text-success-700">Đang học</span>
             )}
             {concern && (
-              <span className="inline-flex items-center rounded-full bg-warning-50 px-2.5 py-1 text-[13px] font-semibold text-warning-700">
+              <span className="inline-flex items-center rounded-full bg-warning-50 px-2.5 py-1 text-[14px] font-semibold text-warning-700">
                 <Sensitive>Cần quan tâm</Sensitive>
               </span>
             )}
@@ -319,7 +319,7 @@ function GeneralTab({ student, classLabel, disabled, masked, onTags }: { student
       <div className="flex flex-wrap items-center gap-2">
         {student.tags.length === 0 && !adding && <p className="text-content text-ink-600">Chưa có thẻ nào.</p>}
         {student.tags.map((t) => (
-          <span key={t} className={`inline-flex items-center gap-1 rounded-full py-1 pl-3 text-[13px] font-semibold ${masked ? "pr-3" : "pr-1"} ${masked ? "bg-surface-muted text-ink-600" : TAG_CLASS[tagTone(t)]}`}>
+          <span key={t} className={`inline-flex items-center gap-1 rounded-full py-1 pl-3 text-[14px] font-semibold ${masked ? "pr-3" : "pr-1"} ${masked ? "bg-surface-muted text-ink-600" : TAG_CLASS[tagTone(t)]}`}>
             <Sensitive>{t}</Sensitive>
             {!masked && !disabled && (
               <button type="button" onClick={() => void onTags(student.tags.filter((x) => x !== t))} aria-label={`Bỏ thẻ ${t}`} className="grid size-8 place-items-center rounded-full hover:bg-black/10">
@@ -408,13 +408,29 @@ function GuardianTab({ student, onEdit }: { student: StudentRecord; onEdit: () =
             )}
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
-            <a href={`tel:${g.phone}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-150 px-5 text-content font-semibold text-brand-700 hover:bg-brand-200">
-              <Phone className="size-[18px]" aria-hidden /> Gọi
-            </a>
-            {zalo && (
-              <a href={`https://zalo.me/${zalo}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-150 px-5 text-content font-semibold text-brand-700 hover:bg-brand-200">
-                <MessageCircle className="size-[18px]" aria-hidden /> Nhắn Zalo <span className="sr-only">(mở trong tab mới)</span>
-              </a>
+            {/* QA N-04: đang che thì KHÔNG đưa số vào href (rê chuột lộ số ở thanh trạng thái). Nút tắt, bỏ che để gọi. */}
+            {masked ? (
+              <>
+                <button type="button" disabled title="Đang che kết quả: tắt che để gọi" className="inline-flex min-h-11 cursor-not-allowed items-center gap-2 rounded-full bg-surface-muted px-5 text-content font-semibold text-ink-600">
+                  <Phone className="size-[18px]" aria-hidden /> Gọi
+                </button>
+                {zalo && (
+                  <button type="button" disabled title="Đang che kết quả: tắt che để nhắn Zalo" className="inline-flex min-h-11 cursor-not-allowed items-center gap-2 rounded-full bg-surface-muted px-5 text-content font-semibold text-ink-600">
+                    <MessageCircle className="size-[18px]" aria-hidden /> Nhắn Zalo
+                  </button>
+                )}
+              </>
+            ) : (
+              <>
+                <a href={`tel:${g.phone}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-150 px-5 text-content font-semibold text-brand-700 hover:bg-brand-200">
+                  <Phone className="size-[18px]" aria-hidden /> Gọi
+                </a>
+                {zalo && (
+                  <a href={`https://zalo.me/${zalo}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-150 px-5 text-content font-semibold text-brand-700 hover:bg-brand-200">
+                    <MessageCircle className="size-[18px]" aria-hidden /> Nhắn Zalo <span className="sr-only">(mở trong tab mới)</span>
+                  </a>
+                )}
+              </>
             )}
           </div>
           <p className="mt-3 text-content text-ink-600">Nút sẽ mở ứng dụng điện thoại hoặc Zalo trên máy. Sprout không tự gửi tin. Số điện thoại che 3 số giữa theo mặc định.</p>

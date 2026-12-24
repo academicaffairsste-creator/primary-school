@@ -157,7 +157,7 @@ function StudentForm({ onClose, classId, student, todayISO }: { onClose: () => v
         </p>
         <p className="mt-3 text-content text-ink-600">
           Sĩ số tối đa: khoản 3 Điều 16, TT15/2026 — tỉnh có thể quy định thấp hơn. Sửa trong{" "}
-          <Link href="/cai-dat#nam-hoc" className="font-semibold text-brand-700 underline underline-offset-2">
+          <Link href="/cai-dat#nam-hoc" className="-my-3 inline-block py-3 font-semibold text-brand-700 underline underline-offset-2">
             Cài đặt
           </Link>
           .
@@ -238,7 +238,7 @@ function StudentForm({ onClose, classId, student, todayISO }: { onClose: () => v
               <span className="text-content font-semibold text-ink-900">Thẻ ghi nhận</span>
               <div className="flex flex-wrap items-center gap-2">
                 {tags.map((t) => (
-                  <span key={t} className={`inline-flex items-center gap-1 rounded-full py-1 pr-1 pl-3 text-[13px] font-semibold ${TAG_CLASS[tagTone(t)]}`}>
+                  <span key={t} className={`inline-flex items-center gap-1 rounded-full py-1 pr-1 pl-3 text-[14px] font-semibold ${TAG_CLASS[tagTone(t)]}`}>
                     {t}
                     <button type="button" onClick={() => setTags(tags.filter((x) => x !== t))} aria-label={`Bỏ thẻ ${t}`} className="grid size-8 place-items-center rounded-full hover:bg-black/10">
                       <X className="size-3.5" aria-hidden />

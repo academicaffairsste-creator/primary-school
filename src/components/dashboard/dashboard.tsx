@@ -11,7 +11,8 @@ import { AttendanceRing, Avatar, ButtonLink, Card, CardTitle, Chip, ProgressBar,
 import { SAMPLE_GAME, SAMPLE_PARENT_MESSAGES } from "@/data/sample/static-cards";
 import { useDaypart, useNow } from "@/lib/client/clock";
 import { useAppData } from "@/lib/client/data-context";
-import { useBannerMode } from "@/lib/client/prefs";
+import { Sensitive } from "@/components/shell/mask-toggle";
+import { useBannerMode, useMaskResults } from "@/lib/client/prefs";
 import { buildDashboard, type DashboardModel } from "@/lib/dashboard";
 import { formatLongDateVN, formatTime } from "@/lib/date";
 import { getGreeting } from "@/lib/daypart";
@@ -134,7 +135,7 @@ function ClassSizeNotice({ m }: { m: DashboardModel }) {
       <span>
         {m.oversizedClasses.map((x) => `Lớp ${x.className} có ${x.count} học sinh`).join("; ")}, vượt sĩ số tối đa {m.maxClassSize} em/lớp theo Điều lệ trường.
         Cô/thầy kiểm tra lại danh sách, hoặc chỉnh mức sĩ số tối đa của địa phương ở{" "}
-        <Link href="/cai-dat#nam-hoc" className="font-semibold underline underline-offset-2">
+        <Link href="/cai-dat#nam-hoc" className="-my-3 inline-block py-3 font-semibold underline underline-offset-2">
           Cài đặt
         </Link>
         .
@@ -300,19 +301,25 @@ function AttendanceCard({ m }: { m: DashboardModel }) {
 }
 
 function ParentsCard() {
+  // QA S-02: khi bật "Che kết quả", che tên phụ huynh, tên em, nội dung tin nhắn và chữ cái đầu trong ảnh đại diện.
+  const masked = useMaskResults();
   return (
     <Card aria-labelledby="phu-huynh-title">
       <CardTitle id="phu-huynh-title" vi="Phụ huynh" en="Parents" right={<SampleChip />} />
       <ul className="flex flex-col gap-3">
         {SAMPLE_PARENT_MESSAGES.map((p) => (
           <li key={p.initials} className="flex gap-2.5">
-            <Avatar initials={p.initials} seed={p.avatar} size={32} />
+            <Avatar initials={masked ? "•" : p.initials} seed={p.avatar} size={32} />
             <div className="min-w-0">
               <p className="truncate text-body-sm font-semibold text-ink-900">
-                {p.name} <span className="font-normal text-ink-500">· {p.time}</span>
+                <Sensitive>{p.name}</Sensitive> <span className="font-normal text-ink-500">· {p.time}</span>
               </p>
-              <p className="truncate text-caption text-ink-500">{p.child}</p>
-              <p className="line-clamp-2 text-caption text-ink-700">{p.text}</p>
+              <p className="truncate text-caption text-ink-500">
+                <Sensitive>{p.child}</Sensitive>
+              </p>
+              <p className="line-clamp-2 text-caption text-ink-700">
+                <Sensitive>{p.text}</Sensitive>
+              </p>
             </div>
           </li>
         ))}
@@ -344,6 +351,8 @@ function GameCard() {
 }
 
 function ConcernList({ m }: { m: DashboardModel }) {
+  // QA S-02: khi bật "Che kết quả", che tên em, lý do/cờ và chữ cái đầu trong ảnh đại diện (chỉ còn số lượng ở thẻ thống kê).
+  const masked = useMaskResults();
   if (m.concerns.length === 0) return null;
   return (
     <Card aria-labelledby="can-quan-tam-title">
@@ -351,12 +360,14 @@ function ConcernList({ m }: { m: DashboardModel }) {
       <ul className="flex flex-col gap-2">
         {m.concerns.map((c) => (
           <li key={c.student.id} className="flex items-center gap-2.5 rounded-lg bg-surface-alt px-2.5 py-2">
-            <Avatar initials={c.student.givenName[0]} seed={c.student.id} size={28} />
+            <Avatar initials={masked ? "•" : c.student.givenName[0]} seed={c.student.id} size={28} />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-body-sm font-semibold text-ink-900">{c.name}</p>
+              <p className="truncate text-body-sm font-semibold text-ink-900">
+                <Sensitive>{c.name}</Sensitive>
+              </p>
               <p className="truncate text-caption text-warning-700">
                 <Flag className="mr-1 inline size-3" aria-hidden />
-                {c.reasons.join(" · ")}
+                <Sensitive>{c.reasons.join(" · ")}</Sensitive>
               </p>
             </div>
           </li>

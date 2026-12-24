@@ -78,7 +78,7 @@ export function LevelSeg({
             {withLabels ? (
               <span className="flex flex-col items-center py-1 leading-tight">
                 <span>{l.code}</span>
-                <span className="text-[14px] font-semibold">{l.label}</span>
+                <span className="text-[15px] font-semibold">{l.label}</span>
               </span>
             ) : (
               l.code
@@ -209,7 +209,7 @@ export function DraftInput({
     <div className="min-w-0">
       {sensitiveMask ? <Sensitive>{control}</Sensitive> : control}
       {error && (
-        <p id={errId} role="alert" className="mt-1 flex w-max max-w-[240px] items-start gap-1 text-[14px] leading-5 text-danger-700">
+        <p id={errId} role="alert" className="mt-1 flex w-max max-w-[240px] items-start gap-1 text-[15px] leading-5 text-danger-700">
           <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden /> {error}
         </p>
       )}

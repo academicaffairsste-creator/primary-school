@@ -193,7 +193,7 @@ function buildSchedule(): ScheduleSlot[] {
     [5, 6, "5a", "hdtn", "Sinh hoạt lớp"],
   ];
   // Họp tổ chuyên môn: việc không thuộc lớp nào, lặp hằng tuần
-  const meeting: ScheduleSlot = { id: "viec-t5-p7", weekday: 5, period: 7, subjectId: OTHER_SUBJECT_ID, room: "Phòng họp", note: "Họp tổ chuyên môn", fromWeek: 1 };
+  const meeting: ScheduleSlot = { id: "viec-t5-p7", weekday: 5, period: 7, subjectId: OTHER_SUBJECT_ID, room: "Phòng họp", note: "Họp tổ chuyên môn", fromWeek: 1, isSample: true };
   const rooms: Record<string, string> = { "5a": "Phòng 201", "5b": "Phòng 203", "5c": "Phòng 204" };
   const slots: ScheduleSlot[] = rows.map(([weekday, period, classId, subjectId, note]) => ({
     id: `${classId}-t${weekday}-p${period}`,
@@ -204,6 +204,7 @@ function buildSchedule(): ScheduleSlot[] {
     room: rooms[classId],
     ...(note ? { note } : {}),
     fromWeek: 1,
+    isSample: true,
   }));
   return [...slots, meeting];
 }
@@ -286,7 +287,7 @@ function buildAttendance(students: StudentRecord[], settings: SettingsRecord, no
     }
     const saved = new Date(d.getTime());
     saved.setHours(7, 20 + Math.floor(rng() * 15), 0, 0);
-    result.push({ id: `5a_${iso}`, classId: "5a", date: iso, records, reasons, savedAt: saved.toISOString() });
+    result.push({ id: `5a_${iso}`, classId: "5a", date: iso, records, reasons, savedAt: saved.toISOString(), isSample: true });
   }
 
   const takenAt = new Date(now.getTime());
@@ -299,6 +300,7 @@ function buildAttendance(students: StudentRecord[], settings: SettingsRecord, no
       records: { "5a-003": "P", "5a-004": "K", "5a-022": "M" },
       reasons: { "5a-003": "Ốm" },
       savedAt: takenAt.toISOString(),
+      isSample: true,
     });
   }
   return result;
@@ -321,26 +323,28 @@ function buildComments(now: Date): CommentRecord[] {
     date: day(ago),
     text,
     createdAt: addDays(now, -ago).toISOString(),
+    isSample: true,
   }));
 }
 
 /** Ghi chép chủ nhiệm mẫu của 5A (tương đối so với hôm nay, giống mockup). */
 function buildHomeroomNotes(now: Date): HomeroomNoteRecord[] {
   const day = (n: number) => toISODate(addDays(now, -n));
-  const items: [number, HomeroomNoteRecord["kind"], string | undefined, string][] = [
+  const items: [number | string, HomeroomNoteRecord["kind"], string | undefined, string][] = [
     [10, "other", undefined, "Lớp làm thiệp tri ân thầy cô ngày Nhà giáo Việt Nam."],
     [25, "incident", "5a-004", "Trao đổi riêng với phụ huynh em Phạm Đức Anh về việc hay quên bài."],
-    [58, "other", undefined, "Tiếp nhận em Đặng Phương Nhi chuyển đến; phân vào Tổ 4."],
+    ["2026-10-05", "other", undefined, "Tiếp nhận em Đặng Phương Nhi chuyển đến; phân vào Tổ 4."],
     [75, "meeting", undefined, "Họp phụ huynh đầu năm; bầu Ban đại diện cha mẹ học sinh lớp."],
   ];
   return items.map(([ago, kind, studentId, text], i) => ({
     id: `hn-mau-${i + 1}`,
     classId: "5a",
-    date: day(ago),
+    // Ghi chép gắn với một sự kiện cố định (em Nhi vào lớp 05/10) dùng ngày tuyệt đối để luôn khớp hồ sơ em.
+    date: typeof ago === "string" ? ago : day(ago),
     kind,
     studentId,
     text,
-    createdAt: addDays(now, -ago).toISOString(),
+    createdAt: typeof ago === "string" ? new Date(`${ago}T09:00:00`).toISOString() : addDays(now, -ago).toISOString(),
     isSample: true,
   }));
 }

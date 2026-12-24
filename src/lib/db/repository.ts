@@ -350,32 +350,78 @@ export class DexieRepository implements SproutRepository {
     await this.writeAll(data);
   }
 
+  /**
+   * Xoá CHỈ dữ liệu mẫu (QA S-01): bản ghi có cờ isSample, hoặc thuộc lớp/học sinh mẫu (điểm danh, nhận xét, lịch của dữ liệu mẫu cũ chưa có cờ).
+   * Lớp mẫu mà giáo viên đã thêm học sinh/giáo án/bài tập thật vào thì được GIỮ lại (bỏ cờ mẫu) cùng dữ liệu thật.
+   * Lớp, học sinh, điểm danh, giáo án… do giáo viên tự nhập luôn còn nguyên.
+   */
   async clearSampleData(): Promise<void> {
     const db = this.db;
     await db.transaction("rw", this.tables, async () => {
-      await Promise.all([
-        db.classes.clear(),
-        db.students.clear(),
-        db.attendance.clear(),
-        db.schedule.clear(),
-        db.comments.clear(),
-        db.lessonPlans.clear(),
-        db.homeroomNotes.clear(),
-        db.results.clear(),
-        db.exemptions.clear(),
-        db.resources.clear(),
-        db.assignments.clear(),
-        db.submissions.clear(),
-        db.handovers.clear(),
-        db.resourceFiles.clear(),
+      const [classes, students, lessonPlans, homeroomNotes, results, exemptions, assignments, submissions, handovers] = await Promise.all([
+        db.classes.toArray(),
+        db.students.toArray(),
+        db.lessonPlans.toArray(),
+        db.homeroomNotes.toArray(),
+        db.results.toArray(),
+        db.exemptions.toArray(),
+        db.assignments.toArray(),
+        db.submissions.toArray(),
+        db.handovers.toArray(),
       ]);
+      // Lớp mẫu có bản ghi thật (không cờ mẫu) → giữ lớp, bỏ cờ mẫu.
+      const hasReal = new Set<string>();
+      for (const rows of [students, lessonPlans, homeroomNotes, results, exemptions, assignments, submissions, handovers] as { classId: string; isSample?: boolean }[][]) {
+        for (const r of rows) if (!r.isSample) hasReal.add(r.classId);
+      }
+      const sampleClassIds = new Set<string>();
+      for (const c of classes) {
+        if (!c.isSample) continue;
+        if (hasReal.has(c.id)) await db.classes.put({ ...c, isSample: false });
+        else sampleClassIds.add(c.id);
+      }
+      const sampleStudentIds = new Set(students.filter((s) => s.isSample || sampleClassIds.has(s.classId)).map((s) => s.id));
+      const isSampleRow = (r: { isSample?: boolean; classId?: string; studentId?: string }) =>
+        r.isSample === true || (r.classId !== undefined && sampleClassIds.has(r.classId)) || (r.studentId !== undefined && sampleStudentIds.has(r.studentId));
+      const wipe = async (table: { toArray(): Promise<{ id: string }[]>; bulkDelete(keys: string[]): Promise<void> }, pred: (r: never) => boolean) => {
+        const ids = (await table.toArray()).filter((r) => pred(r as never)).map((r) => r.id);
+        await table.bulkDelete(ids);
+        return ids;
+      };
+      await Promise.all([
+        wipe(db.classes, (r: ClassRecord) => sampleClassIds.has(r.id)),
+        wipe(db.students, isSampleRow),
+        wipe(db.attendance, isSampleRow),
+        // Lịch mẫu cũ (chưa có cờ): tiết theo lớp mẫu, và tiết "Họp tổ chuyên môn" mẫu không thuộc lớp nào.
+        wipe(db.schedule, (r: { isSample?: boolean; classId?: string; id: string }) => isSampleRow(r) || (r.classId === undefined && r.id === "viec-t5-p7")),
+        wipe(db.comments, (r: { isSample?: boolean; studentId?: string }) => isSampleRow(r)),
+        wipe(db.lessonPlans, isSampleRow),
+        wipe(db.homeroomNotes, isSampleRow),
+        wipe(db.results, isSampleRow),
+        wipe(db.exemptions, isSampleRow),
+        wipe(db.assignments, isSampleRow),
+        wipe(db.submissions, isSampleRow),
+        wipe(db.handovers, isSampleRow),
+      ]);
+      const resourceIds = await wipe(db.resources, (r: { isSample?: boolean }) => r.isSample === true);
+      if (resourceIds.length > 0) {
+        await db.resourceFiles.bulkDelete(resourceIds);
+        // Giáo án/bài tập thật còn lại không được trỏ tới học liệu mẫu đã xoá.
+        const gone = new Set(resourceIds);
+        for (const p of await db.lessonPlans.toArray()) {
+          if (p.resourceIds?.some((id) => gone.has(id))) await db.lessonPlans.put({ ...p, resourceIds: p.resourceIds.filter((id) => !gone.has(id)) });
+        }
+        for (const a of await db.assignments.toArray()) {
+          if (a.resourceId && gone.has(a.resourceId)) await db.assignments.put({ ...a, resourceId: undefined });
+        }
+      }
       const meta = await db.meta.get("app");
       const next: MetaRecord = meta
         ? { ...meta, isSample: false }
         : { key: "app", schemaVersion: SCHEMA_VERSION, isSample: false, createdAt: new Date().toISOString() };
       await db.meta.put(next);
       const teacher = await db.teacher.get("me");
-      if (teacher) await db.teacher.put({ ...teacher, homeroomClassId: undefined });
+      if (teacher?.homeroomClassId && sampleClassIds.has(teacher.homeroomClassId)) await db.teacher.put({ ...teacher, homeroomClassId: undefined });
     });
   }
 

@@ -98,7 +98,7 @@ export function DataSection() {
       await reload();
       setClearOpen(false);
       setClearAck(false);
-      toast("success", "Đã xoá dữ liệu mẫu. Hồ sơ giáo viên được giữ lại.");
+      toast("success", "Đã xoá dữ liệu mẫu. Dữ liệu cô/thầy tự nhập được giữ nguyên.");
       router.push("/");
     } catch {
       toast("error", "Chưa xoá được dữ liệu mẫu. Cô/thầy thử lại giúp nhé.");
@@ -139,12 +139,13 @@ export function DataSection() {
           ) : (
             "chưa sao lưu lần nào"
           )}
+          . Nên sao lưu mỗi tuần.
         </p>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
         <Button onClick={doBackup} disabled={busy !== null || !data}>
-          <Download className="size-4" aria-hidden /> {busy === "backup" ? "Đang sao lưu…" : "Sao lưu"}
+          <Download className="size-4" aria-hidden /> {busy === "backup" ? "Đang sao lưu…" : "Sao lưu ngay"}
         </Button>
         <Button variant="outline" onClick={() => setRestore({ step: "pick" })} disabled={busy !== null}>
           <Upload className="size-4" aria-hidden /> Khôi phục từ file
@@ -167,7 +168,7 @@ export function DataSection() {
         {data?.meta?.isSample && (
           <div className="mt-2">
             <p className="text-body-sm font-semibold text-ink-900">Xoá dữ liệu mẫu / Bắt đầu lớp thật</p>
-            <p className="text-body-sm text-ink-500">Xoá 3 lớp mẫu (5A, 5B, 5C) và toàn bộ học sinh hư cấu, điểm danh, lịch, nhận xét, học liệu và bài tập mẫu. Hồ sơ giáo viên và cài đặt được giữ lại.</p>
+            <p className="text-body-sm text-ink-500">Chỉ xoá 3 lớp mẫu (5A, 5B, 5C) và học sinh hư cấu, điểm danh, lịch, nhận xét, học liệu, bài tập mẫu. Lớp và học sinh cô/thầy tự thêm, hồ sơ giáo viên và cài đặt được giữ nguyên.</p>
             <Button variant="danger-outline" className="mt-2" onClick={() => setClearOpen(true)} disabled={busy !== null}>
               <Trash2 className="size-4" aria-hidden /> Xoá dữ liệu mẫu
             </Button>
@@ -300,7 +301,7 @@ export function DataSection() {
           </>
         }
       >
-        <p>Lớp 5A, 5B, 5C mẫu cùng học sinh, điểm danh, lịch dạy, nhận xét, học liệu và bài tập mẫu sẽ bị xoá khỏi máy này. Hồ sơ giáo viên và cài đặt được giữ lại.</p>
+        <p>Lớp 5A, 5B, 5C mẫu cùng học sinh, điểm danh, lịch dạy, nhận xét, học liệu và bài tập mẫu sẽ bị xoá khỏi máy này. Lớp, học sinh và dữ liệu cô/thầy tự nhập, hồ sơ giáo viên và cài đặt được giữ nguyên.</p>
         <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-2 text-ink-900">
           <input type="checkbox" checked={clearAck} onChange={(e) => setClearAck(e.target.checked)} className="size-5 accent-[#1f7d47]" />
           Tôi đã sao lưu hoặc không cần dữ liệu mẫu nữa

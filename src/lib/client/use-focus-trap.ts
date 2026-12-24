@@ -15,7 +15,17 @@ export function focusableIn(root: HTMLElement): HTMLElement[] {
   return Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((el) => !el.hasAttribute("inert") && el.getClientRects().length > 0);
 }
 
-export function useFocusTrap(containerRef: RefObject<HTMLElement | null>, active: boolean, onClose: () => void) {
+export interface FocusTrapOptions {
+  /** false: không tự chuyển focus lúc mở (nơi gọi tự lo, ví dụ <dialog> gốc). Mặc định true. */
+  autoFocus?: boolean;
+  /** false: không bắt phím Esc (nơi gọi đã có sự kiện riêng). Mặc định true. */
+  handleEscape?: boolean;
+  /** false: không trả focus khi đóng (nơi gọi tự lo). Mặc định true. */
+  restoreFocus?: boolean;
+}
+
+export function useFocusTrap(containerRef: RefObject<HTMLElement | null>, active: boolean, onClose: () => void, options: FocusTrapOptions = {}) {
+  const { autoFocus = true, handleEscape = true, restoreFocus = true } = options;
   const onCloseRef = useRef(onClose);
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -27,10 +37,11 @@ export function useFocusTrap(containerRef: RefObject<HTMLElement | null>, active
     if (!root) return;
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
-    (focusableIn(root)[0] ?? root).focus();
+    if (autoFocus) (focusableIn(root)[0] ?? root).focus();
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        if (!handleEscape) return;
         e.preventDefault();
         onCloseRef.current();
         return;
@@ -62,7 +73,7 @@ export function useFocusTrap(containerRef: RefObject<HTMLElement | null>, active
     return () => {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("focusin", onFocusIn);
-      if (opener && opener.isConnected) opener.focus();
+      if (restoreFocus && opener && opener.isConnected) opener.focus();
     };
-  }, [active, containerRef]);
+  }, [active, containerRef, autoFocus, handleEscape, restoreFocus]);
 }
