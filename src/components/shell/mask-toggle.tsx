@@ -4,7 +4,7 @@
  * Che: SĐT phụ huynh, nhận xét, thẻ ghi nhận, cờ "Cần quan tâm", lý do vắng. Lưu trên máy này.
  */
 import { EyeOff } from "lucide-react";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { setMaskResults, useMaskResults } from "@/lib/client/prefs";
 
 const TITLE = "Ẩn nhận xét, thẻ, SĐT phụ huynh, lý do vắng khi chiếu màn hình";
@@ -51,6 +51,15 @@ export function MaskIconButton() {
   );
 }
 
+/** Bài tập có ba phần khác nhau: chấm bài, kết quả trắc nghiệm, và đề/bài trắc nghiệm (không có kết quả của em nào). */
+function HomeworkMaskText() {
+  const pathname = usePathname();
+  const muc = useSearchParams().get("muc");
+  if (pathname.startsWith("/bai-tap/giao")) return "Đang che kết quả để chiếu màn hình: điểm, số câu đúng, đáp án từng câu và thống kê của lớp được ẩn. Học sinh vẫn làm và nộp bài được.";
+  if (pathname !== "/bai-tap" ? /^\/bai-tap\/(de|trac-nghiem)(\/|$)/.test(pathname) : muc === "trac-nghiem" || muc === "de-thi") return "Đang che kết quả để chiếu màn hình. Trang này chỉ có đề và câu hỏi, không có kết quả học sinh nên hiển thị bình thường.";
+  return "Đang che kết quả để chiếu màn hình: mức và nhận xét chấm bài hiện “•••”. Không chấm được khi đang che.";
+}
+
 export function MaskBanner() {
   const on = useMaskResults();
   const pathname = usePathname();
@@ -61,6 +70,7 @@ export function MaskBanner() {
   const library = pathname.startsWith("/hoc-lieu");
   const homework = pathname.startsWith("/bai-tap");
   const reports = pathname.startsWith("/bao-cao");
+  const parents = pathname.startsWith("/phu-huynh");
   const searching = pathname.startsWith("/tim-kiem");
   return (
     <div role="status" className="print:hidden mb-4 flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-violet-50 py-1.5 pr-1 pl-4 text-body-sm text-violet-700">
@@ -68,6 +78,8 @@ export function MaskBanner() {
       <p className="flex-1">
         {reports
             ? "Đang che kết quả để chiếu màn hình: các bản in có kết quả cũng in thành “•••”."
+            : parents
+              ? "Đang che kết quả để chiếu màn hình: số điện thoại, nội dung trao đổi và cờ theo dõi được ẩn. Không gọi, nhắn hay nhập được khi đang che."
             : searching
               ? "Đang che kết quả để chiếu màn hình: kết quả tìm kiếm chỉ hiện tên và thông tin hành chính, không có mức, điểm hay nhận xét."
               : lessonPlans
@@ -75,7 +87,7 @@ export function MaskBanner() {
           : library
             ? "Đang che kết quả để chiếu màn hình. Thư viện không có kết quả học sinh nên hiển thị bình thường."
             : homework
-              ? "Đang che kết quả để chiếu màn hình: mức và nhận xét chấm bài hiện “•••”. Không chấm được khi đang che."
+              ? <HomeworkMaskText />
               : gradebook
                 ? "Đang che kết quả để chiếu màn hình: mức, điểm, nhận xét và thống kê hiện “•••”. Không nhập được khi đang che."
                 : "Đang che kết quả để chiếu màn hình: nhận xét, thẻ, cờ, lý do vắng và số điện thoại hiện “•••”."}

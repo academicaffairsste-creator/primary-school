@@ -6,6 +6,7 @@ import { homeworkSummary, type HomeworkSummary } from "./assignments";
 import { activeStudents, studentsOnDate } from "./classroom";
 import { daysBetween, hmToMinutes, isoWeekday, isWeekend, schoolWeekNumber, toISODate } from "./date";
 import { fullNameOf, type AppData, type ClassRecord, type StudentRecord } from "./db/types";
+import { contactDigest, type ContactDigestItem } from "./parents";
 import { needsLessonPlan, OTHER_SUBJECT_NAME, entriesForWeek, planForSlot, slotTitle, addMinutesToHm } from "./schedule";
 import { subjectShortName } from "./subjects";
 
@@ -81,6 +82,8 @@ export interface DashboardModel {
   oversizedClasses: ClassSizeIssue[];
   /** Bài tập: số bài theo tab và các bài đang cần chấm */
   homework: HomeworkSummary;
+  /** Sổ liên lạc phụ huynh (mọi lớp): việc cần theo dõi trước, rồi lần trao đổi gần đây */
+  parentContacts: ContactDigestItem[];
 }
 
 /** Số buổi vắng của từng em trong tháng (YYYY-MM) của `now`. */
@@ -221,5 +224,6 @@ export function buildDashboard(data: AppData, now: Date): DashboardModel {
     maxClassSize: effectiveMaxClassSize(data.settings?.maxClassSize),
     oversizedClasses: oversizedClasses(data),
     homework: homeworkSummary(data, today),
+    parentContacts: contactDigest(data, now),
   };
 }

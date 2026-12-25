@@ -177,9 +177,9 @@ export function QuizPrintPage() {
         <Crumbs items={[sectionCrumb(source.kind), { label: source.title, href: `/bai-tap/de/${source.id}` }, { label: "In" }]} />
         <PageHead title="In bài trắc nghiệm" sub="Khổ A4 dọc · In hoặc Lưu PDF bằng trình duyệt, không gửi dữ liệu đi đâu · Bản in không có tên hay kết quả học sinh" />
         <div role="group" aria-label="Tuỳ chọn in" className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl bg-surface p-3 shadow-card">
-          <label className="flex items-center gap-2">
-            <span className="text-content font-semibold">Bản in</span>
-            <select value={kind} onChange={(e) => setKind(e.target.value as Kind)} className="min-h-11 rounded-full border border-line-200 bg-surface px-4 text-content">
+          <label className="flex min-w-0 items-center gap-2 max-sm:w-full">
+            <span className="shrink-0 text-content font-semibold">Bản in</span>
+            <select value={kind} onChange={(e) => setKind(e.target.value as Kind)} className="min-h-11 min-w-0 rounded-full border border-line-200 bg-surface px-4 text-content max-sm:grow">
               {(Object.keys(KIND_LABEL) as Kind[]).map((k) => (
                 <option key={k} value={k}>
                   {KIND_LABEL[k]}

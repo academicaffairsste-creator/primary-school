@@ -247,6 +247,15 @@ export function computeQuizStats(questions: readonly QuizQuestion[], attempts: r
 // Lưu tạm bài đang làm
 // ---------------------------------------------------------------------------
 
+/** Thời gian làm bài tối đa được lưu (7 ngày). File sao lưu cũng chỉ nhận khoảng này. */
+export const MAX_ELAPSED_SECONDS = 86400 * 7;
+
+/** Đưa số giây về 0..7 ngày: bài để dở lâu hoặc đồng hồ máy bị chỉnh lùi không được sinh ra số lạ. */
+export function clampElapsed(seconds: number): number {
+  if (!Number.isFinite(seconds)) return 0;
+  return Math.min(Math.max(Math.floor(seconds), 0), MAX_ELAPSED_SECONDS);
+}
+
 export interface QuizDraft {
   answers: Record<string, QuizChoice>;
   /** Số giây còn lại của đồng hồ (nếu bật) */
@@ -254,6 +263,8 @@ export interface QuizDraft {
   /** Số giây đã làm */
   elapsedSeconds: number;
   index: number;
+  /** Đang hiện đồng hồ hay không */
+  timerOn?: boolean;
 }
 
 export function draftKey(assignmentId: string, studentId: string): string {
@@ -271,7 +282,7 @@ export function parseDraft(raw: string | null, validIds: ReadonlySet<string>): Q
       for (const [k, v] of Object.entries(o.answers as Record<string, unknown>)) if (validIds.has(k) && isChoice(v)) answers[k] = v;
     }
     const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v >= 0 ? Math.floor(v) : undefined);
-    return { answers, remainingSeconds: num(o.remainingSeconds), elapsedSeconds: num(o.elapsedSeconds) ?? 0, index: Math.min(num(o.index) ?? 0, Math.max(validIds.size - 1, 0)) };
+    return { answers, remainingSeconds: num(o.remainingSeconds), elapsedSeconds: clampElapsed(num(o.elapsedSeconds) ?? 0), index: Math.min(num(o.index) ?? 0, Math.max(validIds.size - 1, 0)), ...(typeof o.timerOn === "boolean" ? { timerOn: o.timerOn } : {}) };
   } catch {
     return null;
   }

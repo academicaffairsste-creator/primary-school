@@ -24,7 +24,7 @@ export function QuizHistory({ data, studentId }: { data: Pick<AppData, "quizAtte
             const sum = summarizeAttempt(attempt, assignment.practiceOnly);
             return (
               <li key={attempt.id} className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 border-b border-line-100 py-1.5 last:border-b-0">
-                <Link href={`/bai-tap/giao/${assignment.id}`} className="min-w-0 grow font-semibold text-brand-700 hover:underline">
+                <Link href={`/bai-tap/giao/${assignment.id}`} className="flex min-h-11 min-w-0 grow items-center font-semibold text-brand-700 hover:underline">
                   {assignment.title}
                 </Link>
                 <span className="text-content text-ink-700">

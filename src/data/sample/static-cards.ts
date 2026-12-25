@@ -1,13 +1,7 @@
 /**
  * Nội dung MẪU TĨNH cho các thẻ chưa có chức năng ở MVP (spec mục 5, design L20).
- * Giao diện gắn chip "Mẫu" khi hiển thị. Tên phụ huynh là hư cấu.
+ * Giao diện gắn chip "Mẫu" khi hiển thị.
  */
-
-export const SAMPLE_PARENT_MESSAGES = [
-  { initials: "TH", name: "Chị Thu Hà", child: "Mẹ em Minh Khang", text: "Con bị sốt nhẹ, xin cho con nghỉ buổi chiều ạ.", time: "07:05", avatar: 1 },
-  { initials: "QB", name: "Anh Quốc Bảo", child: "Bố em Gia Hân", text: "Cô cho em hỏi lịch kiểm tra cuối kỳ ạ.", time: "Hôm qua", avatar: 4 },
-  { initials: "MP", name: "Chị Mai Phương", child: "Mẹ em Đức Anh", text: "Cảm ơn cô đã nhắc, tối nay cháu sẽ ôn lại bài.", time: "Hôm qua", avatar: 3 },
-];
 
 export const SAMPLE_GAME = {
   title: "Đố vui phân số",

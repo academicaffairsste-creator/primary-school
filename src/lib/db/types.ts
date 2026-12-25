@@ -3,7 +3,7 @@
  * Đổi cấu trúc → tăng SCHEMA_VERSION và viết bước nâng cấp (Dexie version + migrateBackup).
  */
 
-export const SCHEMA_VERSION = 9; // 9 = bỏ phiếu bàn giao (bảng handovers) và hạn bàn giao (handoverDeadline) theo yêu cầu giáo viên: app chỉ dành cho tiểu học; 8 = thêm trắc nghiệm và đề thi thử (quizzes, quizAssignments, quizAttempts); 7 = thêm phiếu bàn giao lên lớp 6 (handovers) + hạn bàn giao (handoverDeadline) trong Cài đặt; 6 = thêm thư viện học liệu (resources), bài tập (assignments, submissions), giáo án có resourceIds, tệp học liệu lưu riêng (resourceFiles, KHÔNG nằm trong sao lưu); 5 = lịch dạy theo tuần: tiết có fromWeek/toWeek (lặp hằng tuần), classId tuỳ chọn (họp, việc khác); 2 = thêm bảng giáo án (lessonPlans); 3 = thêm ghi chép chủ nhiệm (homeroomNotes) + tên trường/phòng GD&ĐT trong Cài đặt; 4 = thêm Sổ theo dõi kết quả (results, exemptions) + môn × kỳ dùng đề chung của Sở trong Cài đặt
+export const SCHEMA_VERSION = 10; // 10 = thêm sổ liên lạc phụ huynh (parentContacts); 9 = bỏ phiếu bàn giao (bảng handovers) và hạn bàn giao (handoverDeadline) theo yêu cầu giáo viên: app chỉ dành cho tiểu học; 8 = thêm trắc nghiệm và đề thi thử (quizzes, quizAssignments, quizAttempts); 7 = thêm phiếu bàn giao lên lớp 6 (handovers) + hạn bàn giao (handoverDeadline) trong Cài đặt; 6 = thêm thư viện học liệu (resources), bài tập (assignments, submissions), giáo án có resourceIds, tệp học liệu lưu riêng (resourceFiles, KHÔNG nằm trong sao lưu); 5 = lịch dạy theo tuần: tiết có fromWeek/toWeek (lặp hằng tuần), classId tuỳ chọn (họp, việc khác); 2 = thêm bảng giáo án (lessonPlans); 3 = thêm ghi chép chủ nhiệm (homeroomNotes) + tên trường/phòng GD&ĐT trong Cài đặt; 4 = thêm Sổ theo dõi kết quả (results, exemptions) + môn × kỳ dùng đề chung của Sở trong Cài đặt
 
 /** P = vắng có phép, K = vắng không phép, M = đi muộn (vẫn tính CÓ MẶT). Không có trong records = có mặt đúng giờ. */
 export type AttendanceMark = "P" | "K" | "M";
@@ -201,6 +201,34 @@ export interface HomeroomNoteRecord {
   studentId?: string;
   text: string;
   createdAt: string;
+  isSample?: boolean;
+}
+
+export type ParentContactMethod = "call" | "zalo" | "meeting" | "other";
+
+/** Việc cần theo dõi sau một lần trao đổi. */
+export interface ParentFollowUp {
+  /** Ngày hẹn, YYYY-MM-DD. Thiếu = chưa hẹn ngày. */
+  dueDate?: string;
+  /** Ngày giáo viên đánh dấu đã xong, YYYY-MM-DD. Thiếu = còn phải theo dõi. */
+  doneAt?: string;
+}
+
+/**
+ * Một lần giáo viên trao đổi với phụ huynh của MỘT học sinh (giáo viên tự ghi lại, app không gửi/nhận tin).
+ * Để riêng, không gộp vào HomeroomNoteRecord vì Sổ chủ nhiệm in các ghi chép đó.
+ */
+export interface ParentContactRecord {
+  id: string; // "tl-…"
+  classId: string;
+  studentId: string;
+  date: string; // YYYY-MM-DD
+  method: ParentContactMethod;
+  text: string;
+  /** Có = giáo viên đánh dấu "Cần theo dõi" */
+  followUp?: ParentFollowUp;
+  createdAt: string;
+  updatedAt: string;
   isSample?: boolean;
 }
 
@@ -409,6 +437,7 @@ export interface AppData {
   quizzes: QuizRecord[];
   quizAssignments: QuizAssignmentRecord[];
   quizAttempts: QuizAttemptRecord[];
+  parentContacts: ParentContactRecord[];
 }
 
 export function fullNameOf(s: Pick<StudentRecord, "familyName" | "middleName" | "givenName">): string {

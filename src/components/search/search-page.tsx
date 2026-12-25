@@ -77,7 +77,7 @@ export function SearchPage() {
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Tên học sinh, bài, học liệu…"
-            className="h-full min-w-0 flex-1 bg-transparent text-body-sm text-ink-900 outline-none placeholder:text-ink-400 focus-visible:shadow-none"
+            className="h-full min-w-0 flex-1 bg-transparent text-body-sm text-ink-900 outline-none placeholder:text-ink-400 focus-visible:shadow-none!"
           />
         </label>
         <button type="submit" className="inline-flex min-h-11 items-center rounded-full bg-brand-600 px-5 text-content font-semibold text-white hover:bg-brand-fill-hover">

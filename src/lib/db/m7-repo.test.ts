@@ -359,12 +359,16 @@ describe("Sao lưu / khôi phục M7", () => {
     expect(validateBackup(await base()).ok).toBe(true);
     expect(await bad((d) => (d.lessonPlans[0].resourceIds = ["hl-khong-co"]))).toMatchObject({ ok: false });
     expect(await bad((d) => (d.assignments[0].classId = "khong-co"))).toMatchObject({ ok: false });
-    expect(await bad((d) => (d.assignments[0].lessonPlanId = "lp-khong-co"))).toMatchObject({ ok: false });
+    // Bản app trước tự sinh ra trạng thái này khi xoá dữ liệu mẫu → không từ chối cả file, chỉ bỏ liên kết
+    const relaxed = await bad((d) => (d.assignments[0].lessonPlanId = "lp-khong-co"));
+    expect(relaxed.ok && relaxed.backup.data.assignments[0].lessonPlanId).toBeUndefined();
+    expect(relaxed.ok).toBe(true);
     expect(await bad((d) => (d.assignments[0].resourceId = "hl-khong-co"))).toMatchObject({ ok: false });
     expect(await bad((d) => (d.assignments[0].dueDate = "03/12/2026"))).toMatchObject({ ok: false });
     expect(await bad((d) => (d.assignments[0].status = "overdue" as never))).toMatchObject({ ok: false });
-    expect(await bad((d) => (d.submissions[0].assignmentId = "bt-khong-co"))).toMatchObject({ ok: false });
-    expect(await bad((d) => (d.submissions[0].studentId = "khong-co"))).toMatchObject({ ok: false });
+    // Bài chấm không còn bài tập hoặc học sinh (bản app trước để sót) → bỏ qua bài chấm đó, có báo số lượng
+    expect(await bad((d) => (d.submissions[0].assignmentId = "bt-khong-co"))).toMatchObject({ ok: true, summary: { skipped: 1 } });
+    expect(await bad((d) => (d.submissions[0].studentId = "khong-co"))).toMatchObject({ ok: true, summary: { skipped: 1 } });
     expect(await bad((d) => (d.submissions[0].classId = "5c"))).toMatchObject({ ok: false });
     expect(await bad((d) => (d.submissions[0].level = "10" as never))).toMatchObject({ ok: false });
     expect(await bad((d) => (d.resources[0].url = "javascript:alert(1)"))).toMatchObject({ ok: false });

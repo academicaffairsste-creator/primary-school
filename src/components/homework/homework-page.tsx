@@ -157,7 +157,7 @@ function HomeworkList() {
         title="Bài tập cần chấm"
         sub={
           <>
-            <span lang="en">Homework</span> · Danh sách việc của giáo viên · Học sinh không làm bài trên app
+            <span lang="en">Homework</span> · Bài làm trên giấy, giáo viên thu và chấm
           </>
         }
         actions={

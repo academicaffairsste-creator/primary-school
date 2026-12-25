@@ -21,6 +21,7 @@ import {
   type HomeroomNoteRecord,
   type HomeworkLevelCode,
   type LessonPlanRecord,
+  type ParentContactRecord,
   type ResourceRecord,
   type ResultRecord,
   type SubjectResult,
@@ -346,6 +347,23 @@ function buildHomeroomNotes(now: Date): HomeroomNoteRecord[] {
   }));
 }
 
+/** Sổ liên lạc mẫu HƯ CẤU của 5A: vài lần trao đổi, một việc cần theo dõi, một việc đã xong, một em đã chuyển đi. */
+function buildParentContacts(now: Date): ParentContactRecord[] {
+  const day = (n: number) => toISODate(addDays(now, -n));
+  type C = Pick<ParentContactRecord, "studentId" | "method" | "text" | "followUp"> & { date: string };
+  const items: C[] = [
+    { studentId: "5a-004", date: day(2), method: "call", text: "Hỏi thăm em nghỉ ốm. Gia đình báo em đã đỡ sốt. Hẹn gọi lại để nắm tình hình và gửi bài ôn.", followUp: { dueDate: toISODate(addDays(now, 1)) } },
+    { studentId: "5a-001", date: day(6), method: "zalo", text: "Mẹ em hỏi cách luyện đọc ở nhà. Đã gợi ý đọc to 10 phút mỗi tối cùng gia đình." },
+    { studentId: "5a-025", date: day(12), method: "meeting", text: "Ông em kể ở nhà em nói chuyện nhiều hơn trước. Thống nhất tiếp tục động viên em phát biểu.", followUp: { dueDate: day(5), doneAt: day(5) } },
+    { studentId: "5a-036", date: "2026-10-01", method: "meeting", text: "Mẹ em đến làm thủ tục chuyển trường, đã nhận lại vở và đồ dùng của em." },
+  ];
+  return items.map((c, i) => {
+    const at = parseISODate(c.date);
+    at.setHours(16, 30, 0, 0);
+    return { id: `tl-mau-${i + 1}`, classId: "5a", ...c, createdAt: at.toISOString(), updatedAt: at.toISOString(), isSample: true };
+  });
+}
+
 const SAMPLE_COMMENTS: Record<string, string[]> = {
   toan: ["Giải toán có lời văn nhanh.", "Trình bày đẹp.", "Cần ôn thêm phân số.", "Tính nhẩm tốt.", "Cần cẩn thận hơn khi đặt tính."],
   "tieng-viet": ["Đọc diễn cảm.", "Viết đoạn văn mạch lạc.", "Cần chú ý lỗi chính tả."],
@@ -522,6 +540,7 @@ export function buildSampleData(now: Date): AppData {
     quizzes: [],
     quizAssignments: [],
     quizAttempts: [],
+    parentContacts: buildParentContacts(now),
     lessonPlans: m7.plans,
     resources: m7.resources,
     assignments: m7.assignments,

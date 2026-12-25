@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/coming-soon";
+import { Suspense } from "react";
+import { LoadingBlock } from "@/components/classes/bits";
+import { ParentsPage } from "@/components/parents/parents-page";
 
 export const metadata: Metadata = { title: "Phụ huynh" };
 
 export default function Page() {
-  return <ComingSoon navKey="parents" />;
+  return (
+    <Suspense fallback={<LoadingBlock label="Đang tải danh bạ phụ huynh…" />}>
+      <ParentsPage />
+    </Suspense>
+  );
 }

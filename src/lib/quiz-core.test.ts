@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeQuizStats, draftKey, formatClock, gradeAnswers, MASKED_TEXT, orderByPool, parseDraft, percentOf, pickQuestions, replacementFor, scoreFrom, seededRng, summarizeAttempt, visibleResult, type QuizQuestion } from "./quiz-core";
+import { clampElapsed, computeQuizStats, draftKey, formatClock, gradeAnswers, MASKED_TEXT, MAX_ELAPSED_SECONDS, orderByPool, parseDraft, percentOf, pickQuestions, replacementFor, scoreFrom, seededRng, summarizeAttempt, visibleResult, type QuizQuestion } from "./quiz-core";
 
 const mk = (id: string, lesson: string, ans: "A" | "B" | "C" | "D" = "A", lv = "NB"): QuizQuestion => ({ id, sub: "toan", lesson, lv, q: id, opt: ["a", "b", "c", "d"], ans, exp: "x" });
 const POOL = [mk("l1-q1", "l1"), mk("l1-q2", "l1", "B"), mk("l1-q3", "l1", "C", "TH"), mk("l2-q1", "l2"), mk("l2-q2", "l2", "D"), mk("l3-q1", "l3")];
@@ -131,6 +131,8 @@ describe("thống kê theo câu (không xếp hạng)", () => {
 describe("lưu tạm bài đang làm", () => {
   const ids = new Set(["a", "b", "c"]);
   it("đọc lại đúng, bỏ mã câu lạ và đáp án lạ", () => {
+    expect(parseDraft(JSON.stringify({ answers: {}, elapsedSeconds: 9_999_999, index: 0, timerOn: true }), ids)).toMatchObject({ elapsedSeconds: MAX_ELAPSED_SECONDS, timerOn: true });
+    expect([-3598, 691202, 12.7, Number.NaN].map(clampElapsed)).toEqual([0, MAX_ELAPSED_SECONDS, 12, 0]);
     const raw = JSON.stringify({ answers: { a: "B", x: "A", b: "Q" }, elapsedSeconds: 12.7, remainingSeconds: 300, index: 9 });
     expect(parseDraft(raw, ids)).toEqual({ answers: { a: "B" }, elapsedSeconds: 12, remainingSeconds: 300, index: 2 });
   });

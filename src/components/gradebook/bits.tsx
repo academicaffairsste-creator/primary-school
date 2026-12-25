@@ -115,7 +115,7 @@ export function CommonExamChip({ label }: { label: string }) {
 
 /**
  * Ô nhập tự lưu: lưu khi dừng gõ ~0,7 giây hoặc khi rời ô; giá trị sai (validate trả về chữ báo lỗi) KHÔNG được lưu.
- * Đang gõ thì không bị dữ liệu tải lại đè.
+ * Đang gõ thì không bị dữ liệu tải lại đè. Rời trang (Back, tải lại, đóng tab) khi chưa kịp lưu thì ghi ngay phần đang chờ.
  */
 export function DraftInput({
   value,
@@ -144,6 +144,8 @@ export function DraftInput({
   const [error, setError] = useState<string | null>(null);
   const focused = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** Lần lưu đang chờ hết 0,7 giây */
+  const pending = useRef<(() => void) | null>(null);
   const latest = useRef({ text, value, error });
   const errId = useId();
 
@@ -153,16 +155,32 @@ export function DraftInput({
   useEffect(() => {
     if (!focused.current && !latest.current.error) setText(value);
   }, [value]);
-  useEffect(
-    () => () => {
-      if (timer.current) clearTimeout(timer.current);
-    },
-    [],
-  );
+  useEffect(() => {
+    const flush = () => pending.current?.();
+    const onHide = () => {
+      if (document.visibilityState === "hidden") flush();
+    };
+    // Tải lại/đóng tab ngay lúc vừa gõ: máy có thể không kịp ghi, nên lưu và để trình duyệt hỏi lại trước khi rời
+    const onUnload = (e: BeforeUnloadEvent) => {
+      if (!pending.current) return;
+      flush();
+      e.preventDefault();
+    };
+    window.addEventListener("beforeunload", onUnload);
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", onHide);
+    return () => {
+      window.removeEventListener("beforeunload", onUnload);
+      window.removeEventListener("pagehide", flush);
+      document.removeEventListener("visibilitychange", onHide);
+      flush();
+    };
+  }, []);
 
   const commitNow = (raw: string) => {
     if (timer.current) clearTimeout(timer.current);
     timer.current = null;
+    pending.current = null;
     if (validate?.(raw)) return;
     if (raw.trim() !== value.trim()) onCommit(raw);
   };
@@ -172,6 +190,7 @@ export function DraftInput({
     const err = validate?.(raw) ?? null;
     setError(err);
     if (timer.current) clearTimeout(timer.current);
+    pending.current = err ? null : () => commitNow(raw);
     timer.current = err ? null : setTimeout(() => commitNow(raw), 700);
   };
 

@@ -117,7 +117,7 @@ export function QuizListPage() {
             <article key={q.id} aria-label={q.title} className="grid items-center gap-x-4 gap-y-2 rounded-2xl bg-surface p-4 shadow-card sm:grid-cols-[minmax(0,1fr)_auto]">
               <div className="min-w-0">
                 <h3 className="text-h3 font-bold text-ink-900">
-                  <Link href={`/bai-tap/de/${q.id}`} className="-my-2 inline-block py-2 hover:underline">
+                  <Link href={`/bai-tap/de/${q.id}`} className="-my-2.5 inline-block py-2.5 hover:underline">
                     {q.title}
                   </Link>
                 </h3>
@@ -269,7 +269,7 @@ function ExamCard({ exam, onGive }: { exam: MockExam; onGive: () => void }) {
   return (
     <article aria-label={exam.title} className="flex flex-col gap-2 rounded-2xl bg-surface p-4 shadow-card">
       <h2 className="text-h3 font-bold text-ink-900">
-        <Link href={`/bai-tap/de/${exam.id}`} className="-my-2 inline-block py-2 hover:underline">
+        <Link href={`/bai-tap/de/${exam.id}`} className="-my-2.5 inline-block py-2.5 hover:underline">
           {exam.title}
         </Link>
       </h2>

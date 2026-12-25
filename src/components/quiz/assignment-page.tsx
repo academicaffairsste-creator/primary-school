@@ -114,7 +114,7 @@ export function AssignmentPage() {
             em đã làm. Bấm “Làm bài” rồi đưa máy cho em. Danh sách theo số thứ tự, không xếp hạng.
           </p>
           <ProgressBar value={stats.attempted} max={Math.max(students.length, 1)} label={`${stats.attempted} trên ${students.length} em đã làm`} />
-          <label className="mt-3 flex h-11 items-center gap-2 rounded-full border border-line-200 bg-surface px-4 focus-within:border-brand-600">
+          <label className="mt-3 flex h-11 items-center gap-2 rounded-full border border-line-200 bg-surface px-4 focus-within:border-brand-600 focus-within:shadow-[var(--sp-focus)]">
             <Search className="size-[18px] shrink-0 text-ink-500" aria-hidden />
             <span className="sr-only">Tìm em theo tên hoặc số thứ tự</span>
             <input
@@ -125,7 +125,7 @@ export function AssignmentPage() {
                 if (e.key === "Enter" && shownStudents.length >= 1) router.push(takeHref(shownStudents[0].id));
               }}
               placeholder="Gõ tên hoặc số thứ tự rồi Enter để mở bài"
-              className="h-full min-w-0 flex-1 bg-transparent text-body-sm text-ink-900 outline-none placeholder:text-ink-500 focus-visible:shadow-none"
+              className="h-full min-w-0 flex-1 bg-transparent text-body-sm text-ink-900 outline-none placeholder:text-ink-500 focus-visible:shadow-none!"
             />
           </label>
           <ul className="mt-2 flex flex-col">
@@ -133,26 +133,26 @@ export function AssignmentPage() {
               const t = byStudent.get(s.id);
               const sum = t ? summarizeAttempt(t, a.practiceOnly) : null;
               return (
-                <li key={s.id} className="flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 border-b border-line-100 py-1.5 last:border-b-0">
+                <li key={s.id} className="flex min-h-12 items-center gap-x-3 border-b border-line-100 py-1.5 last:border-b-0">
                   <span className="w-8 shrink-0 text-right text-content text-ink-600 tabular">{s.order}</span>
-                  <span className="min-w-0 grow text-body text-ink-900">{fullNameOf(s)}</span>
-                  <span className="text-content text-ink-700">
-                    {sum ? (
-                      <>
+                  <span className="min-w-0 flex-1 text-body text-ink-900">
+                    {fullNameOf(s)}
+                    {/* Kết quả nằm dưới tên để nút luôn cùng hàng */}
+                    {sum && (
+                      <span className="block text-content text-ink-700">
                         {visibleResult(sum, masked)}
                         {masked && <span className="sr-only">Đã che</span>}
-                      </>
-                    ) : (
-                      "Chưa làm"
+                      </span>
                     )}
                   </span>
+                  {!sum && <span className="text-content text-ink-700">Chưa làm</span>}
                   <ButtonLink href={takeHref(s.id)} variant={t ? "outline" : "primary"}>
                     <MonitorPlay className="size-4" aria-hidden /> {t ? "Xem / làm lại" : "Làm bài"}
                   </ButtonLink>
                 </li>
               );
             })}
-            {shownStudents.length === 0 && <li className="py-3 text-content text-ink-700">Không có em nào khớp “{find}”.</li>}
+            {shownStudents.length === 0 && <li className="py-3 text-content text-ink-700">{students.length === 0 ? "Lớp này chưa có học sinh nào." : `Không có em nào khớp “${find}”.`}</li>}
           </ul>
         </Card>
 
@@ -198,7 +198,9 @@ export function AssignmentPage() {
           )}
           <h3 className="mt-4 mb-1 text-h3 font-bold text-ink-900">Em chưa làm ({stats.notDoneIds.length})</h3>
           <p className="text-content text-ink-700">
-            {stats.notDoneIds.length === 0
+            {students.length === 0
+              ? "Lớp này chưa có học sinh nào."
+              : stats.notDoneIds.length === 0
               ? "Cả lớp đã làm."
               : students
                   .filter((s) => !byStudent.has(s.id))

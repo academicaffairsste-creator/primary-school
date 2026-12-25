@@ -564,7 +564,7 @@ export function EditorPage() {
             <h2 id="gb-t" className="text-h3 font-bold text-violet-700">
               Giao bài tập từ giáo án
             </h2>
-            <p className="mt-1 text-content text-ink-700">Tạo việc “bài cần chấm” kèm tên bài và phiếu đã gắn. Học sinh không làm bài trên app.</p>
+            <p className="mt-1 text-content text-ink-700">Tạo việc “bài cần chấm” kèm tên bài và phiếu đã gắn.</p>
             <ButtonLink href={`/bai-tap?tao=1&giaoan=${plan.id}`} className="mt-3 w-full">
               <Plus className="size-[18px]" aria-hidden /> Tạo bài tập
             </ButtonLink>

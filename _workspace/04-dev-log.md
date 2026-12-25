@@ -823,3 +823,59 @@ Phạm vi: phần trắc nghiệm và nút giao diện. Không đổi dữ liệ
 - **Bớt tính thừa:** chuẩn hoá tên một lần cho mỗi em khi tìm; danh sách em chưa làm không còn dò lồng nhau; gợi ý tên bài dùng `getLesson`.
 - **Bỏ mã không dùng:** `getQuestion`, `questionsOfSubject`, `EXAM_SCORING`.
 - **Đã đo, giữ nguyên:** mỗi trang tải khoảng 290–300 KB JS nén; ngân hàng câu hỏi chỉ có ở trang cần câu hỏi.
+
+## Trang Phụ huynh (`/phu-huynh`) và sửa lỗi QA lượt 2 (2026-12-25)
+
+### Đã làm
+- **Danh bạ** (`?muc=danh-ba`): em đang học theo lớp, tìm không dấu theo tên em, tên phụ huynh, số điện thoại; lọc "Chưa có số"; sửa nhanh người liên hệ (có Hoàn tác); Gọi (`tel:`), Zalo (`https://zalo.me/…`), "Ghi lại trao đổi". Số mặc định che 3 số giữa, bấm mắt để hiện 30 giây.
+- **Sổ liên lạc** (`?muc=so-lien-lac`): giáo viên tự ghi (ngày, hình thức, nội dung, cần theo dõi, ngày hẹn); lọc theo em và "Cần theo dõi"; đánh dấu xong, sửa, xoá đều có đường lui.
+- **Mẫu tin nhắn** (`?muc=mau-tin`): 8 mẫu (4 gửi chung, 4 gửi riêng) trong `src/config/parent-templates.ts`; điền chỗ trống, sửa tự do, sao chép. Trình duyệt chặn sao chép thì tin được bôi đen sẵn. Mẫu không bao giờ lấy điểm, mức, nhận xét, ghi chú.
+- App không gửi tin, không có "đã gửi/đã xem", không đếm số lần liên lạc giữa các em.
+- Hồ sơ học sinh (tab Phụ huynh) có 3 lần trao đổi gần nhất; thẻ Phụ huynh ở Trang chủ dùng dữ liệu thật; thanh bên bỏ "Sắp có".
+
+### Dữ liệu
+Bảng mới `parentContacts` (Dexie v10, chỉ thêm bảng; `SCHEMA_VERSION` 10): `{ id, classId, studentId, date, method: call|zalo|meeting|other, text, followUp?: { dueDate?, doneAt? }, createdAt, updatedAt, isSample? }`. Có trong sao lưu, khôi phục, xoá học sinh + hoàn tác, hoàn tác nhập danh sách, xoá dữ liệu mẫu. File sao lưu cũ thiếu bảng → coi như rỗng.
+
+### Quyết định tự chọn
+- Bảng riêng, không gộp vào ghi chép chủ nhiệm, vì Sổ chủ nhiệm in các ghi chép đó ra giấy.
+- "Che kết quả": ẩn cả Sổ liên lạc và phần soạn tin; danh bạ vẫn hiện tên em, tên phụ huynh; số thành "•••", Gọi/Zalo không còn link. Hộp thoại đang mở ẩn ô nhập nhưng giữ chữ đang gõ.
+- Xoá dữ liệu mẫu: em mẫu đã có trao đổi do giáo viên tự ghi thì giữ em và lớp.
+
+### Lỗi QA lượt 2
+- **S2-01**: `saveQuizAttempt`, `restoreQuizAttempt`, `restoreQuizAssignment` kẹp `elapsedSeconds`; khi khôi phục, số ngoài 0–604800 bị kẹp, sai kiểu thì bỏ trường, không từ chối file. `restoreBackup` trước đây ghi thẳng nội dung file, nay ghi bản đã chuẩn hoá.
+- **Rà thêm, cùng loại lỗi "app tự tạo file không khôi phục được"** (đều tái hiện bằng test đỏ trước khi sửa, `backup-roundtrip.test.ts`):
+  1. Xoá dữ liệu mẫu để lại điểm danh của em mẫu, bài tập trỏ tới giáo án mẫu, bài chấm của em thật trỏ tới bài tập mẫu đã xoá.
+  2. Hoàn tác nhập danh sách để lại nhận xét, điểm danh, ghi chép trỏ tới em vừa gỡ.
+  3. Ngày sai dạng (năm 5 chữ số, chuỗi rỗng) ghi được vào ngày sinh, ngày vào lớp, chuyển đi, điểm danh, nhận xét.
+  Đã sửa ở nơi ghi. Ngoài ra lúc xuất file bỏ các liên kết và bản ghi mồ côi mà app không hiện ở đâu (`dropDanglingRefs`); lúc khôi phục bỏ qua dấu điểm danh của em không tồn tại và liên kết tới giáo án không tồn tại.
+  Các trường khác đã đối chiếu với biểu mẫu và không thấy lệch: cài đặt, lớp, lịch, giáo án, kết quả, học liệu, bài tập, bài trắc nghiệm, lần giao, `parentContacts` (dùng chung một hàm kiểm với lúc ghi).
+- **N2-02**: `src/lib/db/clear-sample.ts` tính trước cái gì xoá, cái gì giữ; việc xoá thật và hộp thoại dùng chung hàm này. Hộp thoại nêu tên lớp, lần giao, số bài làm bị ảnh hưởng, có nút sao lưu trước. Thay đổi kèm theo: lớp mẫu chỉ có kết quả/bài chấm của em mẫu thì không còn bị giữ lại thành lớp rỗng; ghi chép chủ nhiệm thật gắn với em mẫu nay được giữ (trước bị xoá), chỉ bỏ liên kết. Xem trước và thông báo khôi phục có số bài trắc nghiệm, lần giao, bài làm, lần trao đổi.
+- **N2-05**: câu "Đang che" riêng cho kết quả trắc nghiệm và cho trang chỉ có đề. **N2-08**: nút banner ở màn hẹp ghi "Lịch hôm nay", một dòng. **N2-14**: vùng bấm "Bỏ thẻ" 44px.
+- Sửa test cũ: `backup.test.ts` (fixture có thêm bảng mới), `m7-repo.test.ts` (một dòng: bài tập trỏ tới giáo án không tồn tại nay được nhận và bỏ liên kết, vì chính app cũ sinh ra trạng thái này).
+
+### Kiểm tra (kết quả thật)
+| Lệnh / luồng | Kết quả |
+|---|---|
+| `npx tsc --noEmit` | Không lỗi |
+| `npm run lint` | 0 lỗi, 2 cảnh báo cũ ở `_workspace/03-mockups/mock.js` |
+| `npm test` | 31 file, 546 test đạt |
+| `npm run build` | Đạt |
+| Chrome headless, cổng 3301 | Thêm/sửa số, tìm, ghi trao đổi, báo lỗi, đánh dấu xong + hoàn tác, xoá + hoàn tác, tải lại trang, sao chép mẫu, trình duyệt chặn sao chép: đạt; không có lỗi console |
+| Bật "Che kết quả" | Ở 3 tab, hộp thoại đang mở, Trang chủ, hồ sơ, chế độ in của trang Phụ huynh: DOM và ô nhập không còn số điện thoại, `tel:`, `zalo.me`, nội dung trao đổi |
+| Cỡ màn 390, 768, 1024, 1280, 1366, 1920 | Không tràn ngang (3 tab, Trang chủ, hồ sơ); ở 390 và 1366 trang Phụ huynh có vùng chạm từ 44px, chữ từ 15px |
+| Khôi phục file có `elapsedSeconds` 691202 và -3598 qua giao diện | Đạt, thành 604800 và 0 |
+| Sổ điểm, gõ nhận xét rồi 0,1 giây sau: Back / F5 / rời sang trang trống | Còn 8/8 / 8/8 / 8/8 |
+| Sổ điểm, gõ nhận xét rồi F5 ngay (0 ms) | Còn 14/16 |
+
+Ảnh: `_workspace/06-screens/phu-huynh/`.
+
+### Chưa kiểm được / còn lại
+- Chưa thử trên điện thoại thật, Safari, Firefox; chưa bấm mở Zalo hay cuộc gọi thật (chỉ kiểm địa chỉ link).
+- Trường `soon*`/`milestone` trong `NavItem` không còn nơi dùng; chưa xoá.
+
+### Sửa tiếp sau đó (25/12/2026)
+- **S2-01**: `clampElapsed` trong `quiz-core.ts` dùng chung cho lúc làm bài, lúc ghi và lúc khôi phục. File cũ có nhận xét hoặc bài chấm của em/bài đã xoá nay khôi phục được: bỏ qua các bản ghi đó và báo số lượng ở phần xem trước (`summary.skipped`); ghi chép chủ nhiệm giữ chữ, chỉ bỏ liên kết. Bốn chỗ trong test cũ (yêu cầu từ chối cả file) đã đổi theo.
+- **S2-02**: `DraftInput` ghi ngay phần đang chờ khi rời trang. Nếu tải lại/đóng tab lúc chưa kịp lưu thì trình duyệt hỏi lại. Thử lại: Back 0,1 giây, F5 0,1 giây, F5 0 ms đều còn 6/6.
+- **T2-01**: hộp thoại trả focus trong cleanup của effect. **T2-02**: xoá `draft` khi nộp và khi cho làm lại. **T2-03**: `scope` của 24 đề viết bằng tên bài/chủ đề. **T2-04**: CSS cỡ nhỏ của tờ A4 chỉ áp cho màn hình (đề 25 câu còn 3 trang).
+- **Nhẹ**: N2-01, 03, 04, 06, 07, 09, 10, 11, 12, 13, 14 đã sửa.
+- Xoá `src/components/coming-soon.tsx` (không còn trang "Sắp có").

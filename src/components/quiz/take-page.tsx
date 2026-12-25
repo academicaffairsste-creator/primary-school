@@ -16,7 +16,7 @@ import { useToast } from "@/components/ui/toast";
 import { useAppData } from "@/lib/client/data-context";
 import { useMaskResults } from "@/lib/client/prefs";
 import { canTakeQuiz, attemptId } from "@/lib/quiz";
-import { CHOICES, draftKey, formatClock, gradeAnswers, parseDraft, summarizeAttempt, type QuizDraft, type QuizQuestion } from "@/lib/quiz-core";
+import { CHOICES, clampElapsed, draftKey, formatClock, gradeAnswers, parseDraft, summarizeAttempt, type QuizDraft, type QuizQuestion } from "@/lib/quiz-core";
 import { questionsByIds } from "@/lib/quiz-bank";
 import type { QuizAssignmentRecord, QuizAttemptRecord, QuizChoice, StudentRecord } from "@/lib/db/types";
 import { fullNameOf } from "@/lib/db/types";
@@ -89,7 +89,7 @@ function Taker({ a, student, attempt }: { a: QuizAssignmentRecord; student: Stud
     setAnswers(resume?.answers ?? {});
     setIndex(resume?.index ?? 0);
     setElapsed(from);
-    if (resume) setTimerOn(resume.remainingSeconds !== undefined);
+    if (resume) setTimerOn(resume.timerOn ?? resume.remainingSeconds !== undefined);
     startedAt.current = Date.now() - from * 1000;
     doneRef.current = false;
     setPhase("doing");
@@ -99,7 +99,7 @@ function Taker({ a, student, attempt }: { a: QuizAssignmentRecord; student: Stud
   useEffect(() => {
     if (phase !== "doing") return;
     const t = setInterval(() => {
-      const sec = Math.floor((Date.now() - startedAt.current) / 1000);
+      const sec = clampElapsed((Date.now() - startedAt.current) / 1000);
       setElapsed(sec);
       // Hết giờ → tự nộp
       if (countdown && sec >= total) void submitRef.current();
@@ -110,8 +110,8 @@ function Taker({ a, student, attempt }: { a: QuizAssignmentRecord; student: Stud
   // Lưu tạm mỗi giây và khi đổi đáp án/câu
   useEffect(() => {
     if (phase !== "doing") return;
-    writeDraft(key, { answers, index, elapsedSeconds: elapsed, remainingSeconds: remaining ?? undefined });
-  }, [phase, key, answers, index, elapsed, remaining]);
+    writeDraft(key, { answers, index, elapsedSeconds: elapsed, remainingSeconds: remaining ?? undefined, timerOn });
+  }, [phase, key, answers, index, elapsed, remaining, timerOn]);
 
   const submit = useCallback(async () => {
     if (doneRef.current) return;
@@ -128,9 +128,10 @@ function Taker({ a, student, attempt }: { a: QuizAssignmentRecord; student: Stud
         correct: g.correct,
         total: a.questionIds.length,
         submittedAt: new Date().toISOString(),
-        elapsedSeconds: elapsed,
+        elapsedSeconds: clampElapsed(elapsed),
       });
       writeDraft(key, null);
+      setDraft(null);
       setConfirm(false);
       await reload();
       setPhase("result");
@@ -309,6 +310,7 @@ function Taker({ a, student, attempt }: { a: QuizAssignmentRecord; student: Stud
       const old = await repo.deleteQuizAttempt(attemptId(a.id, student.id));
       await reload();
       writeDraft(key, null);
+      setDraft(null); // không mời "Tiếp tục" với đáp án của bài vừa xoá
       setPhase("intro");
       toast("success", "Đã xoá bài làm cũ để làm lại.", {
         action: { label: "Hoàn tác", onClick: () => void (old ? repo.restoreQuizAttempt(old) : Promise.resolve()).then(reload).then(() => setPhase("result")).catch(() => toast("error", "Chưa hoàn tác được.")) },

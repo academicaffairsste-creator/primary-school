@@ -37,7 +37,7 @@ export function Segmented<T extends string>({
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(o.value)}
             onKeyDown={(e) => onKey(e, i)}
-            className={`min-h-11 min-w-11 rounded-full px-4 text-body-sm font-semibold transition-colors ${active ? "bg-brand-600 text-white" : "text-ink-700 hover:bg-brand-100"}`}
+            className={`min-h-11 min-w-11 rounded-full px-4 text-body-sm max-sm:px-3 font-semibold transition-colors ${active ? "bg-brand-600 text-white" : "text-ink-700 hover:bg-brand-100"}`}
           >
             {o.label}
           </button>

@@ -4,7 +4,7 @@
  * Mục là liên kết (href) hoặc nút (onSelect). `separatorBefore` kẻ đường phân cách; `hint` là dòng chú thích dưới mục.
  */
 import Link from "next/link";
-import { useEffect, useId, useRef, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { usePopover } from "@/lib/client/use-popover";
 
 export interface MenuItem {
@@ -41,6 +41,17 @@ export function ActionMenu({
   const { open, toggle, close, rootRef, triggerRef } = usePopover<HTMLDivElement>();
   const menuRef = useRef<HTMLDivElement>(null);
   const id = useId();
+  const [flipped, setFlipped] = useState(false);
+
+  // Gần mép dưới màn hình mà phía trên rộng hơn thì mở lên trên, để không phải cuộn mới thấy mục
+  useLayoutEffect(() => {
+    if (!open) return;
+    const root = rootRef.current?.getBoundingClientRect();
+    const height = menuRef.current?.offsetHeight ?? 0;
+    if (!root) return;
+    const below = window.innerHeight - root.bottom - 8;
+    setFlipped(height > below && root.top > below);
+  }, [open, rootRef]);
 
   useEffect(() => {
     if (open) menuRef.current?.querySelector<HTMLElement>("[role=menuitem]:not([disabled])")?.focus();
@@ -55,7 +66,7 @@ export function ActionMenu({
   };
 
   return (
-    <div ref={rootRef} className={`menu-wrap relative inline-block ${up ? "menu-up" : ""} ${alignLeft ? "menu-left" : ""}`}>
+    <div ref={rootRef} className={`menu-wrap relative inline-block ${up || (open && flipped) ? "menu-up" : ""} ${alignLeft ? "menu-left" : ""}`}>
       <button
         ref={triggerRef}
         type="button"

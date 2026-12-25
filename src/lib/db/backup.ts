@@ -6,8 +6,9 @@ import { HOMEWORK_LEVEL_CODES, RESOURCE_KINDS } from "@/config/homework";
 import { QUIZ } from "@/config/quiz";
 import { isValidMaxClassSize } from "@/config/school-rules";
 import { isRealISODate, parseISODate } from "../date";
-import { isChoice } from "../quiz-core";
-import { SCHEMA_VERSION, type AppData, type Gender, type Guardian } from "./types";
+import { checkParentContact } from "../parents";
+import { clampElapsed, isChoice, MAX_ELAPSED_SECONDS } from "../quiz-core";
+import { SCHEMA_VERSION, type AppData, type Gender, type Guardian, type ParentContactRecord } from "./types";
 
 export const BACKUP_APP_ID = "sprout";
 export const BACKUP_KIND = "sprout-backup";
@@ -40,6 +41,9 @@ export interface BackupSummary {
   quizzes: number;
   quizAssignments: number;
   quizAttempts: number;
+  parentContacts: number;
+  /** Nhận xét và bài chấm bị bỏ qua vì học sinh hoặc bài tập của chúng không còn trong file */
+  skipped: number;
   isSample: boolean;
 }
 
@@ -61,12 +65,56 @@ export function createBackup(data: AppData, now: Date): BackupFile {
   };
 }
 
+/**
+ * Bỏ các tham chiếu trỏ tới thứ không còn tồn tại, để file xuất ra luôn khôi phục được kể cả khi máy lỡ có bản ghi mồ côi
+ * (các bản app trước để sót khi xoá dữ liệu mẫu hoặc hoàn tác nhập danh sách). Chỉ bỏ liên kết và bản ghi mà app không hiện ra ở đâu;
+ * không sửa dữ liệu trên máy.
+ */
+export function dropDanglingRefs(data: AppData): AppData {
+  const ids = (rows: { id: string }[]) => new Set(rows.map((r) => r.id));
+  const classes = ids(data.classes);
+  const students = data.students.filter((s) => classes.has(s.classId));
+  const classOf = new Map(students.map((s) => [s.id, s.classId]));
+  const inClass = (r: { classId: string }) => classes.has(r.classId);
+  const ofStudent = (r: { classId: string; studentId: string }) => inClass(r) && classOf.has(r.studentId);
+  const resources = ids(data.resources);
+  const lessonPlans = data.lessonPlans.filter(inClass).map((p) => (p.resourceIds?.some((id) => !resources.has(id)) ? { ...p, resourceIds: p.resourceIds.filter((id) => resources.has(id)) } : p));
+  const plans = ids(lessonPlans);
+  const assignments = data.assignments.filter(inClass).map((a) => {
+    const next = { ...a };
+    if (next.lessonPlanId && !plans.has(next.lessonPlanId)) delete next.lessonPlanId;
+    if (next.resourceId && !resources.has(next.resourceId)) delete next.resourceId;
+    return next;
+  });
+  const assignmentClass = new Map(assignments.map((a) => [a.id, a.classId]));
+  const quizAssignments = data.quizAssignments.filter(inClass);
+  const quizClass = new Map(quizAssignments.map((a) => [a.id, a.classId]));
+  const known = <T,>(m: Record<string, T>) => Object.fromEntries(Object.entries(m).filter(([id]) => classOf.has(id)));
+  return {
+    ...data,
+    teacher: data.teacher?.homeroomClassId && !classes.has(data.teacher.homeroomClassId) ? { ...data.teacher, homeroomClassId: undefined } : data.teacher,
+    students,
+    attendance: data.attendance.filter(inClass).map((a) => ({ ...a, records: known(a.records), ...(a.reasons ? { reasons: known(a.reasons) } : {}) })),
+    schedule: data.schedule.filter((s) => s.classId === undefined || classes.has(s.classId)),
+    comments: data.comments.filter((c) => classOf.has(c.studentId)),
+    lessonPlans,
+    homeroomNotes: data.homeroomNotes.filter(inClass).map((n) => (n.studentId && !classOf.has(n.studentId) ? { ...n, studentId: undefined } : n)),
+    results: data.results.filter(ofStudent),
+    exemptions: data.exemptions.filter(ofStudent),
+    assignments,
+    submissions: data.submissions.filter((x) => ofStudent(x) && assignmentClass.get(x.assignmentId) === x.classId),
+    quizAssignments,
+    quizAttempts: data.quizAttempts.filter((x) => quizClass.get(x.assignmentId) === x.classId && classOf.get(x.studentId) === x.classId),
+    parentContacts: data.parentContacts.filter((c) => classOf.get(c.studentId) === c.classId),
+  };
+}
+
 export function backupFileName(now: Date): string {
   const p = (n: number) => String(n).padStart(2, "0");
   return `sprout-saoluu-${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}.json`;
 }
 
-export function summarizeBackup(b: BackupFile): BackupSummary {
+export function summarizeBackup(b: BackupFile, skipped = 0): BackupSummary {
   return {
     exportedAt: b.exportedAt,
     classes: b.data.classes.length,
@@ -84,6 +132,8 @@ export function summarizeBackup(b: BackupFile): BackupSummary {
     quizzes: b.data.quizzes.length,
     quizAssignments: b.data.quizAssignments.length,
     quizAttempts: b.data.quizAttempts.length,
+    parentContacts: b.data.parentContacts.length,
+    skipped,
     isSample: b.data.meta?.isSample ?? false,
   };
 }
@@ -413,10 +463,23 @@ function validateData(data: unknown): asserts data is AppData {
     check(studentIds.has(t.studentId as string) && studentClass.get(t.studentId as string) === t.classId, `${where} gắn với học sinh không tồn tại hoặc khác lớp`);
     check(t.id === `${String(t.assignmentId)}_${String(t.studentId)}`, `${where}.id phải là mã lần giao + mã học sinh`);
     check(isInt(t.total, 1, 500) && t.total === info.ids.size && isInt(t.correct, 0, 500) && (t.correct as number) <= (t.total as number), `${where} số câu đúng/tổng sai`);
-    check(t.elapsedSeconds === undefined || isInt(t.elapsedSeconds, 0, 86400 * 7), `${where}.elapsedSeconds sai`);
+    check(t.elapsedSeconds === undefined || isInt(t.elapsedSeconds, 0, MAX_ELAPSED_SECONDS), `${where}.elapsedSeconds sai`);
     check(isObj(t.answers) && Object.entries(t.answers).every(([k, v]) => info.ids.has(k) && isChoice(v)), `${where}.answers sai`);
     check(!quizAttemptIds.has(t.id as string), `trùng mã bài làm ${String(t.id)}`);
     quizAttemptIds.add(t.id as string);
+  });
+
+  const contactIds = new Set<string>();
+  checkArray(d, "parentContacts", (c, i) => {
+    const where = `data.parentContacts[${i}]`;
+    check(isStr(c.id) && isStr(c.classId) && isStr(c.studentId) && isStr(c.date) && isStr(c.method) && isStr(c.text) && isStr(c.createdAt) && isStr(c.updatedAt) && isOptBool(c.isSample), `${where} thiếu trường`);
+    check(c.followUp === undefined || (isObj(c.followUp) && isOptStr(c.followUp.dueDate) && isOptStr(c.followUp.doneAt)), `${where}.followUp sai`);
+    // Cùng một quy tắc với lúc ghi (repository) → file do app xuất luôn khôi phục được.
+    const problem = checkParentContact(c as unknown as ParentContactRecord);
+    check(problem === null, `${where}: ${problem}`);
+    check(studentIds.has(c.studentId as string) && studentClass.get(c.studentId as string) === c.classId, `${where} gắn với học sinh không tồn tại hoặc khác lớp`);
+    check(!contactIds.has(c.id as string), `trùng mã trao đổi ${String(c.id)}`);
+    contactIds.add(c.id as string);
   });
 }
 
@@ -443,7 +506,53 @@ export function validateBackup(input: unknown): BackupValidation {
     delete copy.handoverDeadline;
     cleanSettings = copy;
   }
-  const data = isObj(input.data)
+  // Bản app trước lưu được thời gian làm bài ngoài khoảng (để bài dở quá 7 ngày, đồng hồ máy chỉnh lùi) mà không kiểm (QA S2-01).
+  // Trường này không bắt buộc và không ảnh hưởng điểm → kẹp lại, sai kiểu thì bỏ, KHÔNG từ chối cả file.
+  const cleanAttempt = (t: unknown) => {
+    if (!isObj(t) || t.elapsedSeconds === undefined) return t;
+    const { elapsedSeconds, ...rest } = t;
+    return isNum(elapsedSeconds) ? { ...rest, elapsedSeconds: clampElapsed(elapsedSeconds) } : rest;
+  };
+  // Bản app trước để sót dấu điểm danh của em đã xoá (xoá dữ liệu mẫu, hoàn tác nhập danh sách) và liên kết từ bài tập tới giáo án mẫu đã xoá.
+  // Đây chỉ là liên kết thừa, app không hiện ở đâu → bỏ liên kết, giữ bản ghi.
+  // Cùng lý do, file cũ có thể chứa nhận xét / bài chấm / ghi chép của em đã xoá. Từ chối cả file thì giáo viên mất hết, nên:
+  // ghi chép giữ chữ và bỏ liên kết; nhận xét và bài chấm không gắn được với ai thì bỏ qua và báo số lượng ở phần xem trước.
+  let skipped = 0;
+  const idSet = (rows: unknown) => new Set(Array.isArray(rows) ? rows.filter(isObj).map((r) => r.id) : []);
+  const cleanLinks = (d: Obj): Obj => {
+    const students = idSet(d.students);
+    const plans = idSet(d.lessonPlans);
+    const homework = idSet(d.assignments);
+    const keepRows = (rows: unknown[], ok: (r: Obj) => boolean) => {
+      const kept = rows.filter((r) => !isObj(r) || ok(r));
+      skipped += rows.length - kept.length;
+      return kept;
+    };
+    const known = (m: unknown) => (isObj(m) ? Object.fromEntries(Object.entries(m).filter(([id]) => students.has(id))) : m);
+    return {
+      ...d,
+      ...(Array.isArray(d.attendance) ? { attendance: d.attendance.map((a: unknown) => (isObj(a) ? { ...a, records: known(a.records), ...(a.reasons === undefined ? {} : { reasons: known(a.reasons) }) } : a)) } : {}),
+      ...(Array.isArray(d.assignments)
+        ? {
+            assignments: d.assignments.map((a: unknown) => {
+              if (!isObj(a)) return a;
+              const next = { ...a };
+              if (isStr(next.lessonPlanId) && !plans.has(next.lessonPlanId)) delete next.lessonPlanId;
+              return next;
+            }),
+          }
+        : {}),
+      ...(Array.isArray(d.comments) ? { comments: keepRows(d.comments, (c) => !isStr(c.studentId) || students.has(c.studentId)) } : {}),
+      ...(Array.isArray(d.submissions)
+        ? { submissions: keepRows(d.submissions, (x) => (!isStr(x.studentId) || students.has(x.studentId)) && (!isStr(x.assignmentId) || homework.has(x.assignmentId))) }
+        : {}),
+      ...(Array.isArray(d.homeroomNotes)
+        ? { homeroomNotes: d.homeroomNotes.map((n: unknown) => (isObj(n) && isStr(n.studentId) && !students.has(n.studentId) ? { ...n, studentId: undefined } : n)) }
+        : {}),
+      ...(Array.isArray(d.quizAttempts) ? { quizAttempts: d.quizAttempts.map(cleanAttempt) } : {}),
+    };
+  };
+  const merged = isObj(input.data)
     ? {
         ...dataWithoutHandovers,
         ...(legacySettings === undefined ? {} : { settings: cleanSettings }),
@@ -462,8 +571,11 @@ export function validateBackup(input: unknown): BackupValidation {
         ...(input.data.quizzes === undefined ? { quizzes: [] } : {}),
         ...(input.data.quizAssignments === undefined ? { quizAssignments: [] } : {}),
         ...(input.data.quizAttempts === undefined ? { quizAttempts: [] } : {}),
+        // File sao lưu cũ (schema ≤ 9) chưa có sổ liên lạc phụ huynh → coi như rỗng
+        ...(input.data.parentContacts === undefined ? { parentContacts: [] } : {}),
       }
     : input.data;
+  const data = isObj(merged) ? cleanLinks(merged) : merged;
   try {
     validateData(data);
   } catch (e) {
@@ -471,7 +583,7 @@ export function validateBackup(input: unknown): BackupValidation {
     throw e;
   }
   const backup = { ...input, data } as unknown as BackupFile;
-  return { ok: true, backup, summary: summarizeBackup(backup) };
+  return { ok: true, backup, summary: summarizeBackup(backup, skipped) };
 }
 
 /** Đọc chuỗi JSON từ file người dùng chọn rồi kiểm tra. */

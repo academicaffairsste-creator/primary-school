@@ -7,16 +7,18 @@ import { ArrowRight, CalendarDays, CircleCheck, Flag, Plus, TriangleAlert, UserC
 import Link from "next/link";
 import { useMemo, type ReactNode } from "react";
 import { BannerMascot } from "@/components/mascot3d/banner-mascot";
+import { FollowUpChip } from "@/components/parents/bits";
 import { Placeholder } from "@/components/ui/placeholder";
 import { AttendanceRing, Avatar, ButtonLink, Card, CardTitle, Chip, ProgressBar, SampleChip, SoonChip } from "@/components/ui/primitives";
-import { SAMPLE_GAME, SAMPLE_PARENT_MESSAGES } from "@/data/sample/static-cards";
+import { SAMPLE_GAME } from "@/data/sample/static-cards";
 import { useDaypart, useNow } from "@/lib/client/clock";
 import { useAppData } from "@/lib/client/data-context";
 import { Sensitive } from "@/components/shell/mask-toggle";
 import { useBannerMode, useMaskResults } from "@/lib/client/prefs";
 import { buildDashboard, type DashboardModel } from "@/lib/dashboard";
-import { formatLongDateVN, formatTime } from "@/lib/date";
+import { formatDayMonth, formatLongDateVN, formatTime, parseISODate, toISODate } from "@/lib/date";
 import { getGreeting } from "@/lib/daypart";
+import { contactMethodLabel } from "@/lib/parents";
 import { subjectTint } from "@/lib/subjects";
 
 // ---------------------------------------------------------------------------
@@ -36,14 +38,17 @@ function GreetingBanner({ m, now }: { m: DashboardModel; now: Date }) {
   let action: ReactNode = null;
   if (m.homeroom && !m.isWeekend && m.attendance && !m.attendance.taken && m.attendance.total > 0) {
     action = (
-      <Link href={`/lop/${m.homeroom.id}/diem-danh`} className="sp-banner-btn inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-body-sm font-semibold transition-colors">
+      <Link href={`/lop/${m.homeroom.id}/diem-danh`} className="sp-banner-btn inline-flex min-h-11 items-center gap-2 rounded-full px-4 whitespace-nowrap sm:px-5 text-body-sm font-semibold transition-colors">
         Điểm danh lớp {m.homeroom.name} <ArrowRight className="size-4" aria-hidden />
       </Link>
     );
   } else if (m.todaySlots.length > 0) {
     action = (
-      <a href="#lich-hom-nay" className="sp-banner-btn inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-body-sm font-semibold transition-colors">
-        Xem lịch dạy hôm nay <ArrowRight className="size-4" aria-hidden />
+      <a href="#lich-hom-nay" className="sp-banner-btn inline-flex min-h-11 items-center gap-2 rounded-full px-4 whitespace-nowrap sm:px-5 text-body-sm font-semibold transition-colors">
+        {/* Màn hẹp: chữ ngắn để nút gọn trên một dòng cạnh linh vật */}
+        <span className="sm:hidden">Lịch hôm nay</span>
+        <span className="max-sm:hidden">Xem lịch dạy hôm nay</span>
+        <ArrowRight className="size-4" aria-hidden />
       </a>
     );
   }
@@ -251,7 +256,7 @@ function HomeworkCard({ m, isSample }: { m: DashboardModel; isSample: boolean })
 }
 
 // ---------------------------------------------------------------------------
-// Cột phải: Điểm danh, Phụ huynh (mẫu), Trò chơi (mẫu)
+// Cột phải: Điểm danh, Phụ huynh, Trò chơi (mẫu)
 // ---------------------------------------------------------------------------
 function AttendanceCard({ m }: { m: DashboardModel }) {
   const a = m.attendance;
@@ -296,30 +301,36 @@ function AttendanceCard({ m }: { m: DashboardModel }) {
   );
 }
 
-function ParentsCard() {
-  // QA S-02: khi bật "Che kết quả", che tên phụ huynh, tên em, nội dung tin nhắn và chữ cái đầu trong ảnh đại diện.
+function ParentsCard({ m, todayISO }: { m: DashboardModel; todayISO: string }) {
   const masked = useMaskResults();
+  const list = m.parentContacts;
   return (
     <Card aria-labelledby="phu-huynh-title">
-      <CardTitle id="phu-huynh-title" vi="Phụ huynh" en="Parents" right={<SampleChip />} />
-      <ul className="flex flex-col gap-3">
-        {SAMPLE_PARENT_MESSAGES.map((p) => (
-          <li key={p.initials} className="flex gap-2.5">
-            <Avatar initials={masked ? "•" : p.initials} seed={p.avatar} size={32} />
-            <div className="min-w-0">
-              <p className="truncate text-body-sm font-semibold text-ink-900">
-                <Sensitive>{p.name}</Sensitive> <span className="font-normal text-ink-500">· {p.time}</span>
-              </p>
-              <p className="truncate text-caption text-ink-500">
-                <Sensitive>{p.child}</Sensitive>
-              </p>
-              <p className="line-clamp-2 text-caption text-ink-700">
-                <Sensitive>{p.text}</Sensitive>
-              </p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <CardTitle id="phu-huynh-title" vi="Phụ huynh" en="Parents" right={!masked && list.some((x) => x.contact.isSample) ? <SampleChip /> : undefined} />
+      {masked ? (
+        // QA S-02: đang che thì không hiện tên, nội dung, cờ theo dõi, kể cả việc có hay không có mục nào.
+        <p className="text-body-sm text-ink-700">Đang che kết quả nên phần trao đổi với phụ huynh được ẩn.</p>
+      ) : list.length === 0 ? (
+        <p className="text-body-sm text-ink-700">Chưa ghi lần trao đổi nào. Việc cần theo dõi với phụ huynh sẽ hiện ở đây.</p>
+      ) : (
+        <ul className="-my-1 flex flex-col">
+          {list.map(({ contact: c, studentName }) => (
+            <li key={c.id} className="border-b border-line-100 last:border-b-0">
+              <Link href={`/phu-huynh?muc=so-lien-lac&hs=${encodeURIComponent(c.studentId)}`} className="block rounded-lg py-2.5 hover:bg-brand-50">
+                <span className="block text-body-sm font-semibold break-words text-ink-900">{studentName}</span>
+                <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-body-sm text-ink-600">
+                  {contactMethodLabel(c.method)} · {formatDayMonth(parseISODate(c.date))}
+                  <FollowUpChip contact={c} todayISO={todayISO} />
+                </span>
+                <span className="mt-0.5 line-clamp-2 text-body-sm break-words text-ink-700">{c.text}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      <ButtonLink href="/phu-huynh?muc=so-lien-lac" variant="soft" className="mt-3 w-full">
+        Mở Sổ liên lạc
+      </ButtonLink>
     </Card>
   );
 }
@@ -419,8 +430,8 @@ export function Dashboard() {
       </div>
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-[18px] md:grid-cols-2 lg:flex lg:flex-col">
         <AttendanceCard m={model} />
+        <ParentsCard m={model} todayISO={toISODate(now)} />
         {/* N-08: thẻ nội dung mẫu chỉ hiện khi đang dùng dữ liệu mẫu */}
-        {showSample && <ParentsCard />}
         {showSample && <GameCard />}
       </div>
     </div>

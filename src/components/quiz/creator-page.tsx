@@ -1,6 +1,6 @@
 "use client";
 /** Tạo / sửa bài trắc nghiệm từ ngân hàng: chọn môn, bài, số câu, xem trước từng câu (kèm đáp án và giải thích), bỏ hoặc thay câu. */
-import { Dices, Minus, Plus, RefreshCw, Save, Send } from "lucide-react";
+import { ChevronRight, Dices, Minus, Plus, RefreshCw, Save, Send } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Crumbs, NotFoundBlock, PageHead, useDataGate } from "@/components/classes/bits";
@@ -169,8 +169,9 @@ function Creator({ editing }: { editing?: QuizRecord }) {
                 const ids = g.lessons.map((l) => l.lesson.id);
                 const n = ids.filter((id) => picked.has(id)).length;
                 return (
-                  <details key={g.topicNumber} className="border-b border-line-100 last:border-b-0" open={n > 0}>
+                  <details key={g.topicNumber} className="group border-b border-line-100 last:border-b-0" open={n > 0}>
                     <summary className="flex min-h-11 cursor-pointer items-center gap-2 px-3 text-content font-semibold text-ink-900">
+                      <ChevronRight className="size-[18px] shrink-0 text-ink-600 transition-transform group-open:rotate-90" aria-hidden />
                       <span className="grow">
                         {g.topicTitle}
                         {n > 0 && <span className="ml-1 text-brand-700"> · đã chọn {n}</span>}

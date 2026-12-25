@@ -2,7 +2,7 @@
 /** Cài đặt > Dữ liệu: sao lưu, khôi phục (kiểm tra + xem trước + xác nhận), xoá/nạp lại dữ liệu mẫu. */
 import { CircleAlert, Download, Info, RotateCcw, Trash2, TriangleAlert, Upload } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Modal } from "@/components/ui/modal";
 import { Button, Card } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/toast";
@@ -10,6 +10,7 @@ import { downloadBackup } from "@/lib/client/backup-actions";
 import { useNow } from "@/lib/client/clock";
 import { useAppData } from "@/lib/client/data-context";
 import { parseBackupText, type BackupFile, type BackupSummary } from "@/lib/db/backup";
+import { clearSampleNotes, planClearSample } from "@/lib/db/clear-sample";
 import { daysBetween, formatDateVN, formatTime } from "@/lib/date";
 
 type RestoreState =
@@ -42,6 +43,9 @@ export function DataSection() {
   const now = useNow();
   const days = lastBackup && now ? Math.max(0, daysBetween(lastBackup, now)) : null;
   const stale = !lastBackup || (days !== null && days > 7);
+
+  // Báo trước đúng những gì sẽ được giữ và mất (cùng một hàm với lúc xoá thật)
+  const clearNotes = useMemo(() => (clearOpen && data ? clearSampleNotes(planClearSample(data).report) : null), [clearOpen, data]);
 
   useEffect(() => {
     let alive = true;
@@ -80,7 +84,7 @@ export function DataSection() {
       setRestore({ step: "closed" });
       toast(
         "success",
-        `Đã khôi phục từ file: ${r.classes} lớp · ${r.students} học sinh · ${r.attendance} bản điểm danh · ${r.comments} nhận xét · ${r.lessonPlans} giáo án · ${r.resources} học liệu · ${r.assignments} bài tập${r.isSample ? " (dữ liệu mẫu)" : ""}.`,
+        `Đã khôi phục từ file: ${r.classes} lớp · ${r.students} học sinh · ${r.attendance} bản điểm danh · ${r.comments} nhận xét · ${r.lessonPlans} giáo án · ${r.resources} học liệu · ${r.assignments} bài tập · ${r.quizzes} bài trắc nghiệm · ${r.quizAssignments} lần giao · ${r.quizAttempts} bài làm · ${r.parentContacts} lần trao đổi với phụ huynh${r.isSample ? " (dữ liệu mẫu)" : ""}.`,
       );
     } catch (e) {
       // restoreBackup chạy trong 1 transaction: lỗi → không có gì được ghi, dữ liệu cũ còn nguyên.
@@ -98,7 +102,7 @@ export function DataSection() {
       await reload();
       setClearOpen(false);
       setClearAck(false);
-      toast("success", "Đã xoá dữ liệu mẫu. Dữ liệu cô/thầy tự nhập được giữ nguyên.");
+      toast("success", "Đã xoá dữ liệu mẫu.");
       router.push("/");
     } catch {
       toast("error", "Chưa xoá được dữ liệu mẫu. Cô/thầy thử lại giúp nhé.");
@@ -168,7 +172,7 @@ export function DataSection() {
         {data?.meta?.isSample && (
           <div className="mt-2">
             <p className="text-body-sm font-semibold text-ink-900">Xoá dữ liệu mẫu / Bắt đầu lớp thật</p>
-            <p className="text-body-sm text-ink-500">Chỉ xoá 3 lớp mẫu (5A, 5B, 5C) và học sinh hư cấu, điểm danh, lịch, nhận xét, học liệu, bài tập mẫu. Lớp và học sinh cô/thầy tự thêm, hồ sơ giáo viên và cài đặt được giữ nguyên.</p>
+            <p className="text-body-sm text-ink-500">Xoá 3 lớp mẫu (5A, 5B, 5C) và học sinh hư cấu cùng điểm danh, lịch, nhận xét, bài đã chấm, bài làm trắc nghiệm của các em; xoá học liệu, giáo án, bài tập mẫu. Lớp và học sinh cô/thầy tự thêm, hồ sơ giáo viên và cài đặt được giữ nguyên. Bấm nút để xem trước cụ thể.</p>
             <Button variant="danger-outline" className="mt-2" onClick={() => setClearOpen(true)} disabled={busy !== null}>
               <Trash2 className="size-4" aria-hidden /> Xoá dữ liệu mẫu
             </Button>
@@ -264,9 +268,12 @@ export function DataSection() {
             </p>
             <p className="mt-1">
               Sao lưu ngày {formatDateVN(new Date(restore.summary.exportedAt))} · {restore.summary.classes} lớp · {restore.summary.students} học sinh ·{" "}
-              {restore.summary.attendance} bản điểm danh · {restore.summary.comments} nhận xét · {restore.summary.lessonPlans} giáo án · {restore.summary.resources} học liệu · {restore.summary.assignments} bài tập
+              {restore.summary.attendance} bản điểm danh · {restore.summary.comments} nhận xét · {restore.summary.lessonPlans} giáo án · {restore.summary.resources} học liệu · {restore.summary.assignments} bài tập · {restore.summary.quizzes} bài trắc nghiệm ({restore.summary.quizAssignments} lần giao, {restore.summary.quizAttempts} bài làm) · {restore.summary.parentContacts} lần trao đổi với phụ huynh
               {restore.summary.isSample && " · dữ liệu mẫu"}
             </p>
+            {restore.summary.skipped > 0 && (
+              <p className="mt-2 text-warning-700">Có {restore.summary.skipped} nhận xét hoặc bài chấm trong file thuộc về học sinh hay bài tập đã xoá nên sẽ được bỏ qua. Phần còn lại khôi phục đầy đủ.</p>
+            )}
             {restore.summary.fileResources > 0 && (
               <p className="mt-2 rounded-lg bg-surface-muted p-3 text-ink-900">
                 File có {restore.summary.fileResources} học liệu dạng tệp nhưng không chứa nội dung tệp. Tệp nào đang có sẵn trên máy này (cùng học liệu) được giữ; tệp còn thiếu sẽ hiện nhắc “Chọn lại tệp” ở Thư viện.
@@ -290,6 +297,7 @@ export function DataSection() {
         open={clearOpen}
         onClose={() => setClearOpen(false)}
         title="Xoá dữ liệu mẫu?"
+        width={600}
         footer={
           <>
             <Button variant="outline" onClick={() => setClearOpen(false)} autoFocus>
@@ -301,7 +309,36 @@ export function DataSection() {
           </>
         }
       >
-        <p>Lớp 5A, 5B, 5C mẫu cùng học sinh, điểm danh, lịch dạy, nhận xét, học liệu và bài tập mẫu sẽ bị xoá khỏi máy này. Lớp, học sinh và dữ liệu cô/thầy tự nhập, hồ sơ giáo viên và cài đặt được giữ nguyên.</p>
+        <p>Học sinh mẫu và mọi thứ nhập cho các em (điểm danh, nhận xét, Sổ điểm, bài đã chấm, bài làm trắc nghiệm) sẽ bị xoá khỏi máy này, cùng lịch dạy, giáo án, học liệu và bài tập mẫu, kể cả bản mẫu cô/thầy đã sửa.</p>
+        <p className="mt-2">Lớp và học sinh cô/thầy tự thêm, bài trắc nghiệm tự soạn, hồ sơ giáo viên và cài đặt được giữ nguyên.</p>
+        {clearNotes && clearNotes.lost.length > 0 && (
+          <div className="mt-3 flex gap-2 rounded-lg bg-warning-50 p-3 text-ink-900">
+            <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning-700" aria-hidden />
+            <div>
+              <p className="font-semibold">Cô/thầy đã nhập thêm trên dữ liệu mẫu</p>
+              <ul className="mt-1 list-disc space-y-1 pl-5">
+                {clearNotes.lost.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
+        {clearNotes && clearNotes.kept.length > 0 && (
+          <div className="mt-3 rounded-lg bg-surface-muted p-3 text-ink-900">
+            <p className="font-semibold">Phần được giữ lại từ lớp mẫu</p>
+            <ul className="mt-1 list-disc space-y-1 pl-5">
+              {clearNotes.kept.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {clearNotes && clearNotes.lost.length > 0 && (
+          <button type="button" onClick={doBackup} disabled={busy !== null} className="mt-2 inline-flex min-h-11 items-center font-semibold text-brand-700 underline underline-offset-2">
+            Sao lưu trước khi xoá
+          </button>
+        )}
         <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-2 text-ink-900">
           <input type="checkbox" checked={clearAck} onChange={(e) => setClearAck(e.target.checked)} className="size-5 accent-brand-600" />
           Tôi đã sao lưu hoặc không cần dữ liệu mẫu nữa

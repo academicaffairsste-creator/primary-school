@@ -1022,10 +1022,10 @@ dialog.sp-dialog {
   vertical-align: middle;
   border-bottom: 1px solid var(--color-line-100);
 }
-.tbl tbody tr:nth-child(even) td {
+.tbl tbody tr:nth-child(even) :is(td, th) {
   background: var(--color-surface-alt);
 }
-.tbl tbody tr:hover td {
+.tbl tbody tr:hover :is(td, th) {
   background: var(--color-brand-100);
 }
 .tbl .stt {
@@ -1528,7 +1528,7 @@ dialog.sp-dialog {
 .doc-sign .sp {
   height: 56px;
 }
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   .paper {
     padding: 8mm 6mm;
     min-height: 0;
@@ -1634,7 +1634,7 @@ dialog.sp-dialog {
 .doc-sign.two {
   justify-content: space-between;
 }
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   .doc-kv {
     grid-template-columns: 1fr;
   }
@@ -1714,7 +1714,7 @@ dialog.sp-dialog {
   border-radius: 50%;
   vertical-align: middle;
 }
-@media (max-width: 767px) {
+@media screen and (max-width: 767px) {
   .paper .q-opts {
     grid-template-columns: 1fr;
   }

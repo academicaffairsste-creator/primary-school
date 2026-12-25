@@ -1,5 +1,6 @@
 import "fake-indexeddb/auto";
 import { afterEach, describe, expect, it } from "vitest";
+import { clearSampleNotes, planClearSample } from "./clear-sample";
 import { SproutDB } from "./dexie-db";
 import { DexieRepository } from "./repository";
 
@@ -81,5 +82,41 @@ describe("Xoá dữ liệu mẫu chỉ xoá bản ghi mẫu (QA S-01)", () => {
     expect(d.classes.map((c) => c.id)).toEqual(["5b"]);
     expect(d.classes[0].isSample).toBe(false);
     expect(d.students.map((s) => s.id)).toEqual([st.id]);
+  });
+});
+
+describe("Báo trước khi xoá dữ liệu mẫu (QA N2-02)", () => {
+  const iso = NOW.toISOString();
+  it("chưa nhập gì thêm: không có gì phải báo", async () => {
+    const { repo } = await seededRepo();
+    expect(clearSampleNotes(planClearSample(await repo.loadAll()).report)).toEqual({ kept: [], lost: [] });
+  });
+
+  it("đã giao trắc nghiệm cho lớp mẫu: nói rõ lớp, lần giao được giữ và số bài làm bị xoá; đúng với kết quả thật", async () => {
+    const { repo } = await seededRepo();
+    await repo.saveQuizAssignment({ id: "gb-1", classId: "5a", sourceKind: "quiz", sourceId: "qz-1", title: "Ôn phân số", subjectId: "toan", practiceOnly: false, questionIds: ["a"], assignedAt: "2026-12-01", createdAt: iso, updatedAt: iso });
+    await repo.saveQuizAttempt({ id: "gb-1_5a-001", assignmentId: "gb-1", classId: "5a", studentId: "5a-001", answers: {}, correct: 0, total: 1, submittedAt: iso });
+    await repo.saveAttendance("5b", "2026-12-01", {}, {}, NOW);
+    const { next, report } = planClearSample(await repo.loadAll());
+    const notes = clearSampleNotes(report);
+    expect(notes.kept).toEqual(["Lớp 5A được giữ lại cùng 1 lần giao trắc nghiệm. Lớp này sẽ không còn học sinh nào."]);
+    expect(notes.lost).toEqual([
+      "Trắc nghiệm “Ôn phân số” (lớp 5A) vẫn còn, nhưng 1 bài làm của học sinh mẫu bị xoá và lớp còn 0 em.",
+      "Phần nhập cho học sinh hoặc lớp mẫu sẽ mất theo: 1 buổi điểm danh.",
+    ]);
+    await repo.clearSampleData();
+    const d = await repo.loadAll();
+    expect(d.classes).toEqual(next.classes);
+    expect(d.quizAssignments).toEqual(next.quizAssignments);
+    expect(d.quizAttempts).toEqual([]);
+  });
+
+  it("chỉ nhập thử cho học sinh mẫu: không để lại lớp rỗng, có báo trước", async () => {
+    const { repo } = await seededRepo();
+    const st = (await repo.loadAll()).students.find((s) => s.classId === "5a" && !s.leftAt)!;
+    await repo.setExemption("5a", st.id, "tin-hoc", true, NOW);
+    expect(clearSampleNotes(planClearSample(await repo.loadAll()).report)).toEqual({ kept: [], lost: ["Phần nhập cho học sinh hoặc lớp mẫu sẽ mất theo: 1 lần miễn môn."] });
+    await repo.clearSampleData();
+    expect((await repo.loadAll()).classes).toEqual([]);
   });
 });

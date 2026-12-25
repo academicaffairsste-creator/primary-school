@@ -75,7 +75,7 @@ function TeacherCard({ compact }: { compact: boolean }) {
   const teacher = state.data?.teacher;
   const homeroom = state.data?.classes.find((c) => c.id === teacher?.homeroomClassId);
   const name = teacher ? `${teacher.honorific} ${teacher.displayName}` : "Giáo viên";
-  const role = homeroom ? `GV chủ nhiệm ${homeroom.name}` : "Giáo viên";
+  const role = homeroom ? `Chủ nhiệm ${homeroom.name}` : "Giáo viên";
 
   const doBackup = async () => {
     popClose();
@@ -107,8 +107,8 @@ function TeacherCard({ compact }: { compact: boolean }) {
           <Avatar initials={initialsOf(teacher?.displayName ?? "")} seed="teacher" size={compact ? 40 : 36} />
           {!compact && (
             <span className="flex min-w-0 flex-col leading-tight">
-              <span className="truncate text-body-sm font-bold text-ink-900">{name}</span>
-              <span className="truncate text-caption text-ink-500">{role}</span>
+              <span className="line-clamp-2 text-body-sm font-bold break-words text-ink-900">{name}</span>
+              <span className="line-clamp-2 text-caption break-words text-ink-500">{role}</span>
             </span>
           )}
           {compact && <span className="sr-only">{name} — mở menu</span>}

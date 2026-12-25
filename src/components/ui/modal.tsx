@@ -27,27 +27,25 @@ export function Modal({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  /** Nút đã mở hộp thoại: đóng xong (Esc, Huỷ, X…) phải trả focus về đây (QA T-04). */
-  const openerRef = useRef<HTMLElement | null>(null);
 
   // Giữ Tab / Shift+Tab chạy vòng trong hộp thoại. Focus ban đầu và Esc đã có xử lý riêng bên dưới.
   useFocusTrap(ref, open, onClose, { autoFocus: false, handleEscape: false, restoreFocus: false });
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    if (open && !el.open) {
-      openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      el.showModal();
-      // Phần tử có data-autofocus (ví dụ nút "Huỷ" ở hộp thoại xoá) nhận focus đầu tiên
-      el.querySelector<HTMLElement>("[data-autofocus]")?.focus();
-    }
-    if (!open && el.open) {
-      el.close();
-      const opener = openerRef.current;
-      openerRef.current = null;
-      if (opener && opener.isConnected) opener.focus();
-    }
+    if (!el || !open) return;
+    // Nút đã mở hộp thoại: đóng xong (Esc, Huỷ, X…) phải trả focus về đây.
+    // Làm trong cleanup vì nhiều nơi gỡ hẳn <Modal> thay vì đổi open=false.
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (!el.open) el.showModal();
+    // Phần tử có data-autofocus (ví dụ nút "Huỷ" ở hộp thoại xoá) nhận focus đầu tiên
+    el.querySelector<HTMLElement>("[data-autofocus]")?.focus();
+    return () => {
+      if (el.open) el.close();
+      const now = document.activeElement;
+      // Nơi gọi đã chủ động chuyển focus đi chỗ khác thì để yên
+      if (opener?.isConnected && (!now || now === document.body || el.contains(now))) opener.focus();
+    };
   }, [open]);
 
   return (

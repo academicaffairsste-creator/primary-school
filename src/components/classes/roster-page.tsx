@@ -231,7 +231,7 @@ export function RosterPage() {
                       </td>
                       <td className="act">
                         <span className="row-act">
-                          <ButtonLink href={href} variant="soft" className="max-md:hidden">
+                          <ButtonLink href={href} variant="soft" className="whitespace-nowrap max-md:hidden">
                             Hồ sơ
                           </ButtonLink>
                           <ActionMenu

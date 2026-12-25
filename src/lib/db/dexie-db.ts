@@ -8,6 +8,7 @@ import type {
   HomeroomNoteRecord,
   LessonPlanRecord,
   MetaRecord,
+  ParentContactRecord,
   QuizAssignmentRecord,
   QuizAttemptRecord,
   QuizRecord,
@@ -24,7 +25,7 @@ import type {
 export const DEFAULT_DB_NAME = "sprout";
 
 /** Danh sách bảng — dùng chung cho sao lưu, khôi phục, xoá. */
-export const TABLE_NAMES = ["meta", "teacher", "settings", "classes", "students", "attendance", "schedule", "comments", "lessonPlans", "homeroomNotes", "results", "exemptions", "resources", "assignments", "submissions", "quizzes", "quizAssignments", "quizAttempts"] as const;
+export const TABLE_NAMES = ["meta", "teacher", "settings", "classes", "students", "attendance", "schedule", "comments", "lessonPlans", "homeroomNotes", "results", "exemptions", "resources", "assignments", "submissions", "quizzes", "quizAssignments", "quizAttempts", "parentContacts"] as const;
 
 /** Bảng tệp học liệu: KHÔNG nằm trong sao lưu (nặng), nên tách khỏi TABLE_NAMES. */
 export const FILE_TABLE = "resourceFiles";
@@ -48,6 +49,7 @@ export class SproutDB extends Dexie {
   quizzes!: EntityTable<QuizRecord, "id">;
   quizAssignments!: EntityTable<QuizAssignmentRecord, "id">;
   quizAttempts!: EntityTable<QuizAttemptRecord, "id">;
+  parentContacts!: EntityTable<ParentContactRecord, "id">;
   resourceFiles!: EntityTable<ResourceFileRecord, "id">;
 
   constructor(name: string = DEFAULT_DB_NAME) {
@@ -116,5 +118,9 @@ export class SproutDB extends Dexie {
             delete s.handoverDeadline;
           }),
       );
+    // Phiên bản 10: sổ liên lạc phụ huynh (trang Phụ huynh). Chỉ thêm bảng mới, bảng cũ giữ nguyên.
+    this.version(10).stores({
+      parentContacts: "id, classId, studentId, date",
+    });
   }
 }

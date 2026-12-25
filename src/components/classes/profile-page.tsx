@@ -1,8 +1,9 @@
 "use client";
-import { Archive, ChevronLeft, ChevronRight, Eye, EyeOff, EllipsisVertical, FileDown, MessageCircle, Phone, Plus, Printer, Undo2, X } from "lucide-react";
+import { Archive, ChevronLeft, ChevronRight, EllipsisVertical, FileDown, Plus, Printer, Undo2, X } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { CallLink, FollowUpChip, PhoneReveal, ZaloLink } from "@/components/parents/bits";
 import { Sensitive } from "@/components/shell/mask-toggle";
 import { Field, TextArea, TextInput } from "@/components/ui/form";
 import { ActionMenu } from "@/components/ui/menu";
@@ -12,9 +13,10 @@ import { useToast } from "@/components/ui/toast";
 import { useNow } from "@/lib/client/clock";
 import { useAppData } from "@/lib/client/data-context";
 import { useMaskResults } from "@/lib/client/prefs";
-import { activeStudents, isLeft, maskPhone, studentMonthlyAttendance, tagTone } from "@/lib/classroom";
+import { activeStudents, isLeft, studentMonthlyAttendance, tagTone } from "@/lib/classroom";
 import { toISODate } from "@/lib/date";
-import { fullNameOf, type StudentRecord } from "@/lib/db/types";
+import { fullNameOf, type ParentContactRecord, type StudentRecord } from "@/lib/db/types";
+import { contactMethodLabel, contactsOfStudent } from "@/lib/parents";
 import { StudentResults } from "@/components/gradebook/student-results";
 import { AttendanceLegend, Crumbs, NotFoundBlock, StudentAvatar, fmtDM, fmtDMY, useDataGate } from "./bits";
 import { useStudentActions } from "./student-actions";
@@ -206,6 +208,7 @@ export function ProfilePage() {
         {/* 2. Phụ huynh */}
         <div id="tp-ph" role="tabpanel" aria-labelledby="tab-ph" hidden={tab !== "ph"}>
           <GuardianTab student={student} onEdit={() => actions.openEdit(student)} />
+          <RecentContacts contacts={contactsOfStudent(data, student.id)} studentId={student.id} todayISO={todayISO} />
         </div>
 
         {/* 3. Điểm danh */}
@@ -323,7 +326,7 @@ function GeneralTab({ student, classLabel, disabled, masked, onTags }: { student
           <span key={t} className={`inline-flex items-center gap-1 rounded-full py-1 pl-3 text-[14px] font-semibold ${masked ? "pr-3" : "pr-1"} ${masked ? "bg-surface-muted text-ink-600" : TAG_CLASS[tagTone(t)]}`}>
             <Sensitive>{t}</Sensitive>
             {!masked && !disabled && (
-              <button type="button" onClick={() => void onTags(student.tags.filter((x) => x !== t))} aria-label={`Bỏ thẻ ${t}`} className="grid size-8 place-items-center rounded-full hover:bg-ink-900/10">
+              <button type="button" onClick={() => void onTags(student.tags.filter((x) => x !== t))} aria-label={`Bỏ thẻ ${t}`} className="relative grid size-8 place-items-center rounded-full after:absolute after:-inset-1.5 hover:bg-ink-900/10">
                 <X className="size-3.5" aria-hidden />
               </button>
             )}
@@ -358,15 +361,6 @@ function GeneralTab({ student, classLabel, disabled, masked, onTags }: { student
 }
 function GuardianTab({ student, onEdit }: { student: StudentRecord; onEdit: () => void }) {
   const g = student.guardian;
-  const [shown, setShown] = useState(false);
-  const masked = useMaskResults();
-  // Số đầy đủ chỉ hiện 30 giây rồi tự che lại
-  useEffect(() => {
-    if (!shown) return;
-    const id = setTimeout(() => setShown(false), 30_000);
-    return () => clearTimeout(id);
-  }, [shown]);
-  const revealed = shown && !masked;
   if (!g || (!g.name && !g.phone)) {
     return (
       <div className="flex flex-col items-center gap-2 py-8 text-center">
@@ -378,7 +372,6 @@ function GuardianTab({ student, onEdit }: { student: StudentRecord; onEdit: () =
     );
   }
   const initials = g.name.split(/\s+/).filter(Boolean).slice(-2).map((p) => p[0]).join("").toUpperCase() || "PH";
-  const zalo = (g.zalo || g.phone || "").replace(/\D/g, "");
   return (
     <>
       <div className="flex items-center gap-3">
@@ -392,47 +385,12 @@ function GuardianTab({ student, onEdit }: { student: StudentRecord; onEdit: () =
       </div>
       {g.phone ? (
         <>
-          <div className="mt-3 flex items-center gap-2">
-            <span className="tabular text-[18px] font-semibold text-ink-900" aria-label={revealed ? "Số điện thoại" : "Số điện thoại đang che bớt"}>
-              <Sensitive>{revealed ? g.phone : maskPhone(g.phone)}</Sensitive>
-            </span>
-            {!masked && (
-              <button
-                type="button"
-                onClick={() => setShown(!revealed)}
-                aria-label={revealed ? "Che số lại" : "Hiện số đầy đủ trong 30 giây"}
-                title={revealed ? "Che số lại" : "Hiện số trong 30 giây"}
-                className="grid size-11 place-items-center rounded-full text-ink-700 hover:bg-brand-100"
-              >
-                {revealed ? <EyeOff className="size-[18px]" aria-hidden /> : <Eye className="size-[18px]" aria-hidden />}
-              </button>
-            )}
+          <div className="mt-3">
+            <PhoneReveal phone={g.phone} className="text-[18px]" />
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
-            {/* QA N-04: đang che thì KHÔNG đưa số vào href (rê chuột lộ số ở thanh trạng thái). Nút tắt, bỏ che để gọi. */}
-            {masked ? (
-              <>
-                <button type="button" disabled title="Đang che kết quả: tắt che để gọi" className="inline-flex min-h-11 cursor-not-allowed items-center gap-2 rounded-full bg-surface-muted px-5 text-content font-semibold text-ink-600">
-                  <Phone className="size-[18px]" aria-hidden /> Gọi
-                </button>
-                {zalo && (
-                  <button type="button" disabled title="Đang che kết quả: tắt che để nhắn Zalo" className="inline-flex min-h-11 cursor-not-allowed items-center gap-2 rounded-full bg-surface-muted px-5 text-content font-semibold text-ink-600">
-                    <MessageCircle className="size-[18px]" aria-hidden /> Nhắn Zalo
-                  </button>
-                )}
-              </>
-            ) : (
-              <>
-                <a href={`tel:${g.phone}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-150 px-5 text-content font-semibold text-brand-700 hover:bg-brand-200">
-                  <Phone className="size-[18px]" aria-hidden /> Gọi
-                </a>
-                {zalo && (
-                  <a href={`https://zalo.me/${zalo}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-150 px-5 text-content font-semibold text-brand-700 hover:bg-brand-200">
-                    <MessageCircle className="size-[18px]" aria-hidden /> Nhắn Zalo <span className="sr-only">(mở trong tab mới)</span>
-                  </a>
-                )}
-              </>
-            )}
+            <CallLink guardian={g} />
+            <ZaloLink guardian={g} label="Nhắn Zalo" />
           </div>
           <p className="mt-3 text-content text-ink-600">Nút sẽ mở ứng dụng điện thoại hoặc Zalo trên máy. Sprout không tự gửi tin. Số điện thoại che 3 số giữa theo mặc định.</p>
         </>
@@ -445,6 +403,40 @@ function GuardianTab({ student, onEdit }: { student: StudentRecord; onEdit: () =
         </p>
       )}
     </>
+  );
+}
+
+/** Vài lần trao đổi gần nhất; xem đủ, thêm và sửa ở trang Phụ huynh. */
+function RecentContacts({ contacts, studentId, todayISO }: { contacts: ParentContactRecord[]; studentId: string; todayISO: string }) {
+  return (
+    <section aria-labelledby="trao-doi-gan-day" className="mt-6 border-t border-line-100 pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-4">
+        <h2 id="trao-doi-gan-day" className="text-h3 font-bold text-ink-900">
+          Trao đổi gần đây
+        </h2>
+        <Link href={`/phu-huynh?muc=so-lien-lac&hs=${encodeURIComponent(studentId)}`} className="inline-flex min-h-11 items-center gap-1 text-content font-semibold text-brand-700 hover:underline">
+          Mở Sổ liên lạc của em <ChevronRight className="size-4" aria-hidden />
+        </Link>
+      </div>
+      {contacts.length === 0 ? (
+        <p className="text-content text-ink-600">Chưa ghi lần trao đổi nào.</p>
+      ) : (
+        contacts.slice(0, 3).map((c) => (
+          <article key={c.id} className="comment-item">
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-content">
+              <time dateTime={c.date} className="font-bold">
+                {fmtDMY(c.date)}
+              </time>
+              <span className="text-ink-600">· {contactMethodLabel(c.method)}</span>
+              <FollowUpChip contact={c} todayISO={todayISO} />
+            </p>
+            <p className="mt-1 text-content break-words whitespace-pre-wrap text-ink-900">
+              <Sensitive>{c.text}</Sensitive>
+            </p>
+          </article>
+        ))
+      )}
+    </section>
   );
 }
 

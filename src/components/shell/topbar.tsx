@@ -133,8 +133,8 @@ function SearchBox({ autoFocus = false, onClose }: { autoFocus?: boolean; onClos
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
-          placeholder="Tìm học sinh, giáo án, học liệu… · Search"
-          className="h-full min-w-0 flex-1 bg-transparent text-body-sm text-ink-900 outline-none placeholder:text-ink-400 focus-visible:shadow-none focus-visible:outline-none"
+          placeholder="Tìm học sinh, giáo án…"
+          className="h-full min-w-0 flex-1 text-ellipsis bg-transparent text-body-sm text-ink-900 outline-none placeholder:text-ink-400 focus-visible:shadow-none! focus-visible:outline-none"
         />
         <kbd className="hidden rounded-md border border-line-200 px-1.5 text-caption text-ink-500 xl:inline">Ctrl K</kbd>
         {onClose && (
@@ -304,7 +304,7 @@ export function Topbar() {
           <SearchBox autoFocus onClose={() => setMobileSearch(false)} />
         ) : (
           <>
-            <Link href="/" aria-label="Sprout — Trang chủ">
+            <Link href="/" aria-label="Sprout — Trang chủ" className="-ml-2 grid size-11 shrink-0 place-items-center rounded-full">
               <SproutMark size={28} />
             </Link>
             <p className="flex-1 truncate text-body font-bold text-ink-900">{title}</p>

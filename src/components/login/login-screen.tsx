@@ -225,7 +225,7 @@ export function LoginScreen() {
       <div className="mx-auto flex min-h-dvh w-full max-w-[1680px] flex-col gap-3 p-3 sm:gap-4 sm:p-4 lg:gap-[clamp(12px,2.2dvh,28px)] lg:p-[clamp(12px,2.6dvh,36px)]">
         {/* ---------- (1) Thanh điều hướng kính ---------- */}
         <header className="lg lg-strong flex h-16 shrink-0 items-center gap-2 rounded-[24px] pr-2 pl-2.5 lg:h-[clamp(52px,7.6dvh,80px)] lg:rounded-[28px] lg:pl-3">
-          <a href="#gioi-thieu" className="shrink-0 rounded-lg" aria-label="Sprout — Grow every lesson">
+          <a href="#gioi-thieu" className="flex min-h-11 shrink-0 items-center rounded-lg" aria-label="Sprout — Grow every lesson">
             {/* Chưa có logo SVG nền trong (P5a/P5b): PNG nền trắng đặt trên "viên" trắng */}
             <SproutLogo height={30} onDark />
           </a>
@@ -410,7 +410,7 @@ export function LoginScreen() {
                         setPassword(DEMO.password);
                         setError(null);
                       }}
-                      className="lg-link inline rounded-sm font-bold underline underline-offset-4 hover:bg-white/10"
+                      className="lg-link inline rounded-sm py-2.5 font-bold underline underline-offset-4 hover:bg-white/10"
                     >
                       Điền tài khoản demo
                     </button>

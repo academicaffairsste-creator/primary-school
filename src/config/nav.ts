@@ -82,11 +82,7 @@ export const NAV_ITEMS: NavItem[] = [
     vi: "Phụ huynh",
     en: "Parents",
     icon: Users,
-    ready: false,
-    milestone: "chưa lên lịch",
-    soonTitle: "Mục Phụ huynh đang được chuẩn bị",
-    soonHint: "Hiện chưa có tài khoản phụ huynh và app không tự gửi tin. Thông tin liên hệ của phụ huynh từng em nằm trong Hồ sơ học sinh, có nút Gọi và Zalo.",
-    soonAction: { label: "Mở danh sách học sinh", href: "/lop" },
+    ready: true,
   },
   {
     key: "reports",

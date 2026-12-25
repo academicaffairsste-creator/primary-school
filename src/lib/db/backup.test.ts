@@ -140,10 +140,13 @@ describe("File khôi phục sai định dạng bị từ chối", () => {
   });
 
   // ---- M-04: tham chiếu và kiểu dữ liệu ----
-  it("nhận xét gắn với học sinh không tồn tại", () => {
+  it("nhận xét của em không còn trong file: bỏ qua nhận xét đó và báo số lượng, không từ chối cả file", () => {
     const b = good();
+    const before = b.data.comments.length;
     b.data.comments[0].studentId = "ghost";
-    expect(validateBackup(b)).toMatchObject({ ok: false, reason: "invalid", message: MSG_NOT_SPROUT });
+    const r = validateBackup(b);
+    expect(r).toMatchObject({ ok: true, summary: { skipped: 1, comments: before - 1, students: b.data.students.length } });
+    expect(validateBackup(good())).toMatchObject({ ok: true, summary: { skipped: 0 } });
   });
 
   it("guardian sai kiểu (chuỗi thay vì object) hoặc quan hệ lạ", () => {
@@ -224,6 +227,7 @@ function realLookingBackup() {
   b.data.resources = [];
   b.data.assignments = [];
   b.data.submissions = [];
+  b.data.parentContacts = [];
   return b;
 }
 
@@ -258,7 +262,7 @@ describe("QA S1 — khôi phục không bao giờ thay dữ liệu bằng dữ l
     if (!parsed.ok) throw new Error(parsed.detail);
 
     const result = await repo.restoreBackup(parsed.backup);
-    expect(result).toEqual({ classes: 1, students: 1, attendance: 0, comments: 0, lessonPlans: 0, homeroomNotes: 0, results: 0, exemptions: 0, resources: 0, assignments: 0, submissions: 0, quizzes: 0, quizAssignments: 0, quizAttempts: 0, isSample: false });
+    expect(result).toEqual({ classes: 1, students: 1, attendance: 0, comments: 0, lessonPlans: 0, homeroomNotes: 0, results: 0, exemptions: 0, resources: 0, assignments: 0, submissions: 0, quizzes: 0, quizAssignments: 0, quizAttempts: 0, parentContacts: 0, isSample: false });
 
     expect(await repo.ensureSeeded(new Date(2026, 11, 3))).toBe(false);
     const after = await repo.loadAll();
@@ -388,7 +392,10 @@ describe("M4 — ghi chép chủ nhiệm và tên trường trong sao lưu", () 
     expect(validateBackup(withNote())).toMatchObject({ ok: true });
     expect(validateBackup(withNote({ studentId: "5d-001" }))).toMatchObject({ ok: true });
     expect(validateBackup(withNote({ classId: "khong-co" }))).toMatchObject({ ok: false });
-    expect(validateBackup(withNote({ studentId: "khong-co" }))).toMatchObject({ ok: false });
+    // Em không còn trong file: giữ chữ đã ghi, chỉ bỏ liên kết
+    const loose = validateBackup(withNote({ studentId: "khong-co" }));
+    expect(loose).toMatchObject({ ok: true, summary: { homeroomNotes: 1, skipped: 0 } });
+    expect(loose.ok && loose.backup.data.homeroomNotes[0]).toMatchObject({ text: "Họp phụ huynh", studentId: undefined });
     expect(validateBackup(withNote({ kind: "khac-la" }))).toMatchObject({ ok: false });
     expect(validateBackup(withNote({ date: "05/10/2026" }))).toMatchObject({ ok: false });
   });
