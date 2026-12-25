@@ -42,6 +42,14 @@ export function signIn(identifier: string, remember: boolean, now: Date) {
   writeStorage(SESSION_KEY, JSON.stringify(session), remember ? "local" : "session");
 }
 
+/** Tài khoản demo dùng chung cho đăng nhập demo và nút "Vào xem thử". */
+export const GUEST_IDENTIFIER = "demo@sprout.vn";
+
+/** "Vào xem thử, không cần tài khoản": cùng cơ chế phiên với đăng nhập demo (không gửi gì đi đâu). */
+export function signInAsGuest(now: Date) {
+  signIn(GUEST_IDENTIFIER, true, now);
+}
+
 export function signOut() {
   writeStorage(SESSION_KEY, null);
 }

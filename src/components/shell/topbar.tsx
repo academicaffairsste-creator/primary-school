@@ -248,7 +248,7 @@ function Notifications() {
         <Bell className="size-[18px]" aria-hidden />
         <span className="hidden xl:inline">{count} thông báo</span>
         {count > 0 && (
-          <span className="absolute -top-1 -right-1 grid min-w-5 place-items-center rounded-full bg-danger-700 px-1 text-caption font-bold text-white xl:hidden" aria-hidden>
+          <span className="absolute -top-1 -right-1 grid min-w-5 place-items-center rounded-full bg-danger-fill px-1 text-caption font-bold text-white xl:hidden" aria-hidden>
             {count}
           </span>
         )}
@@ -284,7 +284,7 @@ export function Topbar() {
   const [mobileSearch, setMobileSearch] = useState(false);
 
   return (
-    <header className="print:hidden sticky top-0 z-30 bg-[#eef8f0]/85 backdrop-blur-md md:static md:bg-transparent md:backdrop-blur-none">
+    <header className="print:hidden sticky top-0 z-30 bg-app/85 backdrop-blur-md md:static md:bg-transparent md:backdrop-blur-none">
       {/* ≥ 768 */}
       <div className="mx-auto hidden h-[68px] w-full max-w-[1440px] items-center gap-3 px-[var(--sp-content-px)] md:flex">
         <div className="w-[380px] min-w-[120px] shrink">

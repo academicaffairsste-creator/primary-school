@@ -6,7 +6,6 @@ import { homeworkSummary, type HomeworkSummary } from "./assignments";
 import { activeStudents, studentsOnDate } from "./classroom";
 import { daysBetween, hmToMinutes, isoWeekday, isWeekend, schoolWeekNumber, toISODate } from "./date";
 import { fullNameOf, type AppData, type ClassRecord, type StudentRecord } from "./db/types";
-import { appliesToClass, countByStatus, handoverReminder } from "./handover";
 import { needsLessonPlan, OTHER_SUBJECT_NAME, entriesForWeek, planForSlot, slotTitle, addMinutesToHm } from "./schedule";
 import { subjectShortName } from "./subjects";
 
@@ -196,11 +195,6 @@ export function buildDashboard(data: AppData, now: Date): DashboardModel {
       text: `Lớp ${homeroom.name} chưa điểm danh hôm nay`,
       action: { label: "Điểm danh", href: `/lop/${homeroom.id}/diem-danh` },
     });
-  }
-  // Nhắc bàn giao lên lớp 6: CHỈ khi giáo viên đã nhập hạn trong Cài đặt (mặc định để trống = không nhắc)
-  if (homeroom && appliesToClass(homeroom)) {
-    const h = handoverReminder(data.settings?.handoverDeadline, today, countByStatus(activeStudents(data, homeroom.id), data.handovers), homeroom.id);
-    if (h) reminders.push(h);
   }
   if (daysSinceBackup === null) {
     reminders.push({ id: "backup", text: "Chưa sao lưu dữ liệu lần nào", action: { label: "Sao lưu ngay", href: "/cai-dat#du-lieu" } });

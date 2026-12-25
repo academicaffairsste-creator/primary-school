@@ -42,7 +42,6 @@ describe("Xoá dữ liệu mẫu chỉ xoá bản ghi mẫu (QA S-01)", () => {
     expect(data.assignments).toHaveLength(0);
     expect(data.homeroomNotes).toHaveLength(0);
     expect(data.results).toHaveLength(0);
-    expect(data.handovers).toHaveLength(0);
     expect(data.teacher?.homeroomClassId).toBeUndefined();
   });
 

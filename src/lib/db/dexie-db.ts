@@ -5,10 +5,12 @@ import type {
   CommentRecord,
   AssignmentRecord,
   ExemptionRecord,
-  HandoverRecord,
   HomeroomNoteRecord,
   LessonPlanRecord,
   MetaRecord,
+  QuizAssignmentRecord,
+  QuizAttemptRecord,
+  QuizRecord,
   ResourceFileRecord,
   ResourceRecord,
   ResultRecord,
@@ -22,7 +24,7 @@ import type {
 export const DEFAULT_DB_NAME = "sprout";
 
 /** Danh sách bảng — dùng chung cho sao lưu, khôi phục, xoá. */
-export const TABLE_NAMES = ["meta", "teacher", "settings", "classes", "students", "attendance", "schedule", "comments", "lessonPlans", "homeroomNotes", "results", "exemptions", "resources", "assignments", "submissions", "handovers"] as const;
+export const TABLE_NAMES = ["meta", "teacher", "settings", "classes", "students", "attendance", "schedule", "comments", "lessonPlans", "homeroomNotes", "results", "exemptions", "resources", "assignments", "submissions", "quizzes", "quizAssignments", "quizAttempts"] as const;
 
 /** Bảng tệp học liệu: KHÔNG nằm trong sao lưu (nặng), nên tách khỏi TABLE_NAMES. */
 export const FILE_TABLE = "resourceFiles";
@@ -43,7 +45,9 @@ export class SproutDB extends Dexie {
   resources!: EntityTable<ResourceRecord, "id">;
   assignments!: EntityTable<AssignmentRecord, "id">;
   submissions!: EntityTable<SubmissionRecord, "id">;
-  handovers!: EntityTable<HandoverRecord, "id">;
+  quizzes!: EntityTable<QuizRecord, "id">;
+  quizAssignments!: EntityTable<QuizAssignmentRecord, "id">;
+  quizAttempts!: EntityTable<QuizAttemptRecord, "id">;
   resourceFiles!: EntityTable<ResourceFileRecord, "id">;
 
   constructor(name: string = DEFAULT_DB_NAME) {
@@ -94,5 +98,23 @@ export class SproutDB extends Dexie {
     this.version(7).stores({
       handovers: "id, classId, studentId, status",
     });
+    // Phiên bản 8: bài trắc nghiệm, lần giao (bài trắc nghiệm/đề thi thử) và bài làm đã nộp. Bảng mới, bảng cũ giữ nguyên.
+    this.version(8).stores({
+      quizzes: "id, subjectId",
+      quizAssignments: "id, classId, sourceId",
+      quizAttempts: "id, assignmentId, studentId, classId",
+    });
+    // Phiên bản 9: bỏ phiếu bàn giao lên lớp 6 (GV yêu cầu 2026-12-25: app chỉ dành cho tiểu học). Xoá bảng `handovers`
+    // (null = Dexie xoá bảng) và bỏ trường handoverDeadline cũ khỏi Cài đặt. Dữ liệu còn lại giữ nguyên.
+    this.version(9)
+      .stores({ handovers: null })
+      .upgrade((tx) =>
+        tx
+          .table("settings")
+          .toCollection()
+          .modify((s: { handoverDeadline?: string }) => {
+            delete s.handoverDeadline;
+          }),
+      );
   }
 }

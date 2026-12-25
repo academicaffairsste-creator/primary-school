@@ -33,7 +33,7 @@ export function StudentResults({ data, student, classGrade }: { data: AppData; s
       <div className="flex flex-col items-center gap-2 px-4 py-8 text-center">
         <h2 className="text-h3 font-bold text-ink-900">Chưa có kết quả đánh giá</h2>
         <p className="max-w-[460px] text-content text-ink-600">Mức Tốt / Hoàn thành / Chưa hoàn thành từng môn sẽ hiện ở đây khi cô/thầy nhập trong Sổ theo dõi kết quả. Chỉ so em với chính em, không có điểm trung bình hay so sánh với bạn.</p>
-        <Link href="/so-diem" className="inline-flex min-h-11 items-center rounded-full bg-brand-600 px-5 text-content font-semibold text-white hover:bg-brand-700">
+        <Link href="/so-diem" className="inline-flex min-h-11 items-center rounded-full bg-brand-600 px-5 text-content font-semibold text-white hover:bg-brand-fill-hover">
           Mở Sổ theo dõi kết quả
         </Link>
       </div>

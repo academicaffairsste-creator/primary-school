@@ -351,7 +351,7 @@ export function EditorPage() {
               Tổng {budget.total}/{budget.limit} phút
             </b>
             <div className="h-2 min-w-24 flex-1 overflow-hidden rounded-full bg-track" aria-hidden>
-              <div className={`h-full rounded-full ${budget.state === "over" ? "bg-warning-700" : "bg-brand-600"}`} style={{ width: `${budget.percent}%` }} />
+              <div className={`h-full rounded-full ${budget.state === "over" ? "bg-warning-fill" : "bg-bar"}`} style={{ width: `${budget.percent}%` }} />
             </div>
             <span className={`text-content ${budget.state === "over" ? "font-semibold text-warning-700" : "text-ink-600"}`}>
               {budget.state === "over"
@@ -560,7 +560,7 @@ export function EditorPage() {
             </Link>
           </Card>
 
-          <section className="rounded-2xl bg-gradient-to-br from-violet-50 to-white p-4 shadow-card" aria-labelledby="gb-t">
+          <section className="rounded-2xl bg-gradient-to-br from-violet-50 to-surface p-4 shadow-card" aria-labelledby="gb-t">
             <h2 id="gb-t" className="text-h3 font-bold text-violet-700">
               Giao bài tập từ giáo án
             </h2>

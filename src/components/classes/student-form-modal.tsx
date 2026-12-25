@@ -240,7 +240,7 @@ function StudentForm({ onClose, classId, student, todayISO }: { onClose: () => v
                 {tags.map((t) => (
                   <span key={t} className={`inline-flex items-center gap-1 rounded-full py-1 pr-1 pl-3 text-[14px] font-semibold ${TAG_CLASS[tagTone(t)]}`}>
                     {t}
-                    <button type="button" onClick={() => setTags(tags.filter((x) => x !== t))} aria-label={`Bỏ thẻ ${t}`} className="grid size-8 place-items-center rounded-full hover:bg-black/10">
+                    <button type="button" onClick={() => setTags(tags.filter((x) => x !== t))} aria-label={`Bỏ thẻ ${t}`} className="grid size-8 place-items-center rounded-full hover:bg-ink-900/10">
                       <X className="size-3.5" aria-hidden />
                     </button>
                   </span>

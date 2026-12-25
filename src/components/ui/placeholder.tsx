@@ -27,7 +27,7 @@ export function Placeholder({
       aria-label={alt ? `${alt} (ảnh tạm: ${spec.code})` : undefined}
       aria-hidden={alt ? undefined : true}
       className={`flex flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed p-2 text-center ${
-        dark ? "border-leaf-300/60 bg-white/5 text-mist-200" : "sp-placeholder-stripes border-brand-400 bg-white/50 text-ink-700"
+        dark ? "border-leaf-300/60 bg-white/5 text-mist-200" : "sp-placeholder-stripes border-brand-400 bg-surface-alt text-ink-700"
       } ${className}`}
     >
       <ImageIcon className={`size-5 ${dark ? "text-leaf-200" : "text-brand-700"}`} aria-hidden />

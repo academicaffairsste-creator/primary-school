@@ -5,8 +5,6 @@
 import { ACTIVE_ASSESSMENT_CONFIG } from "@/config/assessment";
 import { SCHOOL_RULES } from "@/config/school-rules";
 import { lessonsForWeek } from "@/lib/curriculum";
-import { indexResults } from "@/lib/assessment";
-import { applyHandoverPatch, newSheet, prefillFor } from "@/lib/handover";
 import { NAME_POOL, STUDENTS_5A } from "@/data/sample/students-5a";
 import { addDays, isWeekend, parseISODate, schoolWeekNumber, toISODate } from "@/lib/date";
 import { buildSamplePlans } from "@/lib/lesson-plans";
@@ -20,7 +18,6 @@ import {
   type ClassRecord,
   type CommentRecord,
   type ExemptionRecord,
-  type HandoverRecord,
   type HomeroomNoteRecord,
   type HomeworkLevelCode,
   type LessonPlanRecord,
@@ -494,26 +491,6 @@ function buildResourcesAndHomework(now: Date, week: number, students: StudentRec
   return { resources, assignments, submissions, plans: nextPlans };
 }
 
-/** Phiếu bàn giao MẪU hư cấu: hai em để minh hoạ "Đang soạn" và "Đã xong"; các em còn lại "Chưa soạn" (không có bản ghi). */
-function buildHandovers(students: StudentRecord[], results: ResultRecord[], exemptions: ExemptionRecord[], now: Date): HandoverRecord[] {
-  const idx = indexResults(results, exemptions);
-  const iso = now.toISOString();
-  const make = (order: number, status: "doing" | "done", strengths: string, comments: Record<string, string>): HandoverRecord | null => {
-    const st = students.find((x) => x.classId === "5a" && x.order === order);
-    if (!st) return null;
-    const pre = prefillFor(st.id, idx);
-    let h = newSheet("5a", st.id, pre, iso);
-    for (const [sid, text] of Object.entries(comments)) h = applyHandoverPatch(h, { type: "comment", subjectId: sid, text }, iso);
-    h = applyHandoverPatch(h, { type: "strengths", text: strengths }, iso);
-    h = applyHandoverPatch(h, { type: "status", status }, iso);
-    return { ...h, isSample: true };
-  };
-  return [
-    make(1, "doing", "Chăm chỉ, tự giác học; mạnh về tính toán. (Ví dụ mẫu)", { toan: "Giải toán có lời văn nhanh, trình bày gọn. (mẫu)" }),
-    make(2, "done", "Nhân ái, hay giúp bạn cùng nhóm. (Ví dụ mẫu)", { "tieng-viet": "Đọc diễn cảm, viết đoạn văn mạch lạc. (mẫu)" }),
-  ].filter((h): h is HandoverRecord => h !== null);
-}
-
 export function buildSampleData(now: Date): AppData {
   const rng = createRng(20261202);
   const settings = { ...DEFAULT_SETTINGS };
@@ -542,7 +519,9 @@ export function buildSampleData(now: Date): AppData {
     comments: buildComments(now),
     homeroomNotes: buildHomeroomNotes(now),
     ...rx,
-    handovers: buildHandovers(students, rx.results, rx.exemptions, now),
+    quizzes: [],
+    quizAssignments: [],
+    quizAttempts: [],
     lessonPlans: m7.plans,
     resources: m7.resources,
     assignments: m7.assignments,

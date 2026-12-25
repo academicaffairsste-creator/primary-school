@@ -83,11 +83,11 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
       <div className="flex min-h-dvh">
         {/* ≥ 1280: sidebar đầy đủ */}
-        <aside className="sticky top-0 hidden h-dvh w-[var(--sp-sidebar-w)] print:hidden shrink-0 overflow-y-auto border-r border-line-100 bg-white/70 xl:block">
+        <aside className="sticky top-0 hidden h-dvh w-[var(--sp-sidebar-w)] print:hidden shrink-0 overflow-y-auto border-r border-line-100 bg-surface/70 xl:block">
           <Sidebar variant="full" />
         </aside>
         {/* 768–1279: rail */}
-        <aside className="sticky top-0 hidden h-dvh w-[var(--sp-rail-w)] print:hidden shrink-0 overflow-y-auto border-r border-line-100 bg-white/70 md:block xl:hidden">
+        <aside className="sticky top-0 hidden h-dvh w-[var(--sp-rail-w)] print:hidden shrink-0 overflow-y-auto border-r border-line-100 bg-surface/70 md:block xl:hidden">
           <RailWithDrawer />
         </aside>
 

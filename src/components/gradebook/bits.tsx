@@ -7,11 +7,11 @@ import { Sensitive } from "@/components/shell/mask-toggle";
 
 /** Màu nút đang chọn. Mức "cần hỗ trợ" dùng xám đậm, KHÔNG đỏ/cam (QĐ 16). Chữ trắng trên nền ≥ 5:1. */
 export const SELECTED_TONE: Record<LevelTone, string> = {
-  positive: "border-success-700 bg-success-700 text-white",
-  standard: "border-sky-700 bg-sky-700 text-white",
-  support: "border-ink-700 bg-ink-700 text-white",
-  none: "border-ink-500 bg-ink-500 text-white",
-  excellent: "border-violet-700 bg-violet-700 text-white",
+  positive: "border-success-fill bg-success-fill text-white",
+  standard: "border-sky-fill bg-sky-fill text-white",
+  support: "border-ink-fill bg-ink-fill text-white",
+  none: "border-ink-fill-weak bg-ink-fill-weak text-white",
+  excellent: "border-violet-fill bg-violet-fill text-white",
 };
 
 /** Màu nhãn tĩnh (chế độ xem). */

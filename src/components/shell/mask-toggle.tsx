@@ -25,7 +25,7 @@ export function MaskPill() {
     >
       <EyeOff className="size-[18px]" aria-hidden />
       <span className="hidden xl:inline">Che kết quả</span>
-      <span aria-hidden className={`relative h-5 w-9 rounded-full border-2 ${on ? "border-violet-700 bg-violet-700" : "border-ink-300 bg-white"}`}>
+      <span aria-hidden className={`relative h-5 w-9 rounded-full border-2 ${on ? "border-violet-fill bg-violet-fill" : "border-ink-300 bg-surface"}`}>
         <span className={`absolute top-0.5 left-0.5 size-3 rounded-full transition-transform ${on ? "translate-x-4 bg-white" : "bg-ink-500"}`} />
       </span>
       <span className="sr-only xl:hidden">Che kết quả</span>
@@ -60,16 +60,13 @@ export function MaskBanner() {
   const gradebook = pathname.startsWith("/so-diem");
   const library = pathname.startsWith("/hoc-lieu");
   const homework = pathname.startsWith("/bai-tap");
-  const handover = pathname.includes("/ban-giao");
   const reports = pathname.startsWith("/bao-cao");
   const searching = pathname.startsWith("/tim-kiem");
   return (
     <div role="status" className="print:hidden mb-4 flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-violet-50 py-1.5 pr-1 pl-4 text-body-sm text-violet-700">
       <EyeOff className="size-[18px] shrink-0" aria-hidden />
       <p className="flex-1">
-        {handover
-          ? "Đang che kết quả để chiếu màn hình: mức, điểm, nhận xét trong phiếu (và bản in) hiện “•••”. Không sửa nội dung phiếu được khi đang che."
-          : reports
+        {reports
             ? "Đang che kết quả để chiếu màn hình: các bản in có kết quả cũng in thành “•••”."
             : searching
               ? "Đang che kết quả để chiếu màn hình: kết quả tìm kiếm chỉ hiện tên và thông tin hành chính, không có mức, điểm hay nhận xét."

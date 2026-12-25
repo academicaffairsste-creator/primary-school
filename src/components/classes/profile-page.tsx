@@ -1,14 +1,14 @@
 "use client";
-import { Archive, ChevronLeft, ChevronRight, Eye, EyeOff, EllipsisVertical, FileDown, GraduationCap, MessageCircle, Phone, Plus, Printer, Undo2, X } from "lucide-react";
+import { Archive, ChevronLeft, ChevronRight, Eye, EyeOff, EllipsisVertical, FileDown, MessageCircle, Phone, Plus, Printer, Undo2, X } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Sensitive } from "@/components/shell/mask-toggle";
 import { Field, TextArea, TextInput } from "@/components/ui/form";
 import { ActionMenu } from "@/components/ui/menu";
+import { QuizHistory } from "@/components/quiz/student-history";
 import { Button, Card, ProgressBar } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/toast";
-import { appliesToClass } from "@/lib/handover";
 import { useNow } from "@/lib/client/clock";
 import { useAppData } from "@/lib/client/data-context";
 import { useMaskResults } from "@/lib/client/prefs";
@@ -170,7 +170,7 @@ export function ProfilePage() {
             trigger={<EllipsisVertical className="size-5" aria-hidden />}
             triggerLabel="Thao tác khác"
             triggerClassName="grid size-11 place-items-center rounded-full border border-line-200 bg-surface text-ink-700 hover:bg-brand-100"
-            items={[{ key: "pdf", label: "Báo cáo học sinh (in / PDF)", icon: <FileDown />, href: `/lop/${cls.id}/hoc-sinh/${student.id}/bao-cao` }, ...(appliesToClass(cls) && !isLeft(student) ? [{ key: "handover", label: "Phiếu bàn giao lên lớp 6", icon: <GraduationCap />, href: `/lop/${cls.id}/ban-giao/${student.id}` }] : []), ...actions.menuItems(student)]}
+            items={[{ key: "pdf", label: "Báo cáo học sinh (in / PDF)", icon: <FileDown />, href: `/lop/${cls.id}/hoc-sinh/${student.id}/bao-cao` }, ...actions.menuItems(student)]}
           />
         </div>
       </header>
@@ -264,6 +264,7 @@ export function ProfilePage() {
         {/* 5. Kết quả */}
         <div id="tp-kq" role="tabpanel" aria-labelledby="tab-kq" hidden={tab !== "kq"}>
           <StudentResults data={data} student={student} classGrade={cls.grade} />
+          <QuizHistory data={data} studentId={student.id} />
         </div>
       </Card>
       {actions.node}
@@ -322,7 +323,7 @@ function GeneralTab({ student, classLabel, disabled, masked, onTags }: { student
           <span key={t} className={`inline-flex items-center gap-1 rounded-full py-1 pl-3 text-[14px] font-semibold ${masked ? "pr-3" : "pr-1"} ${masked ? "bg-surface-muted text-ink-600" : TAG_CLASS[tagTone(t)]}`}>
             <Sensitive>{t}</Sensitive>
             {!masked && !disabled && (
-              <button type="button" onClick={() => void onTags(student.tags.filter((x) => x !== t))} aria-label={`Bỏ thẻ ${t}`} className="grid size-8 place-items-center rounded-full hover:bg-black/10">
+              <button type="button" onClick={() => void onTags(student.tags.filter((x) => x !== t))} aria-label={`Bỏ thẻ ${t}`} className="grid size-8 place-items-center rounded-full hover:bg-ink-900/10">
                 <X className="size-3.5" aria-hidden />
               </button>
             )}

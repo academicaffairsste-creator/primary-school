@@ -52,12 +52,16 @@ function NavLink({ item, active, compact, onNavigate }: { item: NavItem; active:
     >
       <Icon className="size-5 shrink-0" aria-hidden />
       <span className="flex min-w-0 flex-1 flex-col leading-tight">
-        <span className="text-body-sm font-semibold whitespace-nowrap">{item.vi}</span>
+        <span className="text-body-sm font-semibold break-words">{item.vi}</span>
         <span className={`text-caption ${active ? "text-brand-700" : "text-ink-500"}`} lang="en">
           {item.en}
         </span>
       </span>
-      {!item.ready && <SoonChip />}
+      {!item.ready && (
+        <span className="shrink-0">
+          <SoonChip />
+        </span>
+      )}
     </Link>
   );
 }
@@ -142,7 +146,7 @@ function TipCard() {
       </p>
       <p className="mt-1 text-caption text-ink-700">{tip}</p>
       {/* Không có nút "Viết nhận xét": nhận xét không bắt buộc định kỳ (khoản 2 Điều 22 Điều lệ trường) */}
-      <Link href="/cai-dat#du-lieu" className="mt-2 inline-flex min-h-11 items-center rounded-full bg-brand-600 px-3 text-caption font-semibold text-white hover:bg-brand-700">
+      <Link href="/cai-dat#du-lieu" className="mt-2 inline-flex min-h-11 items-center rounded-full bg-brand-600 px-3 text-caption font-semibold text-white hover:bg-brand-fill-hover">
         Mở phần Dữ liệu
       </Link>
     </div>
@@ -221,7 +225,7 @@ export function RailWithDrawer() {
       </div>
       {open && (
         <div className="fixed inset-0 z-50" key={pathname}>
-          <div aria-hidden className="absolute inset-0 bg-ink-900/40" onClick={() => setOpen(false)} />
+          <div aria-hidden className="absolute inset-0 bg-black/40" onClick={() => setOpen(false)} />
           <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Điều hướng" className="absolute inset-y-0 left-0 w-[260px] overflow-y-auto bg-surface shadow-pop outline-none">
             <button
               type="button"

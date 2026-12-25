@@ -30,7 +30,7 @@ import { DaypartScript } from "@/components/daypart-script";
 import { SproutLogo } from "@/components/ui/primitives";
 import { useDaypart, useNow } from "@/lib/client/clock";
 import { LOGIN_MODE_KEY, setLoginMode, useLoginMode } from "@/lib/client/prefs";
-import { signIn, useSession, validateLoginInput } from "@/lib/client/session";
+import { signIn, signInAsGuest, useSession, validateLoginInput } from "@/lib/client/session";
 import { getGreeting, type DaypartMode } from "@/lib/daypart";
 import { buildLoginStats, type LoginStatIcon } from "@/lib/login-stats";
 
@@ -181,6 +181,13 @@ export function LoginScreen() {
     setError(null);
     setSubmitting(true);
     signIn(identifier, remember, new Date());
+    router.replace("/");
+  };
+
+  const onGuest = () => {
+    setError(null);
+    setSubmitting(true);
+    signInAsGuest(new Date());
     router.replace("/");
   };
 
@@ -390,24 +397,36 @@ export function LoginScreen() {
                 </button>
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 lg:mt-[clamp(2px,1dvh,12px)]">
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 lg:mt-[clamp(2px,1dvh,12px)]">
                 <p id={ids.demo} className="lg-text-2 flex min-w-0 flex-1 basis-[260px] gap-2 text-caption lg:text-[clamp(13px,1.75dvh,17px)] lg:leading-[1.4]">
                   <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
                   <span>
-                    <strong className="font-semibold text-white">Bản demo, chưa có tài khoản thật.</strong> Nhập email/mã GV bất kỳ là vào được; không gửi dữ liệu đi đâu. Demo: {DEMO.id} / {DEMO.password}
+                    <strong className="font-semibold text-white">Bản demo, chưa có tài khoản thật.</strong> Nhập email/mã GV bất kỳ là vào được. {" "}
+                    <button
+                      type="button"
+                      aria-describedby={ids.demo}
+                      onClick={() => {
+                        setIdentifier(DEMO.id);
+                        setPassword(DEMO.password);
+                        setError(null);
+                      }}
+                      className="lg-link inline rounded-sm font-bold underline underline-offset-4 hover:bg-white/10"
+                    >
+                      Điền tài khoản demo
+                    </button>
                   </span>
                 </p>
                 <button
                   type="button"
-                  aria-describedby={ids.demo}
-                  onClick={() => {
-                    setIdentifier(DEMO.id);
-                    setPassword(DEMO.password);
-                    setError(null);
-                  }}
-                  className="lg-link inline-flex min-h-11 items-center lg:[@media(max-height:760px)]:min-h-9 rounded-full px-3 text-body-sm font-bold underline-offset-4 hover:bg-white/10 hover:underline"
+                  onClick={onGuest}
+                  disabled={submitting}
+                  className="lg-btn2 inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-5 py-1 text-left hover:bg-white/20 disabled:opacity-80"
                 >
-                  Điền tài khoản demo
+                  <Eye className="size-4 shrink-0" aria-hidden />
+                  <span className="flex flex-col">
+                    <span className="text-body-sm leading-5 font-semibold">Vào xem thử, không cần tài khoản</span>
+                    <span className="text-[13px] leading-4 font-normal opacity-90">Dữ liệu chỉ lưu trên máy này</span>
+                  </span>
                 </button>
               </div>
             </form>

@@ -1,5 +1,7 @@
 # 03 · Design — "Sprout" (quản lý lớp cho giáo viên chủ nhiệm lớp 5)
 
+> **2026-12-25: đã bỏ màn "Bàn giao lên lớp 6" (danh sách phiếu, phiếu một HS, hạn bàn giao trong Cài đặt, thẻ ở Báo cáo, nhắc ở Trang chủ) theo yêu cầu GV.** Mockup `ban-giao*.html` đã gỡ.
+
 Ngày: 2026-12-02 · Người viết: ui-ux-designer · Trạng thái: bản v1.1 (đã đổi thương hiệu sang Sprout). Người dùng **đã duyệt** mục 11 ngày 2026-12-02 (spec QĐ 12). *[PM 2026-12-02: chưa cập nhật theo spec QĐ 14–19 — xem `00-status.md`]*
 
 Đầu vào:

@@ -591,7 +591,7 @@ function CompletionCard({ env }: { env: PanelEnv }) {
                               role="radio"
                               aria-checked={on}
                               onClick={() => env.patch(s.id, periodId, { type: "completion", value: on ? null : v })}
-                              className={`inline-flex min-h-11 min-w-16 items-center justify-center rounded-full border-2 px-4 text-content font-bold ${on ? (v === "yes" ? "border-success-700 bg-success-700 text-white" : "border-ink-700 bg-ink-700 text-white") : "border-ink-300 bg-surface text-ink-700 hover:bg-brand-50"}`}
+                              className={`inline-flex min-h-11 min-w-16 items-center justify-center rounded-full border-2 px-4 text-content font-bold ${on ? (v === "yes" ? "border-success-fill bg-success-fill text-white" : "border-ink-fill bg-ink-fill text-white") : "border-ink-300 bg-surface text-ink-700 hover:bg-brand-50"}`}
                             >
                               {v === "yes" ? "Có" : "Chưa"}
                             </button>

@@ -1,5 +1,5 @@
 "use client";
-import { EllipsisVertical, Flag, Plus, Search, SearchX, TriangleAlert, UserCheck, UserPlus, LogOut, FileUp, FileDown, BookOpenCheck, GraduationCap, UserRound } from "lucide-react";
+import { EllipsisVertical, Flag, Plus, Search, SearchX, TriangleAlert, UserCheck, UserPlus, LogOut, FileUp, FileDown, BookOpenCheck, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -12,7 +12,6 @@ import { activeStudents, classSize, filterRoster, groupCounts, isLeft, markOnDat
 import { concernStudents } from "@/lib/dashboard";
 import { schoolWeekNumber, toISODate } from "@/lib/date";
 import { fullNameOf, type StudentRecord } from "@/lib/db/types";
-import { appliesToClass } from "@/lib/handover";
 import { subjectName } from "@/lib/subjects";
 import { AttendanceLegend, Crumbs, NotFoundBlock, PageHead, StudentAvatar, WeekCells, fmtDM, fmtDMY, stateWord, useDataGate } from "./bits";
 import { useStudentActions } from "./student-actions";
@@ -98,7 +97,6 @@ export function RosterPage() {
                 { key: "imp", label: "Nhập từ file", icon: <FileUp />, href: `/lop/${cls.id}/nhap-xuat` },
                 { key: "exp", label: "Xuất danh sách", icon: <FileDown />, href: `/lop/${cls.id}/nhap-xuat?tab=xuat` },
                 ...(homeroom ? [{ key: "book", label: "Sổ chủ nhiệm", icon: <BookOpenCheck />, href: `/lop/${cls.id}/so-chu-nhiem` }] : []),
-                ...(appliesToClass(cls) ? [{ key: "handover", label: "Bàn giao lên lớp 6", icon: <GraduationCap />, href: `/lop/${cls.id}/ban-giao` }] : []),
               ]}
             />
             {homeroom && (

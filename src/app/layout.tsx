@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro, Nunito } from "next/font/google";
+import { ThemeSync } from "@/components/theme-sync";
 import { ToastProvider } from "@/components/ui/toast";
+import { THEME_MODE_KEY, themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 const beVietnam = Be_Vietnam_Pro({
@@ -31,8 +33,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="vi" className={`${beVietnam.variable} ${nunito.variable} h-full antialiased`}>
+    <html lang="vi" suppressHydrationWarning className={`${beVietnam.variable} ${nunito.variable} h-full antialiased`}>
+      <head>
+        {/* Đặt data-theme (sáng/tối) trước khi vẽ để không nháy; ThemeSync giữ đúng khi đang mở app */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript(THEME_MODE_KEY) }} />
+      </head>
       <body className="min-h-full">
+        <ThemeSync />
         <ToastProvider>{children}</ToastProvider>
       </body>
     </html>

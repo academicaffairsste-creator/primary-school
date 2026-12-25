@@ -662,3 +662,164 @@ Tương phản đo thật (công thức WCAG, màu token): tiết đã qua tên 
 Không đổi Dexie schema/SCHEMA_VERSION. Các cờ `isSample` thêm vào kiểu `AttendanceRecord`, `ScheduleSlot`, `CommentRecord` là trường tuỳ chọn, file sao lưu cũ vẫn đọc được.
 
 Lệnh chạy lần này: `npx tsc --noEmit` (sạch), `npm test` (21 file, 429 test, pass), `npm run lint` (0 lỗi, 2 cảnh báo cũ ở `_workspace/03-mockups/mock.js`), `npm run build` (pass). Ảnh: `_workspace/06-screens/fix/` (`trang-chu-che-1366`, `so-chu-nhiem-768/390`, `so-diem-768/390`, `hop-thoai-1366`, `cai-dat-1366`, `trang-chu-390`; hai ảnh `*-truoc` là trước khi sửa).
+
+---
+
+## M9 — Trắc nghiệm & Thi thử (`/bai-tap?muc=trac-nghiem`, `/bai-tap?muc=de-thi`, `/bai-tap/giao/[id]/lam-bai`…)
+
+**Lệnh:** `npm run dev` · `npm run build` · `npm test` · `npx tsc --noEmit` · `npm run lint`
+
+### Kết quả kiểm tra (chạy thật)
+| Lệnh | Kết quả |
+|---|---|
+| `npx tsc --noEmit` | Pass |
+| `npm test` | **25 file, 478 test pass** (mới: `quiz-core.test.ts`, `quiz-data.test.ts`, `quiz.test.ts`, `db/quiz-repo.test.ts`; sửa kỳ vọng `backup.test.ts`) |
+| `npm run lint` | 0 lỗi; 2 cảnh báo cũ ở `_workspace/03-mockups/mock.js` |
+| `npm run build` | Pass (route mới: `/bai-tap/trac-nghiem/tao`, `/bai-tap/de/[id]`, `/bai-tap/de/[id]/in`, `/bai-tap/giao/[id]`, `/bai-tap/giao/[id]/lam-bai`) |
+| Chrome headless (CDP, `next start -p 3302`, đã tắt) | Chạy thật: lọc đề, tạo bài (chọn ngẫu nhiên, thay câu, bỏ câu), giao lớp, làm bài, tải lại giữa chừng (còn bản lưu tạm, "Tiếp tục"), nộp, kết quả, Che kết quả, đề thi thử có đồng hồ, in 3 kiểu, hồ sơ HS, tìm kiếm. Không lỗi console, không tràn ngang ở 1280/1440/768/390. Ảnh: `_workspace/06-screens/quiz/` (01–24) |
+
+### Đã làm (theo yêu cầu 1–8)
+1. **Bài trắc nghiệm**: trang Bài tập có thanh chuyển mục Bài tập / Bài trắc nghiệm / Đề thi thử (không thêm mục sidebar). `/bai-tap/trac-nghiem/tao`: tên, môn, chọn bài/chủ đề (có "chọn cả chủ đề"), số câu (mặc định 10, 1–50), chọn ngẫu nhiên rải đều giữa các bài, xem trước từng câu kèm đáp án và giải thích (tắt được), Thay câu / Bỏ / Thêm một câu, Lưu hoặc Lưu và giao. Sửa, xoá (Hoàn tác), in. Giao cho lớp có hạn nộp tuỳ chọn.
+2. **Đề thi thử**: 24 đề, lọc môn và kỳ, số câu, thời lượng, phạm vi; đề `practiceOnly` có cảnh báo "Chỉ luyện tập, không tính điểm kiểm tra". Mở đề, giao lớp, in.
+3. **Làm bài trên màn hình** (`/bai-tap/giao/[id]/lam-bai?hs=`): chọn em ở trang thống kê (có ô gõ tên/STT + Enter), mỗi lần một câu, chữ 22px/20px, nút chọn cao 56px, phím A–D và mũi tên, đồng hồ (đề thi thử đếm ngược, hết giờ tự nộp; tắt được), lưu tạm vào localStorage mỗi giây (tải lại vẫn tiếp tục), không hiện đáp án trước khi nộp, xác nhận khi còn câu trống. Sau nộp: điểm, số đúng/sai/bỏ trống, từng câu kèm giải thích. "Cho làm lại" có Hoàn tác.
+4. **Chấm và lưu**: Dexie **v8** (`quizzes`, `quizAssignments`, `quizAttempts`), `SCHEMA_VERSION` 8. Validator sao lưu kiểm tra đủ tham chiếu (lần giao → lớp, bài làm → lần giao/em/lớp, id = lần giao + em, đúng ≤ tổng = số câu của lần giao, đáp án A–D thuộc đề). File cũ thiếu 3 bảng vẫn khôi phục; file hỏng bị từ chối và dữ liệu cũ giữ nguyên. Điểm = đúng / tổng × 10 nguyên 0–10, làm tròn thường, đặt ở `src/config/quiz.ts` (`QUIZ.scoring.rounding`: nearest | up | down), UI ghi "cần đối chiếu quy định của trường". `practiceOnly`: chỉ hiện tỉ lệ đúng; bài tự tạo của môn không có KTĐK (Mĩ thuật) cũng coi là chỉ luyện tập.
+5. **Thống kê** (`/bai-tap/giao/[id]`): số em đã làm, tỉ lệ đúng từng câu, "Nên ôn" (từ 2 em làm và ≥50% sai, đổi ở config), danh sách em chưa làm; danh sách em theo STT, không xếp hạng, không so sánh. Hồ sơ HS > tab Kết quả: "Bài trắc nghiệm đã làm". Che kết quả: ẩn điểm/số câu đúng/đúng-sai ở trang làm bài, thống kê, hồ sơ HS.
+6. **In** (`/bai-tap/de/[id]/in?giao=`): bản đề (không đáp án), đáp án + giải thích, phiếu trả lời; CSS A4 tái dùng `.paper` của giáo án; đầu tờ lấy tên trường từ Cài đặt. Bản in KHÔNG chứa tên hay kết quả học sinh nên không cần che.
+7. **Tìm kiếm**: nhóm mới "Trắc nghiệm" (bài đã soạn + 24 đề theo tên/môn/kỳ), ở trang `/tim-kiem` và ô gợi ý. Chỉ tên, môn, số câu, thời lượng; không bao giờ khớp hay hiện kết quả HS (có test).
+8. **Thiết kế**: token màu, chữ ≥15px, vùng bấm ≥44px, `Modal` đã sửa focus trap, route nằm trong `(app)`. Dữ liệu nạp: `src/data/quiz/*.json` (bản sao nguyên văn, không sửa); ngân hàng 270 KB chỉ import ở các trang trắc nghiệm.
+
+### Điểm lệch / quyết định
+- Giữ dữ liệu ở `src/data/quiz/` (cạnh `src/data/curriculum/`), không phải `src/config/`.
+- Lần giao lưu **bản chụp danh sách câu** (đổi/xoá bài gốc không làm lệch kết quả). Một em chỉ có một bài làm mỗi lần giao; làm lại thì xoá bài cũ (có Hoàn tác).
+- Bản lưu tạm khi đang làm nằm ở localStorage của máy (không vào file sao lưu; xoá khi nộp).
+- Không seed dữ liệu mẫu trắc nghiệm (3 bảng mới rỗng ở dữ liệu mẫu). "Xoá dữ liệu mẫu" dọn lần giao/bài làm có cờ mẫu hoặc thuộc lớp mẫu; lần giao do GV tạo (không cờ mẫu) giữ cả lớp mẫu chứa nó, theo đúng quy tắc cũ.
+- Không xáo trộn thứ tự đáp án (giữ A–D như ngân hàng); thứ tự câu theo bài.
+- Chữ trên băng "Đang che kết quả" còn nói về "mức và nhận xét chấm bài" (chưa cập nhật cho điểm trắc nghiệm).
+
+### Hạn chế
+- Chưa in thật ra máy in/PDF (chỉ chụp màn hình và media print); chưa thử bàn phím ảo của máy tính bảng thật; chưa chạy axe/đọc màn hình; chưa có test component UI (kiểm tra tay qua CDP).
+- Hết giờ tự nộp dựa trên giờ máy; nếu máy ngủ lâu, lúc mở lại sẽ nộp ngay.
+- Mức NB/TH/VD chỉ hiện trong xem trước của GV, chưa lọc theo mức khi tạo bài.
+
+### Câu nghi ngờ (không tự sửa, chuyển curriculum-analyst)
+- `tv5-t2-b23-q2` ("Câu nào viết hoa đúng để thể hiện sự tôn trọng?"): lựa chọn A và D giống hệt nhau ("Chúng em kính yêu bác hồ."). Đáp án B vẫn duy nhất đúng nhưng nên đổi một trong hai lựa chọn trùng. Test dữ liệu ghi nhận đây là ngoại lệ duy nhất (`KNOWN_DUPLICATE_OPTIONS`).
+- Test tự tính lại 23 câu Toán dạng "a ± × : b" đều khớp đáp án. Các câu trong mục 5 của `question-bank-README.md` (Tiếng Việt chưa đối chiếu thân bài SGK, câu Toán nhiều bước, ước lượng đời thực) vẫn cần giáo viên rà; chưa kiểm được bằng máy.
+- Quy tắc làm tròn điểm vẫn chờ văn bản gốc TT27/TT89 (đang `provisional`).
+
+---
+
+## Gỡ bàn giao lớp 6 (2026-12-25, theo yêu cầu GV)
+
+Lý do: app chỉ dành cho tiểu học theo chương trình Việt Nam, không có bàn giao lên lớp 6.
+
+### Đã gỡ
+- **Route/trang/code**: `src/app/(app)/lop/[maLop]/ban-giao/**` (danh sách + `[maHs]`), `src/components/handover/**`, `src/lib/handover.ts` + `handover.test.ts`, `src/config/handover.ts`.
+- **Liên kết/nút**: mục "Bàn giao lên lớp 6" trong menu roster (`roster-page`), "Phiếu bàn giao lên lớp 6" trong menu hồ sơ HS (`profile-page`), thẻ + thống kê "Phiếu bàn giao" ở Báo cáo (`reports-page`, `report-summary.ts`), nhắc hạn bàn giao ở Trang chủ (`dashboard.ts`), nội dung băng "Đang che kết quả" riêng trang bàn giao (`mask-toggle`), `FEATURE_MILESTONE.handover` và tên M8 (`milestones.ts`), comment CSS `globals.css` (lớp `.print-only` giữ vì dùng chung).
+- **Cài đặt**: bỏ form "Hạn bàn giao học sinh lên lớp 6" và chữ "phiếu bàn giao" ở phần in.
+- **Dữ liệu**: bỏ `HandoverRecord`/`HandoverStatus`/`AppData.handovers`/`Settings.handoverDeadline` (`types.ts`), `saveHandover`/`deleteHandover`, `handovers` trong snapshot xoá/hoàn tác HS, nhập/xoá mẫu, đếm khôi phục (`repository.ts`), `buildHandovers` (`seed.ts`), bảng trong `TABLE_NAMES`/lớp Dexie.
+- **Giữ nguyên**: Hồ sơ HS, báo cáo HS (nhận xét/kết quả học kỳ), trạng thái chuyển đi/ra khỏi lớp, Sổ chủ nhiệm, Sổ theo dõi kết quả.
+
+### Dữ liệu người đang dùng (an toàn)
+- `SCHEMA_VERSION` 8 → 9; Dexie `version(9).stores({ handovers: null })` (Dexie xoá bảng) kèm `upgrade` bỏ `handoverDeadline` khỏi Cài đặt. Các bảng khác không đụng tới. Phiếu bàn giao đã soạn (nếu có) bị mất theo bảng: đây là hệ quả của yêu cầu bỏ tính năng; GV nên sao lưu trước nếu muốn giữ file cũ (file cũ vẫn khôi phục được, phần bàn giao bị bỏ qua).
+- Sao lưu: file cũ có `data.handovers` và/hoặc `settings.handoverDeadline` vẫn khôi phục được (hai phần này bị bỏ qua, không báo lỗi, kể cả khi dị dạng); phần còn lại vẫn kiểm tra đầy đủ nên file hỏng vẫn bị từ chối. `BackupSummary`/`RestoreResult` không còn trường `handovers`.
+- URL `/lop/.../ban-giao` cũ nay trả 404 "Không tìm thấy trang này".
+
+### Tài liệu
+`00-status.md`, `01-spec.md`, `03-design.md`, `03-mockups/README.md` có ghi chú "đã bỏ 2026-12-25" (giữ lịch sử quyết định). Gỡ `03-mockups/ban-giao.html`, `ban-giao-phieu.html` và liên kết/thẻ tới chúng trong `index.html`, `lop-hoc.html`, `bao-cao.html`. `cai-dat.html` còn ô hạn bàn giao (mockup cũ, đã ghi chú không làm theo).
+
+### Kiểm tra (kết quả thật)
+| Lệnh | Kết quả |
+|---|---|
+| `npx tsc --noEmit` | Pass (lần đầu báo lỗi do `.next/dev/types` cũ còn tham chiếu route đã xoá; đã xoá thư mục sinh tự động đó) |
+| `npm test` | 24 file, **450 test pass**. Giảm từ 479 (suy ra: 450 + 31 test `handover.test.ts` + 1 test bàn giao riêng trong `report-summary.test.ts` - 3 test mới); thêm 3 test mới trong `backup.test.ts` (file cũ có bàn giao vẫn khôi phục; phần dị dạng bị bỏ qua nhưng file hỏng khác vẫn bị từ chối; nâng cấp Dexie 8 → 9 xoá bảng, giữ dữ liệu) |
+| `npm run lint` | 0 lỗi, 2 cảnh báo cũ ở `_workspace/03-mockups/mock.js` |
+| `npm run build` | Pass; không còn route `/lop/[maLop]/ban-giao` |
+| `grep -ri "ban-giao\|bàn giao\|handover\|lớp 6" src` | Chỉ còn migration v9 trong `dexie-db.ts`/`backup.ts`/`types.ts` (comment giải thích) và test của migration/khôi phục file cũ |
+| Chrome headless (CDP, `next start -p 3303`, đã tắt) | /, /lop, /lop/5a, hồ sơ HS (cả menu thao tác), /cai-dat, /bao-cao: không còn chữ "bàn giao"/"lớp 6", 0 liên kết `ban-giao`, 0 lỗi console; IndexedDB mới ở v9 không có bảng `handovers`; `/lop/5a/ban-giao` ra 404. Ảnh: `_workspace/06-screens/no-handover/` |
+
+Chưa kiểm tra: nâng cấp trên một trình duyệt đã có dữ liệu v8 thật (chỉ có test Dexie 8 → 9 bằng fake-indexeddb).
+
+## Giao diện tối toàn app (2026-12-25, theo `03-design-dark.md`)
+
+Yêu cầu GV: chọn "Đêm" (hoặc "Tự động" lúc 18:00-05:59) thì TOÀN app tối, không chỉ banner đom đóm.
+
+### Đã làm
+- **Cơ chế**: `html[data-theme="dark"]` trong `@media screen` (`globals.css`) đổi biến `--color-*`, `--shadow-*`, `--sp-app-bg`, `--sp-focus`, `--sp-game-card`; `color-scheme: dark`. Bản in luôn dùng token sáng.
+- **Không nháy**: script trong `<head>` (`lib/theme.ts: themeInitScript`) đặt `data-theme` + `theme-color` trước khi vẽ; `<html suppressHydrationWarning>`. `components/theme-sync.tsx` (đồng hồ `useNow` + `useBannerMode`) đổi lại khi bấm nút, qua mốc 18:00/06:00, đổi giờ máy; chuyển mượt 200 ms (`.sp-theme-anim`, tắt khi reduced-motion). `data-daypart` của banner/đăng nhập giữ nguyên. Khoá `sprout.bannerMode` giữ nguyên (`THEME_MODE_KEY`).
+- **Token mới**: `app`, `surface-raised`, `bar`, `brand-fill-hover`, `success/sky/violet/warning/danger/teal/pink-fill`, `ink-fill`, `ink-fill-weak` (giá trị sáng = màu đang dùng, giao diện sáng không đổi).
+- **Nền nút đặc + chữ trắng** chuyển sang `*-fill`: `hover:bg-brand-fill-hover` (primitives, sidebar, search, student-results), `SELECTED_TONE`, nút Có/Chưa (subject-panel), `.att-row .b-*`, `bg-danger-fill` (nút Xoá, badge topbar), chấm môn `lib/subjects.ts`, công tắc mask, thanh ngân sách tiết, thanh/vòng tiến độ (`bg-bar`, `stroke-bar`).
+- **Đảo sáng** (khai báo lại token sáng): `.paper` (mọi tờ in/xem trước in), `#sp-login`, `.theme-light`. Trang đăng nhập giữ nguyên khi html tối.
+- **Logo**: `.sp-logo`/`.sp-mark` đặt trong viên sáng `#f2f8f4` khi tối; nhánh `onDark` đổi `bg-white/92` thành `#f2f8f4`.
+- **Nút banner đêm** viết cứng `#115229`; nút Đêm ở topbar kiểu riêng (nền `surface-muted`, chữ `leaf-300`); tooltip "Giao diện: Tự động (đang sáng/tối)...".
+- **Màu cố định -> token**: `#fff` trong `.class-card/.menu/.sticky-bar/.prof-head/.att-btn/.sub-btn`; `bg-white/70`, `bg-[#eef8f0]/85`, `bg-white/50`; `accent-[#1f7d47]` -> `accent-brand-600`; `hover:bg-black/10`; `border-[#b9d0ee]` -> `border-brand-400`; lớp phủ menu `bg-ink-900/40|45` -> `bg-black/*`; `to-white` -> `to-surface`; `<mark>` tìm kiếm chữ cố định `#0f1b33` trên `leaf-200`.
+- **Ảnh minh hoạ**: `/placeholders/p03-*` (linh vật) là PNG nền trong suốt, đẹp trên nền tối; các ô "Chưa có ảnh" dùng `surface-alt` + sọc tối. Không phải bọc viên sáng.
+- **Nhãn**: "Giao diện Trang chủ" -> "Giao diện" (nút topbar, tooltip, Cài đặt: Tự động/Ngày/Đêm + mô tả áp dụng toàn app).
+- **Mức "Chưa hoàn thành/cần hỗ trợ"** thống nhất xám (`config/assessment/index.ts` `TONE_CLASSES.support` = `bg-surface-muted text-ink-900`), không cam/đỏ.
+- **Nút "Vào xem thử, không cần tài khoản"** trên `/login` (yêu cầu thêm): nút phụ `lg-btn2`, cao 48px, kèm chữ "Dữ liệu chỉ lưu trên máy này"; gọi `signInAsGuest` (`lib/client/session.ts`, cùng cơ chế phiên với demo@sprout.vn) rồi vào `/`. Để vẫn vừa 1 màn hình 1366x768 (scrollHeight = 768), rút câu giải thích demo và chuyển "Điền tài khoản demo" thành liên kết ngay trong câu (bỏ dòng "không gửi dữ liệu đi đâu" và hiển thị mật khẩu demo ở đó; vẫn có ở nút điền sẵn). Test: `lib/client/session.test.ts`.
+
+### Lệch so với tài liệu thiết kế
+- Dùng `ink-fill` cho "Vắng chung" và `ink-fill-weak` cho "chưa nhập" đúng tài liệu; `violet-600` (nút "Bắt đầu chơi" tắt ở Trang chủ) chỉ đổi ở tối (`#7457e8`).
+- Viên logo giữ padding 6/10 chỉ khi tối, nên logo sidebar cao hơn vài px lúc tối (sidebar vẫn vừa).
+- teal-fill/pink-fill chưa dùng ở đâu (chấm môn dùng `-fill`), giá trị theo tài liệu.
+- Chưa làm logo đảo màu (cần file từ GV).
+
+### Kiểm tra (kết quả thật)
+| Lệnh | Kết quả |
+|---|---|
+| `npx tsc --noEmit` | Pass |
+| `npm test` | 26 file, 466 test pass (mới: `theme.test.ts` chế độ x giờ + script `<head>`, `session.test.ts`) |
+| `npm run lint` | 0 lỗi, 2 cảnh báo cũ ở `_workspace/03-mockups/mock.js` |
+| `npm run build` | Pass |
+| Chrome headless (CDP, `next start -p 3304`, đã tắt) | 26 route (app + đề/giao bài/làm bài + 404 + login) x sáng/tối x 1366 và 768 = 104 ảnh, `_workspace/06-screens/dark/`; không tràn ngang; 0 lỗi JS |
+| Quét màu tính toán (script trong trang) | Chế độ tối: 0 phần tử chữ dưới 4,5:1 (3:1 cho chữ lớn); chỉ viên logo sáng nằm ngoài "đảo sáng". Chế độ sáng: 1 chữ cũ `text-warning-700` trên băng xanh ở Cài đặt = 4,26:1 (có từ trước, chưa sửa) |
+| Trạng thái | hộp thoại, ô nhập lỗi, menu "...", thông báo, toast, tab bar mobile, đổi Đêm→Tự động→Ngày trực tiếp (giữ vị trí cuộn, `theme-color` đổi): ảnh `dark-state-*.png` |
+
+### Hạn chế
+- Chưa giả lập đồng hồ qua mốc 18:00/06:00 (chỉ có test logic và kiểm đổi bằng nút).
+- Ảnh chụp ở 1366 và 768; chưa chụp đủ 390/1024/1440 cho mọi route (chỉ Trang chủ 390 + login).
+- Disabled ("Bắt đầu chơi") có độ tương phản thấp theo kiểu nút tắt.
+- Ô chọn ngày/giờ của trình duyệt dựa vào `color-scheme: dark`; nên mắt xem lại trên Safari/Firefox.
+
+## Linh vật 3D (2026-12-25)
+
+### Hướng làm (đã đổi một lần)
+Bản đầu ghép khối hình học bằng Three.js không giống ảnh gốc nên đã bỏ (xoá `turtle-model.ts`, `firefly-model.ts`). Bản hiện tại là "con rối 2.5D": dùng chính hai ảnh `public/placeholders/p03-linh-vat-*.png` làm texture, tách thành các lớp PNG mềm, dựng lưới mịn có bản đồ độ sâu theo vùng rồi cho từng lớp cử động riêng bằng Three.js.
+- **Dựng lớp (offline)**: `_workspace/mascot3d-build/` (Python: pillow, numpy, scipy). Chạy `python build_layers.py` → ghi `public/mascot3d/{turtle,firefly}.json` + 10 + 15 lớp PNG (tổng ~485 KB). Không ghi đè hai PNG gốc (vẫn là ảnh dự phòng). Gồm: khử viền sáng, lấp phần bị che bằng màu khuếch tán, tách đốm sáng mắt, mi mắt đúng màu da/đầu, dựng lại đáy bụng đom đóm thành quả trứng (ảnh gốc bị thanh ngang cắt), cánh phải đom đóm là bản lật gương của cánh trái (cánh phải gốc bị rách), xoá quầng tối hình bầu dục.
+- **Rùa**: thở phập phồng, đầu nhún/nghiêng có trễ nhịp, chớp mắt ngẫu nhiên (có chớp đôi), con ngươi + đốm sáng liếc theo chuột, thỉnh thoảng giơ một chân vẫy, nghiêng khối theo chuột. Bấm: ngồi lấy đà, nhảy, tiếp đất bẹp, nảy nhỏ.
+- **Đom đóm**: bay số 8, cánh vỗ ~9.3 Hz (xoay trục dọc + bóng chuyển động mờ), râu đung đưa trễ nhịp (lò xo), chớp mắt, bụng nhấp nháy không đều + quầng sáng additive, 18 hạt sáng trôi. Bấm: sáng bừng và bay một vòng nhỏ có xoay.
+- Các nhịp dùng chu kỳ vô tỉ, lò xo giảm chấn thấp (có nảy). Mọi pha được test là nằm trong khung (xem `puppet.test.ts`).
+
+### Tệp
+`src/components/mascot3d/`: `mascot-motion.ts` (logic thuần), `puppet.ts` (manifest, độ sâu, dựng lưới), `puppet-rig.ts` (áp tư thế), `mascot-scene.ts` (Three, vòng lặp, dọn dẹp), `mascot-canvas.tsx` (`<MascotCanvas kind className animated alt onReady>`), `banner-mascot.tsx` (nối Trang chủ), `mascot-preview.tsx`; `src/app/linh-vat-3d/page.tsx` (trang xem thử, `noindex`, không có liên kết từ menu; xem được không cần đăng nhập).
+Nâng cấp sau này: thay PNG/ manifest trong `public/mascot3d/` (hoặc dựng lại bằng script) là đủ; component không phụ thuộc nội dung. Có thể thay bằng .glb bằng cách viết một `kind` mới trong `mascot-scene.ts`.
+
+### Nối vào Trang chủ
+`dashboard.tsx` dùng `<BannerMascot daypart>` thay hai `<Placeholder>`: PNG hiện ngay (CSS ngày/đêm như cũ), `three` nạp lúc rảnh (`requestIdleCallback`, tối đa 1.5s) rồi canvas hiện dần (320ms) và PNG mờ đi cùng khung. Chỉ mount linh vật đúng buổi; đổi Tự động/Ngày/Đêm hoặc qua mốc giờ → đổi key, dọn WebGL cũ. Canvas tràn 10% mỗi cạnh ngoài khung bố cục (`OVERSCAN`), `pointer-events:none` (chỉ khung bố cục nhận bấm, không chặn nút), không `tabindex`, `aria-hidden`; PNG giữ `alt`. Ban đêm đom đóm to hơn ~40% (khung 96→134px / 140→196px bằng lề âm trong `globals.css`, lớp `.sp-banner-mascot`, chiều cao banner không đổi).
+Sửa kèm: tên bài trong thẻ "Bài tập cần chấm" tối đa 2 dòng + `title`; thanh bên trái: nhãn "Sắp có" không còn đè chữ "Phụ huynh" (chữ được xuống dòng, nhãn `shrink-0`).
+
+### Hiệu năng / an toàn
+Three nằm chunk riêng ~567 KB (gzip ~140 KB), chỉ tải ở Trang chủ sau ~vài trăm ms; 8 trang khác (/lop, /bai-tap, /giao-an, /hoc-lieu, /bao-cao, /cai-dat, /lich-day, /so-diem) không tải. ~30fps, pixelRatio ≤ 2, dừng khi tab ẩn / ngoài màn hình, `prefers-reduced-motion` → 1 khung tĩnh, lỗi WebGL/tải lớp/mất context → hiện lại PNG. Điều hướng Trang chủ↔Lớp học 8 lần + đổi ngày/đêm 16 lần: tạo 14 context, còn sống 1, không có cảnh báo WebGL.
+
+### Kiểm tra (kết quả thật)
+| Lệnh | Kết quả |
+|---|---|
+| `npx tsc --noEmit` | Pass |
+| `npm test` | 28 file, 508 test pass (thêm `mascot-motion.test.ts`, `puppet.test.ts`) |
+| `npm run lint` | 0 lỗi, 2 cảnh báo cũ ở `_workspace/03-mockups/mock.js` |
+| `npm run build` | Pass |
+| Chrome headless (cổng 3305, đã tắt; SwiftShader) | Trang chủ ngày + đêm ở 1920/1440/1366/1280/768/390: không tràn ngang, không che chữ (đo bằng Range), nút "Xem lịch dạy hôm nay" bấm được, 0 phần tử focus được trong linh vật. Ảnh: `_workspace/06-screens/mascot3d/trang-chu-*`, chuỗi khung `idle-*`, `click-*`, `mouse*`, `small-*` (3x) |
+
+### Chưa đẹp / hạn chế
+- Phần thân dưới chân rùa bị nhấc lên là màu khuếch tán (mờ), không phải vẽ lại yếm; chân vẫy khoảng 0.35–0.5 rad nên chỉ lộ ít. Lúc chớp mắt giữa chừng, mi rùa trông hơi mờ/nhợt. Còn vài pixel vụn nhỏ cạnh chân ở một số pha.
+- Ảnh gốc 400px nên phóng to hơn ~250px sẽ mềm. Đom đóm: viền sáng lục quanh đầu còn nhẹ (là ánh viền của ảnh gốc); lớp nền bụng ước lượng màu nền xanh đậm cố định, trên nền sáng hơn có thể thấy quầng rất mờ.
+- Chữ "Phụ huynh" ở thanh bên (1366x768 có thanh cuộn) giờ xuống 2 dòng.
+- Chưa kiểm trên GPU thật / máy yếu; headless chạy bằng phần mềm.
+
+## Tối ưu mã trước khi đẩy (25/12/2026)
+
+Phạm vi: phần trắc nghiệm và nút giao diện. Không đổi dữ liệu câu hỏi.
+- **Sửa lỗi:** `source-page.tsx` giữ cờ `giveClosed` thừa nên đóng hộp "Giao cho lớp" rồi bấm lại không mở được. Bỏ cờ, trạng thái mở chỉ theo `?giao=1`. Đã bấm thử trên trình duyệt: mở, Huỷ, mở lại, giao xong chuyển sang trang thống kê.
+- **Gộp trùng lặp:** `GiveModal` tự lưu, nạp lại và chuyển trang (trước đây viết ở hai nơi); `sectionCrumb`, `pillClass` trong `quiz/bits.tsx`; `useThemeButton` trong `theme-toggle.tsx`; `isChoice` dùng chung cho `repository.ts` và `backup.ts`.
+- **Bớt tính thừa:** chuẩn hoá tên một lần cho mỗi em khi tìm; danh sách em chưa làm không còn dò lồng nhau; gợi ý tên bài dùng `getLesson`.
+- **Bỏ mã không dùng:** `getQuestion`, `questionsOfSubject`, `EXAM_SCORING`.
+- **Đã đo, giữ nguyên:** mỗi trang tải khoảng 290–300 KB JS nén; ngân hàng câu hỏi chỉ có ở trang cần câu hỏi.

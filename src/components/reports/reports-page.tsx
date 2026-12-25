@@ -3,7 +3,7 @@
  * Báo cáo & bản in (mockup bao-cao.html): lối vào các bản in/xuất, mỗi thẻ một việc.
  * Thêm một dải SỐ LIỆU cả lớp (chỉ số lượng và tiến độ, không tên em nào, không xếp hạng).
  */
-import { BookOpenCheck, FileDown, FileSpreadsheet, GraduationCap, NotebookPen, Printer, UserRound, Users, type LucideIcon } from "lucide-react";
+import { BookOpenCheck, FileDown, FileSpreadsheet, NotebookPen, Printer, UserRound, Users, type LucideIcon } from "lucide-react";
 import { useMemo, useState, type ReactNode } from "react";
 import { PageHead, useDataGate } from "@/components/classes/bits";
 import { SelectInput } from "@/components/ui/form";
@@ -13,7 +13,6 @@ import { useAppData } from "@/lib/client/data-context";
 import { activeStudents } from "@/lib/classroom";
 import { toISODate, schoolWeekNumber } from "@/lib/date";
 import { fullNameOf } from "@/lib/db/types";
-import { appliesToClass } from "@/lib/handover";
 import { buildClassReportSummary } from "@/lib/report-summary";
 
 function ReportCard({ icon: Icon, title, text, children }: { icon: LucideIcon; title: string; text: string; children: ReactNode }) {
@@ -68,7 +67,6 @@ export function ReportsPage() {
   const week = data.settings ? schoolWeekNumber(now, data.settings.week1Start) : 0;
   const planOfWeek = week > 0 && cls ? data.lessonPlans.find((p) => p.classId === cls.id && p.week === week) : undefined;
   const homeroom = cls?.role === "homeroom";
-  const handover = cls && appliesToClass(cls);
   const s = summary;
   const att = s?.attendance;
 
@@ -118,7 +116,6 @@ export function ReportsPage() {
               note={s.results.periodLabel ? `đã có kết quả kỳ ${s.results.periodLabel}` : "Chưa nhập kết quả kỳ nào"}
             />
             <Stat label="Bài tập cần chấm" value={s.homework.need} note={`Đã giao ${s.homework.given} · đã chấm ${s.homework.done}${s.homework.draft ? ` · nháp ${s.homework.draft}` : ""}`} />
-            {s.handover && <Stat label="Phiếu bàn giao lên lớp 6" value={`${s.handover.done}/${s.handover.total} xong`} note={`Đang soạn ${s.handover.doing} · chưa soạn ${s.handover.todo}`} />}
           </div>
         </Card>
       )}
@@ -169,18 +166,6 @@ export function ReportsPage() {
           <ButtonLink href="/so-diem">
             <FileDown className="size-[18px]" aria-hidden /> Tới Sổ theo dõi
           </ButtonLink>
-        </ReportCard>
-
-        <ReportCard
-          icon={GraduationCap}
-          title="Phiếu bàn giao lên lớp 6"
-          text={`${s?.handover ? `${s.handover.total} phiếu` : "Mỗi em một phiếu"}: Toán, Tiếng Việt, Tiếng Anh, phẩm chất – năng lực nổi trội.`}
-        >
-          {handover && cls ? (
-            <ButtonLink href={`/lop/${cls.id}/ban-giao`}>Mở danh sách phiếu</ButtonLink>
-          ) : (
-            <p className="text-content text-ink-600">Chỉ có ở lớp 5 chủ nhiệm. Chọn lớp 5 chủ nhiệm ở trên.</p>
-          )}
         </ReportCard>
 
         <ReportCard icon={Users} title="Danh sách lớp" text="Xuất CSV danh sách học sinh. Mặc định không có SĐT phụ huynh.">

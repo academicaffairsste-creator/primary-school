@@ -1,5 +1,7 @@
 # 01 · Spec — "Sprout": web app quản lý lớp cho giáo viên tiểu học
 
+> **2026-12-25: ĐÃ BỎ "Bàn giao lên lớp 6" theo yêu cầu GV** (app chỉ dành cho tiểu học theo chương trình Việt Nam). Mọi chỗ nhắc QĐ 19, US-21, M8 bàn giao, route `/lop/[maLop]/ban-giao`, "Hạn bàn giao" bên dưới giữ lại làm lịch sử quyết định, không còn hiệu lực; phần Báo cáo, Tìm kiếm của M8 vẫn giữ.
+
 Ngày: 2026-12-02 · Người viết: product-planner · Trạng thái: **v2** — v1 người dùng đã duyệt (QĐ 1–13); v2 cập nhật mục 3–11 theo QĐ 14–19 (2026-12-02) và sửa điểm lệch D1–D5 trong `00-status.md`. **Bảng milestone mới (mục 8) người dùng đã duyệt, giữ nguyên** (QĐ 21); QĐ 20–21 thêm 2026-12-02. Tên cũ trong wireframe là "Lớp Vui"; tên chính thức là **Sprout** (QĐ 11).
 
 ---
@@ -197,8 +199,8 @@ Ký hiệu ưu tiên: **[MVP]** làm trong M1–M2 · **[Mx]** làm ở mileston
 - Mỗi học liệu có ảnh xem trước. Chưa có thì dùng placeholder theo loại.
 - Nếu chưa có backend thật: file lưu cục bộ trên trình duyệt, giới hạn dung lượng nhỏ. Cách tốt hơn là chỉ lưu link (Google Drive...).
 
-### I. Bàn giao lên lớp 6
-**US-21 [M8] Phiếu bàn giao từng học sinh (QĐ 19)** Là giáo viên lớp 5, tôi muốn tạo phiếu bàn giao cho từng em từ dữ liệu cả năm để nộp đúng hạn cho trường THCS mà không phải viết lại.
+### I. Bàn giao lên lớp 6 — [Đã bỏ theo yêu cầu GV ngày 2026-12-25]
+**[Đã bỏ 2026-12-25] US-21 [M8] Phiếu bàn giao từng học sinh (QĐ 19)** Là giáo viên lớp 5, tôi muốn tạo phiếu bàn giao cho từng em từ dữ liệu cả năm để nộp đúng hạn cho trường THCS mà không phải viết lại.
 - Trang **"Bàn giao lên lớp 6"** của lớp: danh sách HS đang học, mỗi em một phiếu với trạng thái **Chưa soạn / Đang soạn / Đã xong**.
 - Mỗi phiếu gồm: thông tin HS; **Toán, Tiếng Việt, Tiếng Anh** (điền sẵn mức + điểm cuối năm từ Sổ theo dõi nếu có, sửa được; kèm ô nhận xét ngắn); **phẩm chất – năng lực nổi trội** (ô chữ, gợi ý từ mức Tốt/Đạt cuối năm); ô "Hoàn thành chương trình tiểu học" lấy từ US-20 (chỉ đọc); ghi chú.
 - **In từng phiếu hoặc in cả lớp** (A4, mỗi em 1 trang) và **xuất Excel** cả lớp. Không in xếp hạng, không so sánh giữa các em.
@@ -286,8 +288,8 @@ Sidebar không có mục "Học sinh" (QĐ 12); trang hồ sơ học sinh vẫn 
 /so-diem                         Sổ theo dõi kết quả (chọn lớp, môn, kỳ)          [M5]
 /lich-day                        Lịch dạy theo tuần                               [M6]
 /hoc-lieu                        Thư viện học liệu (+ bài tập)                    [M7]
-/lop/[maLop]/ban-giao            Bàn giao lên lớp 6 (danh sách phiếu)             [M8]
-/lop/[maLop]/ban-giao/[maHS]     Phiếu bàn giao một học sinh                      [M8]
+/lop/[maLop]/ban-giao            [ĐÃ BỎ 2026-12-25] Bàn giao lên lớp 6            [M8]
+/lop/[maLop]/ban-giao/[maHS]     [ĐÃ BỎ 2026-12-25] Phiếu bàn giao một học sinh   [M8]
 /cai-dat                         Hồ sơ GV, sao lưu/khôi phục, xoá dữ liệu mẫu,
                                  cấu hình quy định (sĩ số tối đa, đề chung,
                                  mốc chuyển trường, hạn bàn giao, mục Sổ CN)      [M1, thêm dần]

@@ -3,7 +3,7 @@
  * Đổi cấu trúc → tăng SCHEMA_VERSION và viết bước nâng cấp (Dexie version + migrateBackup).
  */
 
-export const SCHEMA_VERSION = 7; // 7 = thêm phiếu bàn giao lên lớp 6 (handovers) + hạn bàn giao (handoverDeadline) trong Cài đặt; 6 = thêm thư viện học liệu (resources), bài tập (assignments, submissions), giáo án có resourceIds, tệp học liệu lưu riêng (resourceFiles, KHÔNG nằm trong sao lưu); 5 = lịch dạy theo tuần: tiết có fromWeek/toWeek (lặp hằng tuần), classId tuỳ chọn (họp, việc khác); 2 = thêm bảng giáo án (lessonPlans); 3 = thêm ghi chép chủ nhiệm (homeroomNotes) + tên trường/phòng GD&ĐT trong Cài đặt; 4 = thêm Sổ theo dõi kết quả (results, exemptions) + môn × kỳ dùng đề chung của Sở trong Cài đặt
+export const SCHEMA_VERSION = 9; // 9 = bỏ phiếu bàn giao (bảng handovers) và hạn bàn giao (handoverDeadline) theo yêu cầu giáo viên: app chỉ dành cho tiểu học; 8 = thêm trắc nghiệm và đề thi thử (quizzes, quizAssignments, quizAttempts); 7 = thêm phiếu bàn giao lên lớp 6 (handovers) + hạn bàn giao (handoverDeadline) trong Cài đặt; 6 = thêm thư viện học liệu (resources), bài tập (assignments, submissions), giáo án có resourceIds, tệp học liệu lưu riêng (resourceFiles, KHÔNG nằm trong sao lưu); 5 = lịch dạy theo tuần: tiết có fromWeek/toWeek (lặp hằng tuần), classId tuỳ chọn (họp, việc khác); 2 = thêm bảng giáo án (lessonPlans); 3 = thêm ghi chép chủ nhiệm (homeroomNotes) + tên trường/phòng GD&ĐT trong Cài đặt; 4 = thêm Sổ theo dõi kết quả (results, exemptions) + môn × kỳ dùng đề chung của Sở trong Cài đặt
 
 /** P = vắng có phép, K = vắng không phép, M = đi muộn (vẫn tính CÓ MẶT). Không có trong records = có mặt đúng giờ. */
 export type AttendanceMark = "P" | "K" | "M";
@@ -50,8 +50,6 @@ export interface SettingsRecord {
   districtOffice?: string;
   /** Môn × kỳ dùng đề chung của Sở do giáo viên đánh dấu, dạng "toan:ck1". Thiếu = chưa đánh dấu môn nào. */
   commonExamKeys?: string[];
-  /** Hạn bàn giao học sinh lên lớp 6 (YYYY-MM-DD) do giáo viên tự nhập theo hướng dẫn của Sở. Thiếu = chưa đặt: app không nhắc. */
-  handoverDeadline?: string;
 }
 
 export interface ClassRecord {
@@ -333,26 +331,61 @@ export interface SubmissionRecord {
   isSample?: boolean;
 }
 
-export type HandoverStatus = "todo" | "doing" | "done";
+
+export type QuizChoice = "A" | "B" | "C" | "D";
+export type QuizSourceKind = "quiz" | "exam";
+
+/** Bài trắc nghiệm giáo viên tạo từ ngân hàng câu hỏi (id "qz-…"). Chỉ lưu mã câu hỏi, không chép nội dung câu. */
+export interface QuizRecord {
+  id: string;
+  title: string;
+  /** id môn trong cấu hình đánh giá (toan, tieng-viet, mi-thuat) */
+  subjectId: string;
+  /** Các bài/hoạt động trong chương trình đã chọn lúc tạo (để mở lại màn tạo bài) */
+  lessonIds: string[];
+  /** Mã câu hỏi trong ngân hàng, theo thứ tự hiện ra */
+  questionIds: string[];
+  createdAt: string;
+  updatedAt: string;
+  isSample?: boolean;
+}
+
+/** Một lần giao bài trắc nghiệm hoặc đề thi thử cho một lớp (id "gb-…"). Giữ bản chụp danh sách câu để đổi đề sau này không làm lệch kết quả đã có. */
+export interface QuizAssignmentRecord {
+  id: string;
+  classId: string;
+  sourceKind: QuizSourceKind;
+  /** Mã bài trắc nghiệm (qz-…) hoặc mã đề thi thử (ví dụ toan-gk1-a) */
+  sourceId: string;
+  title: string;
+  subjectId: string;
+  /** true: không quy ra điểm, chỉ hiện tỉ lệ đúng (ví dụ Mĩ thuật) */
+  practiceOnly: boolean;
+  questionIds: string[];
+  /** Thời lượng gợi ý (phút) khi là đề thi thử */
+  durationMinutes?: number;
+  assignedAt: string; // YYYY-MM-DD
+  dueDate?: string; // YYYY-MM-DD
+  createdAt: string;
+  updatedAt: string;
+  isSample?: boolean;
+}
 
 /**
- * Phiếu bàn giao MỘT học sinh lên lớp 6 (id = id học sinh). Là tiến độ và nội dung do giáo viên soạn:
- * ô môn được điền sẵn từ Sổ theo dõi lúc tạo rồi giáo viên sửa tự do; không có điểm trung bình, không xếp hạng.
+ * Bài làm đã nộp của MỘT học sinh cho MỘT lần giao (id = `${assignmentId}_${studentId}`). Làm lại thì ghi đè.
+ * Không có thứ hạng; điểm quy từ correct/total theo cấu hình lúc hiển thị.
  */
-export interface HandoverRecord {
-  id: string; // = studentId
+export interface QuizAttemptRecord {
+  id: string;
+  assignmentId: string;
   classId: string;
   studentId: string;
-  status: HandoverStatus;
-  /** id môn (toan, tieng-viet, ngoai-ngu-1) → mức, điểm KTĐK, nhận xét ngắn */
-  subjects: Record<string, SubjectResult>;
-  /** id môn → kỳ đánh giá của Sổ theo dõi dùng để điền sẵn (để ghi nguồn khi in) */
-  basedOn?: Record<string, string>;
-  /** Phẩm chất – năng lực nổi trội */
-  strengths: string;
-  /** Ghi chú thêm cho giáo viên lớp 6 */
-  note: string;
-  updatedAt: string;
+  /** mã câu → lựa chọn; câu bỏ trống không có khoá */
+  answers: Record<string, QuizChoice>;
+  correct: number;
+  total: number;
+  submittedAt: string;
+  elapsedSeconds?: number;
   isSample?: boolean;
 }
 
@@ -373,7 +406,9 @@ export interface AppData {
   resources: ResourceRecord[];
   assignments: AssignmentRecord[];
   submissions: SubmissionRecord[];
-  handovers: HandoverRecord[];
+  quizzes: QuizRecord[];
+  quizAssignments: QuizAssignmentRecord[];
+  quizAttempts: QuizAttemptRecord[];
 }
 
 export function fullNameOf(s: Pick<StudentRecord, "familyName" | "middleName" | "givenName">): string {

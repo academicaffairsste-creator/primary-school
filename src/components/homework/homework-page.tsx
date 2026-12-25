@@ -20,6 +20,8 @@ import { subjectName, subjectTint } from "@/lib/subjects";
 import { AssignmentFormModal, type AssignmentPrefill } from "./assignment-form-modal";
 import { progressText } from "./bits";
 import { GradeView } from "./grade-view";
+import { ExamLibraryPage, QuizListPage } from "@/components/quiz/quiz-lists";
+import { SectionNav } from "@/components/quiz/bits";
 
 const TAB_ORDER: HomeworkBucket[] = ["need", "given", "done", "draft"];
 const TAB_LABEL: Record<HomeworkBucket, string> = { need: "Cần chấm", given: "Đã giao", done: "Đã chấm", draft: "Nháp" };
@@ -28,6 +30,9 @@ export function HomeworkPage() {
   const search = useSearchParams();
   const cham = search.get("cham");
   if (cham) return <GradeView assignmentId={cham} />;
+  const muc = search.get("muc");
+  if (muc === "trac-nghiem") return <QuizListPage />;
+  if (muc === "de-thi") return <ExamLibraryPage />;
   return <HomeworkList />;
 }
 
@@ -147,6 +152,7 @@ function HomeworkList() {
 
   return (
     <>
+      <SectionNav active="bai-tap" />
       <PageHead
         title="Bài tập cần chấm"
         sub={

@@ -15,6 +15,7 @@ const ADD_LINK: Partial<Record<SearchGroup, { href: string; label: string }>> = 
   resources: { href: "/hoc-lieu?them=1", label: "Thêm học liệu" },
   plans: { href: "/giao-an", label: "Mở Giáo án" },
   assignments: { href: "/bai-tap", label: "Mở Bài tập" },
+  quizzes: { href: "/bai-tap?muc=de-thi", label: "Mở Đề thi thử" },
 };
 
 export function SearchPage() {
@@ -79,7 +80,7 @@ export function SearchPage() {
             className="h-full min-w-0 flex-1 bg-transparent text-body-sm text-ink-900 outline-none placeholder:text-ink-400 focus-visible:shadow-none"
           />
         </label>
-        <button type="submit" className="inline-flex min-h-11 items-center rounded-full bg-brand-600 px-5 text-content font-semibold text-white hover:bg-brand-700">
+        <button type="submit" className="inline-flex min-h-11 items-center rounded-full bg-brand-600 px-5 text-content font-semibold text-white hover:bg-brand-fill-hover">
           Tìm
         </button>
       </form>

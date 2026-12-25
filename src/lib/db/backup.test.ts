@@ -224,7 +224,6 @@ function realLookingBackup() {
   b.data.resources = [];
   b.data.assignments = [];
   b.data.submissions = [];
-  b.data.handovers = [];
   return b;
 }
 
@@ -259,7 +258,7 @@ describe("QA S1 — khôi phục không bao giờ thay dữ liệu bằng dữ l
     if (!parsed.ok) throw new Error(parsed.detail);
 
     const result = await repo.restoreBackup(parsed.backup);
-    expect(result).toEqual({ classes: 1, students: 1, attendance: 0, comments: 0, lessonPlans: 0, homeroomNotes: 0, results: 0, exemptions: 0, resources: 0, assignments: 0, submissions: 0, handovers: 0, isSample: false });
+    expect(result).toEqual({ classes: 1, students: 1, attendance: 0, comments: 0, lessonPlans: 0, homeroomNotes: 0, results: 0, exemptions: 0, resources: 0, assignments: 0, submissions: 0, quizzes: 0, quizAssignments: 0, quizAttempts: 0, isSample: false });
 
     expect(await repo.ensureSeeded(new Date(2026, 11, 3))).toBe(false);
     const after = await repo.loadAll();
@@ -431,5 +430,58 @@ describe("M4 — ghi chép chủ nhiệm và tên trường trong sao lưu", () 
     const b = realLookingBackup();
     b.data.settings = { ...b.data.settings, districtOffice: 5 };
     expect(validateBackup(b)).toMatchObject({ ok: false });
+  });
+});
+
+describe("Bỏ phiếu bàn giao lên lớp 6 (GV yêu cầu 2026-12-25)", () => {
+  const file = () => JSON.parse(JSON.stringify(createBackup(buildSampleData(NOW), NOW)));
+
+  it("file sao lưu cũ có phần phiếu bàn giao và hạn bàn giao vẫn khôi phục được; phần đó bị bỏ qua", async () => {
+    const f = file();
+    f.schemaVersion = 8;
+    f.data.handovers = [{ id: "5a-001", classId: "5a", studentId: "5a-001", status: "done", subjects: {}, strengths: "x", note: "", updatedAt: "2026-12-01T00:00:00.000Z" }];
+    f.data.settings.handoverDeadline = "2027-07-15";
+    const parsed = parseBackupText(JSON.stringify(f));
+    if (!parsed.ok) throw new Error(parsed.detail);
+    expect("handovers" in (parsed.backup.data as object)).toBe(false);
+    expect("handoverDeadline" in (parsed.backup.data.settings as object)).toBe(false);
+    const repo = freshRepo();
+    const r = await repo.restoreBackup(parsed.backup);
+    expect(r.students).toBe(f.data.students.length);
+    expect("handovers" in r).toBe(false);
+    expect((await repo.loadAll()).settings).not.toHaveProperty("handoverDeadline");
+  });
+
+  it("phần bàn giao dị dạng vẫn bị bỏ qua, nhưng file hỏng ở phần khác vẫn bị từ chối", () => {
+    const ok = file();
+    ok.data.handovers = "không phải mảng";
+    expect(validateBackup(ok).ok).toBe(true);
+    const bad = file();
+    bad.data.handovers = [];
+    bad.data.students[0].classId = "khong-co";
+    expect(validateBackup(bad).ok).toBe(false);
+  });
+
+  it("nâng cấp Dexie 8 → 9: xoá bảng handovers, bỏ handoverDeadline, giữ dữ liệu khác", async () => {
+    const name = `sprout-test-mig-${++counter}`;
+    const Dexie = (await import("dexie")).default;
+    const old = new Dexie(name);
+    old.version(8).stores({
+      meta: "key", teacher: "id", settings: "key", classes: "id, grade", students: "id, classId, order", attendance: "id, classId, date, [classId+date]",
+      schedule: "id, classId, weekday, fromWeek", comments: "id, studentId, date", lessonPlans: "id, classId, week, subjectId", homeroomNotes: "id, classId, date",
+      results: "id, classId, studentId, periodId", exemptions: "id, classId, studentId", resources: "id, subjectId, kind, week",
+      assignments: "id, classId, status, dueDate, lessonPlanId, resourceId", submissions: "id, assignmentId, studentId, classId", resourceFiles: "id",
+      handovers: "id, classId, studentId, status", quizzes: "id, subjectId", quizAssignments: "id, classId, sourceId", quizAttempts: "id, assignmentId, studentId, classId",
+    });
+    await old.table("classes").put({ id: "5z", name: "5Z", grade: 5, schoolYear: "2026-2027", role: "homeroom" });
+    await old.table("handovers").put({ id: "x", classId: "5z", studentId: "x", status: "todo" });
+    await old.table("settings").put({ key: "settings", handoverDeadline: "2027-07-15", schoolYear: "2026-2027" });
+    old.close();
+    const db = new SproutDB(name);
+    dbs.push(db);
+    await db.open();
+    expect(db.tables.map((t) => t.name)).not.toContain("handovers");
+    expect((await db.table("classes").toArray()).map((c: { id: string }) => c.id)).toEqual(["5z"]);
+    expect(await db.table("settings").get("settings")).not.toHaveProperty("handoverDeadline");
   });
 });

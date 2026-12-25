@@ -5,7 +5,7 @@ import { ReportsPage } from "@/components/reports/reports-page";
 
 export const metadata: Metadata = { title: "Báo cáo" };
 
-/** Báo cáo & bản in: lối vào giáo án, Sổ chủ nhiệm, báo cáo học sinh, học bạ số, bàn giao lên lớp 6, danh sách lớp. */
+/** Báo cáo & bản in: lối vào giáo án, Sổ chủ nhiệm, báo cáo học sinh, học bạ số, danh sách lớp. */
 export default function Page() {
   return (
     <Suspense fallback={<LoadingBlock label="Đang đọc số liệu lớp…" />}>

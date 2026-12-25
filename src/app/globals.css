@@ -84,6 +84,23 @@
   --color-avatar-5: #ffc9c9;
   --color-avatar-6: #f6e3a1;
 
+
+  /* Token MỚI cho giao diện tối (bản sáng = đúng giá trị đang dùng, nên không đổi hình).
+     *-fill = nền đặc có chữ trắng; khác với -700 (chữ trên nền tint) vì ở tối hai việc này cần màu khác nhau. */
+  --color-app: #eef8f0;
+  --color-surface-raised: #ffffff;
+  --color-bar: #1f7d47;
+  --color-brand-fill-hover: #186a3b;
+  --color-success-fill: #17703a;
+  --color-sky-fill: #0752c4;
+  --color-violet-fill: #4b2fb8;
+  --color-warning-fill: #a85a05;
+  --color-danger-fill: #a52a2a;
+  --color-ink-fill: #34476a;
+  --color-ink-fill-weak: #5b6b84;
+  --color-teal-fill: #0f6b62;
+  --color-pink-fill: #9d2a6c;
+
   /* Chữ */
   --text-caption: 14px;
   --text-caption--line-height: 20px;
@@ -241,6 +258,207 @@
   --lg-btn-glow: 0 10px 30px rgba(163, 217, 107, 0.35);
   --lg-solid: rgba(8, 28, 20, 0.95);
   --lg-focus: 0 0 0 2px #0b2018, 0 0 0 4px #a3d96b;
+}
+
+/* =========================================================================
+   GIAO DIỆN TỐI TOÀN APP (_workspace/03-design-dark.md). Bật bằng html[data-theme="dark"]
+   (script trong <head> + ThemeSync). Chỉ áp trên màn hình: bản in luôn dùng token sáng mặc định.
+   Biến --color-white/--color-black KHÔNG đổi (chữ trắng trên nền -fill vẫn trắng).
+   ========================================================================= */
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --color-app: #0f1a16;
+    --color-surface: #17251f;
+    --color-surface-raised: #1e3029;
+    --color-surface-alt: #1b2c25;
+    --color-surface-muted: #20352d;
+    --color-surface-sunken: #13211c;
+    --color-line-100: #263a32;
+    --color-line-200: #33493f;
+    --color-track: #2a3f37;
+    --color-bar: #4cb87c;
+    --color-ink-900: #e8f0ec;
+    --color-ink-650: #d4e0d9;
+    --color-ink-700: #c3d3ca;
+    --color-ink-600: #aebfb5;
+    --color-ink-500: #9cafa4;
+    --color-ink-400: #92a69b;
+    --color-ink-300: #6f877b;
+    --color-brand-50: #1a2f26;
+    --color-brand-100: #1e382d;
+    --color-brand-150: #214134;
+    --color-brand-200: #26503f;
+    --color-brand-300: #2f6a50;
+    --color-brand-400: #3f8f68;
+    --color-brand-500: #4cb87c;
+    --color-brand-fill-hover: #218349;
+    --color-brand-700: #86d4a0;
+    --color-brand-800: #b2e6c4;
+    --color-brand-900: #cdf0d8;
+    --color-leaf-100: #243a1d;
+    --color-success-50: #163a28;
+    --color-success-600: #6fd68f;
+    --color-success-700: #8fe3aa;
+    --color-success-fill: #1d7f42;
+    --color-warning-50: #3d2b12;
+    --color-warning-700: #ffc27a;
+    --color-warning-fill: #a85a05;
+    --color-danger-50: #421d1d;
+    --color-danger-700: #ffa8a8;
+    --color-danger-fill: #c93c3c;
+    --color-violet-50: #2a2250;
+    --color-violet-100: #3a3070;
+    --color-violet-600: #7457e8;
+    --color-violet-700: #c9bcff;
+    --color-violet-fill: #7457e8;
+    --color-sky-50: #14233a;
+    --color-sky-100: #172c4a;
+    --color-sky-200: #1b3557;
+    --color-sky-300: #25477a;
+    --color-sky-600: #2f6fe0;
+    --color-sky-700: #a5cdff;
+    --color-sky-800: #c4defe;
+    --color-sky-fill: #2f6fe0;
+    --color-teal-50: #12332f;
+    --color-teal-700: #86e3d8;
+    --color-teal-fill: #1a8a7e;
+    --color-pink-50: #3e1f33;
+    --color-pink-700: #ffb8dc;
+    --color-pink-fill: #b33a82;
+    --color-ink-fill: #5f7a6c;
+    --color-ink-fill-weak: #5f7384;
+    --color-avatar-1: #5a3f22;
+    --color-avatar-2: #25503a;
+    --color-avatar-3: #403a70;
+    --color-avatar-4: #24497a;
+    --color-avatar-5: #6a3434;
+    --color-avatar-6: #5a5020;
+    --sp-app-bg: linear-gradient(160deg, #0e1a15, #13211b);
+    --sp-focus: 0 0 0 2px #0f1a16, 0 0 0 4px #a3d96b;
+    --sp-game-card: linear-gradient(140deg, #2a2552, #1f3257);
+    --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 6px 18px rgba(0, 0, 0, 0.35);
+    --shadow-raised: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 10px 28px rgba(0, 0, 0, 0.5);
+    --shadow-pop: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 60px rgba(0, 0, 0, 0.6);
+  }
+  html[data-theme="dark"] body {
+    color: var(--color-ink-900);
+  }
+  /* Logo PNG nền trắng, chữ xanh đậm: đặt trong viên sáng khi tối */
+  html[data-theme="dark"] .sp-logo {
+    background: #f2f8f4;
+    border-radius: 10px;
+    padding: 6px 10px;
+    isolation: isolate;
+  }
+  html[data-theme="dark"] .sp-mark {
+    background: #f2f8f4;
+    border-radius: 8px;
+    isolation: isolate;
+  }
+  html[data-theme="dark"] ::selection {
+    background: #2f6a50;
+    color: var(--color-ink-900);
+  }
+  html[data-theme="dark"] .sp-placeholder-stripes {
+    background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0 10px, rgba(255, 255, 255, 0.02) 10px 20px);
+  }
+  html[data-theme="dark"] dialog.sp-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* "Đảo sáng": tờ in / xem trước in và trang đăng nhập luôn dùng token sáng, kể cả khi app đang tối.
+   Khai báo lại toàn bộ biến để mọi phần tử con (text-ink-900, border-line-200...) đọc giá trị sáng. */
+.paper,
+#sp-login,
+.theme-light {
+  color-scheme: light;
+  --color-app: #eef8f0;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-alt: #f5faf6;
+  --color-surface-muted: #eff5f1;
+  --color-surface-sunken: #f2f8f4;
+  --color-line-100: #deede3;
+  --color-line-200: #d3e5d9;
+  --color-track: #e2f0e6;
+  --color-bar: #1f7d47;
+  --color-ink-900: #0f1b33;
+  --color-ink-650: #2a3a58;
+  --color-ink-700: #34476a;
+  --color-ink-600: #44546f;
+  --color-ink-500: #5b6b84;
+  --color-ink-400: #64748b;
+  --color-ink-300: #7f90aa;
+  --color-brand-50: #f3faf4;
+  --color-brand-100: #e6f5e9;
+  --color-brand-150: #dcf0e1;
+  --color-brand-200: #cdebd5;
+  --color-brand-300: #a8dbb7;
+  --color-brand-400: #8cc9a0;
+  --color-brand-500: #2a9a5a;
+  --color-brand-fill-hover: #186a3b;
+  --color-brand-700: #186a3b;
+  --color-brand-800: #115229;
+  --color-brand-900: #0b3a1c;
+  --color-leaf-100: #eef8e2;
+  --color-success-50: #e3f8e8;
+  --color-success-600: #1b7a3a;
+  --color-success-700: #17703a;
+  --color-success-fill: #17703a;
+  --color-warning-50: #fff0dc;
+  --color-warning-700: #a85a05;
+  --color-warning-fill: #a85a05;
+  --color-danger-50: #ffe3e3;
+  --color-danger-700: #a52a2a;
+  --color-danger-fill: #a52a2a;
+  --color-violet-50: #ede7ff;
+  --color-violet-100: #dcd3ff;
+  --color-violet-600: #5b3fd0;
+  --color-violet-700: #4b2fb8;
+  --color-violet-fill: #4b2fb8;
+  --color-sky-50: #f6faff;
+  --color-sky-100: #eaf4ff;
+  --color-sky-200: #dbeaff;
+  --color-sky-300: #bfe0ff;
+  --color-sky-600: #0a6cff;
+  --color-sky-700: #0752c4;
+  --color-sky-800: #063f9a;
+  --color-sky-fill: #0752c4;
+  --color-teal-50: #dff5f3;
+  --color-teal-700: #0f6b62;
+  --color-teal-fill: #0f6b62;
+  --color-pink-50: #fde7f3;
+  --color-pink-700: #9d2a6c;
+  --color-pink-fill: #9d2a6c;
+  --color-ink-fill: #34476a;
+  --color-ink-fill-weak: #5b6b84;
+  --color-avatar-1: #ffd7a8;
+  --color-avatar-2: #bfe6c8;
+  --color-avatar-3: #d5cdfa;
+  --color-avatar-4: #bcdcff;
+  --color-avatar-5: #ffc9c9;
+  --color-avatar-6: #f6e3a1;
+  --sp-app-bg: linear-gradient(160deg, #eef8f0, #f7fbf8);
+  --sp-focus: 0 0 0 2px #ffffff, 0 0 0 4px #1f7d47;
+  --sp-game-card: linear-gradient(140deg, #dcd3ff, #c6dcff);
+  --shadow-card: 0 1px 2px rgba(17, 82, 41, 0.06), 0 4px 16px rgba(17, 82, 41, 0.06);
+  --shadow-raised: 0 8px 24px rgba(17, 82, 41, 0.12);
+  --shadow-pop: 0 20px 50px rgba(17, 82, 41, 0.18);
+}
+
+/* Chuyển sáng/tối mượt (chỉ lúc người dùng đổi, không lúc tải trang) */
+.sp-theme-anim,
+.sp-theme-anim *,
+.sp-theme-anim *::before,
+.sp-theme-anim *::after {
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    fill 200ms ease,
+    stroke 200ms ease !important;
 }
 
 html {
@@ -672,7 +890,7 @@ h1,
   color: #fff;
 }
 .sp-banner-btn:hover {
-  background: var(--color-brand-700);
+  background: var(--color-brand-fill-hover);
 }
 [data-daypart="night"] .sp-banner,
 [data-daypart="night"].sp-banner {
@@ -686,7 +904,7 @@ h1,
 }
 [data-daypart="night"] .sp-banner-btn {
   background: var(--color-leaf-300);
-  color: var(--color-brand-800);
+  color: #115229; /* viết cứng: brand-800 đổi thành sáng ở giao diện tối */
 }
 [data-daypart="night"] .sp-banner-btn:hover {
   background: var(--color-leaf-200);
@@ -745,7 +963,7 @@ dialog.sp-dialog {
   gap: 12px;
   padding: 20px;
   border-radius: var(--radius-2xl);
-  background: #fff;
+  background: var(--color-surface);
   box-shadow: var(--shadow-card);
 }
 .class-card h2 {
@@ -897,7 +1115,7 @@ dialog.sp-dialog {
   width: 250px;
   padding: 6px;
   border-radius: var(--radius-lg);
-  background: #fff;
+  background: var(--color-surface-raised);
   box-shadow: var(--shadow-raised);
   text-align: left;
 }
@@ -991,7 +1209,7 @@ dialog.sp-dialog {
   padding: 0 14px;
   border-radius: 999px;
   border: 2px solid var(--color-ink-300);
-  background: #fff;
+  background: var(--color-surface);
   font-size: 15px;
   font-weight: 700;
   color: var(--color-ink-700);
@@ -1004,19 +1222,19 @@ dialog.sp-dialog {
   border-color: transparent;
 }
 .att-row[data-st="C"] .b-C {
-  background: var(--color-success-700);
+  background: var(--color-success-fill);
 }
 .att-row[data-st="V"] .b-V {
-  background: var(--color-ink-700);
+  background: var(--color-ink-fill);
 }
 .att-row[data-st="V"][data-sub="P"] .b-V {
-  background: var(--color-sky-700);
+  background: var(--color-sky-fill);
 }
 .att-row[data-st="V"][data-sub="K"] .b-V {
-  background: var(--color-warning-700);
+  background: var(--color-warning-fill);
 }
 .att-row[data-st="M"] .b-M {
-  background: var(--color-violet-700);
+  background: var(--color-violet-fill);
 }
 .att-extra {
   display: none;
@@ -1032,7 +1250,7 @@ dialog.sp-dialog {
   padding: 0 14px;
   border-radius: 999px;
   border: 1px solid var(--color-ink-300);
-  background: #fff;
+  background: var(--color-surface);
   font-size: 15px;
   font-weight: 600;
   color: var(--color-ink-900);
@@ -1056,7 +1274,7 @@ dialog.sp-dialog {
   margin-top: 16px;
   padding: 12px 16px;
   border-radius: var(--radius-2xl);
-  background: #fff;
+  background: var(--color-surface-raised);
   box-shadow: var(--shadow-raised);
 }
 .bar-count {
@@ -1075,7 +1293,7 @@ dialog.sp-dialog {
   flex-wrap: wrap;
   padding: 20px;
   border-radius: var(--radius-2xl);
-  background: #fff;
+  background: var(--color-surface);
   box-shadow: var(--shadow-card);
   margin-bottom: var(--sp-gap-section);
 }
@@ -1457,7 +1675,7 @@ dialog.sp-dialog {
 }
 
 /* =========================================================================
-   M8 — Bàn giao lên lớp 6: vùng chỉ hiện khi in (in cả lớp từ trang danh sách)
+   M8 — Vùng chỉ hiện khi in
    ========================================================================= */
 .print-only {
   display: none;
@@ -1465,5 +1683,64 @@ dialog.sp-dialog {
 @media print {
   .print-only {
     display: block;
+  }
+}
+
+/* =========================================================================
+   M9 — Trắc nghiệm: bản in đề, đáp án, phiếu trả lời
+   ========================================================================= */
+.paper .q-block {
+  margin-top: 8px;
+  break-inside: avoid;
+}
+.paper .q-opts {
+  list-style: none;
+  padding-left: 14px;
+  margin: 2px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+.paper .answer-sheet td,
+.paper .answer-sheet th {
+  text-align: center;
+  height: 22px;
+}
+.paper .answer-sheet .bubble {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #333;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+@media (max-width: 767px) {
+  .paper .q-opts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Linh vật banner Trang chủ: khung bố cục cố định (96/140px). Ban đêm đom đóm to hơn ~40%
+   bằng cách nới khung + lề âm (không đổi chiều cao banner, canvas vẫn nét vì đo theo khung thật). */
+.sp-banner-mascot {
+  width: 6rem;
+  height: 6rem;
+}
+@media (min-width: 768px) {
+  .sp-banner-mascot {
+    width: 140px;
+    height: 140px;
+  }
+}
+[data-daypart="night"] .sp-banner-mascot {
+  width: 134px;
+  height: 134px;
+  margin: -19px;
+}
+@media (min-width: 768px) {
+  [data-daypart="night"] .sp-banner-mascot {
+    width: 196px;
+    height: 196px;
+    margin: -28px;
   }
 }

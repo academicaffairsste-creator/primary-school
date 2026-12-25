@@ -34,7 +34,7 @@ export function MobileTabBar() {
       <Link href={item.href} aria-current={active ? "page" : undefined} className={`flex min-h-11 flex-1 flex-col items-center justify-center gap-0.5 text-caption font-semibold ${active ? "text-brand-700" : "text-ink-600"}`}>
         <span className="relative">
           <Icon className="size-5" aria-hidden />
-          {!item.ready && <span className="absolute -top-1 -right-2 size-2 rounded-full bg-warning-700 ring-2 ring-surface" aria-hidden />}
+          {!item.ready && <span className="absolute -top-1 -right-2 size-2 rounded-full bg-warning-fill ring-2 ring-surface" aria-hidden />}
         </span>
         <span>
           {item.vi}
@@ -69,7 +69,7 @@ export function MobileTabBar() {
 
       {sheet && (
         <div className="fixed inset-0 z-50 md:hidden">
-          <div aria-hidden className="absolute inset-0 bg-ink-900/45" onClick={() => setSheet(false)} />
+          <div aria-hidden className="absolute inset-0 bg-black/45" onClick={() => setSheet(false)} />
           <div ref={sheetRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Thêm" className="absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-3xl bg-surface p-4 outline-none pb-[calc(16px+env(safe-area-inset-bottom))] shadow-pop">
             <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line-200" aria-hidden />
             <div className="mb-2 flex items-center justify-between">

@@ -65,24 +65,24 @@ export function subjectStripe(subjectId: string): string {
 export function subjectDotClass(subjectId: string): string {
   switch (subjectId) {
     case "toan":
-      return "bg-sky-700";
+      return "bg-sky-fill";
     case "tieng-viet":
-      return "bg-violet-700";
+      return "bg-violet-fill";
     case "mi-thuat":
     case "am-nhac":
     case "gdtc":
     case "dao-duc":
-      return "bg-pink-700";
+      return "bg-pink-fill";
     case "khoa-hoc":
     case "ls-dl":
     case "tin-cn":
-      return "bg-teal-700";
+      return "bg-teal-fill";
     case "hdtn":
-      return "bg-warning-700";
+      return "bg-warning-fill";
     case "viec-khac":
-      return "bg-danger-700";
+      return "bg-danger-fill";
     default:
-      return "bg-ink-600";
+      return "bg-ink-fill";
   }
 }
 

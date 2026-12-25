@@ -361,7 +361,7 @@ export function ImportFlow({ classId }: { classId: string }) {
                   ] as const
                 ).map(([v, label, hint]) => (
                   <label key={v} className="flex min-h-11 cursor-pointer items-start gap-2.5 py-2 text-content">
-                    <input type="radio" name="merge" checked={mode === v} onChange={() => setMode(v)} className="mt-1 size-5 shrink-0 accent-[#1f7d47]" />
+                    <input type="radio" name="merge" checked={mode === v} onChange={() => setMode(v)} className="mt-1 size-5 shrink-0 accent-brand-600" />
                     <span>
                       <b className="font-semibold">{label}</b>
                       <span className="block text-ink-600">{hint}</span>

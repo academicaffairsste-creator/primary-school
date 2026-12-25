@@ -33,12 +33,10 @@ describe("số liệu tóm tắt lớp (Báo cáo)", () => {
     expect(s.results.total).toBe(35);
     expect(s.results.withResults).toBe(35);
   });
-  it("bài tập theo tab và phiếu bàn giao (35 em; 1 đang soạn, 1 đã xong)", () => {
+  it("bài tập theo tab", () => {
     expect(s.homework.need + s.homework.given + s.homework.done + s.homework.draft).toBe(d.assignments.filter((a) => a.classId === "5a").length);
-    expect(s.handover).toEqual({ todo: 33, doing: 1, done: 1, total: 35 });
   });
-  it("lớp dạy bộ môn không có phiếu bàn giao; lớp không có thì trả null", () => {
-    expect(buildClassReportSummary(d, "5b", "2026-12-02")!.handover).toBeNull();
+  it("lớp không có thì trả null", () => {
     expect(buildClassReportSummary(d, "khong-co", "2026-12-02")).toBeNull();
   });
   it("tóm tắt không chứa tên hay mã học sinh nào", () => {
@@ -49,11 +47,10 @@ describe("số liệu tóm tắt lớp (Báo cáo)", () => {
     }
   });
   it("lớp chưa có dữ liệu: các số về 0, kỳ trống", () => {
-    const empty = { ...d, attendance: [], lessonPlans: [], results: [], assignments: [], handovers: [] };
+    const empty = { ...d, attendance: [], lessonPlans: [], results: [], assignments: [] };
     const e = buildClassReportSummary(empty, "5a", "2026-12-02")!;
     expect(e.attendance).toMatchObject({ sessions: 0, excused: 0, unexcused: 0, late: 0 });
     expect(e.plans).toEqual({ total: 0, taught: 0, draft: 0 });
     expect(e.results).toMatchObject({ periodId: null, withResults: 0 });
-    expect(e.handover).toEqual({ todo: 35, doing: 0, done: 0, total: 35 });
   });
 });

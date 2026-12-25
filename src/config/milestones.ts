@@ -11,7 +11,7 @@ export const MILESTONES = {
   M5: { id: "M5", name: "Sổ theo dõi kết quả + học bạ số" },
   M6: { id: "M6", name: "Lịch dạy" },
   M7: { id: "M7", name: "Thư viện học liệu + Bài tập cần chấm" },
-  M8: { id: "M8", name: "Báo cáo, Bàn giao lên lớp 6, Tìm kiếm toàn app" },
+  M8: { id: "M8", name: "Báo cáo, Tìm kiếm toàn app" },
   M9: { id: "M9", name: "Đăng nhập + lưu trữ thật" },
 } as const;
 
@@ -33,7 +33,6 @@ export const FEATURE_MILESTONE = {
   library: "M7",
   homework: "M7",
   reports: "M8",
-  handover: "M8",
   realLogin: "M9",
 } as const satisfies Record<string, MilestoneId>;
 

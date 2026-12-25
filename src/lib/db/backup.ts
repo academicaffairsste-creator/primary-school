@@ -3,9 +3,10 @@
  * Hàm thuần, không đụng IndexedDB → test được độc lập.
  */
 import { HOMEWORK_LEVEL_CODES, RESOURCE_KINDS } from "@/config/homework";
-import { HANDOVER, HANDOVER_STATUS_ORDER } from "@/config/handover";
+import { QUIZ } from "@/config/quiz";
 import { isValidMaxClassSize } from "@/config/school-rules";
 import { isRealISODate, parseISODate } from "../date";
+import { isChoice } from "../quiz-core";
 import { SCHEMA_VERSION, type AppData, type Gender, type Guardian } from "./types";
 
 export const BACKUP_APP_ID = "sprout";
@@ -36,7 +37,9 @@ export interface BackupSummary {
   fileResources: number;
   assignments: number;
   submissions: number;
-  handovers: number;
+  quizzes: number;
+  quizAssignments: number;
+  quizAttempts: number;
   isSample: boolean;
 }
 
@@ -78,7 +81,9 @@ export function summarizeBackup(b: BackupFile): BackupSummary {
     fileResources: b.data.resources.filter((r) => r.source === "file").length,
     assignments: b.data.assignments.length,
     submissions: b.data.submissions.length,
-    handovers: b.data.handovers.length,
+    quizzes: b.data.quizzes.length,
+    quizAssignments: b.data.quizAssignments.length,
+    quizAttempts: b.data.quizAttempts.length,
     isSample: b.data.meta?.isSample ?? false,
   };
 }
@@ -170,8 +175,7 @@ function validateData(data: unknown): asserts data is AppData {
       (settings.maxClassSize === undefined || isValidMaxClassSize(settings.maxClassSize)) &&
       (settings.schoolName === undefined || (isStr(settings.schoolName) && settings.schoolName.length <= 120)) &&
       (settings.districtOffice === undefined || (isStr(settings.districtOffice) && settings.districtOffice.length <= 120)) &&
-      (settings.commonExamKeys === undefined || (Array.isArray(settings.commonExamKeys) && settings.commonExamKeys.length <= 200 && settings.commonExamKeys.every(isStr))) &&
-      (settings.handoverDeadline === undefined || (isStr(settings.handoverDeadline) && ISO_DATE.test(settings.handoverDeadline))),
+      (settings.commonExamKeys === undefined || (Array.isArray(settings.commonExamKeys) && settings.commonExamKeys.length <= 200 && settings.commonExamKeys.every(isStr))),
     "data.settings sai",
   );
   // QA N-02: tuần 1 phải bắt đầu Thứ Hai (như Cài đặt năm học), nếu không số tuần của lịch/giáo án bị lệch.
@@ -372,24 +376,47 @@ function validateData(data: unknown): asserts data is AppData {
     submissionIds.add(x.id as string);
   });
 
-  const handoverIds = new Set<string>();
   const studentClass = new Map<string, string>((d.students as Obj[]).map((s) => [s.id as string, s.classId as string]));
-  checkArray(d, "handovers", (h, i) => {
-    const where = `data.handovers[${i}]`;
-    check(isStr(h.id) && isStr(h.classId) && isStr(h.studentId) && isStr(h.updatedAt) && isOptBool(h.isSample), `${where} thiếu trường`);
-    check(isStr(h.status) && (HANDOVER_STATUS_ORDER as string[]).includes(h.status), `${where}.status sai`);
-    check(studentIds.has(h.studentId as string), `${where} gắn với học sinh không tồn tại`);
-    check(classIds.has(h.classId as string) && studentClass.get(h.studentId as string) === h.classId, `${where} khác lớp với học sinh`);
-    check(h.id === h.studentId, `${where}.id phải trùng mã học sinh`);
-    check(!handoverIds.has(h.id as string), `trùng mã phiếu bàn giao ${String(h.id)}`);
-    handoverIds.add(h.id as string);
-    check(isStr(h.strengths) && h.strengths.length <= HANDOVER.maxTextLength * 4 && isStr(h.note) && h.note.length <= HANDOVER.maxTextLength * 4, `${where} nội dung phiếu sai`);
-    check(isObj(h.subjects), `${where}.subjects sai`);
-    for (const [sid, v] of Object.entries(h.subjects as Obj)) {
-      check(isObj(v) && (v.level === undefined || isStr(v.level)) && (v.comment === undefined || isStr(v.comment)), `${where}.subjects.${sid} sai`);
-      check(v.score === undefined || (isNum(v.score) && v.score >= 0 && v.score <= 100), `${where}.subjects.${sid}.score sai`);
-    }
-    check(h.basedOn === undefined || (isObj(h.basedOn) && Object.values(h.basedOn).every(isStr)), `${where}.basedOn sai`);
+  const quizIds = new Set<string>();
+  checkArray(d, "quizzes", (q, i) => {
+    const where = `data.quizzes[${i}]`;
+    check(isStr(q.id) && isStr(q.title) && q.title.trim().length > 0 && q.title.length <= QUIZ.titleMaxLength * 2 && isStr(q.subjectId) && isStr(q.createdAt) && isStr(q.updatedAt) && isOptBool(q.isSample), `${where} thiếu trường`);
+    check(Array.isArray(q.questionIds) && q.questionIds.length >= 1 && q.questionIds.length <= 500 && q.questionIds.every(isStr) && new Set(q.questionIds).size === q.questionIds.length, `${where}.questionIds sai`);
+    check(Array.isArray(q.lessonIds) && q.lessonIds.length <= 500 && q.lessonIds.every(isStr), `${where}.lessonIds sai`);
+    check(!quizIds.has(q.id as string), `trùng mã bài trắc nghiệm ${String(q.id)}`);
+    quizIds.add(q.id as string);
+  });
+
+  const quizAssignmentIds = new Set<string>();
+  const quizAssignmentInfo = new Map<string, { classId: string; ids: Set<string> }>();
+  checkArray(d, "quizAssignments", (a, i) => {
+    const where = `data.quizAssignments[${i}]`;
+    check(isStr(a.id) && isStr(a.classId) && isStr(a.sourceId) && isStr(a.title) && a.title.trim().length > 0 && isStr(a.subjectId) && isStr(a.createdAt) && isStr(a.updatedAt) && isOptBool(a.isSample), `${where} thiếu trường`);
+    check(a.sourceKind === "quiz" || a.sourceKind === "exam", `${where}.sourceKind sai`);
+    check(typeof a.practiceOnly === "boolean", `${where}.practiceOnly sai`);
+    check(isStr(a.assignedAt) && ISO_DATE.test(a.assignedAt) && (a.dueDate === undefined || (isStr(a.dueDate) && ISO_DATE.test(a.dueDate))), `${where} ngày giao/hạn nộp sai`);
+    check(a.durationMinutes === undefined || isInt(a.durationMinutes, 1, 600), `${where}.durationMinutes sai`);
+    check(Array.isArray(a.questionIds) && a.questionIds.length >= 1 && a.questionIds.length <= 500 && a.questionIds.every(isStr) && new Set(a.questionIds).size === a.questionIds.length, `${where}.questionIds sai`);
+    check(classIds.has(a.classId as string), `${where} thuộc lớp không tồn tại`);
+    check(!quizAssignmentIds.has(a.id as string), `trùng mã lần giao trắc nghiệm ${String(a.id)}`);
+    quizAssignmentIds.add(a.id as string);
+    quizAssignmentInfo.set(a.id as string, { classId: a.classId as string, ids: new Set(a.questionIds as string[]) });
+  });
+
+  const quizAttemptIds = new Set<string>();
+  checkArray(d, "quizAttempts", (t, i) => {
+    const where = `data.quizAttempts[${i}]`;
+    check(isStr(t.id) && isStr(t.assignmentId) && isStr(t.classId) && isStr(t.studentId) && isStr(t.submittedAt) && isOptBool(t.isSample), `${where} thiếu trường`);
+    const info = quizAssignmentInfo.get(t.assignmentId as string);
+    check(info !== undefined, `${where} thuộc lần giao không tồn tại`);
+    check(info.classId === t.classId, `${where} khác lớp với lần giao`);
+    check(studentIds.has(t.studentId as string) && studentClass.get(t.studentId as string) === t.classId, `${where} gắn với học sinh không tồn tại hoặc khác lớp`);
+    check(t.id === `${String(t.assignmentId)}_${String(t.studentId)}`, `${where}.id phải là mã lần giao + mã học sinh`);
+    check(isInt(t.total, 1, 500) && t.total === info.ids.size && isInt(t.correct, 0, 500) && (t.correct as number) <= (t.total as number), `${where} số câu đúng/tổng sai`);
+    check(t.elapsedSeconds === undefined || isInt(t.elapsedSeconds, 0, 86400 * 7), `${where}.elapsedSeconds sai`);
+    check(isObj(t.answers) && Object.entries(t.answers).every(([k, v]) => info.ids.has(k) && isChoice(v)), `${where}.answers sai`);
+    check(!quizAttemptIds.has(t.id as string), `trùng mã bài làm ${String(t.id)}`);
+    quizAttemptIds.add(t.id as string);
   });
 }
 
@@ -405,9 +432,21 @@ export function validateBackup(input: unknown): BackupValidation {
   }
   // File sao lưu cũ chưa có bảng giáo án (v1), ghi chép chủ nhiệm (v1–v2) hoặc sổ kết quả (v1–v3) → coi như rỗng, không từ chối.
   // File sao lưu cũ (trước M6): tiết trong lịch chưa có fromWeek → coi là lặp hằng tuần từ tuần 1.
+  // File sao lưu cũ (schema ≤ 8) có phần phiếu bàn giao (`handovers`) và hạn bàn giao trong Cài đặt: tính năng đã bỏ (GV yêu cầu 2026-12-25),
+  // nên bỏ qua hai phần này khi khôi phục, không báo lỗi. Phần còn lại vẫn được kiểm tra đầy đủ như cũ.
+  const { handovers: _legacyHandovers, ...dataWithoutHandovers } = (isObj(input.data) ? input.data : {}) as Obj;
+  void _legacyHandovers;
+  const legacySettings = dataWithoutHandovers.settings;
+  let cleanSettings: unknown = legacySettings;
+  if (isObj(legacySettings)) {
+    const copy = { ...legacySettings };
+    delete copy.handoverDeadline;
+    cleanSettings = copy;
+  }
   const data = isObj(input.data)
     ? {
-        ...input.data,
+        ...dataWithoutHandovers,
+        ...(legacySettings === undefined ? {} : { settings: cleanSettings }),
         ...(Array.isArray(input.data.schedule)
           ? { schedule: input.data.schedule.map((s: unknown) => (isObj(s) && s.fromWeek === undefined ? { ...s, fromWeek: 1 } : s)) }
           : {}),
@@ -419,8 +458,10 @@ export function validateBackup(input: unknown): BackupValidation {
         ...(input.data.resources === undefined ? { resources: [] } : {}),
         ...(input.data.assignments === undefined ? { assignments: [] } : {}),
         ...(input.data.submissions === undefined ? { submissions: [] } : {}),
-        // File sao lưu cũ (trước M8) chưa có phiếu bàn giao → coi như rỗng
-        ...(input.data.handovers === undefined ? { handovers: [] } : {}),
+        // File sao lưu cũ (trước bản có trắc nghiệm, schema 8) chưa có 3 bảng này → coi như rỗng
+        ...(input.data.quizzes === undefined ? { quizzes: [] } : {}),
+        ...(input.data.quizAssignments === undefined ? { quizAssignments: [] } : {}),
+        ...(input.data.quizAttempts === undefined ? { quizAttempts: [] } : {}),
       }
     : input.data;
   try {

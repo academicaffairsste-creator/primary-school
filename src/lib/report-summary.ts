@@ -7,7 +7,6 @@ import { assignmentBucket, type HomeworkBucket } from "./assignments";
 import { hasAnyContent, periodsWithData } from "./assessment";
 import { activeStudents, classSize } from "./classroom";
 import type { AppData } from "./db/types";
-import { appliesToClass, countByStatus, type HandoverCounts } from "./handover";
 
 export interface ClassReportSummary {
   classId: string;
@@ -23,8 +22,6 @@ export interface ClassReportSummary {
   results: { periodId: string | null; periodLabel: string | null; withResults: number; total: number };
   /** Bài tập của lớp theo tab */
   homework: Record<HomeworkBucket, number>;
-  /** Phiếu bàn giao lên lớp 6 (chỉ lớp chủ nhiệm khối cuối cấp) */
-  handover: HandoverCounts | null;
 }
 
 export function buildClassReportSummary(data: AppData, classId: string, todayISO: string, config: AssessmentConfig = ACTIVE_ASSESSMENT_CONFIG): ClassReportSummary | null {
@@ -65,6 +62,5 @@ export function buildClassReportSummary(data: AppData, classId: string, todayISO
     plans: { total: plans.length, taught, draft: plans.length - taught },
     results: { periodId, periodLabel: config.periods.find((p) => p.id === periodId)?.label ?? null, withResults, total: students.length },
     homework,
-    handover: appliesToClass(cls) ? countByStatus(students, data.handovers) : null,
   };
 }

@@ -1,12 +1,12 @@
 "use client";
 /** Thành phần dùng chung của tìm kiếm: tô sáng phần khớp, biểu tượng nhóm, một dòng kết quả. */
-import { ChevronRight, ClipboardCheck, Library, NotebookPen, Users, type LucideIcon } from "lucide-react";
+import { ChevronRight, ClipboardCheck, Library, ListChecks, NotebookPen, Users, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Avatar } from "@/components/ui/primitives";
 import { splitByRanges, type Range, type SearchGroup, type SearchHit } from "@/lib/search";
 
-export const GROUP_ICON: Record<SearchGroup, LucideIcon> = { students: Users, plans: NotebookPen, resources: Library, assignments: ClipboardCheck };
+export const GROUP_ICON: Record<SearchGroup, LucideIcon> = { students: Users, plans: NotebookPen, resources: Library, assignments: ClipboardCheck, quizzes: ListChecks };
 
 export function Highlight({ text, ranges }: { text: string; ranges: readonly Range[] }) {
   if (ranges.length === 0) return <>{text}</>;
@@ -14,7 +14,7 @@ export function Highlight({ text, ranges }: { text: string; ranges: readonly Ran
     <>
       {splitByRanges(text, ranges).map((p, i) =>
         p.hit ? (
-          <mark key={i} className="rounded-sm bg-leaf-200 px-0.5 font-bold text-ink-900">
+          <mark key={i} className="rounded-sm bg-leaf-200 px-0.5 font-bold text-[#0f1b33]">
             {p.text}
           </mark>
         ) : (
@@ -40,7 +40,7 @@ function leading(hit: SearchHit, size: number): ReactNode {
 
 function badge(hit: SearchHit): { text: string; tone: string } | null {
   if (hit.group === "students") return hit.studentLeft ? { text: hit.leftLabel ?? "Đã chuyển đi", tone: "bg-surface-muted text-ink-700" } : { text: "Đang học", tone: "bg-success-50 text-success-700" };
-  if (hit.group === "plans" || hit.group === "assignments") return { text: hit.statusLabel, tone: "bg-surface-muted text-ink-900" };
+  if (hit.group === "plans" || hit.group === "assignments" || hit.group === "quizzes") return { text: hit.statusLabel, tone: "bg-surface-muted text-ink-900" };
   return null;
 }
 

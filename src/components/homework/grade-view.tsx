@@ -109,7 +109,7 @@ export function GradeView({ assignmentId }: { assignmentId: string }) {
           {masked && " Đang che kết quả: mức và nhận xét hiện “•••”, bật lại hiển thị để chấm."}
         </p>
         <label className="mb-3 flex min-h-11 w-fit cursor-pointer items-center gap-2.5 text-content font-semibold text-ink-900">
-          <input type="checkbox" checked={onlyTodo} onChange={(e) => setOnlyTodo(e.target.checked)} className="size-5 accent-[#1f7d47]" />
+          <input type="checkbox" checked={onlyTodo} onChange={(e) => setOnlyTodo(e.target.checked)} className="size-5 accent-brand-600" />
           Chỉ hiện em chưa chấm
         </label>
         {students.length === 0 ? (
@@ -143,7 +143,7 @@ export function GradeView({ assignmentId }: { assignmentId: string }) {
                     className={notSubmitted ? "opacity-60" : ""}
                   />
                   <label className="flex min-h-11 cursor-pointer items-center gap-2 text-content text-ink-900">
-                    <input type="checkbox" className="size-5 accent-[#1f7d47]" checked={notSubmitted} onChange={(e) => void patch(st.id, { type: "notSubmitted", value: e.target.checked })} />
+                    <input type="checkbox" className="size-5 accent-brand-600" checked={notSubmitted} onChange={(e) => void patch(st.id, { type: "notSubmitted", value: e.target.checked })} />
                     Chưa nộp
                   </label>
                 </li>

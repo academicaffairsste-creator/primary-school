@@ -6,6 +6,7 @@
 import { ArrowRight, CalendarDays, CircleCheck, Flag, Plus, TriangleAlert, UserCheck } from "lucide-react";
 import Link from "next/link";
 import { useMemo, type ReactNode } from "react";
+import { BannerMascot } from "@/components/mascot3d/banner-mascot";
 import { Placeholder } from "@/components/ui/placeholder";
 import { AttendanceRing, Avatar, ButtonLink, Card, CardTitle, Chip, ProgressBar, SampleChip, SoonChip } from "@/components/ui/primitives";
 import { SAMPLE_GAME, SAMPLE_PARENT_MESSAGES } from "@/data/sample/static-cards";
@@ -69,12 +70,7 @@ function GreetingBanner({ m, now }: { m: DashboardModel; now: Date }) {
       </div>
 
       <div className="ml-4 shrink-0">
-        <span className="sp-show-day">
-          <Placeholder id="p03Day" compact alt="Linh vật rùa biển" className="size-24 md:size-[140px]" />
-        </span>
-        <span className="sp-show-night">
-          <Placeholder id="p03Night" compact tone="dark" alt="Linh vật đom đóm" className="size-24 md:size-[140px]" />
-        </span>
+        <BannerMascot daypart={daypart} />
       </div>
     </section>
   );
@@ -231,8 +227,8 @@ function HomeworkCard({ m, isSample }: { m: DashboardModel; isSample: boolean })
           {list.map(({ assignment: a, progress: p }) => (
             <li key={a.id}>
               <div className="mb-1 flex items-center justify-between gap-2 text-body-sm">
-                <Link href={`/bai-tap?cham=${a.id}`} className="inline-flex min-h-11 min-w-0 items-center truncate text-ink-900 hover:underline">
-                  {a.title}
+                <Link href={`/bai-tap?cham=${a.id}`} title={a.title} className="flex min-h-11 min-w-0 items-center text-ink-900 hover:underline">
+                  <span className="line-clamp-2 break-words">{a.title}</span>
                 </Link>
                 <span className="shrink-0 font-semibold text-ink-700 tabular">
                   {p.graded}/{p.submitted}
@@ -246,7 +242,7 @@ function HomeworkCard({ m, isSample }: { m: DashboardModel; isSample: boolean })
       {m.homework.need > list.length && <p className="mt-2 text-body-sm text-ink-700">Còn {m.homework.need - list.length} bài nữa ở mục Bài tập.</p>}
       <Link
         href="/bai-tap?tao=1"
-        className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-md border-2 border-dashed border-[#b9d0ee] text-body-sm font-semibold text-brand-700 hover:bg-brand-50"
+        className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-md border-2 border-dashed border-brand-400 text-body-sm font-semibold text-brand-700 hover:bg-brand-50"
       >
         <Plus className="size-4" aria-hidden /> Giao bài tập mới
       </Link>

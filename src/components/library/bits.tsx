@@ -20,7 +20,7 @@ export function KindIcon({ kind, className = "size-7" }: { kind: string; classNa
 export function PreviewFrame({ resource }: { resource: Pick<ResourceRecord, "kind" | "source"> }) {
   const spec = RESOURCE_KINDS.find((k) => k.id === resource.kind);
   return (
-    <div className="sp-placeholder-stripes flex aspect-[16/9] w-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-brand-400 bg-white/50 p-2 text-center text-ink-700" aria-hidden>
+    <div className="sp-placeholder-stripes flex aspect-[16/9] w-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-brand-400 bg-surface-alt p-2 text-center text-ink-700" aria-hidden>
       {resource.source === "note" ? <StickyNote className="size-7 text-brand-700" aria-hidden /> : <KindIcon kind={resource.kind} className="size-7 text-brand-700" />}
       <span className="text-[15px] leading-5 font-semibold">
         {resource.source === "note" ? "Ghi chú" : (spec?.label ?? "Học liệu")}

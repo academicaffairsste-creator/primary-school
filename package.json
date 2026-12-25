@@ -11,11 +11,13 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@types/three": "^0.188.0",
     "dexie": "^4.4.7",
     "lucide-react": "^1.86.0",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

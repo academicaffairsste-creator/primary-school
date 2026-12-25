@@ -200,7 +200,7 @@ function Body({
   };
 
   const heading = `${isNew ? "Thêm tiết" : "Tiết"} ${period}${time ? ` · ${time}` : ""} · ${WEEKDAY_NAMES[weekday]}${date ? ` ${formatDayMonth(date)}` : ""}`;
-  const radio = "mt-0.5 size-5 shrink-0 accent-[#1f7d47]";
+  const radio = "mt-0.5 size-5 shrink-0 accent-brand-600";
   const attached = initialPlan?.plan;
 
   return (

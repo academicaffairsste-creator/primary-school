@@ -6,7 +6,8 @@
  *   Khi đang "Che kết quả", phần "Điều chỉnh sau bài dạy" của giáo án cũng không được tìm (giáo viên có thể ghi tên em ở đó).
  */
 import { isLeft } from "./classroom";
-import { fullNameOf, type AppData, type AssignmentRecord, type LessonPlanRecord, type ResourceRecord, type StudentRecord } from "./db/types";
+import { fullNameOf, type AppData, type AssignmentRecord, type LessonPlanRecord, type QuizRecord, type ResourceRecord, type StudentRecord } from "./db/types";
+import { EXAM_PERIOD_LABEL, EXAMS, type MockExam } from "./quiz-exams";
 import { kindLabel, resourceSubjectName } from "./resources";
 import { subjectName } from "./subjects";
 
@@ -131,14 +132,15 @@ function editDistanceAtMost1(a: string, b: string): boolean {
 // Kết quả
 // ---------------------------------------------------------------------------
 
-export type SearchGroup = "students" | "plans" | "resources" | "assignments";
-export const GROUP_ORDER: SearchGroup[] = ["students", "plans", "resources", "assignments"];
-export const GROUP_LABEL: Record<SearchGroup, string> = { students: "Học sinh", plans: "Giáo án", resources: "Học liệu", assignments: "Bài tập" };
+export type SearchGroup = "students" | "plans" | "resources" | "assignments" | "quizzes";
+export const GROUP_ORDER: SearchGroup[] = ["students", "plans", "resources", "assignments", "quizzes"];
+export const GROUP_LABEL: Record<SearchGroup, string> = { students: "Học sinh", plans: "Giáo án", resources: "Học liệu", assignments: "Bài tập", quizzes: "Trắc nghiệm" };
 export const GROUP_EMPTY_HINT: Record<SearchGroup, string> = {
   students: "Không có học sinh nào khớp",
   plans: "Không có giáo án nào khớp",
   resources: "Không có học liệu nào khớp",
   assignments: "Không có bài tập nào khớp",
+  quizzes: "Không có bài trắc nghiệm hay đề thi thử nào khớp",
 };
 
 interface HitBase {
@@ -185,7 +187,13 @@ export interface AssignmentHit extends HitBase {
   statusLabel: string;
 }
 
-export type SearchHit = StudentHit | PlanHit | ResourceHit | AssignmentHit;
+/** Bài trắc nghiệm đã soạn hoặc đề thi thử. Chỉ tên, môn, số câu: không bao giờ kèm kết quả của học sinh. */
+export interface QuizHit extends HitBase {
+  group: "quizzes";
+  statusLabel: string;
+}
+
+export type SearchHit = StudentHit | PlanHit | ResourceHit | AssignmentHit | QuizHit;
 
 export interface SearchResult {
   query: string;
@@ -194,6 +202,7 @@ export interface SearchResult {
   plans: PlanHit[];
   resources: ResourceHit[];
   assignments: AssignmentHit[];
+  quizzes: QuizHit[];
   /** Tổng số khớp từng nhóm (trước khi cắt theo giới hạn) */
   totals: Record<SearchGroup, number>;
   total: number;
@@ -328,6 +337,27 @@ function assignmentHit(a: AssignmentRecord, data: Pick<AppData, "classes">, toke
   };
 }
 
+function quizHit(q: QuizRecord, tokens: readonly string[]): QuizHit | null {
+  const subject = subjectName(q.subjectId);
+  if (!textMatches(`${q.title} ${subject} bai trac nghiem`, tokens)) return null;
+  return { group: "quizzes", id: q.id, href: `/bai-tap/de/${q.id}`, title: q.title, titleRanges: matchRanges(q.title, tokens), sub: `${subject} · ${q.questionIds.length} câu`, statusLabel: "Bài trắc nghiệm" };
+}
+
+function examHit(e: MockExam, tokens: readonly string[]): QuizHit | null {
+  const subject = subjectName(e.subject);
+  const period = EXAM_PERIOD_LABEL[e.periodId] ?? e.periodId;
+  if (!textMatches(`${e.title} ${subject} ${period} de thi thu`, tokens)) return null;
+  return {
+    group: "quizzes",
+    id: e.id,
+    href: `/bai-tap/de/${e.id}`,
+    title: e.title,
+    titleRanges: matchRanges(e.title, tokens),
+    sub: `${subject} · ${period} · ${e.totalQuestions} câu · ${e.durationMinutes} phút`,
+    statusLabel: e.practiceOnly ? "Đề thi thử (luyện tập)" : "Đề thi thử",
+  };
+}
+
 /** Em đang học xếp trước em đã chuyển đi; cùng nhóm theo lớp rồi STT. */
 function compareStudents(a: StudentHit, b: StudentHit, byId: Map<string, StudentRecord>): number {
   const sa = byId.get(a.id)!;
@@ -338,7 +368,7 @@ function compareStudents(a: StudentHit, b: StudentHit, byId: Map<string, Student
 export function searchAll(data: AppData, query: string, opts: SearchOptions): SearchResult {
   const tokens = queryTokens(query);
   const limit = opts.limit ?? GROUP_LIMIT;
-  const empty: SearchResult = { query, tooShort: true, students: [], plans: [], resources: [], assignments: [], totals: { students: 0, plans: 0, resources: 0, assignments: 0 }, total: 0, similar: [] };
+  const empty: SearchResult = { query, tooShort: true, students: [], plans: [], resources: [], assignments: [], quizzes: [], totals: { students: 0, plans: 0, resources: 0, assignments: 0, quizzes: 0 }, total: 0, similar: [] };
   if (tokens.join("").length < MIN_QUERY_LENGTH) return empty;
 
   const byId = new Map(data.students.map((s) => [s.id, s]));
@@ -359,13 +389,17 @@ export function searchAll(data: AppData, query: string, opts: SearchOptions): Se
     .filter((h): h is AssignmentHit => h !== null)
     .sort((a, b) => a.title.localeCompare(b.title, "vi"));
 
-  const totals = { students: studentsAll.length, plans: plansAll.length, resources: resourcesAll.length, assignments: assignmentsAll.length };
-  const total = totals.students + totals.plans + totals.resources + totals.assignments;
+  const quizzesAll = [...data.quizzes.map((q) => quizHit(q, tokens)), ...EXAMS.map((e) => examHit(e, tokens))]
+    .filter((h): h is QuizHit => h !== null)
+    .sort((a, b) => a.title.localeCompare(b.title, "vi"));
+
+  const totals = { students: studentsAll.length, plans: plansAll.length, resources: resourcesAll.length, assignments: assignmentsAll.length, quizzes: quizzesAll.length };
+  const total = totals.students + totals.plans + totals.resources + totals.assignments + totals.quizzes;
 
   // "Tên gần giống": ít kết quả học sinh thì gợi ý em có một từ trong tên sai khác 1 ký tự
   let similar: StudentHit[] = [];
   // Chỉ gợi ý khi cụm tìm trông giống một cái tên: từ ngắn (<4 ký tự) dễ trùng ngẫu nhiên nên không so lệch 1 ký tự (QA N-05).
-  if (studentsAll.length < 3 && tokens.every((t) => t.length >= 3) && tokens.some((t) => t.length >= 4) && plansAll.length + resourcesAll.length + assignmentsAll.length === 0) {
+  if (studentsAll.length < 3 && tokens.every((t) => t.length >= 3) && tokens.some((t) => t.length >= 4) && plansAll.length + resourcesAll.length + assignmentsAll.length + quizzesAll.length === 0) {
     const found = new Set(studentsAll.map((h) => h.id));
     similar = data.students
       .filter((s) => !found.has(s.id))
@@ -385,6 +419,7 @@ export function searchAll(data: AppData, query: string, opts: SearchOptions): Se
     plans: plansAll.slice(0, limit),
     resources: resourcesAll.slice(0, limit),
     assignments: assignmentsAll.slice(0, limit),
+    quizzes: quizzesAll.slice(0, limit),
     totals,
     total,
     similar,

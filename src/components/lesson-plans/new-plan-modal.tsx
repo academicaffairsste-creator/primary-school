@@ -66,7 +66,7 @@ function Body({
   };
 
   const pick = "flex min-h-14 cursor-pointer items-start gap-3 rounded-xl border border-line-200 px-3.5 py-2.5 has-[:checked]:border-2 has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50 has-[:disabled]:cursor-default has-[:disabled]:bg-surface-muted";
-  const radio = "mt-1 size-5 shrink-0 accent-[#1f7d47]";
+  const radio = "mt-1 size-5 shrink-0 accent-brand-600";
   const legend = "mb-2 text-content font-bold text-ink-900";
 
   return (

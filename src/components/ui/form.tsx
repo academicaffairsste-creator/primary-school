@@ -68,7 +68,7 @@ export function TextArea({ className = "", ...props }: ComponentProps<"textarea"
 export function CheckBox({ label, hint, ...props }: Omit<ComponentProps<"input">, "type"> & { label: string; hint?: string }) {
   return (
     <label className="flex min-h-11 cursor-pointer items-start gap-2.5 py-2 text-content">
-      <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-[#1f7d47]" {...props} />
+      <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-brand-600" {...props} />
       <span>
         <b className="font-semibold">{label}</b>
         {hint && <span className="block text-ink-600">{hint}</span>}

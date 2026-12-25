@@ -303,7 +303,7 @@ export function DataSection() {
       >
         <p>Lớp 5A, 5B, 5C mẫu cùng học sinh, điểm danh, lịch dạy, nhận xét, học liệu và bài tập mẫu sẽ bị xoá khỏi máy này. Lớp, học sinh và dữ liệu cô/thầy tự nhập, hồ sơ giáo viên và cài đặt được giữ nguyên.</p>
         <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-2 text-ink-900">
-          <input type="checkbox" checked={clearAck} onChange={(e) => setClearAck(e.target.checked)} className="size-5 accent-[#1f7d47]" />
+          <input type="checkbox" checked={clearAck} onChange={(e) => setClearAck(e.target.checked)} className="size-5 accent-brand-600" />
           Tôi đã sao lưu hoặc không cần dữ liệu mẫu nữa
         </label>
       </Modal>

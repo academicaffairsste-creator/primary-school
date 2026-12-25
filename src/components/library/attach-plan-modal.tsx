@@ -58,7 +58,7 @@ export function AttachPlanModal({ resource, data, onClose }: { resource: Resourc
             <TextInput type="search" placeholder="Tìm giáo án theo tên bài, lớp, tuần" value={query} onChange={(e) => setQuery(e.target.value)} className="pl-10" />
           </label>
           <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-content">
-            <input type="checkbox" checked={otherSubjects} onChange={(e) => setOtherSubjects(e.target.checked)} className="size-5 accent-[#1f7d47]" />
+            <input type="checkbox" checked={otherSubjects} onChange={(e) => setOtherSubjects(e.target.checked)} className="size-5 accent-brand-600" />
             Hiện cả giáo án môn khác (đang hiện môn {subjectName(resource.subjectId)})
           </label>
           {plans.length === 0 ? (

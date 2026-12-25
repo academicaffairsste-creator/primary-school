@@ -1,10 +1,11 @@
 "use client";
 /** Tuỳ chọn giao diện (không phải dữ liệu học sinh) — lưu localStorage. */
 import type { BannerMode, DaypartMode } from "@/lib/daypart";
+import { THEME_MODE_KEY } from "@/lib/theme";
 import { useStorageValue, writeStorage } from "./storage-store";
 
 export const LOGIN_MODE_KEY = "sprout.loginMode";
-export const BANNER_MODE_KEY = "sprout.bannerMode";
+export const BANNER_MODE_KEY = THEME_MODE_KEY;
 export const SAMPLE_BANNER_KEY = "sprout.sampleBannerHidden"; // sessionStorage: ẩn trong phiên
 
 export function useLoginMode(): DaypartMode {

@@ -1,5 +1,7 @@
 # 00 · Bảng trạng thái — Sprout
 
+> **2026-12-25 (yêu cầu GV):** đã bỏ toàn bộ "Bàn giao lên lớp 6" (route, phiếu, hạn bàn giao, thống kê Báo cáo, nhắc Trang chủ); Dexie v9 xoá bảng `handovers`. Các dòng nhắc bàn giao bên dưới là lịch sử quyết định, không còn hiệu lực. Chi tiết: `04-dev-log.md` mục "Gỡ bàn giao lớp 6".
+
 Cập nhật: 2026-12-02 · Người viết: project-manager · Quy trình: `.claude/skills/build-school-web/SKILL.md`
 
 ## 1. Đang ở đâu

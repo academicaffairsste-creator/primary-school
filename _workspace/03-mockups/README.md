@@ -1,5 +1,7 @@
 # Sprout · Mockup HTML tĩnh — Đợt 1/2
 
+> **Cập nhật 2026-12-25:** đã bỏ toàn bộ phần "Bàn giao lên lớp 6" theo yêu cầu GV (app chỉ dành cho tiểu học). Đã gỡ `ban-giao.html`, `ban-giao-phieu.html` và các liên kết/thẻ tới chúng trong `index.html`, `lop-hoc.html`, `bao-cao.html`. `cai-dat.html` còn ô "Hạn bàn giao" (id `han-ban-giao`) chỉ là mockup cũ, KHÔNG làm theo. Các dòng nhắc bàn giao bên dưới giữ lại làm lịch sử.
+
 Ngày: 2026-12-02 · Người làm: ui-ux-designer · Phạm vi: các trang M2 (lớp, học sinh, hồ sơ, điểm danh, tìm kiếm) + CSS/khung dùng chung cho đợt 2.
 Đây là **mockup để duyệt giao diện**, không phải code app. Không sửa `03-design.md` và `src/` trong đợt này.
 
@@ -141,8 +143,8 @@ Yêu cầu bổ sung của người dùng: giao diện **chuyên nghiệp hơn, 
 | `lich-day.html` | Lưới tuần 13, 5 ngày × 7 tiết, tiết đã qua không dùng opacity, sửa tiết, xem theo ngày trên điện thoại | M6 |
 | `hoc-lieu.html` | Lưới 8 học liệu (ảnh xem trước placeholder P8–P10), lọc, modal dán link/tải file | M7 |
 | `bai-tap.html` | Cần chấm / Đã giao / Đã chấm, Chấm nhanh bằng mức + nhận xét (không điểm số), Tạo bài tập | M7 |
-| `ban-giao.html` | 35 phiếu, thống kê 33/1/1, hạn bàn giao (chưa đặt / ví dụ 15/07/2027), in cả lớp | M8 |
-| `ban-giao-phieu.html` | Phiếu Minh Khang: Toán, TV, Tiếng Anh, PC–NL nổi trội, HTCT chỉ đọc, bản in | M8 |
+| ~~`ban-giao.html`~~ (đã gỡ file) | [Đã bỏ 2026-12-25] 35 phiếu, thống kê 33/1/1, hạn bàn giao (chưa đặt / ví dụ 15/07/2027), in cả lớp | M8 |
+| ~~`ban-giao-phieu.html`~~ (đã gỡ file) | [Đã bỏ 2026-12-25] Phiếu Minh Khang: Toán, TV, Tiếng Anh, PC–NL nổi trội, HTCT chỉ đọc, bản in | M8 |
 | `cai-dat.html` | 8 nhóm: dữ liệu, hồ sơ GV, năm học, quy định (sĩ số, đề chung, hạn bàn giao), mục Sổ CN, đánh giá, giao diện, giới thiệu | M1+ |
 | `phu-huynh.html` | Trang "Sắp có" | — |
 

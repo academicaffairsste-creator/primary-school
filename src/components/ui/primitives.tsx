@@ -11,11 +11,11 @@ const BTN_BASE =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-content font-semibold transition duration-150 ease-[var(--ease-sp)] active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100";
 
 const BTN_VARIANT: Record<ButtonVariant, string> = {
-  primary: "bg-brand-600 text-white hover:bg-brand-700",
+  primary: "bg-brand-600 text-white hover:bg-brand-fill-hover",
   soft: "bg-brand-150 text-brand-700 hover:bg-brand-200",
   outline: "border border-line-200 bg-surface text-ink-900 hover:bg-brand-50",
   ghost: "text-brand-700 hover:bg-brand-100",
-  danger: "bg-danger-700 text-white hover:brightness-110",
+  danger: "bg-danger-fill text-white hover:brightness-110",
   "danger-outline": "border border-danger-700 bg-surface text-danger-700 hover:bg-danger-50",
 };
 
@@ -113,7 +113,7 @@ export function ProgressBar({ value, max, label }: { value: number; max: number;
   const pct = max > 0 ? Math.round((value / max) * 100) : 0;
   return (
     <div role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={value} aria-valuetext={`${value}/${max} (${pct}%)`} className="h-2 w-full overflow-hidden rounded-full bg-track">
-      <div className="h-full rounded-full bg-brand-600" style={{ width: `${pct}%` }} />
+      <div className="h-full rounded-full bg-bar" style={{ width: `${pct}%` }} />
     </div>
   );
 }
@@ -126,7 +126,7 @@ export function AttendanceRing({ present, total, taken }: { present: number; tot
     <div className="relative size-[84px] shrink-0">
       <svg viewBox="0 0 84 84" className="size-full -rotate-90" aria-hidden>
         <circle cx="42" cy="42" r={r} fill="none" strokeWidth="10" className="stroke-track" />
-        {taken && <circle cx="42" cy="42" r={r} fill="none" strokeWidth="10" strokeLinecap="round" className="stroke-brand-600" strokeDasharray={`${c * ratio} ${c}`} />}
+        {taken && <circle cx="42" cy="42" r={r} fill="none" strokeWidth="10" strokeLinecap="round" className="stroke-bar" strokeDasharray={`${c * ratio} ${c}`} />}
       </svg>
       <span className="absolute inset-0 grid place-items-center font-display text-base font-extrabold text-ink-900 tabular">
         {taken ? `${present}/${total}` : `—/${total}`}
@@ -156,16 +156,17 @@ export function SproutLogo({ height = 36, onDark = false, className = "" }: { he
       />
     </span>
   );
-  if (!onDark) return <span className={`inline-block ${className}`}>{inner}</span>;
+  // Giao diện tối: CSS (.sp-logo) đặt logo trong viên sáng #f2f8f4 vì PNG nền trắng + mix-blend-multiply sẽ biến mất trên nền tối
+  if (!onDark) return <span className={`sp-logo inline-block ${className}`}>{inner}</span>;
   // Ban đêm: chưa có bản đảo màu (P5b) → đặt PNG gốc trên "viên" trắng
-  return <span className={`inline-block rounded-lg bg-white/92 px-2.5 py-1.5 ${className}`}>{inner}</span>;
+  return <span className={`inline-block rounded-lg bg-[#f2f8f4] px-2.5 py-1.5 ${className}`}>{inner}</span>;
 }
 
 /** Biểu tượng mầm (P5c tạm): cắt phần mầm từ PNG. */
 export function SproutMark({ size = 32, className = "" }: { size?: number; className?: string }) {
   const s = size / LOCKUP.h;
   return (
-    <span className={`relative block shrink-0 overflow-hidden ${className}`} style={{ width: size, height: size }} aria-hidden>
+    <span className={`sp-mark relative block shrink-0 overflow-hidden ${className}`} style={{ width: size, height: size }} aria-hidden>
       {/* eslint-disable-next-line @next/next/no-img-element -- cắt ảnh bằng CSS */}
       <img
         src="/brand/sprout-logo.png"

@@ -89,7 +89,7 @@ export const ACTIVE_ASSESSMENT_CONFIG: AssessmentConfig = tt27tt89Lop5 as Assess
 export const TONE_CLASSES: Record<LevelTone, string> = {
   positive: "bg-success-50 text-success-700",
   standard: "bg-sky-200 text-sky-700",
-  support: "bg-warning-50 text-warning-700",
+  support: "bg-surface-muted text-ink-900",
   none: "bg-surface-muted text-ink-500",
   excellent: "bg-violet-50 text-violet-700",
 };

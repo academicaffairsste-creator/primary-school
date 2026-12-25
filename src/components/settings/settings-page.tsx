@@ -10,8 +10,6 @@ import { SCHOOL_RULES, effectiveMaxClassSize } from "@/config/school-rules";
 import { useAppData } from "@/lib/client/data-context";
 import { setBannerMode, setLoginMode, useBannerMode, useLoginMode } from "@/lib/client/prefs";
 import { signOut } from "@/lib/client/session";
-import { checkDeadlineInput } from "@/lib/handover";
-import { HANDOVER } from "@/config/handover";
 import { formatDateVN, parseISODate } from "@/lib/date";
 import type { TeacherRecord } from "@/lib/db/types";
 import { DataSection } from "./data-section";
@@ -98,7 +96,7 @@ function ProfileForm({ teacher }: { teacher: TeacherRecord }) {
           onChange={(e) => setFullName(e.target.value)}
           className="h-[46px] w-full rounded-lg border border-ink-300 bg-surface px-4 text-body outline-none placeholder:text-ink-400 focus-visible:border-brand-600"
         />
-        <p className="mt-1 text-caption text-ink-500">In ở cuối giáo án, Sổ chủ nhiệm, báo cáo học sinh và phiếu bàn giao.</p>
+        <p className="mt-1 text-caption text-ink-500">In ở cuối giáo án, Sổ chủ nhiệm, và báo cáo học sinh.</p>
       </div>
       <div className="max-w-sm">
         <label htmlFor={ids.cls} className="mb-1.5 block text-caption font-semibold text-ink-900">
@@ -234,75 +232,6 @@ function MaxClassSizeForm({ current }: { current: number }) {
   );
 }
 
-/** Hạn bàn giao học sinh lên lớp 6: do giáo viên tự nhập theo hướng dẫn của Sở. Mặc định để trống và app không nhắc. */
-function HandoverDeadlineForm({ current }: { current: string }) {
-  const { repo, reload } = useAppData();
-  const toast = useToast();
-  const [value, setValue] = useState(current);
-  const [error, setError] = useState<string | null>(null);
-  const ids = { input: useId(), err: useId(), hint: useId() };
-
-  const save = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const r = checkDeadlineInput(value);
-    if (!r.ok) {
-      setError(r.message);
-      return;
-    }
-    setError(null);
-    try {
-      await repo.updateSettings({ handoverDeadline: r.value });
-      await reload();
-      toast("success", r.value ? "Đã lưu hạn bàn giao. App sẽ nhắc ở Trang chủ trước hạn." : "Đã bỏ hạn bàn giao. App sẽ không nhắc.");
-    } catch {
-      toast("error", "Chưa lưu được. Cô thử lại nhé.");
-    }
-  };
-
-  return (
-    <form onSubmit={save} id="han-ban-giao" className="mt-4 flex scroll-mt-24 flex-wrap items-end gap-3 border-t border-line-100 pt-4">
-      <div>
-        <label htmlFor={ids.input} className="mb-1.5 block text-caption font-semibold text-ink-900">
-          Hạn bàn giao học sinh lên lớp 6
-        </label>
-        <input
-          id={ids.input}
-          type="date"
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          aria-invalid={Boolean(error) || undefined}
-          aria-describedby={error ? `${ids.hint} ${ids.err}` : ids.hint}
-          className={`h-[46px] rounded-lg border bg-surface px-3 text-body outline-none focus-visible:border-brand-600 ${error ? "border-danger-700" : "border-ink-300"}`}
-        />
-      </div>
-      <Button type="submit" variant="soft">
-        Lưu hạn
-      </Button>
-      {current !== "" && (
-        <Button
-          type="button"
-          variant="outline"
-          onClick={() => {
-            setValue("");
-            setError(null);
-            void repo.updateSettings({ handoverDeadline: undefined }).then(reload).then(() => toast("success", "Đã bỏ hạn bàn giao. App sẽ không nhắc."));
-          }}
-        >
-          Bỏ hạn
-        </Button>
-      )}
-      <p id={ids.hint} className="w-full text-caption text-ink-500">
-        Hạn do Sở GD&amp;ĐT địa phương quy định, cô nhập khi có hướng dẫn. Để trống thì app không nhắc. Có hạn thì Trang chủ nhắc từ {HANDOVER.remindDaysBefore} ngày trước hạn, nếu còn phiếu bàn giao chưa xong.
-      </p>
-      {error && (
-        <p id={ids.err} className="w-full text-caption text-danger-700">
-          {error}
-        </p>
-      )}
-    </form>
-  );
-}
-
 export function SettingsPage() {
   const { state } = useAppData();
   const router = useRouter();
@@ -379,7 +308,6 @@ export function SettingsPage() {
               Các con số theo Điều lệ trường tiểu học 2026 (TT15/2026). Cô/thầy đối chiếu văn bản gốc hoặc hướng dẫn của Sở/Phòng GD&amp;ĐT rồi sửa nếu địa phương quy định khác.
             </p>
             {s && <MaxClassSizeForm key={s.maxClassSize ?? "mac-dinh"} current={effectiveMaxClassSize(s.maxClassSize)} />}
-            {s && <HandoverDeadlineForm key={s.handoverDeadline ?? "chua-dat"} current={s.handoverDeadline ?? ""} />}
           </Card>
 
           <Card id="danh-gia" aria-labelledby="danh-gia-title" className="scroll-mt-24">
@@ -458,17 +386,18 @@ export function SettingsPage() {
             </h2>
             <div className="flex flex-col gap-4">
               <div>
-                <p className="mb-1.5 text-caption font-semibold text-ink-900">Banner chào ở Trang chủ</p>
+                <p className="mb-1.5 text-caption font-semibold text-ink-900">Giao diện</p>
                 <Segmented
-                  label="Banner chào ở Trang chủ"
+                  label="Giao diện của ứng dụng"
                   value={bannerMode}
                   options={[
-                    { value: "auto", label: "Theo giờ" },
-                    { value: "day", label: "Luôn ban ngày" },
-                    { value: "night", label: "Luôn ban đêm" },
+                    { value: "auto", label: "Tự động" },
+                    { value: "day", label: "Ngày" },
+                    { value: "night", label: "Đêm" },
                   ]}
                   onChange={setBannerMode}
                 />
+                <p className="mt-1 text-caption text-ink-500">Áp dụng cho toàn bộ ứng dụng (nền, thẻ, bảng, banner chào). Tự động: sáng từ 06:00 đến 17:59, tối từ 18:00 đến 05:59 theo đồng hồ máy. Giáo án, đề và phiếu in luôn nền trắng.</p>
               </div>
               <div>
                 <p className="mb-1.5 text-caption font-semibold text-ink-900">Trang đăng nhập</p>
