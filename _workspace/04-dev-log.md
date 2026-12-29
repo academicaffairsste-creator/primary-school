@@ -879,3 +879,9 @@ Bảng mới `parentContacts` (Dexie v10, chỉ thêm bảng; `SCHEMA_VERSION` 1
 - **T2-01**: hộp thoại trả focus trong cleanup của effect. **T2-02**: xoá `draft` khi nộp và khi cho làm lại. **T2-03**: `scope` của 24 đề viết bằng tên bài/chủ đề. **T2-04**: CSS cỡ nhỏ của tờ A4 chỉ áp cho màn hình (đề 25 câu còn 3 trang).
 - **Nhẹ**: N2-01, 03, 04, 06, 07, 09, 10, 11, 12, 13, 14 đã sửa.
 - Xoá `src/components/coming-soon.tsx` (không còn trang "Sắp có").
+
+## 2026-12-29 — Xuất Word giáo án và trò chơi "Đố vui cả lớp"
+- `lib/docx.ts` (tự dựng .docx, không thêm thư viện), `lib/lesson-docx.ts`; nút "Tải Word" ở trang in giáo án và thẻ "Hồ sơ để nộp".
+- `/tro-choi`: dùng ngân hàng trắc nghiệm, cả lớp hoặc 2–4 đội, không lưu kết quả, không chấm/xếp hạng cá nhân (`lib/class-game.ts`). Thay thẻ mẫu ở Trang chủ (thẻ nay luôn hiện).
+- Sidebar: ẩn thẻ mẹo khi màn cao dưới 900px, thu gọn thẻ giáo viên.
+- Kiểm: 552 test, tsc, lint (0 lỗi), build; Chrome headless ở 390/1366/1920, sáng và tối. Chưa QA vòng độc lập, chưa thử trên máy chiếu thật.

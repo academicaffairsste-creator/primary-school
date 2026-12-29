@@ -75,7 +75,7 @@ function TeacherCard({ compact }: { compact: boolean }) {
   const teacher = state.data?.teacher;
   const homeroom = state.data?.classes.find((c) => c.id === teacher?.homeroomClassId);
   const name = teacher ? `${teacher.honorific} ${teacher.displayName}` : "Giáo viên";
-  const role = homeroom ? `Chủ nhiệm ${homeroom.name}` : "Giáo viên";
+  const role = homeroom ? `GVCN ${homeroom.name}` : "Giáo viên";
 
   const doBackup = async () => {
     popClose();
@@ -94,17 +94,17 @@ function TeacherCard({ compact }: { compact: boolean }) {
 
   return (
     <div ref={popRootRef} className="relative">
-      <div className={`flex items-center gap-1 rounded-[16px] bg-surface ${compact ? "justify-center p-1" : "p-2 pl-2.5 shadow-card"}`}>
+      <div className={`flex items-center gap-1 rounded-[16px] bg-surface ${compact ? "justify-center p-1" : "p-1.5 shadow-card"}`}>
         <button
           ref={popTriggerRef}
           type="button"
           onClick={popToggle}
           aria-expanded={popOpen}
           aria-controls={menuId}
-          className={`flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg text-left hover:bg-brand-50 ${compact ? "justify-center" : "pr-1"}`}
+          className={`flex min-h-11 min-w-0 flex-1 items-center gap-1.5 rounded-lg text-left hover:bg-brand-50 ${compact ? "justify-center" : ""}`}
           title={compact ? name : undefined}
         >
-          <Avatar initials={initialsOf(teacher?.displayName ?? "")} seed="teacher" size={compact ? 40 : 36} />
+          <Avatar initials={initialsOf(teacher?.displayName ?? "")} seed="teacher" size={compact ? 40 : 32} />
           {!compact && (
             <span className="flex min-w-0 flex-col leading-tight">
               <span className="line-clamp-2 text-body-sm font-bold break-words text-ink-900">{name}</span>
@@ -140,7 +140,7 @@ function TipCard() {
   const now = useNow();
   const tip = SAMPLE_TIPS[now ? now.getDate() % SAMPLE_TIPS.length : 0];
   return (
-    <div className="rounded-xl bg-brand-150 p-3.5 [@media(max-height:759px)]:hidden">
+    <div className="rounded-xl bg-brand-150 p-3.5 [@media(max-height:899px)]:hidden">
       <p className="flex items-center gap-1.5 text-[14px] font-bold text-brand-700">
         <Lightbulb className="size-4" aria-hidden /> Mẹo hôm nay · Tip
       </p>

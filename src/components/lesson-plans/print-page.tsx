@@ -1,14 +1,17 @@
 "use client";
 /** Bản in A4 kế hoạch bài dạy (mockup giao-an-in.html). In / Lưu PDF bằng hộp in của trình duyệt, không gửi dữ liệu đi đâu. */
-import { Printer } from "lucide-react";
+import { FileDown, Printer } from "lucide-react";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Crumbs, NotFoundBlock, PageHead, useDataGate } from "@/components/classes/bits";
-import { Button, SoonChip } from "@/components/ui/primitives";
+import { Button } from "@/components/ui/primitives";
 import { Switch } from "@/components/ui/switch";
 import { useNow } from "@/lib/client/clock";
 import { useAppData } from "@/lib/client/data-context";
+import { downloadText } from "@/lib/client/download";
+import { DOCX_MIME } from "@/lib/docx";
+import { lessonDocx, lessonDocxName } from "@/lib/lesson-docx";
 import { getLesson, pageRange } from "@/lib/curriculum";
 import { formatDateVN, formatLongDateVN, parseISODate } from "@/lib/date";
 import { docHeader } from "@/lib/homeroom-book";
@@ -192,9 +195,9 @@ export function PrintPageView() {
           <Switch checked={showLines} onChange={setShowLines} label="Dòng kẻ “Điều chỉnh sau bài dạy”" />
           <Switch checked={showSign} onChange={setShowSign} label="Chỗ ký" />
           <div className="grow" />
-          <button type="button" aria-disabled="true" className="inline-flex min-h-11 cursor-not-allowed items-center gap-2 rounded-full px-4 text-content font-semibold text-ink-600">
-            Xuất Word <SoonChip />
-          </button>
+          <Button variant="outline" onClick={() => downloadText(lessonDocxName(plan.week, [subjectName(plan.subjectId), classNameOf(data, plan)]), lessonDocx(pages, data, { showLines, showSign }), DOCX_MIME)}>
+            <FileDown className="size-[18px]" aria-hidden /> Tải Word
+          </Button>
           <Button onClick={() => window.print()}>
             <Printer className="size-[18px]" aria-hidden /> In / Lưu PDF
           </Button>

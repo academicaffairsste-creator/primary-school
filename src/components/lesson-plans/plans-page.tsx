@@ -1,15 +1,18 @@
 "use client";
-import { CircleAlert, Ellipsis, Info, PencilLine, Plus, Printer } from "lucide-react";
+import { CircleAlert, Ellipsis, FileDown, Info, PencilLine, Plus, Printer } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { PageHead, useDataGate } from "@/components/classes/bits";
 import { ActionMenu } from "@/components/ui/menu";
 import { Placeholder } from "@/components/ui/placeholder";
-import { Button, ButtonLink, Card, CardTitle, Chip, ProgressBar, SoonChip } from "@/components/ui/primitives";
+import { Button, ButtonLink, Card, CardTitle, Chip, ProgressBar } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/toast";
 import { useNow } from "@/lib/client/clock";
 import { useAppData } from "@/lib/client/data-context";
+import { downloadText } from "@/lib/client/download";
+import { DOCX_MIME } from "@/lib/docx";
+import { lessonDocx, lessonDocxName } from "@/lib/lesson-docx";
 import { getLesson, lessonPlanTitle, lessonSourceLine } from "@/lib/curriculum";
 import { schoolWeekNumber } from "@/lib/date";
 import type { AppData, LessonPlanRecord, LessonPlanStatus } from "@/lib/db/types";
@@ -20,6 +23,7 @@ import {
   createLessonPlan,
   filterPlans,
   groupByWeek,
+  printPages,
   programProgress,
   slotsSummary,
   suggestionsForWeek,
@@ -383,9 +387,19 @@ export function PlansPage() {
                 <Info className="mt-0.5 size-4 shrink-0" aria-hidden /> Tuần {week} chưa có giáo án để in.
               </p>
             )}
-            <button type="button" aria-disabled="true" className="mt-1 inline-flex min-h-11 w-full cursor-not-allowed items-center justify-center gap-2 rounded-full px-5 text-content font-semibold text-ink-600">
-              Xuất Word <SoonChip />
-            </button>
+            {printTarget && (
+              <Button
+                variant="outline"
+                className="mt-2 w-full"
+                onClick={() => {
+                  const cls = data.classes.find((c) => c.id === printTarget.classId)?.name ?? printTarget.classId;
+                  const pages = printPages(data.lessonPlans, printTarget, 0, "week");
+                  downloadText(lessonDocxName(printTarget.week, [cls]), lessonDocx(pages, data, { showLines: true, showSign: true }), DOCX_MIME);
+                }}
+              >
+                <FileDown className="size-[18px]" aria-hidden /> Tải Word tuần {week}
+              </Button>
+            )}
           </Card>
         </aside>
       </div>

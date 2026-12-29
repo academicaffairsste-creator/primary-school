@@ -3,11 +3,6 @@
  * Giao diện gắn chip "Mẫu" khi hiển thị.
  */
 
-export const SAMPLE_GAME = {
-  title: "Đố vui phân số",
-  meta: "Toán 5 · 15 phút",
-};
-
 /**
  * Mẹo hôm nay. Theo khoản 2 Điều 22 Điều lệ trường (TT15/2026): không so sánh học sinh với nhau,
  * bảo mật kết quả học tập, nhận xét KHÔNG bắt buộc định kỳ → mẹo không thúc ép nhận xét hình thức,

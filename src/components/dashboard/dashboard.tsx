@@ -9,8 +9,7 @@ import { useMemo, type ReactNode } from "react";
 import { BannerMascot } from "@/components/mascot3d/banner-mascot";
 import { FollowUpChip } from "@/components/parents/bits";
 import { Placeholder } from "@/components/ui/placeholder";
-import { AttendanceRing, Avatar, ButtonLink, Card, CardTitle, Chip, ProgressBar, SampleChip, SoonChip } from "@/components/ui/primitives";
-import { SAMPLE_GAME } from "@/data/sample/static-cards";
+import { AttendanceRing, Avatar, ButtonLink, Card, CardTitle, Chip, ProgressBar, SampleChip } from "@/components/ui/primitives";
 import { useDaypart, useNow } from "@/lib/client/clock";
 import { useAppData } from "@/lib/client/data-context";
 import { Sensitive } from "@/components/shell/mask-toggle";
@@ -338,21 +337,15 @@ function ParentsCard({ m, todayISO }: { m: DashboardModel; todayISO: string }) {
 function GameCard() {
   return (
     <section aria-labelledby="tro-choi-title" className="rounded-2xl p-4 shadow-card md:p-[18px]" style={{ background: "var(--sp-game-card)" }}>
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 id="tro-choi-title" className="text-h3 font-bold text-ink-900">
-          Trò chơi lớp học
-        </h2>
-        <SampleChip />
-      </div>
+      <h2 id="tro-choi-title" className="mb-3 text-h3 font-bold text-ink-900">
+        Trò chơi lớp học
+      </h2>
       <Placeholder id="p11" compact className="aspect-[320/200] w-full" />
-      <p className="mt-2 text-body-sm font-bold text-ink-900">{SAMPLE_GAME.title}</p>
-      <p className="text-caption text-ink-700">{SAMPLE_GAME.meta}</p>
-      <button type="button" disabled title="Sắp có ở bản sau" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-violet-600 px-4 text-body-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60">
+      <p className="mt-2 text-body-sm font-bold text-ink-900">Đố vui cả lớp</p>
+      <p className="text-caption text-ink-700">Toán, Tiếng Việt, Mĩ thuật · chơi theo đội</p>
+      <Link href="/tro-choi" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-violet-600 px-4 text-body-sm font-semibold text-white">
         Bắt đầu chơi
-      </button>
-      <span className="ml-2 align-middle">
-        <SoonChip />
-      </span>
+      </Link>
     </section>
   );
 }
@@ -431,8 +424,7 @@ export function Dashboard() {
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-[18px] md:grid-cols-2 lg:flex lg:flex-col">
         <AttendanceCard m={model} />
         <ParentsCard m={model} todayISO={toISODate(now)} />
-        {/* N-08: thẻ nội dung mẫu chỉ hiện khi đang dùng dữ liệu mẫu */}
-        {showSample && <GameCard />}
+        <GameCard />
       </div>
     </div>
   );

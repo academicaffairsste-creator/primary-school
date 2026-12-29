@@ -1,6 +1,6 @@
 "use client";
-/** Tải một file văn bản về máy (tạo ngay trên máy, không gửi đi đâu). */
-export function downloadText(fileName: string, text: string, mime = "text/csv;charset=utf-8"): void {
+/** Tải một file (chữ hoặc nhị phân) về máy (tạo ngay trên máy, không gửi đi đâu). */
+export function downloadText(fileName: string, text: string | Uint8Array<ArrayBuffer>, mime = "text/csv;charset=utf-8"): void {
   const blob = new Blob([text], { type: mime });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");

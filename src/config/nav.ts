@@ -96,8 +96,12 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const SETTINGS_ITEM: NavItem = { key: "settings", href: "/cai-dat", vi: "Cài đặt", en: "Settings", icon: Settings, ready: true };
 
+/** Không nằm trong sidebar (mở từ thẻ ở Trang chủ), chỉ để có tên trang trên thanh đầu. */
+const GAME_ITEM: NavItem = { key: "game", href: "/tro-choi", vi: "Trò chơi", en: "Game", icon: ClipboardCheck, ready: true };
+
 export function findNavItem(pathname: string): NavItem | undefined {
   if (pathname === "/") return NAV_ITEMS[0];
   if (pathname.startsWith(SETTINGS_ITEM.href)) return SETTINGS_ITEM;
+  if (pathname.startsWith(GAME_ITEM.href)) return GAME_ITEM;
   return NAV_ITEMS.find((i) => i.href !== "/" && pathname.startsWith(i.href));
 }
